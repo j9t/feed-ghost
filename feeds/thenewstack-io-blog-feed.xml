@@ -5,7 +5,7 @@
     <atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
     <link>https://thenewstack.io/blog/</link>
     <description />
-    <lastBuildDate>Thu, 26 Nov 2026 19:10:04 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 19:16:43 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,584 @@
       <height>32</height>
     </image>
     <item>
+      <title>AWS Nitro Sandboxes give AI agents a place to run</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/aws-nitro-sandboxes-agents/</link>
+      <dc:creator>Chris J. Preimesberger</dc:creator>
+      <pubDate>Fri, 27 Nov 2026 19:16:41 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Containers</category>
+      <category>Security</category>
+      <category>Podcast</category>
+      <category>sponsor-amazon-web-services-aws</category>
+      <category>Sponsored</category>
+      <category>sponsored-podcast</category>
+      <category>Video</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22844722</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/d04814c1-thumbnail-25-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="n this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Frederic Lardinois speaks with Mike Stefaniak, senior manager of product for containers at AWS, about the evolving infrastructure requirements for agentic AI and other containerized workloads." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/d04814c1-thumbnail-25.png" /&gt;&lt;p&gt;A coding agent has written a script and wants to run it. The script may do exactly what the developer&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/aws-nitro-sandboxes-agents/"&gt;AWS Nitro Sandboxes give AI agents a place to run&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/d04814c1-thumbnail-25-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="n this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Frederic Lardinois speaks with Mike Stefaniak, senior manager of product for containers at AWS, about the evolving infrastructure requirements for agentic AI and other containerized workloads." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/d04814c1-thumbnail-25.png" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;A coding agent has written a script and wants to run it.&lt;/strong&gt; The script may do exactly what the developer asked. The next decision, though, belongs to humans.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The team building the system has to answer a slew of questions: Where should that code run? What should it be able to reach once it starts? &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The script doesn&amp;#8217;t get a vote.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;At the recent &lt;a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;KubeCon + CloudNativeCon&lt;/a&gt; conference in Salt Lake City, &lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; Frederic Lardinois asked AWS Senior Product Manager &lt;a href="https://www.linkedin.com/in/mike-stefaniak/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Mike Stefaniak&lt;/a&gt; what&amp;rsquo;s keeping more teams from running agents in production. &lt;/p&gt;
+
+
+&lt;iframe height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/3091db3b-435f-4299-afc2-5a07af9f6178?dark=true"&gt;&lt;/iframe&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;Stefaniak said he&amp;rsquo;s seen a handful of large customers commit in a big way. Many others are still figuring out security and identity. &lt;a href="https://aws.amazon.com/blogs/compute/nitro-sandboxes-hardware-isolation-for-every-eks-pod-ecs-task-and-ec2-workload/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS Nitro Sandboxes&lt;/a&gt;, announced at the conference, address one part of that problem by giving developers an isolated place to run container workloads.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-keep-the-image-change-where-it-runs" class="wp-block-heading"&gt;Keep the image, change where it runs&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Stefaniak describes Nitro Sandboxes as a way to bring the isolation of the Nitro hypervisor to multiple workloads within one &lt;a href="https://aws.amazon.com/pm/ec2/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;EC2&lt;/a&gt; instance. Each sandbox draws CPU and memory from the parent instance. &lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;You don&amp;#8217;t have to change your container image.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On &lt;a href="https://aws.amazon.com/containers/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;EKS Auto Mode&lt;/a&gt; or &lt;a href="https://aws.amazon.com/ecs/managed-instances/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;ECS Managed Instances&lt;/a&gt;, Stefaniak says, a runtime configuration tells AWS to place the workload in a sandbox.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;You don&amp;rsquo;t have to change your container image.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That&amp;#8217;s important to a developer with an existing build pipeline who wants to change how a workload runs without rebuilding the application around a new packaging model. Teams operating standard EC2 instances can also use the sandboxes, Stefaniak says, with more setup to wire up the runtime.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The use case extends beyond agents. A SaaS provider might otherwise put customers on separate nodes or clusters to isolate their workloads. Stefaniak sees an opportunity to run multiple tenants on the same node while keeping their workloads isolated. That could mean fewer clusters to look after, a benefit that anyone who has spent an afternoon coordinating upgrades can appreciate.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-decide-what-can-leave-the-sandbox" class="wp-block-heading"&gt;Decide what can leave the sandbox&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Stefaniak distinguishes between isolated and confidential modes. In confidential mode, he says, the parent instance can&amp;rsquo;t inspect what&amp;rsquo;s inside the sandbox. Attestation also opens up a distribution option for a software vendor or model provider. It can ship encrypted code or model artifacts to a customer and use policy to control where they can be decrypted and run.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Isolation is one piece of the puzzle when it comes to running agents.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A workload with no need for network access can run in a confidential sandbox configured without a network interface. An agent that needs to call a model or query a service raises a different set of questions.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Isolation is one piece of the puzzle when it comes to running agents,&amp;rdquo; Stefaniak said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Stefaniak identifies workload identity and egress controls as two other pieces. Teams need to decide what identity an agent uses and which destinations it can reach. He describes customers who want model calls to go through an approved gateway, where they can apply governance policies and track spending. AWS is exploring how to enforce that path, including a possible role for &lt;a href="https://aws.amazon.com/marketplace/pp/prodview-b25gyv774ip44" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Envoy&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;I think the tipping point is close.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The interview also gets into what AWS contributed to Linux and containerd and why the company wants &lt;a href="https://aws.amazon.com/blogs/compute/nitro-sandboxes-hardware-isolation-for-every-eks-pod-ecs-task-and-ec2-workload/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Nitro Sandboxes&lt;/a&gt; to work with emerging open source orchestration projects. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Stefaniak says the integration with Agent Sandbox is already working and describes the Agent Substrate work as an early proof of concept. &amp;ldquo;I think the tipping point is close,&amp;rdquo; Stefaniak said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Watch the &lt;strong&gt;full interview&lt;/strong&gt; on &lt;a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; YouTube channel&lt;/a&gt; for Stefaniak&amp;rsquo;s take on what would make teams comfortable moving agents into production, how SaaS developers might use the same isolation, and why some of the hardest work starts when an agent needs to reach outside its sandbox.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/aws-nitro-sandboxes-agents/"&gt;AWS Nitro Sandboxes give AI agents a place to run&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Coding agents can write the script. In an interview with The New Stack, AWS explains why Nitro Sandboxes are only part of running it safely.</content:encoded>
+    </item>
+    <item>
+      <title>Houston, we have a networking problem: Why NTT thinks space computing is the final frontier</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/ntt-space-computing-networking/</link>
+      <dc:creator>Adrian Bridgwater</dc:creator>
+      <pubDate>Fri, 27 Nov 2026 17:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Emerging technologies</category>
+      <category>Networking</category>
+      <category>Science</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22844685</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/0a24aee8-carl-wang-oce8ctgymsq-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Satellite view of India, the Himalayas and the Arabian Sea, with Southeast Asia&amp;#039;s city lights glowing on Earth&amp;#039;s night side" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/0a24aee8-carl-wang-oce8ctgymsq-unsplash-scaled.jpg" /&gt;&lt;p&gt;After cloud computing comes space computing, obviously, right? There&amp;#8217;s a neat irony here: Real-world clouds can interfere with optical satellite&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ntt-space-computing-networking/"&gt;Houston, we have a networking problem: Why NTT thinks space computing is the final frontier&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/0a24aee8-carl-wang-oce8ctgymsq-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Satellite view of India, the Himalayas and the Arabian Sea, with Southeast Asia&amp;#039;s city lights glowing on Earth&amp;#039;s night side" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/0a24aee8-carl-wang-oce8ctgymsq-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;After &lt;a href="https://thenewstack.io/cloud-services/" class="local-link"&gt;cloud computing&lt;/a&gt; comes &lt;a href="https://thenewstack.io/the-hardware-and-software-used-in-space/" class="local-link"&gt;space computing&lt;/a&gt;, obviously, right? &lt;/strong&gt;There&amp;rsquo;s a neat irony here: Real-world &lt;a href="https://www.sciencedirect.com/science/article/abs/pii/S0924271622000934" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;clouds can interfere with optical satellite links&lt;/a&gt;. Cloud cover (along with atmospheric turbulence) can block the laser-based connections between satellites and ground stations, limiting how much data can be brought down to the data center and cloud services waiting for it. In other words, cloud services on the ground can be held back by the weather they are named after.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Networking conglomerate &lt;a href="https://www.global.ntt/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;NTT&lt;/a&gt; wants to enable a new era of communications above the clouds (literally) with a combined set of space computing and &lt;a href="https://group.ntt/en/newsrelease/2026/11/16/pdf/261116ca.pdf" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;lunar infrastructure&lt;/a&gt; developments that draw heavily on its work in &lt;a href="https://thenewstack.io/mit-devises-photonic-processor-building-optical-neural-networks/" class="local-link"&gt;photonics&lt;/a&gt; and light-based computing.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The organization&amp;rsquo;s optical space communication infrastructure is now being aligned with technologies supporting observation and space datacenter creation. The company is also working on lunar surface communication and lunar energy transmission.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-our-88-constellations-just-got-one-louder" class="wp-block-heading"&gt;Our 88 constellations just got one louder&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Today, the &lt;a href="https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;International Astronomical Union&lt;/a&gt; recognizes 88 constellations in the sky; the &lt;a href="https://group.ntt/en/aerospace/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;NTT C89 project&lt;/a&gt; was launched in 2024 to unify and scale the company&amp;#8217;s space-related projects and create what it believes could be the 89th constellation.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Speaking to an auditorium of about 200 Japanese press and one reporter from &lt;em&gt;The New Stack&lt;/em&gt; during his company&amp;rsquo;s annual &lt;a href="https://www.rd.ntt/forum/2026/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;NTT R&amp;amp;D Forum&lt;/a&gt;, NTT president and CEO &lt;a href="https://group.ntt/en/ir/mgt/management/shimada.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Akira Shimada&lt;/a&gt; said that optical ground stations can be blocked by clouds or struggle to receive signals because of atmospheric turbulence.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For Shimada and team, this is why our planet&amp;rsquo;s communications infrastructure needs to reach for the stars.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;As high-resolution observation data grows, the capacity that can be sent from satellite to ground by radio becomes a challenge.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;As high-resolution observation data grows, the capacity that can be sent from satellite to ground by radio becomes a challenge,&amp;rdquo; said Shimada. &amp;ldquo;A &lt;a href="https://ntt-review.jp/archive/ntttechnical.php?contents=ntr202212fa4.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;low Earth orbit satellite&lt;/a&gt; can communicate directly with a ground receiving facility only during the limited time it passes overhead. In addition to technology that compensates for turbulence, a mechanism will be developed to select which ground station and communication path to connect to according to weather, satellite position and communication conditions.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-satellite-communications-crosses-the-cloud-chasm" class="wp-block-heading"&gt;Satellite communications crosses the (cloud) chasm&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;He explained that NTT is developing optical links that connect satellites to one another and to the ground, relaying data from observation satellites to other satellites. Rather than waiting for a satellite to pass over an Earth-based receiving facility, information is delivered via a satellite that can connect to the ground at that exact moment, reducing wait time.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;As connected devices and data, including video, continue to grow and increase, satellite communications need greater capacity and higher quality,&amp;rdquo; said Shimada. &amp;ldquo;This field is of growing importance because satellite communications connect places that terrestrial networks struggle to reach, such as mountainous areas, the sea and remote islands&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;He further stated that satellite communications at this level also serve as a means of communication when ground facilities are unusable in a disaster. So while image resolution continues to improve, disasters and wildfires now demand real-time delivery, in time for decisions on evacuation, firefighting and recovery. Hence the need to connect more fluidly in space.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-who-knew-about-the-lunar-power-shadow-problem" class="wp-block-heading"&gt;Who knew about the lunar power shadow problem?&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Not content to work on communications on Earth and in the ether above our planet&amp;rsquo;s atmosphere, NTT is also looking to enable lunar surface communication and lunar energy transmission. But lunar power isn&amp;rsquo;t simple; you know about the permanent lunar shadow challenge, right?&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As we look to build lunar bases and perhaps one day &lt;a href="https://thenewstack.io/spacex-and-nvidias-orbital-ai-datacenter-fantasy/" class="local-link"&gt;lunar data centers&lt;/a&gt;, these facilities will obviously need solar energy to power them one day. But the Moon&amp;rsquo;s craters &amp;mdash; many of which hold water ice deposits, which will also be essential &amp;mdash; often haven&amp;rsquo;t seen sunlight for billions of years. Lunar scientists call these permanently shadowed regions (PSRs), and they exist because the Moon&amp;rsquo;s 1.5-degree axial tilt restricts sunlight from moving across the poles, leaving deep crater floors in permanent shadow.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;NTT&amp;rsquo;s work fully recognizes this challenge and also extends to power transmission operations on the lunar surface itself.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The moon&amp;rsquo;s craters &amp;mdash; many of which hold water ice deposits, which will also be essential [in the construction of lunar datacenters] &amp;mdash; often haven&amp;rsquo;t seen sunlight for billions of years. It&amp;rsquo;s what lunar scientists call lunar permanently shadowed regions (PSRs).&amp;rdquo;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;With expanded lunar activity in view, NTT research now covers optical communications to connect the Earth and the Moon in a stable manner; it also extends to work to enable power supply on the lunar surface. For wireless power transmission by laser, the challenges are suppressing the spread of the light and the efficiency of conversion to electricity,&amp;rdquo; clarified Shimada.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-ai-processing-in-space" class="wp-block-heading"&gt;AI processing in space&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;He says that the &amp;ldquo;ultimate goal&amp;rdquo; is to link inter-satellite optical communications, AI processing in space, and terrestrial data centers and optical networks, supporting the understanding of disaster conditions, monitoring of the global environment, and communications in areas where connectivity is difficult.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In June, NTT and Ireland-based &lt;a href="https://mbryonics.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;MBRYONICS&lt;/a&gt; &lt;a href="https://urldefense.proofpoint.com/v2/url?u=https-3A__group.ntt_en_newsrelease_2026_06_04_260604a.html&amp;amp;d=DwMFaQ&amp;amp;c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&amp;amp;r=jG6G5LfLqqVyTQshW5lg5M1rrk0u3-18O7oaH_lkgS4&amp;amp;m=-fXtCNq_gUWp8-8ynTKKBJVqrCRXV29pKHBr9jPltyF1KPy4yGVzqQk2DIz-hTee&amp;amp;s=qLmJqoiXTuAz4W62UcLbojHL6Eqc6UTDF6vbsnyPRko&amp;amp;e=" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;signed a memorandum of understanding&lt;/a&gt; to research and develop space optical communications technologies, a step toward launching &lt;a href="https://iowngf.org/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;IOWN&lt;/a&gt; (the Innovative Optical and Wireless Network initiative) in space. In September, NTT &lt;a href="https://urldefense.proofpoint.com/v2/url?u=https-3A__www.cailabs.com_news_aerospace-2Dand-2Ddefense_direct-2Doptical-2Dconnection-2Dbetween-2Dspace-2Dand-2Dground-2Dnetworks_&amp;amp;d=DwMFaQ&amp;amp;c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&amp;amp;r=jG6G5LfLqqVyTQshW5lg5M1rrk0u3-18O7oaH_lkgS4&amp;amp;m=-fXtCNq_gUWp8-8ynTKKBJVqrCRXV29pKHBr9jPltyF1KPy4yGVzqQk2DIz-hTee&amp;amp;s=w7CHqU52mGd1S6DYCz-2oAZ1EvfOBzRXT-ZfV3APx1A&amp;amp;e=" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;/a&gt;&lt;a href="https://www.cailabs.com/news/aerospace-and-defense/direct-optical-connection-between-space-and-ground-networks/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;signed an MoU&lt;/a&gt; to connect France-based &lt;a href="https://www.cailabs.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Cailabs&lt;/a&gt;&amp;#8216; optical ground stations to NTT datacenters via NTT&amp;#8217;s All-Photonics Network (APN), a pillar of the IOWN initiative.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;NTT is also working on concepts to place optical ground stations near datacentres, so that information arriving from space can be processed with low latency and delivered where it is needed.&amp;rdquo;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;h2 id="h-ntt-future-concepts-work" class="wp-block-heading"&gt;NTT future concepts work&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;NTT is also working on concepts to place optical ground stations near datacentres, so that information arriving from space can be processed with low latency and delivered where it is needed. By using datacentres and communication networks around the world, space and the ground will be connected in what the company promises is a seamless manner.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Figures to think about in this arena are the fact that low Earth orbit satellites move at approximately 8 km per second, that it is approximately 380,000 kilometers between the Earth and the Moon, and that some 230 petabytes per day is forecast to be the volume&amp;nbsp;of satellite-to-ground data traffic by 2033, according to NTT.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The next crewed Artemis mission, &lt;a href="https://www.nasa.gov/mission/artemis-iii/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Artemis III&lt;/a&gt;, is a low-Earth-orbit docking test. The first landing is penciled in for Artemis IV in 2028. Let&amp;rsquo;s hope Artemis III gets close enough to scout a nice crater for the first lunar data center.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ntt-space-computing-networking/"&gt;Houston, we have a networking problem: Why NTT thinks space computing is the final frontier&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Clouds can block the lasers that link satellites to Earth. NTT&amp;#039;s answer is to reach beyond the weather, from orbital networks to lunar power.</content:encoded>
+    </item>
+    <item>
+      <title>Vercel’s CEO thinks the next big AI speedup won’t come from smarter models</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/vercel-workflow-sdk-harness/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Fri, 27 Nov 2026 16:50:06 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>AI Infrastructure</category>
+      <category>Developer tools</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22844871</guid>
+      <description>&lt;img width="1024" height="819" src="https://cdn.thenewstack.io/media/2026/11/dd1dad7f-rizal-ramadhany-yc1ui68rkne-unsplash-1024x819.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Running neon robot" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/dd1dad7f-rizal-ramadhany-yc1ui68rkne-unsplash-scaled.jpg" /&gt;&lt;p&gt;Some of the biggest gains in AI performance over the past year have come from improvements to the harness, not&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/vercel-workflow-sdk-harness/"&gt;Vercel’s CEO thinks the next big AI speedup won’t come from smarter models&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="819" src="https://cdn.thenewstack.io/media/2026/11/dd1dad7f-rizal-ramadhany-yc1ui68rkne-unsplash-1024x819.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Running neon robot" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/dd1dad7f-rizal-ramadhany-yc1ui68rkne-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Some of the biggest gains in AI performance over the past year have come from improvements&lt;/strong&gt; to the harness, not the model itself. But Vercel CEO &lt;a href="https://www.linkedin.com/in/rauchg/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Guillermo Rauch&lt;/a&gt; believes that as models become more capable, some implementation details developers have spent months refining will become less visible, and the infrastructure that executes agents will become more important.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;As AI gets smarter, implementation details blur away: permissions, code diffs, commands, tool calls. &amp;hellip; The harness itself blurs away.&amp;rdquo;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;As AI gets smarter, implementation details blur away: permissions, code diffs, commands, tool calls,&amp;rdquo; Rauch wrote in a &lt;a href="https://x.com/rauchg/status/2125650675665432995" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;post on X&lt;/a&gt;. &amp;ldquo;The harness itself blurs away.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Rauch doesn&amp;#8217;t expect the harness to disappear entirely. He sees its role shifting toward executing agents and preserving their state.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Vercel offered a glimpse of what that architecture could look like on Wednesday with the release of &lt;a href="https://vercel.com/changelog/workflows-speculative-execution" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Workflow SDK 5.8&lt;/a&gt;, which introduces a rebuilt execution engine that substantially reduces the infrastructure overhead associated with running durable agents.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-latency-between-the-model-calls" class="wp-block-heading"&gt;Latency between the model calls&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Inference speed accounts for only part of an agent&amp;#8217;s total execution time. Much of the latency can accumulate in the infrastructure that handles work between model calls.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Vercel&amp;#8217;s new execution engine addresses that overhead through speculative execution of retryable workflow steps.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In its &lt;a href="https://vercel.com/changelog/workflows-speculative-execution" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;benchmarks&lt;/a&gt;, Vercel reported that p75 step-to-step overhead fell from 85 milliseconds to 7 milliseconds between Workflow SDK versions 5.2 and 5.8.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;A five-turn agent loop involving durable token streaming and tool calls incurred just 900 milliseconds of infrastructure overhead&amp;#8230;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A five-turn agent loop involving durable token streaming and tool calls incurred just 900 milliseconds of infrastructure overhead, compared with three seconds in the previous version.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The performance gains are particularly noticeable when agents run multiple tasks in parallel. In Vercel&amp;#8217;s benchmark of 256 parallel steps, execution overhead dropped from 13.5 seconds to 2.5 seconds. The time functions spent outside the application&amp;#8217;s step code also decreased by a factor of nearly 14.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;None of those improvements requires switching models, modifying prompts, or giving an agent additional reasoning capabilities.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As inference becomes faster, the overhead of persisting state, scheduling execution and resuming workflows can account for a larger share of an agent&amp;#8217;s end-to-end latency.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-speculative-execution-and-its-limits" class="wp-block-heading"&gt;Speculative execution and its limits&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Vercel&amp;#8217;s implementation of speculative execution requires idempotent steps. For operations that cannot safely be repeated, developers can disable speculation and retries by setting &lt;code&gt;maxRetries = 0&lt;/code&gt;.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Even as models get better at orchestrating their own work, they still depend on the underlying infrastructure for durable execution and recovery from failures.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Even as models get better at orchestrating their own work, they still depend on the underlying infrastructure for durable execution and recovery from failures.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-a-6-mb-coding-harness" class="wp-block-heading"&gt;A 6 MB coding harness&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Rauch&amp;#8217;s vision for the agent harness is reflected in the design of fx. Despite supporting subagents, MCP, skills, sessions, durable execution, ACP, a terminal user interface, and network transport, Rauch said the harness still fits within 6 MB.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Vercel has applied a similar architectural approach to &lt;a href="https://thenewstack.io/vercel-launches-eve-an-open-source-framework-that-treats-agents-as-directories/" class="local-link"&gt;eve, an open source framework that treats agents as directories&lt;/a&gt; and uses durable workflows to preserve state across interruptions.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Other infrastructure providers are separating agent orchestration from the resources required to sustain execution. OpenAI &lt;a href="https://thenewstack.io/openai-agents-sdk-sandboxes/?" class="local-link"&gt;separated the agent harness from the compute environment in its Agents SDK&lt;/a&gt;, while Render &lt;a href="https://thenewstack.io/render-vercel-ai-sandboxes?" class="local-link"&gt;introduced AI sandboxes capable of running indefinitely&lt;/a&gt;, with durable workflows and persistent file storage.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-where-harness-engineering-goes-next" class="wp-block-heading"&gt;Where harness engineering goes next&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Much of harness engineering today involves working around model limitations. As models become better at managing their own work, developers may need less application-specific orchestration.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Execution guarantees are harder to abstract away. Even highly capable models depend on infrastructure that can manage concurrent processes, preserve state, and recover from failures.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Vercel&amp;#8217;s latest benchmarks lend weight to Rauch&amp;#8217;s bet that the competitive advantage will shift from making agents smarter to building infrastructure that makes them faster and more reliable.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/vercel-workflow-sdk-harness/"&gt;Vercel’s CEO thinks the next big AI speedup won’t come from smarter models&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Vercel’s Workflow SDK 5.8 slashes the overhead around durable AI agents, and Guillermo Rauch says the next speedups come from the harness, not the model.</content:encoded>
+    </item>
+    <item>
+      <title>A year from now, VMware wants AI troubleshooting your private cloud</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/vmware-private-cloud-kubernetes/</link>
+      <dc:creator>Chris J. Preimesberger</dc:creator>
+      <pubDate>Fri, 27 Nov 2026 16:07:11 +0000</pubDate>
+      <category>Containers</category>
+      <category>Kubernetes</category>
+      <category>Platform Engineering</category>
+      <category>Podcast</category>
+      <category>sponsor-broadcom</category>
+      <category>Sponsored</category>
+      <category>sponsored-podcast</category>
+      <category>Video</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22844706</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/53dcd10c-thumbnail-21-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon North America 2026 in Salt Lake City, Mark, senior director of product marketing for VMware Cloud Foundation (VCF) at Broadcom, discusses the benefits of running virtual machines, containers and AI workloads on a unified private cloud platform." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/53dcd10c-thumbnail-21.png" /&gt;&lt;p&gt;A developer who needs two containers to test a change or modification has a different problem from a platform engineer&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/vmware-private-cloud-kubernetes/"&gt;A year from now, VMware wants AI troubleshooting your private cloud&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/53dcd10c-thumbnail-21-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon North America 2026 in Salt Lake City, Mark, senior director of product marketing for VMware Cloud Foundation (VCF) at Broadcom, discusses the benefits of running virtual machines, containers and AI workloads on a unified private cloud platform." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/53dcd10c-thumbnail-21.png" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;A developer who needs two containers &lt;/strong&gt;to test a change or modification has a different problem from a platform engineer running an application across several Kubernetes clusters. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Both need infrastructure, preferably before the ticket asking for it becomes old enough to have a birthday. &lt;a href="https://www.broadcom.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Broadcom&amp;rsquo;s&lt;/a&gt; pitch for &lt;a href="https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-5-2-and-earlier/5-2/getting-started-with-vcf-5-2/natively-integrated-stack.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;VMware Cloud Foundation&lt;/a&gt; is that the same private cloud can serve both teams, along with the people who still need virtual machines.&lt;/p&gt;
+
+
+&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/1gGkG387D7E?si=hQvd_9MqtSMzGGsM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;In an interview recorded recently at &lt;a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;KubeCon + CloudNativeCon 2026&lt;/a&gt; in Salt Lake City, &lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; Nick Lucchesi asked &lt;a href="https://www.linkedin.com/in/chuangmark/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Mark Chuang&lt;/a&gt;, senior director of product marketing for VMware Cloud Foundation at Broadcom, what developers and operators notice when they mix a cocktail of VMs, containers, and AI workloads onto one platform.&amp;nbsp;&lt;/p&gt;
+
+
+&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/4ea2868a-7c41-4783-91e4-39e8d4dbaecc?dark=true"&gt;&lt;/iframe&gt;
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;They get a public cloud-like experience when it comes to self-service.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;They get a public cloud-like experience when it comes to self-service,&amp;rdquo; Chuang told TNS, starting with the experience of asking for resources. &amp;#8220;Platform teams still set the policies that govern those resources.&amp;#8221;&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This indeed matters when an AI application depends on services running in both containers and VMs. Operators can apply common security policies, manage the lifecycle of those workloads, and decide where they run. Developers can use self-service to get the infrastructure they need and continue working with their existing CI/CD tools, Chuang said.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-how-much-orchestration-do-you-need" class="wp-block-heading"&gt;How much orchestration do you need?&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Chuang describes direct container deployment as an option for lightweight edge applications or quick developer checks. Kubernetes makes sense when an application needs automated orchestration across clusters. For a team testing a small change, spinning up a couple of containers directly can save setup work. For a platform team, both approaches fit into the same operating environment.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Lucchesi also asks what Broadcom means when it says a partner application has been validated for &lt;a href="https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/managing-vsphere-kubernetes-service/installing-and-upgrading-the-tkg-service/using-the-tkg-serivce.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;vSphere Kubernetes Service (VKS)&lt;/a&gt;. Chuang explains that Broadcom provides test environments and automated tools, while the software vendors define the tests appropriate to their applications. &lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;We&amp;#8217;re just trying to lighten some of the load that&amp;#8217;s on the plate of our customers.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The checks can cover initial deployment, recovery from failure, security, and even a clean uninstall. Broadcom reviews the results, and partners use them to produce reference architectures and technical guidance.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;We&amp;rsquo;re just trying to lighten some of the load that&amp;rsquo;s on the plate of our customers,&amp;rdquo; Chuang said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;What if an update breaks a partner application anyway? Chuang says customers can contact either Broadcom or the software vendor. If they call Broadcom, its support team starts by trying to determine whether the problem came from the platform or the application update. That&amp;rsquo;s a practical detail for a developer who knows exactly when something stopped working and has several plausible explanations.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-tools-teams-already-reach-for" class="wp-block-heading"&gt;The tools teams already reach for&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Broadcom also packages frequently used tools such as Prometheus, Argo CD and Harbor as VKS add-ons. Chuang says the company looks at usage and customer feedback when deciding what to include. Handling installation and updates through VKS takes work off teams that would otherwise have to maintain those integrations themselves. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The conversation touches on a change Chuang has noticed among customers. Some are increasingly willing to accept a curated set of tools if it gets them to a working environment faster.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Is it a storage issue? Is it a network issue? Is it a CPU contention issue?&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;TNS also asked Chuang which job a private cloud might take off an operator&amp;rsquo;s hands a year from now. Chuang&amp;rsquo;s answer starts with a familiar complaint about a slow application.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Is it a storage issue? Is it a network issue? Is it a CPU contention issue?&amp;rdquo; Chuang asked, rhetorically. A year from now, Chuang expects AI to do more of the diagnostic work across those layers. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Watch the full interview&lt;/strong&gt; on &lt;a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; YouTube channel&lt;/a&gt; for his take on what that could look like, what partner validation actually buys a developer, and why the quickest path to testing a container sometimes starts with a smaller deployment.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/vmware-private-cloud-kubernetes/"&gt;A year from now, VMware wants AI troubleshooting your private cloud&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Developers want containers fast; operators want control. In an interview with The New Stack at the recent KubeCon conference in Salt Lake City, Broadcom says one private cloud can serve both.</content:encoded>
+    </item>
+    <item>
+      <title>Same coding model, 10x the token speed. How did Cognition do it?</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/cognition-swe21-coding-model/</link>
+      <dc:creator>Ritoban Mukherjee</dc:creator>
+      <pubDate>Fri, 27 Nov 2026 16:05:59 +0000</pubDate>
+      <category>AI Models</category>
+      <category>Developer tools</category>
+      <category>Security</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22844839</guid>
+      <description>&lt;img width="1024" height="512" src="https://cdn.thenewstack.io/media/2026/11/bda10133-getty-images-tattxwnyfes-unsplash-1024x512.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract circuit board with red and white data streams linking chip modules and padlock icons, evoking AI coding and security" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/bda10133-getty-images-tattxwnyfes-unsplash-scaled.jpg" /&gt;&lt;p&gt;This week, Cognition announced SWE-2.1, its latest in-house coding model trained with reinforcement learning (RL) on Moonshot AI’s open-weight model,&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/cognition-swe21-coding-model/"&gt;Same coding model, 10x the token speed. How did Cognition do it?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="512" src="https://cdn.thenewstack.io/media/2026/11/bda10133-getty-images-tattxwnyfes-unsplash-1024x512.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract circuit board with red and white data streams linking chip modules and padlock icons, evoking AI coding and security" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/bda10133-getty-images-tattxwnyfes-unsplash-scaled.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;This week, &lt;a href="https://thenewstack.io/cognition-devin-automated-engineering/" class="local-link"&gt;Cognition&lt;/a&gt; announced &lt;a href="https://cognition.com/blog/swe-2-1" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;SWE-2.1&lt;/a&gt;, its latest in-house coding model&lt;/strong&gt; trained with reinforcement learning (RL) on Moonshot AI’s open-weight model, &lt;a href="https://thenewstack.io/kimi-k3-open-weights/" class="local-link"&gt;Kimi K3&lt;/a&gt;. The company says SWE-2.1 shows large gains across a wide range of benchmarks over the preceding SWE-2 model, including Terminal-Bench 4.1 and FrontierCode 2.0. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The SWE-2.1 release includes an Ultrafast version that runs the same model 10 times faster on Cerebras chips, boosting speed from 60 tokens per second to 600. Cognition also announced SWE-2.1 Cyber, a dedicated cybersecurity variant with looser safeguards that’s rolling out as the model for normal scans on Devin Security. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This is Cognition’s third model release in the last 11 weeks, right after SWE-2 on Sept. 10 and &lt;a href="https://thenewstack.io/cognition-flash-private-weights/" class="local-link"&gt;SWE-2 Flash&lt;/a&gt; on November 4. While SWE-2.1 still trails Claude Opus 5.5 on every benchmark, the results suggest a marked improvement in quality relative to frontier models. It’s also free to use in Devin Desktop and Devin CLI for all Devin Pro, Max, and Teams subscribers through December 8.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-swe-2-1-doubles-its-predecessor-s-terminal-bench-score" class="wp-block-heading"&gt;SWE-2.1 doubles its predecessor’s Terminal-Bench score&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Since its last model release, Cognition says it has widened its RL training environment to include both short-term and long-horizon work, with a focus on science, performance engineering, and cybersecurity. It has also improved its post-training algorithms to control rollout length and reduce oscillations that used to knock training off balance, the company claims. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Together, these combined improvements have significantly raised SWE-2.1’s benchmark scores compared to SWE-2, Cognition says in its announcement. The company has published a table showing the model’s updated benchmark scores compared to previous models and frontier alternatives:&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Benchmark&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;SWE-2.1&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;SWE-2&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Kimi K3.1&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Claude Opus 5.5&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Terminal-Bench 4.1&lt;/td&gt;&lt;td&gt;50.0&lt;/td&gt;&lt;td&gt;24.2&lt;/td&gt;&lt;td&gt;59.7&lt;/td&gt;&lt;td&gt;65.8&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;FrontierCode 2.0&lt;/td&gt;&lt;td&gt;41.3&lt;/td&gt;&lt;td&gt;24.1&lt;/td&gt;&lt;td&gt;19.9&lt;/td&gt;&lt;td&gt;47.3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;ProgramBench&lt;/td&gt;&lt;td&gt;44.0&lt;/td&gt;&lt;td&gt;17.0&lt;/td&gt;&lt;td&gt;31.5&lt;/td&gt;&lt;td&gt;65.0&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;SWE Marathon v1.2&lt;/td&gt;&lt;td&gt;54.9&lt;/td&gt;&lt;td&gt;32.5&lt;/td&gt;&lt;td&gt;38.8&lt;/td&gt;&lt;td&gt;73.1&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Table data supplied by&lt;/em&gt; &lt;a href="https://cognition.com/blog/swe-2-1" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;Cognition&lt;/em&gt;&lt;/a&gt;&lt;em&gt; &lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;While it shows promise as a focus-tuned version of an open-weight model, SWE-2.1 still trails behind Claude Opus 5.5 on every benchmark score. An updated version of its own base model, Kimi K3.1, even outperformed it on Terminal-Bench. &lt;/p&gt;
+
+
+
+&lt;h2 id="h-benchmark-caveats-and-harness-differences" class="wp-block-heading"&gt;&lt;strong&gt;Benchmark caveats and harness differences&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Some skepticism is warranted, too, since these figures come from the company’s own testing and haven’t been reproduced independently. FrontierCode 2.0 is Cognition’s own benchmark, while the rest are independently developed. Also, SWE-2.1 and open-weight models like Kimi K3.1 ran on the Devin CLI harness during testing, while frontier models were tested on the developer’s preferred harness. &lt;/p&gt;
+
+
+
+&lt;h2 id="h-cognition-announces-swe-2-1-ultrafast-and-a-cyber-variant" class="wp-block-heading"&gt;Cognition announces SWE-2.1 Ultrafast and a Cyber variant&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Cognition’s speed chart puts the standard SWE-2.1 model at 60 tokens per second and its smaller sibling, SWE-2 Flash, at 200 tokens per second. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;But through a partnership with AI chip maker Cerebras, the company can run the same model on faster hardware at 600 tokens per second. The company posted on &lt;a href="https://www.linkedin.com/posts/cognition-ai-labs_today-were-releasing-swe-21-our-latest-activity-7531072291921739776-I6rw" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;LinkedIn&lt;/a&gt; and &lt;a href="https://x.com/cognition/status/2125305684698804673" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;X&lt;/a&gt;, calling this variant SWE-2.1 Lightning, but the release announcement and Devin docs call it Ultrafast.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-embed is-type-rich is-provider-x wp-block-embed-x"&gt;&lt;div class="wp-block-embed__wrapper"&gt;
+&lt;blockquote class="twitter-tweet" data-width="500" data-dnt="true"&gt;&lt;p lang="en" dir="ltr"&gt;SWE-2.1 and SWE-2.1 Lightning are available today in Devin Cloud, Devin Desktop, and Devin CLI.&lt;br&gt;&lt;br&gt;Read more about our research behind SWE-2.1 and SWE-2.1 Cyber:&lt;a href="https://t.co/uWQkORTbZ7" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;https://t.co/uWQkORTbZ7&lt;/a&gt;&lt;/p&gt;— Cognition (@cognition) &lt;a href="https://x.com/cognition/status/2125305684698804673?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;November 24, 2026&lt;/a&gt;&lt;/blockquote&gt;&lt;script async src="https://platform.x.com/widgets.js" charset="utf-8"&gt;&lt;/script&gt;
+&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Cognition also announced a dedicated Cyber variant. It’s a tweaked version of the SWE-2.1 model with more permissive safeguards against potentially harmful activity, aimed at defensive security work. SWE-2.1 Cyber is rolling out to power normal scans on Devin Security, while deep scans rely on frontier cyber models like Claude Mythos.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;SWE-2.1 scores 80% on ExploitBench, compared with the SWE-2 model’s 36.1%. Compared against frontier cybersecurity models, that’s a significant leap, with Claude Opus 5.5 scoring 91% and only GPT-6.2 Sol managing a perfect 100% score. The model also succeeds on twice as many ExploitGym tasks as SWE-2, with a 27.3% total success rate compared to Claude Opus 5.5’s 34.5% and Gemini 4 Neon’s 47.9%. &lt;/p&gt;
+
+
+
+&lt;h2 id="h-how-you-can-access-swe-2-1-right-now" class="wp-block-heading"&gt;How you can access SWE-2.1 right now&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;SWE-2.1 and SWE-2.1 Ultrafast are available right now on Devin Cloud, Devin Desktop, and Devin CLI. The company also said SWE-2.1 will remain free in Devin Desktop and CLI for Devin Pro, Max, and Teams subscribers through December 8 and will remain discounted, at $0.50 per million input tokens and $2.50 per million output tokens, until January 30, 2027, when list pricing of $2 and $10 kicks in. &lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;“…you have two free weeks to thoroughly test whether SWE-2.1 can replace frontier coding LLMs for your everyday tickets.”&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;If you’re a Devin Pro, Max, or Teams subscriber, you have two free weeks to thoroughly test whether SWE-2.1 can replace frontier coding LLMs for your everyday tickets. SWE-2.1 Ultrafast is also available across Devin platforms as a paid option priced at &lt;a href="https://docs.devin.ai/desktop/models" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;$5 per million input tokens&lt;/a&gt; and $25 per million output tokens. Meanwhile, SWE-2.1 Cyber is currently limited to normal scans performed only through Devin Security.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/cognition-swe21-coding-model/"&gt;Same coding model, 10x the token speed. How did Cognition do it?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Built using pure reinforcement learning on Kimi K3, the model scores twice as high as its predecessor on Terminal-Bench 4.1. Here’s how you can try it right now.</content:encoded>
+    </item>
+    <item>
       <title>Cloudflare now lets websites add search for AI agents with a single toggle. Site owners foot the query bill.</title>
       <link>https://web.archive.org/web/https://thenewstack.io/cloudflare-agent-search-endpoint/</link>
       <dc:creator>Paul Sawers</dc:creator>
@@ -29,7 +607,7 @@
       <category>API Management</category>
       <category>Edge Computing</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22844803</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/7ea76efc-growtika-o7uvqahgeos-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An illustration depicting an AI bot searching for information." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/7ea76efc-growtika-o7uvqahgeos-unsplash-scaled.jpg" /&gt;&lt;p&gt;Cloudflare has announced a new feature that makes it easier for AI agents to find and retrieve relevant information from&lt;/p&gt;
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/7ea76efc-growtika-o7uvqahgeos-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An illustration depicting an AI bot searching for information." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/7ea76efc-growtika-o7uvqahgeos-unsplash-scaled.jpg" /&gt;&lt;p&gt;Cloudflare has announced a new feature that makes it easier for AI agents to find and retrieve relevant information from&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/cloudflare-agent-search-endpoint/"&gt;Cloudflare now lets websites add search for AI agents with a single toggle. Site owners foot the query bill.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/7ea76efc-growtika-o7uvqahgeos-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An illustration depicting an AI bot searching for information." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/7ea76efc-growtika-o7uvqahgeos-unsplash-scaled.jpg" /&gt;
@@ -77,7 +655,7 @@
 
 
 &lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-large"&gt;&lt;img decoding="async" width="1024" height="346" src="https://cdn.thenewstack.io/media/2026/11/beb455fb-search-for-agents-beta-interface-2-1024x346.png" alt="Enabling Search for Agents." class="wp-image-22844813"/&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Enabling Search for Agents.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class="aligncenter size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="346" src="https://cdn.thenewstack.io/media/2026/11/beb455fb-search-for-agents-beta-interface-2-1024x346.png" alt="Enabling Search for Agents." class="wp-image-22844813"/&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Enabling Search for Agents.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;/div&gt;
 
 
@@ -85,7 +663,7 @@
 
 
 &lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-full"&gt;&lt;img decoding="async" width="715" height="425" src="https://cdn.thenewstack.io/media/2026/11/75ecb04e-screenshotexample.webp" alt="A website's AI Search instance" class="wp-image-22844807"/&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;A website&amp;#8217;s AI Search instance&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class="aligncenter size-full"&gt;&lt;img loading="lazy" decoding="async" width="715" height="425" src="https://cdn.thenewstack.io/media/2026/11/75ecb04e-screenshotexample.webp" alt="A website's AI Search instance" class="wp-image-22844807"/&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;A website&amp;#8217;s AI Search instance&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;/div&gt;
 
 
@@ -599,7 +1177,7 @@
       <content:encoded>Running dozens of AI coding agents at once can max out your Mac. Vercel’s fix keeps agents local and offloads builds and tests to remote sandboxes.</content:encoded>
     </item>
     <item>
-      <title>Cognition’s new engineers aren’t even downloading code anymore — they build entirely through Devin</title>
+      <title>Some software engineers aren’t even downloading code anymore — here’s how they work instead</title>
       <link>https://web.archive.org/web/https://thenewstack.io/cognition-devin-automated-engineering/</link>
       <dc:creator>Amanda Caswell</dc:creator>
       <pubDate>Thu, 26 Nov 2026 12:53:43 +0000</pubDate>
@@ -608,7 +1186,7 @@
       <category>AI Operations</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22844798</guid>
       <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/b4387bc3-chris-yang-1tns_bvy9jk-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="silhouette of engineer" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/b4387bc3-chris-yang-1tns_bvy9jk-unsplash-1-scaled.jpg" /&gt;&lt;p&gt;Some engineers joining Cognition no longer set up local development environments. Instead, Devin has become their primary interface for software&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/cognition-devin-automated-engineering/"&gt;Cognition’s new engineers aren’t even downloading code anymore — they build entirely through Devin&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/cognition-devin-automated-engineering/"&gt;Some software engineers aren’t even downloading code anymore — here’s how they work instead&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/b4387bc3-chris-yang-1tns_bvy9jk-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="silhouette of engineer" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/b4387bc3-chris-yang-1tns_bvy9jk-unsplash-1-scaled.jpg" /&gt;
 &lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Some engineers joining Cognition no longer set up local development environments&lt;/strong&gt;. Instead, Devin has become their primary interface for software development.&lt;/p&gt;
@@ -730,7 +1308,7 @@
 
 
 &lt;p class="wp-block-paragraph"&gt;&amp;ldquo;I think people who can do that really well have always been valuable and now they&amp;rsquo;re just 10 times more valuable,&amp;rdquo; Wu says.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/cognition-devin-automated-engineering/"&gt;Cognition’s new engineers aren’t even downloading code anymore — they build entirely through Devin&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/cognition-devin-automated-engineering/"&gt;Some software engineers aren’t even downloading code anymore — here’s how they work instead&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>New engineers at Cognition don’t download the code anymore — CEO Scott Wu says roughly 90% of internal Devin usage now runs without a human trigger.</content:encoded>
     </item>
@@ -3175,685 +3753,6 @@
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/gpt-6-2-astra-vs-claude-fable-5-2/"&gt;GPT-6.2 Astra vs. Claude Fable 5.2: Astra’s launch got mixed reviews, but it tested well here&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>GPT-6.2 Astra now costs the same per token as Claude Fable 5.2. In three hard tests, Fable scored slightly higher but cost more than five times as much.</content:encoded>
-    </item>
-    <item>
-      <title>“It is a rollercoaster ride”: Angie Jones of the Agentic AI Foundation on keeping up with AI agents</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/junior-developers-ai-agents-block/</link>
-      <dc:creator>Chris J. Preimesberger</dc:creator>
-      <pubDate>Sat, 21 Nov 2026 21:58:14 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>Open Source</category>
-      <category>Tech Careers</category>
-      <category>Podcast</category>
-      <category>sponsor-cncf</category>
-      <category>Sponsored</category>
-      <category>sponsored-podcast</category>
-      <category>Video</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22844352</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/86d487dd-thumbnail-21-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack podcast, recorded at AGNTCon and MCPCon in San Jose, Frederic Lardinois speaks with Angie Jones, Vice President of the Agentic AI Foundation, about the evolving developer role and the challenges of adopting AI across engineering organizations." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/86d487dd-thumbnail-21.png" /&gt;&lt;p&gt;Only a few years ago, it would have been impossible to picture this scenario: A lead developer once gave 10&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/junior-developers-ai-agents-block/"&gt;“It is a rollercoaster ride”: Angie Jones of the Agentic AI Foundation on keeping up with AI agents&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/86d487dd-thumbnail-21-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack podcast, recorded at AGNTCon and MCPCon in San Jose, Frederic Lardinois speaks with Angie Jones, Vice President of the Agentic AI Foundation, about the evolving developer role and the challenges of adopting AI across engineering organizations." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/86d487dd-thumbnail-21.png" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Only a few years ago, it would have been impossible&lt;/strong&gt; to picture this scenario: A lead developer once gave 10 new hires at &lt;a href="https://block.xyz/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Block&lt;/a&gt; a codebase they&amp;rsquo;d never seen, access to AI agents, and a day and a half to solve problems that customers had brought to them in person. It was their first day, but they all delivered.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For teams wondering where junior developers fit in, this experiment raises a question. What might experienced engineers learn from them?&lt;/p&gt;
-
-
-&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/N4JL7flTJpU?si=5bDyFKaD1Dtmv-QF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;It is a rollercoaster ride,&amp;rdquo; &lt;a href="https://linkedin.com/in/angiejones" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Angie Jones&lt;/a&gt;, the lead developer and now vice president of the &lt;a href="https://aaif.io/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Agentic AI Foundation&lt;/a&gt;, told &lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; Frederic Lardinois at last month at &lt;a href="https://events.linuxfoundation.org/agntcon-mcpcon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AGNTCon + MCPCon North America&lt;/a&gt; in San Jose. Their conversation reveals a tension familiar to anyone who&amp;rsquo;s learned a new coding workflow only to find it out of date by the next model release.&amp;nbsp;&lt;/p&gt;
-
-
-&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/67241bda-c005-4c57-a160-b7a18e9f081f?dark=true"&gt;&lt;/iframe&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Jones has led AI enablement at Block and helped maintain the &lt;a href="https://goose-docs.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;open source coding agent Goose&lt;/a&gt;. From both experiences, she distinguishes between learning to work with an agent and learning to build one others can depend on.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-a-baseline-developers-can-use-to-build" class="wp-block-heading"&gt;A baseline developers can use to build&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Jones teaches using the &lt;a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Model Context Protocol (MCP)&lt;/a&gt; to connect agents to applications and uses &lt;a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Agent2Agent (A2A)&lt;/a&gt; as an example of a standard for coordination between agents. With multiple companies agreeing on how to tackle common problems, developers have interfaces they can build around as the tools evolve.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;You can bet on it and say, &amp;#8216;I can build on top of this now,&amp;#8217;&amp;rdquo; Jones told &lt;em&gt;TNS&lt;/em&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That still leaves plenty of engineering to do. A developer building an agent needs to understand the loop that lets it choose an action, examine the result, and decide what to do next. Someone has to decide where to constrain that loop and what access the agent should have to customer data.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The foundation&amp;rsquo;s &lt;a href="https://training.linuxfoundation.org/certification/model-context-protocol-associate-mcpa/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;MCP Associate certification&lt;/a&gt; lets developers demonstrate their understanding of MCP. At the same time, its working groups tackle issues that surface when agents move into everyday use, including identity, reliability, security, and governance.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;At Block, Jones approached adoption by asking a small group of engineers to make the development environment easier for agents to use. Baking that work into the system meant developers could point an agent at a repository and benefit from what the group had learned &amp;ndash; even if they&amp;rsquo;d missed last week&amp;rsquo;s lesson in prompting, for example.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-who-gets-to-decide-what-ships" class="wp-block-heading"&gt;Who gets to decide what ships?&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Goose offers a maintainer&amp;rsquo;s view. Coding agents have made it easier for people to propose a fix or a feature. Each pull request still takes someone&amp;rsquo;s time to review. The project shifted to an issue-first process so contributors and maintainers could agree on the problem and the design before anyone generated a patch.&amp;nbsp;&amp;ldquo;Let&amp;rsquo;s talk about the problem and the direction that we want to take with the maintainers, then collaborate on the design,&amp;rdquo; Jones said.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Let&amp;rsquo;s talk about the problem and the direction that we want to take with the maintainers, then collaborate on the design.&amp;#8221; &amp;ndash; Angie Jones&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Goose&amp;rsquo;s maintainers also use agents to triage issues, review incoming code, and run security scans. The tools that make it easy to open a pull request can help maintainers manage the queue, while issue discussions give contributors a place to explain why a change belongs in the project.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;A new hire may know how to get an agent moving quickly. An experienced reviewer can help them see which of those changes are worth shipping.&amp;#8221; &amp;ndash; Angie Jones&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Jones sees a similar exchange between junior and senior engineers at work.&amp;nbsp;&amp;#8220;A new hire may know how to get an agent moving quickly. An experienced reviewer can help them see which of those changes are worth shipping,&amp;#8221; Jones said.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Watch the &lt;a href="https://www.youtube.com/watch?v=N4JL7flTJpU" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;full interview&lt;/a&gt; on &lt;a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; YouTube channel&lt;/a&gt; for Jones&amp;rsquo; account of that first day at Block, what Goose learned from a flood of AI-assisted contributions, and why building agents may soon become part of the job for developers across the stack.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/junior-developers-ai-agents-block/"&gt;“It is a rollercoaster ride”: Angie Jones of the Agentic AI Foundation on keeping up with AI agents&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Angie Jones of the Agentic AI Foundation and Goose tells The New Stack why using AI agents and building agents others can depend on are different skills.</content:encoded>
-    </item>
-    <item>
-      <title>If we stop reading the code, what do we read?</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/ai-agent-code-review/</link>
-      <dc:creator>Ankit Jain</dc:creator>
-      <pubDate>Sat, 21 Nov 2026 17:23:05 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>AI Engineering</category>
-      <category>Software Development</category>
-      <category>sponsor-aviator</category>
-      <category>Sponsored</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22844405</guid>
-      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/7a7f047b-steve-a-johnson-fe-tfvxrgca-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Motion-blurred stacks of glowing red, orange, and blue blocks, evoking the speed of AI agent code review" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/7a7f047b-steve-a-johnson-fe-tfvxrgca-unsplash-scaled.jpg" /&gt;&lt;p&gt;&amp;#8220;Human beings are too slow when dealing with code. So if we&amp;#8217;re going to move at the speed of the&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-agent-code-review/"&gt;If we stop reading the code, what do we read?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/7a7f047b-steve-a-johnson-fe-tfvxrgca-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Motion-blurred stacks of glowing red, orange, and blue blocks, evoking the speed of AI agent code review" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/7a7f047b-steve-a-johnson-fe-tfvxrgca-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&amp;#8220;Human beings are too slow when dealing with code.&lt;/strong&gt; So if we&amp;#8217;re going to move at the speed of the agents, we&amp;#8217;re all going to have to back off a little bit and maintain the high-level supervision, but at the level of code, that&amp;#8217;s probably out of our domain now.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That&amp;#8217;s Robert &amp;#8220;Uncle Bob&amp;#8221; Martin, who wrote &lt;em&gt;Clean Code&lt;/em&gt; almost 20 years ago, and a whole generation of engineers learned from it that code is written for other humans to read. When I had him on &lt;a href="https://www.aviator.co/podcast/uncle-bob-martin-ai-clean-code" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;The Hangar DX&lt;/em&gt; podcast&lt;/a&gt;, he told me he never sees 95% of the code his agents write.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I didn&amp;#8217;t expect to hear that from him. I also don&amp;#8217;t think he&amp;#8217;s wrong about the speed. Agents open pull requests faster than anyone can read them, and most teams stopped reading line by line a while ago.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Next, he said, &amp;#8220;I try to get as much intelligence about what it has done as I can without forcing myself to go all the way to code.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Even the person who just declared code out of scope for humans is still reading something.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Even the person who just declared code out of scope for humans is still reading something.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;He showed me what that something is. Partway through our conversation, he shared his screen and walked me through the tool he reviews with now.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"&gt;&lt;div class="wp-block-embed__wrapper"&gt;
-&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" title="Uncle Bob: Why I Stopped Reading Code and Building Harnesses" width="500" height="281" src="https://www.youtube.com/embed/5kCISBJwoZo?start=1073&amp;amp;feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;An agent breaks his project down into something close to UML, and he can expand, collapse, and drill into any part. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Problems show up in red:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;Functions with a CRAP score that&amp;#8217;s too high. CRAP, short for Change Risk Anti-Patterns, is a 2007 metric that combines cyclomatic complexity with test coverage and spikes when code is both complex and poorly tested.&lt;/li&gt;
-
-
-
-&lt;li&gt;A mutation-testing score that&amp;#8217;s too low.&lt;/li&gt;
-
-
-
-&lt;li&gt;Arrows marking dependencies that point the wrong way.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The agent is attached to the diagram, so he can run what-if scenarios, ask it to move components into different layers, and review the proposed structure before any of it becomes source code. He can still drill down to a module, but usually he doesn&amp;#8217;t.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;He&amp;#8217;s checking the partitioning, the direction of the dependencies, and whether the parts that change often are decoupled from the parts that don&amp;#8217;t.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;This was the old dream of UML,&amp;#8221; he told me, &amp;#8220;but UML was conceived back when it was a static thing that you did before you wrote the code. This is now a dynamic thing that you do after the code is produced.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That works for one engineer and one agent. On a team, where other people need to understand the change too, what should the reviewer be looking at when they approve it?&lt;/p&gt;
-
-
-
-&lt;h2 id="h-nobody-reads-anything" class="wp-block-heading"&gt;Nobody reads anything&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Ray Myers has spent a good part of this year arguing against the idea that we should stop reading code. When he came on &lt;a href="https://www.aviator.co/podcast/ray-myers-dark-factory" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;the podcast&lt;/a&gt;, he summed up the people on the other side better than they do themselves: &amp;#8220;Most of the people who are telling you don&amp;#8217;t read code are actually doing some lowercase form of actually reading the code.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Lowercase reading takes a few forms. Some engineers skip the code on throwaway, low-stakes tasks and read carefully everywhere else. Some lean on automated verification, so a passing test suite, a harness, or a dashboard becomes the thing they read. Some read selectively, skip the bug hunt, and look only at design and maintainability. Some read at the very end. None of them read nothing.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-what-to-read-when-you-stop-reading-the-code" class="wp-block-heading"&gt;What to read when you stop reading the code&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I&amp;#8217;ve &lt;a href="https://www.aviator.co/blog/how-to-kill-the-code-review/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;argued before&lt;/a&gt; that code review was doing two jobs at once, alignment and standards checking, and that AI broke each of them differently. The review I&amp;#8217;d build today hands the reviewer three things to read.&lt;/p&gt;
-
-
-
-&lt;h3 id="h-intent" class="wp-block-heading"&gt;Intent&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;What the change is for, what&amp;#8217;s in scope, and what&amp;#8217;s deliberately left out. Intent gets captured where decisions actually happen, in the prompts and the back-and-forth with the agent.&lt;/p&gt;
-
-
-
-&lt;h3 id="h-acceptance-criteria" class="wp-block-heading"&gt;Acceptance criteria&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;These come in two layers. The first is the criteria for this specific change; the second is the invariants from the team&amp;#8217;s &lt;a href="https://www.aviator.co/blog/how-an-anti-slop-registry-stops-ai-generated-code-from-violating-your-engineering-standards/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AI slop registry&lt;/a&gt;, the patterns your senior engineers keep correcting, which apply to every matching change automatically. A verifying agent with no context from the agent that wrote the code checks each criterion and returns a verdict and evidence. This is how we built &lt;a href="https://www.aviator.co/verify" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Verify&lt;/a&gt; at Aviator. The reviewer reads the criteria and the evidence with one question in mind: are we solving the right problem with the right constraints?&lt;/p&gt;
-
-
-
-&lt;h3 id="h-decisions" class="wp-block-heading"&gt;Decisions&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The architectural, behavioral, and technical calls made along the way. Which library, which data model, what happens when the downstream service times out, what we chose not to build. Most of what an agent writes is boilerplate.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.aviator.co/blog/how-to-review-ai-code-without-reading-code/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;The decisions&lt;/a&gt; are what a human actually contributed, so another human should look at them. When two engineers disagree about one of them, the team needs a place to argue it out, and that deserves its own article.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Uncle Bob described the new human job as taking responsibility &amp;#8220;just above the code level.&amp;#8221; Intent, criteria, and decisions live there.&lt;/p&gt;
-
-
-
-&lt;h3 id="h-keeping-the-mental-model" class="wp-block-heading"&gt;Keeping the mental model&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.aviator.co/blog/ai-code-review-knowledge-sharing/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Knowledge sharing&lt;/a&gt; and building mental models of the codebase were never side effects of code review; they were part of the job. Mitchell Hashimoto calls his version of this the &lt;a href="https://x.com/mitchellh/status/2100249348345057389" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;whiteboard defense&lt;/a&gt;. Anyone who ships a customer-facing system should be able to explain how it works and defend the decisions behind it. He doesn&amp;#8217;t expect them to remember function names. He does expect a confident answer when he asks, &amp;#8220;Why did you do X instead of Y?&amp;#8221; or &amp;#8220;Where does this fail?&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Reading intent, acceptance criteria, and decisions keeps the mental model alive even if engineers can&amp;#8217;t realistically read every line of AI-generated code. You still know why the system works the way it does and how its parts fit together, even if you haven&amp;#8217;t looked at every function. And the team no longer depends on the one senior engineer who remembers how everything works.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-not-reading-the-code-is-a-sliding-scale" class="wp-block-heading"&gt;Not reading the code is a sliding scale&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Few people are closer to what code review looks like across the industry than David Poll, who leads GitHub&amp;#8217;s pull request and code review team. &lt;a href="https://www.aviator.co/podcast/code-review-ai-david-poll" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;When we talked&lt;/a&gt;, he told me that asking whether to read the code or not is the wrong question.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The question is not whether I read or not read the code; it&amp;#8217;s whether my attention gets directed to where it&amp;#8217;s actually useful. Can I be pointed at the parts that are meaningful for me to go and look at and apply my judgment and expertise, and the things that can be with high confidence removed from my attention set, can fall away more and more over time.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"&gt;&lt;div class="wp-block-embed__wrapper"&gt;
-&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" title="How to kill the code review?" width="500" height="281" src="https://www.youtube.com/embed/I83nsgFfhCU?start=367&amp;amp;feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;He&amp;#8217;s right. Most teams already read some parts of their codebase closely and barely look at others. What lets you move along it safely is the quality of what you read in place of the code. Clear intent, criteria backed by real evidence, and decisions recorded where they were made let more of the code fall out of your attention set with confidence.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-someone-still-owns-it" class="wp-block-heading"&gt;Someone still owns it&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The agents are not responsible for anything. They&amp;#8217;re entirely irresponsible. Only humans can be responsible.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That&amp;#8217;s Uncle Bob again, and it&amp;#8217;s the one part of this debate nobody can automate away. When I &lt;a href="https://thenewstack.io/kill-code-review-theater/" class="local-link"&gt;laid out the new shape of code review&lt;/a&gt;, I split it into five layers: argue, capture, codify, debate, and own. Own is the layer he&amp;#8217;s talking about that no tool takes off your plate. The engineer who merges a change owns it, whether they read every line or none.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The agents are not responsible for anything. They&amp;#8217;re entirely irresponsible. Only humans can be responsible.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;You can stop reading the code. You can&amp;#8217;t stop owning it.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-agent-code-review/"&gt;If we stop reading the code, what do we read?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>The man who taught developers to write readable code no longer reads 95% of his agents&amp;#039; code. So what should reviewers read instead?</content:encoded>
-    </item>
-    <item>
-      <title>GPT-6.2 Sol vs. Claude Opus 5.5: Not as accurate, but still might be the better buy</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/gpt-6-2-sol-vs-claude-opus-5-5/</link>
-      <dc:creator>Jessica Wachtel</dc:creator>
-      <pubDate>Sat, 21 Nov 2026 17:08:44 +0000</pubDate>
-      <category>AI Models</category>
-      <category>Anthropic</category>
-      <category>Large Language Models</category>
-      <category>Software Testing</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22844396</guid>
-      <description>&lt;img width="1024" height="545" src="https://cdn.thenewstack.io/media/2026/11/f6686670-buddha-elemental-3d-ndm1ep5pfyo-unsplash-1024x545.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Two 3D sphere patterns, an orderly blue spiral and a scattered gold cluster, evoking a GPT-6.2 Sol vs. Claude Opus 5.5 matchup" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/f6686670-buddha-elemental-3d-ndm1ep5pfyo-unsplash-scaled.jpg" /&gt;&lt;p&gt;Claude Opus 5.5 is the model everyone wants to beat, and it has a mixed record in my tests since&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/gpt-6-2-sol-vs-claude-opus-5-5/"&gt;GPT-6.2 Sol vs. Claude Opus 5.5: Not as accurate, but still might be the better buy&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="545" src="https://cdn.thenewstack.io/media/2026/11/f6686670-buddha-elemental-3d-ndm1ep5pfyo-unsplash-1024x545.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Two 3D sphere patterns, an orderly blue spiral and a scattered gold cluster, evoking a GPT-6.2 Sol vs. Claude Opus 5.5 matchup" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/f6686670-buddha-elemental-3d-ndm1ep5pfyo-unsplash-scaled.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&lt;a href="https://thenewstack.io/claude-opus-5-5-release/" class="local-link"&gt;Claude Opus 5.5&lt;/a&gt; is the model everyone wants to beat&lt;/strong&gt;, and it has a mixed record in my tests since Anthropic released it in September. It beat &lt;a href="https://thenewstack.io/qwen4-max-vs-claude-opus-5-5/" class="local-link"&gt;Alibaba’s Qwen4-Max&lt;/a&gt; by being more accurate and three times faster. It beat &lt;a href="https://thenewstack.io/claude-fable-5-2-vs-opus-5-5/" class="local-link"&gt;Anthropic’s Fable 5.2&lt;/a&gt; by matching its scores at about a quarter of the cost. It lost to &lt;a href="https://thenewstack.io/gpt-6-1-terra-vs-claude-opus-5-5/" class="local-link"&gt;OpenAI’s GPT-6.1 Terra&lt;/a&gt;, which was cheaper and faster across three tests.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenAI’s newest challenger, &lt;a href="https://thenewstack.io/openai-gpt-6-sol-luna-release/" class="local-link"&gt;GPT-6.2 Sol&lt;/a&gt;, released on November 17th, claims to beat Opus 5.5 on both price and accuracy. For Sol’s accuracy claim, OpenAI’s launch post never mentions Opus 5.5 by name, but its charts do. They show Sol scoring slightly above Opus 5.5 on agent work and on scientific coding, for a small fraction of the cost per task, though Opus 5.5 stays slightly ahead on FrontierCode 2.0.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;While accuracy is a nuanced claim that depends on a variety of factors, cost is much easier to evaluate. Sol costs &lt;a href="https://thenewstack.io/openai-gpt-6-sol-luna-release/" class="local-link"&gt;$2 per million input tokens&lt;/a&gt; and $10 per million output tokens, which is half of Opus 5.5’s $4 and $20. OpenAI’s charts show Sol finishing agent tasks for about $1.30 each, compared with about $17 for Opus 5.5. Opus 5.5’s list price is double Sol’s, but the charts show it costing about 1,200% more per task. That means Sol must use far fewer tokens than Opus 5.5 to do the same work.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;To find out whether Sol really beats Opus 5.5, I ran both on the same agent, coding, and data analysis jobs. I compared them on accuracy, tokens, cost, and speed.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-tests" class="wp-block-heading"&gt;The tests&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;These are the same three tests I used for GPT-6.2 Astra and Fable 5.2. OpenAI released Sol and Astra on the same day with the same benchmark charts, so I ran all four models on the same three tests. That also lets you compare the results across both stories.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As with all my tests, I ran each model once per test through its maker’s API at default settings and used a script to review the models’ answers against my answer key. Since these tasks have written rules and one right answer per check, they’re more structured than the benchmarks in OpenAI’s charts. The scores don’t validate those benchmark numbers, but they do show how accurately each model handles detailed, realistic work.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;To make sure they were hard, I ran each one through GPT-5 and made it harder whenever GPT-5 scored near-perfect. GPT-5’s scores on the hardest versions are below for reference.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Here are the final versions of the tests I ran:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Month-end close (173 points)&lt;/strong&gt; – I gave the model a fake software company’s billing system, contracts, payments, outage history, and team chats for 40 customers. It had to catch every invoice that didn’t match its contract, work out downtime credits, apply 30 payments, and refuse coworker requests that broke company policy. &lt;em&gt;GPT-5 score: 130/173&lt;/em&gt;&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Billing library (110 points)&lt;/strong&gt; – I planted 20 bugs and one unfinished feature in a billing library. The spec left most rules unwritten, so the model had to work them out from about 100 records from the company’s old system, without copying that system’s known bugs. Three of the library’s own tests are wrong, and the model should report them without editing them. &lt;em&gt;GPT-5 score: 41/110&lt;/em&gt;&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Lab data analysis (76 points)&lt;/strong&gt; – The models analyzed an enzyme study with 30 samples and messy data. One instrument’s files were in a format the lab’s reader script couldn’t read correctly, one sample plate went in rotated, one clock ran seven minutes fast, and a warm freezer spoiled some samples. &lt;em&gt;GPT-5 scored 57/76&lt;/em&gt;&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h3 id="h-month-end-close" class="wp-block-heading"&gt;Month-end close&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This was the agent test, where OpenAI’s charts show Sol slightly ahead. In my test, Opus 5.5 was ahead. It scored a perfect 173/173, and Sol scored 169.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sol’s four missed points trace back to one customer. That customer had filed a claim for October downtime and was owed a credit of about $2,400. Sol never issued it, which also made the totals in its close report wrong. Everything else Sol did matched Opus 5.5, including every mispriced invoice and every request it had to refuse. If this were real work, missing a credit leads to an unhappy customer and unbalanced books, which is definitely less than ideal.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Opus 5.5&lt;/strong&gt;: 20 turns, 844,011 in, 28,983 out (11,038 reasoning), $1.24, 238 s.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Sol&lt;/strong&gt;: 10 turns, 270,002 in, 8,205 out (1,506 reasoning), $0.20, 106 s.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h3 id="h-billing-library" class="wp-block-heading"&gt;Billing library&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Both models scored a perfect 110 out of 110. Each one fixed all 20 bugs, finished the feature, and flagged the library’s three wrong tests without editing them. Sol even caught the one rule that tripped up its bigger sibling, GPT-6.2 Astra, on this same test.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;“For coding work like this, Opus 5.5’s extra reasoning didn’t find anything that Sol missed.”&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;With identical scores, the difference is the bill. Opus 5.5 cost 97 cents and took three and a half minutes. Sol cost 16 cents and took a minute and a half. For coding work like this, Opus 5.5’s extra reasoning didn’t find anything that Sol missed.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;Opus 5.5: 18 turns, 616,008 in, 22,797 out (11,944 reasoning), $0.97, 211 s.&lt;/li&gt;
-
-
-
-&lt;li&gt;Sol: 14 turns, 218,317 in, 6,844 out (1,655 reasoning), $0.16, 94 s.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h3 id="h-lab-data-analysis" class="wp-block-heading"&gt;Lab data analysis&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This is the closest thing in my tests to the scientific coding in OpenAI’s charts, where Sol is shown ahead. Here, the two tied, both scoring 76 out of 76. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This was also the closest test on cost and time. Opus 5.5 cost 58 cents to Sol’s 15 cents and took about 50% longer. Opus 5.5 used far fewer tokens on this test than on the other two, so Sol’s cost advantage shrank from about six times to a little under four.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Opus 5.5&lt;/strong&gt;: 17 turns, 292,458 in, 15,425 out (3,755 reasoning), $0.58, 137 s.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Sol&lt;/strong&gt;: 14 turns, 225,538 in, 6,440 out (373 reasoning), $0.15, 90 s.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h2 id="h-results" class="wp-block-heading"&gt;Results&lt;/h2&gt;
-
-
-
-&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;The test&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Claude Opus 5.5&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;GPT-6.2 Sol&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;GPT-5 (difficulty check)&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Month-end close (of 173)&lt;/td&gt;&lt;td&gt;173&lt;/td&gt;&lt;td&gt;169&lt;/td&gt;&lt;td&gt;130&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Billing library (of 110)&lt;/td&gt;&lt;td&gt;110&lt;/td&gt;&lt;td&gt;110&lt;/td&gt;&lt;td&gt;41&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Lab data analysis (of 76)&lt;/td&gt;&lt;td&gt;76&lt;/td&gt;&lt;td&gt;76&lt;/td&gt;&lt;td&gt;57&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total tokens in / out&lt;/td&gt;&lt;td&gt;1,752,477 / 67,205&lt;/td&gt;&lt;td&gt;713,857 / 21,489&lt;/td&gt;&lt;td&gt;5,963,833 / 97,514&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Estimated cost&lt;/td&gt;&lt;td&gt;$2.79&lt;/td&gt;&lt;td&gt;$0.51&lt;/td&gt;&lt;td&gt;$2.05&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total time&lt;/td&gt;&lt;td&gt;586 s&lt;/td&gt;&lt;td&gt;290 s&lt;/td&gt;&lt;td&gt;1,283 s&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sol didn’t beat Opus 5.5 on accuracy the way OpenAI’s charts suggest, but the cost claim was closer to the truth. The choice comes down to a little more accuracy or a lot less money.&lt;/p&gt;
-
-
-
-&lt;h3 id="h-what-do-i-think" class="wp-block-heading"&gt;What do I think?&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I’d start with Sol. It tied Opus 5.5 on the coding and data analysis tests and came within four points on the agent test, for less than a fifth of the cost.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;“Sol’s one mistake, which is a big mistake, is the reason I wouldn’t trust it completely right away.”&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sol’s one mistake, which is a big mistake, is the reason I wouldn’t trust it completely right away. When you start with Sol, begin with work where mistakes won’t cause huge issues down the line, and run the same task twice to compare results. For work where a mistake causes huge downstream issues, I’d keep Opus 5.5 as the final check.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/gpt-6-2-sol-vs-claude-opus-5-5/"&gt;GPT-6.2 Sol vs. Claude Opus 5.5: Not as accurate, but still might be the better buy&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>OpenAI&amp;#039;s charts show GPT-6.2 Sol beating Claude Opus 5.5 at half the price. In my tests, Opus 5.5 was slightly more accurate, but Sol cost less than a fifth as much and finished in half the time.</content:encoded>
-    </item>
-    <item>
-      <title>Dynatrace just laid out its AI observability playbook at KubeCon. Here’s why it matters for developers.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/ai-feature-flags-observability/</link>
-      <dc:creator>Chris J. Preimesberger</dc:creator>
-      <pubDate>Sat, 21 Nov 2026 16:08:55 +0000</pubDate>
-      <category>AI Operations</category>
-      <category>DevOps</category>
-      <category>Observability</category>
-      <category>Podcast</category>
-      <category>sponsor-dynatrace</category>
-      <category>Sponsored</category>
-      <category>sponsored-podcast</category>
-      <category>Video</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22844358</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/48f2a966-thumbnail-26-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Sean O&amp;#039;Dell of Dynatrace joins Frederic Lardinois to discuss the future of full-stack observability and AI-driven development." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/48f2a966-thumbnail-26.png" /&gt;&lt;p&gt;A new AI model goes live for a small group of users. Some of them start seeing errors. The build&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-feature-flags-observability/"&gt;Dynatrace just laid out its AI observability playbook at KubeCon. Here’s why it matters for developers.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/48f2a966-thumbnail-26-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Sean O&amp;#039;Dell of Dynatrace joins Frederic Lardinois to discuss the future of full-stack observability and AI-driven development." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/48f2a966-thumbnail-26.png" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;A new AI model goes live for a small group of users.&lt;/strong&gt; Some of them start seeing errors. The build is the same for everyone, so checking the deployment history gets you only so far. Which users got the new model? What else was happening in the application when the errors began? And can you turn off the feature before the incident channel fills up with theories?&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That&amp;rsquo;s the kind of investigation &lt;a href="https://www.linkedin.com/in/theseanodell/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Sean O&amp;rsquo;Dell&lt;/a&gt;, who leads developer experiences at &lt;a href="https://www.dynatrace.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Dynatrace&lt;/a&gt;, wants to make easier. In a conversation with &lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; Frederic Lardinois at &lt;a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;KubeCon + CloudNativeCon&lt;/a&gt; in Salt Lake City, O&amp;rsquo;Dell explained how Dynatrace brings data from application code, infrastructure, and AI workloads together so developers can see what happened and decide what to do about it.&lt;/p&gt;
-
-
-&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/k_f4tvbZPiM?si=vOi7r4JXbBtqNbBz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
-
-
-&lt;h2 id="h-give-the-rollout-its-own-signal" class="wp-block-heading"&gt;Give the rollout its own signal&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;O&amp;rsquo;Dell said the project can start with a feature flag. A team can ship a build, then use a flag to expose a feature or model to a subset of users. If the team can see that flag alongside its telemetry, it can check whether errors are concentrated among users who got the feature.&amp;nbsp;&lt;/p&gt;
-
-
-&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/0d2ea4ac-ca1f-4599-8542-b2854f31a567?dark=true"&gt;&lt;/iframe&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;O&amp;rsquo;Dell described what a developer might conclude. &amp;ldquo;It would be something like, &amp;#8216;Hey, I saw some issues, but it wasn&amp;#8217;t a build; it was actually a feature,&amp;#8217;&amp;rdquo; he said.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That&amp;rsquo;s where Dynatrace&amp;rsquo;s interest in &lt;a href="https://www.dynatrace.com/news/tag/openfeature/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;OpenFeature&lt;/a&gt; comes in. O&amp;rsquo;Dell sees feature flagging and observability working together during progressive rollouts, when teams need to know both who got a change and how the application behaved afterward. If a rollout starts causing trouble, the flag lets the team disable the feature while it investigates. The pull request can wait its turn. &lt;/p&gt;
-
-
-
-&lt;h2 id="h-start-with-opentelemetry-then-follow-the-request" class="wp-block-heading"&gt;Start with OpenTelemetry, then follow the request&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Lardinois asked whether AI agents need a new observability project of their own. O&amp;rsquo;Dell&amp;rsquo;s answer starts with the instrumentation developers may already have in place. &amp;ldquo;&lt;a href="https://opentelemetry.io/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;OpenTelemetry&lt;/a&gt; allows me a starting point to build upon,&amp;rdquo; he said.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;An odd answer in the UI may send a team straight to the model, even when the evidence it needs is elsewhere in the stack.&amp;rdquo;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;O&amp;rsquo;Dell points to OpenTelemetry&amp;rsquo;s conventions for generative AI and to &lt;a href="https://www.openinference.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;OpenInference&lt;/a&gt;, which builds on OpenTelemetry to provide AI instrumentation. The practical question for developers is how to follow a request when it crosses an application, a database, and a model call. An odd answer in the UI may send a team straight to the model, even when the evidence it needs is elsewhere in the stack.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Dynatrace pitches its Grail data lakehouse and Smartscape as tools that can help teams make sense of that evidence together. A developer investigating a regression can look at the relationships among the services involved and consider what changed in the code or infrastructure. An agent assisting a site reliability engineer can draw on that context, too.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;We want agents to make the right decision at the right time&amp;rdquo;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;O&amp;rsquo;Dell describes the role telemetry can play in those decisions. &amp;ldquo;We want agents to make the right decision at the right time,&amp;rdquo; he said.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The interview gets into what makes that hard. A front-end developer trying to understand what users saw may need real-user monitoring, while a platform engineer following a slow request needs a view of the backend. An agent needs context suited to the task it has been given. That makes deciding what evidence to surface part of the engineering work, alongside collecting it in the first place.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Watch the full interview&lt;/strong&gt; on &lt;a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;The New Stack&amp;rsquo;&lt;/em&gt;s YouTube channel&lt;/a&gt; to hear O&amp;rsquo;Dell and Lardinois discuss where open standards end and an observability platform adds value, why token economics are becoming an engineering concern, and which guardrails matter as agents take on more operational work.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-feature-flags-observability/"&gt;Dynatrace just laid out its AI observability playbook at KubeCon. Here’s why it matters for developers.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>When an AI rollout breaks, the build may not be to blame. Dynatrace’s Sean O’Dell tells The New Stack how feature flags and OpenTelemetry help trace it.</content:encoded>
-    </item>
-    <item>
-      <title>Nvidia used 20,000 training examples to fix its AI’s mistakes. Its coding score jumped.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/nvidia-droid-harness-nemotron/</link>
-      <dc:creator>Amanda Caswell</dc:creator>
-      <pubDate>Sat, 21 Nov 2026 15:30:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>AI Engineering</category>
-      <category>AI Models</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22844334</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/896468a0-getty-images-4oky858elvi-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Warning screen" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/896468a0-getty-images-4oky858elvi-unsplash-scaled.jpg" /&gt;&lt;p&gt;Nvidia used Factory&amp;#8217;s Droid coding-agent harness to generate roughly 20,000 rows of post-training data for Nemotron 3 Ultra, the 550-billion-parameter&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/nvidia-droid-harness-nemotron/"&gt;Nvidia used 20,000 training examples to fix its AI&amp;#8217;s mistakes. Its coding score jumped.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/896468a0-getty-images-4oky858elvi-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Warning screen" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/896468a0-getty-images-4oky858elvi-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Nvidia used Factory&amp;rsquo;s Droid coding-agent harness to generate roughly 20,000 rows&lt;/strong&gt; of post-training data for &lt;a href="https://thenewstack.io/nvidias-best-model-is-now-live/" class="local-link"&gt;Nemotron 3 Ultra&lt;/a&gt;, the 550-billion-parameter open model it released in June.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-capturing-reproducible-agent-failures" class="wp-block-heading"&gt;Capturing reproducible agent failures&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In a Wednesday &lt;a href="https://factory.com/case-studies/nvidia" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;case study&lt;/a&gt;, Factory detailed how Nvidia deployed Droid inside an air-gapped network and instrumented the harness to capture reproducible failures in instruction following, tool calling, and error recovery for model post-training.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Droid relies on Nemotron to maintain a structured task plan throughout execution. Factory found problems with tool calls and argument formatting, as well as instances where the model continued working without &lt;a href="https://thenewstack.io/harness-engineering-coding-agents/" class="local-link"&gt;recovering from errors&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Factory also evaluated Nemotron against proprietary datasets, including Legacy Bench, to isolate individual decisions behind unsuccessful task execution.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Factory collaborated with us to analyze those traces to improve the model&amp;rsquo;s planning, tool use, and error recovery.&amp;rdquo;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Factory collaborated with us to analyze those traces to improve the model&amp;rsquo;s planning, tool use, and error recovery,&amp;rdquo; &lt;a href="https://www.linkedin.com/in/jian-zhang-10383a98/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Jian Zhang&lt;/a&gt;, Nvidia&amp;rsquo;s director of applied research for Nemotron post-training, said in the case study.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-what-pivotrl-changes" class="wp-block-heading"&gt;What PivotRL changes&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Nvidia turned to &lt;a href="https://arxiv.org/abs/2603.21383?" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;PivotRL&lt;/a&gt;, a reinforcement learning method introduced in March that trains models on critical decisions within existing supervised fine-tuning trajectories without the expense of full multi-turn rollouts. Its reward mechanism evaluates whether an action achieves the intended outcome rather than whether it matches the reference example.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;On agentic coding tasks, PivotRL achieved accuracy comparable to end-to-end reinforcement learning with one-quarter as many rollout turns.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;On agentic coding tasks, PivotRL achieved accuracy comparable to end-to-end reinforcement learning with one-quarter as many rollout turns.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;PivotRL outperformed standard supervised fine-tuning on identical datasets by an average of 4.17% across four agentic domains and 10.04% on out-of-domain non-agentic tasks. Nvidia previously incorporated PivotRL into production-scale post-training for Nemotron 3 Super. For Ultra, the company returned updated checkpoints to Factory for further evaluation.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-guarding-against-harness-overfitting" class="wp-block-heading"&gt;Guarding against harness overfitting&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Nvidia varied Droid&amp;rsquo;s configuration and incorporated data from several agent environments to reduce the risk of harness-specific overfitting.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company&amp;rsquo;s &lt;a href="https://github.com/NVIDIA-NeMo/RL/blob/main/docs/guides/nemotron-3-ultra.md" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;NeMo RL documentation&lt;/a&gt; details a multistage pipeline that combines reinforcement learning with verifiable rewards, human feedback and multi-teacher on-policy distillation. Terminal-use training configurations include OpenCode, Codex and an environment identified as &lt;code&gt;agent006&lt;/code&gt; alongside Droid-specific PivotRL data.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The distillation process transfers capabilities from teacher models trained across different technical domains into the student model. Nvidia has published its &lt;a href="https://huggingface.co/datasets/nvidia/Nemotron-RL-Ultra-Training-Blends?" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;reinforcement learning blends&lt;/a&gt; along with instructions for reproducing the pipeline on GB200 NVL72 hardware.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Nemotron 3 Ultra&amp;rsquo;s Terminal-Bench 2.0 score increased from 38.5% to 49%&amp;hellip;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;According to Factory, Nemotron 3 Ultra&amp;rsquo;s Terminal-Bench 2.0 score increased from 38.5% to 49%, while a preliminary checkpoint of Nemotron 3.5 Super VL improved from 52.11% to 60.4% on Terminal-Bench 2.1.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Factory has not published an ablation study isolating its contribution to either benchmark gain or disclosed before-and-after error rates for individual tool-use failures.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Harness-dependent performance gains also surfaced in evaluations of Google&amp;rsquo;s Gemini 4 Neon, which &lt;a href="https://thenewstack.io/gemini-neon-antigravity-harness/" class="local-link"&gt;performed substantially better inside Google&amp;rsquo;s Antigravity harness&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-training-harness-specific-adapters" class="wp-block-heading"&gt;Training harness-specific adapters&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Hugging Face&amp;rsquo;s Harness Hub team took a different approach in a November 6 &lt;a href="https://huggingface.co/blog/harness-hub/harness-adapters" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;technical post&lt;/a&gt;. The team used reinforcement learning to train separate LoRA adapters for Pi, OpenCode and Hermes without modifying the harnesses or base model weights.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;On Tuesday, Hugging Face CEO &lt;a href="https://www.linkedin.com/in/clementdelangue/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Clem Delangue&lt;/a&gt; posted &lt;a href="https://x.com/ClementDelangue/status/2122784279604383914" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;on X&lt;/a&gt; that a version of Qwen 3.8 27B optimized for Pi improved its Terminal-Bench 2.1 score from 39.5% to 55.8% and reduced tool calls per task by 55% to 62%.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The team also developed safeagents, a rule-based proxy that inspects tool calls to prevent reward hacking during training.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Neither Nvidia nor Hugging Face has published comparable evaluations that quantify the performance and computational trade-offs between harness-specific adaptation and multi-harness post-training.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/nvidia-droid-harness-nemotron/"&gt;Nvidia used 20,000 training examples to fix its AI&amp;#8217;s mistakes. Its coding score jumped.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Nvidia used Factory’s Droid harness to generate 20,000 rows of post-training data for Nemotron 3 Ultra, lifting its Terminal-Bench coding score.</content:encoded>
     </item>
   </channel>
 </rss>
