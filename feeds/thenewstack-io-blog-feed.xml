@@ -5,7 +5,7 @@
     <atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
     <link>https://thenewstack.io/blog/</link>
     <description />
-    <lastBuildDate>Sat, 28 Nov 2026 21:02:55 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 23:05:42 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,858 @@
       <height>32</height>
     </image>
     <item>
+      <title>GLM-5.4 vs. Claude Sonnet 5.5: Similar results on small jobs, paid for in time and tokens</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/glm54-vs-sonnet55-coding/</link>
+      <dc:creator>Jessica Wachtel</dc:creator>
+      <pubDate>Mon, 30 Nov 2026 14:00:00 +0000</pubDate>
+      <category>AI Engineering</category>
+      <category>AI Models</category>
+      <category>Anthropic</category>
+      <category>Large Language Models</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22844911</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/019f23a7-steve-a-johnson-idlbykizyqc-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Red and gold 3D spheres with cutout holes overlapping on lavender, illustrating a GLM-5.4 vs. Claude Sonnet 5.5 comparison" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/019f23a7-steve-a-johnson-idlbykizyqc-unsplash-scaled.jpg" /&gt;&lt;p&gt;Z.ai makes a family of AI models called GLM, and it released the newest one, GLM-5.4, on November 23. Built&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/glm54-vs-sonnet55-coding/"&gt;GLM-5.4 vs. Claude Sonnet 5.5: Similar results on small jobs, paid for in time and tokens&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/019f23a7-steve-a-johnson-idlbykizyqc-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Red and gold 3D spheres with cutout holes overlapping on lavender, illustrating a GLM-5.4 vs. Claude Sonnet 5.5 comparison" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/019f23a7-steve-a-johnson-idlbykizyqc-unsplash-scaled.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Z.ai makes a family of AI models called GLM&lt;/strong&gt;, and it &lt;a href="https://thenewstack.io/zai-glm54-loop-transformer/" class="local-link"&gt;released the newest one, GLM-5.4&lt;/a&gt;, on November 23. Built for writing code, the company says GLM-5.4 beats the last version at writing tests, building features, fixing bugs, and working in the terminal. It can also look at images now, which the last version couldn’t.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Z.ai also made a bigger claim: A model works through each request in a series of steps called layers, and GLM-5.4 repeats 28 of those layers a second time for every token it generates. Z.ai says that extra pass enables GLM-5.4 to reason like models several times its size. The company hasn’t published test scores for GLM-5.4 itself to back up any of this, so I tested it myself.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I needed something to compare it to, and Z.ai’s instructions helped guide me. You get GLM-5.4 through a monthly subscription (I used the $18 tier). That subscription works with Claude Code, Anthropic’s coding tool. Claude Code usually runs on Anthropic’s models. Z.ai’s setup guide shows you how to put GLM-5.4 in the spots where three of them, Haiku, Sonnet, and Opus, normally go.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I went with Sonnet 5.5 because it’s the model GLM-5.4 would most likely replace based on its capabilities. &lt;a href="https://thenewstack.io/claude-sonnet-55-launch/" class="local-link"&gt;Sonnet 5.5&lt;/a&gt; is Anthropic’s everyday coding model, the one you’d use for ordinary work like building a page or fixing a bug. It also set a high bar &lt;a href="https://thenewstack.io/claude-sonnet-5-5-vs-opus-5-5/" class="local-link"&gt;the last time I tested it&lt;/a&gt;, scoring perfectly on every run. If GLM-5.4 is going to take over that everyday work, Sonnet 5.5 has to beat it.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-tests" class="wp-block-heading"&gt;The tests&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I ran each model once per test, with the same instructions and the same tools for reading files, editing files, and running commands. GLM-5.4 ran through its subscription’s Claude-compatible connection, and Sonnet 5.5 ran through Anthropic’s API. Neither ran inside the Claude Code app itself.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I ran OpenAI’s GPT-5 on each test first to check that the test was hard enough, and rebuilt any test GPT-5 found too easy. Here are the final versions of the tests with GPT-5’s score for reference.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Build a page from screenshots&lt;/strong&gt; (153 points) – Each model got three screenshots of a freight report and had to rebuild the page, including reading the numbers off its charts. This tests GLM-5.4’s new ability to look at images. &lt;em&gt;GPT-5 scored 22&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Make a slow program faster&lt;/strong&gt; (no max). Each model got a slow, six-stage data pipeline and had to speed it up without changing its output. A stage with a wrong result scored zero. &lt;em&gt;GPT-5 scored 345.5&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Fix a real app (132 points): I undid 41 recent bug fixes in SQLGlot, an open-source tool that translates SQL between databases, and asked each model to fix them again. Hidden checks taken from the real fixes did the grading. &lt;em&gt;GPT-5 scored 8&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;h3 id="h-build-a-page-from-screenshots" class="wp-block-heading"&gt;Build a page from screenshots&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Reading a screenshot is a brand new skill for GLM-5.4, since GLM-5.3 only worked with text. GLM-5.4 scored 147 of 153, six points behind Sonnet 5.5’s perfect score.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;If you hand it a screenshot to rebuild, you can trust the layout and should proofread the words.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;GLM-5.4 read the bar heights and line positions off the charts almost exactly. Where it slipped tells you how to use it. All six missed points came from three place names with accented letters, such as “Malmø” for “Malmö.” GLM-5.4 can see the shape of a page and the size of a bar, but it’s less reliable on fine details in text. If you hand it a screenshot to rebuild, you can trust the layout and should proofread the words.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Both models also exerted different amounts of effort, by a huge margin. On launch day, Z.ai’s Zixuan Li warned that GLM-5.4 “loves going into a long ‘thunderous thinking’ mode” and suggested GLM-5.3-Flash for simpler tasks. Sonnet 5.5 got to a perfect page in 19 turns and about two minutes. GLM-5.4 needed 105 turns and about 40 minutes of working time, plus close to two hours waiting on the subscription’s five-hour usage limit. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;Sonnet 5.5: 19 turns, 520,188 in, 18,435 out, $0.41, 127 s.&lt;/li&gt;
+
+
+
+&lt;li&gt;GLM-5.4: 105 turns, 10,228,819 in, 129,258 out, $18 plan, 2,383 s.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 id="h-make-a-slow-program-faster" class="wp-block-heading"&gt;Make a slow program faster&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;GLM-5.4 won this one with 483.0 points to Sonnet 5.5’s 457.3. Each stage earns 10 points for every doubling of speed, and both models kept the output identical on all six stages. By my calculation, that works out to an average of about 265 times faster for GLM-5.4 and about 197 times faster for Sonnet 5.5.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That means GLM-5.4 can out-optimize Sonnet 5.5 when the job is self-contained, and it has room to keep trying. It kept trying for 137 turns and 37 minutes. Sonnet 5.5 stopped after 13 turns and less than two minutes, so you’re trading a somewhat better result for a much longer wait.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;Sonnet 5.5: 13 turns, 188,792 in, 14,621 out, $0.24, 103 s.&lt;/li&gt;
+
+
+
+&lt;li&gt;GLM-5.4: 137 turns, 18,284,975 in, 211,848 out, $18 plan, 2,226 s.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 id="h-fix-a-real-app" class="wp-block-heading"&gt;Fix a real app&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Here’s where I ran into challenges with both models. GLM-5.4 used up the subscription’s weekly allowance: 202 turns into the test, with 16 of 132 points and 2 of the 41 bugs fully fixed. The next tier costs $80 a month, a steep jump for someone at home who’s already paying for an Anthropic or OpenAI subscription. I’d rather pay per use through OpenRouter, but GLM-5.4 isn’t available there yet, so I never completed this test.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Sonnet 5.5’s problem was on my end. A spending cap in my test setup stopped it at turn 251. The code it had fixed up to that point was saved, so I raised the budget and started a new session that picked up from there. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;GLM-5.4 scored 16 points when the allowance ran out. It was still working, so I can’t call that a final score or set it against Sonnet 5.5’s. What I can describe is how it was working. GLM-5.4 spent most of its 202 turns reading and searching through the code and rarely ran anything to test a fix. On an earlier, easier version of this test, that careful approach scored 94 of 97. In a large, real codebase, it used up the week’s allowance and fully fixed 2 bugs.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Its final summary said it had fixed 40 of the 41 bugs. My grading script… found only 15.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Sonnet 5.5 did finish, with 83 of 132 points and 15 bugs fully fixed. It worked differently than GLM-5.4, running commands constantly and checking its changes as it went, but it had its own issue. Its final summary said it had fixed 40 of the 41 bugs. My grading script, which runs checks the model never sees, found only 15. The second session’s 119 turns of changes didn’t make a single extra check pass.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Both models tended to patch the symptom they were shown and stop before they’d fixed the problem underneath it.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This isn’t a complete analysis, since GLM-5.4 never finished, but the data I have points to one pattern. Each bug report gave a single failing example and said it was only one symptom of the bug. Sonnet 5.5 made that example pass in 35 reports but fully fixed only 15 bugs. GLM-5.4 made it pass in 9 and fully fixed 2. Both models tended to patch the symptom they were shown and stop before fixing the problem underneath.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;Sonnet 5.5: 370 turns, 38,343,453 in, 237,480 out, $32.40, 1,929 s (two sessions).&lt;/li&gt;
+
+
+
+&lt;li&gt;GLM-5.4: 202 turns, 17,593,765 in, 32,097 out, $18 plan, 857 s (cut off).&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2 id="h-the-results" class="wp-block-heading"&gt;The results&lt;/h2&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;The test&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;GLM-5.4&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Claude Sonnet 5.5&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;GPT-5 (difficulty check)&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Screenshots (153 points)&lt;/td&gt;&lt;td&gt;147&lt;/td&gt;&lt;td&gt;153&lt;/td&gt;&lt;td&gt;22&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Speed (points, no maximum)&lt;/td&gt;&lt;td&gt;483&lt;/td&gt;&lt;td&gt;457.3&lt;/td&gt;&lt;td&gt;345.5&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Bug fixes (132 points)&lt;/td&gt;&lt;td&gt;16 (cut off)&lt;/td&gt;&lt;td&gt;83 (two sessions)&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total tokens in&lt;/td&gt;&lt;td&gt;46,107,559&lt;/td&gt;&lt;td&gt;39,052,433&lt;/td&gt;&lt;td&gt;9,783,253&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total tokens out&lt;/td&gt;&lt;td&gt;373,203&lt;/td&gt;&lt;td&gt;270,536&lt;/td&gt;&lt;td&gt;67,960&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$18 plan&lt;/td&gt;&lt;td&gt;$33.05&lt;/td&gt;&lt;td&gt;$2.11&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total time&lt;/td&gt;&lt;td&gt;5,466 s&lt;/td&gt;&lt;td&gt;2,159 s&lt;/td&gt;&lt;td&gt;1,046 s&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Give GLM-5.4 a small, well-defined job, and it’ll do about as well as Sonnet 5.5. It just takes a lot more steps to get there. Those steps add up, and after a week of testing, my subscription ran out before I finished the big bug-fixing job.&lt;/p&gt;
+
+
+
+&lt;h3 id="h-what-do-i-think" class="wp-block-heading"&gt;What do I think? &lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;GLM-5.4 is as good as Sonnet 5.5 on small, well-defined jobs, but it’s slower, and it isn’t really cheaper, so it’s a second option to Sonnet, rather than a replacement. I wouldn’t use either model for bug fixes. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On bounded tasks, GLM-5.4’s quality matches Sonnet. GLM-5.4 came within six points of Sonnet on the screenshot rebuild and beat Sonnet on the optimization test. It just takes 5 to 10 times the turns and about 20 times longer to get the same result. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On price, the “cheaper” is a mirage. The tier that can carry a full workload runs $168 a month, between Anthropic’s $100 and $200 plans. The only way it comes out cheaper is to pay per use on OpenRouter for the odd job, when it becomes available.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/glm54-vs-sonnet55-coding/"&gt;GLM-5.4 vs. Claude Sonnet 5.5: Similar results on small jobs, paid for in time and tokens&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Z.ai&amp;#039;s new GLM-5.4 can do the same small coding jobs as Claude Sonnet 5.5. It just takes about 20 times as long and uses far more tokens to do them. On a big job, that slow pace caught up with it.</content:encoded>
+    </item>
+    <item>
+      <title>Three AI agents share one IAM role. Which one ran up the bill?</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/attribute-aws-ai-spend/</link>
+      <dc:creator>Zeen Rachidi</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 16:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Cloud Services</category>
+      <category>FinOps</category>
+      <category>sponsor-env-zero</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22844898</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/9ef5b54f-ubaid-e-alyafizi-v1ocmzmcqza-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D render of orange, white, and dark spheres clustering in shadow, illustrating untraceable AI agent spend." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/9ef5b54f-ubaid-e-alyafizi-v1ocmzmcqza-unsplash.jpg" /&gt;&lt;p&gt;Since April, AWS has been able to charge Bedrock inference to an IAM user or role, so Cost Explorer can&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/attribute-aws-ai-spend/"&gt;Three AI agents share one IAM role. Which one ran up the bill?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/9ef5b54f-ubaid-e-alyafizi-v1ocmzmcqza-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D render of orange, white, and dark spheres clustering in shadow, illustrating untraceable AI agent spend." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/9ef5b54f-ubaid-e-alyafizi-v1ocmzmcqza-unsplash.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Since April, AWS has been able to&lt;/strong&gt; &lt;a href="https://aws.amazon.com/about-aws/whats-new/2026/04/bedrock-iam-cost-allocation" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;charge Bedrock inference to an IAM user or role&lt;/a&gt;, so Cost Explorer can tell you that a role called research-agent-2 ran up the biggest AI line of the month; but what it can&amp;#8217;t tell you is who research-agent-2 is. Unless somebody tagged the role, the best you&amp;#8217;re going to get is an ARN and a shrug. In effect, you&amp;#8217;ve issued a corporate card to an employee with no manager.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Now, the public preview of AWS&amp;#8217;s FinOps Agent &lt;a href="https://www.techtarget.com/searchcloudcomputing/news/366644897/aws-launches-finops-agent-expands-bedrock-cost-tracking" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;traces cost changes to the responsible user or role&lt;/a&gt; and passes the findings to the responsible teams through Jira; if a role is untagged, the trace has nowhere to land.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This is not a minor inconvenience. The FinOps Foundation&amp;#8217;s State of FinOps 2026 found that &lt;a href="https://www.linuxfoundation.org/press/state-of-finops-survey-ai-value-and-skills-top-priorities-as-finops-matures-across-technology-value-98-manage-ai-90-saas-64-licensing-48-data-center-1" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;98% of its 1,192 respondents now manage AI spend, up from 31% two years earlier&lt;/a&gt;. Forecasting won&amp;#8217;t save you either. A &lt;a href="https://www.microsoft.com/en-us/research/?p=1170556" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;study of frontier models on SWE-bench Verified&lt;/a&gt; found that repeated runs of the same task could differ by as much as 30x in tokens, with the priciest runs typically about double the cheapest. Models asked to estimate their own usage beforehand consistently underestimated. If neither the task nor the model can say what a run will cost, budgets become aspirational. Attribution after the fact is the only control left.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;If neither the task nor the model can say what a run will cost, budgets become aspirational. Attribution after the fact is the only control left.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The role is where the bill, the risk, and the owner have to meet. The earlier pieces in this series covered &lt;a href="https://thenewstack.io/attach-owner-cloud-resources/" class="local-link"&gt;attaching an owner at discovery&lt;/a&gt;, &lt;a href="https://thenewstack.io/reassign-cloud-resource-ownership/" class="local-link"&gt;reassigning one before a last day&lt;/a&gt;, and &lt;a href="https://thenewstack.io/ai-agent-cloud-ownership/" class="local-link"&gt;what happens when the owner is an agent&lt;/a&gt;. This one applies the same strategy to the identity that does the spending: a query, a policy, and a clock.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-1-the-expense-report-nobody-signed" class="wp-block-heading"&gt;1 &amp;ndash; The expense report nobody signed&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Bedrock spend carries the caller&amp;#8217;s identity only if you ask for it. In Data Exports, create a CUR 2.0 export and select &amp;#8220;Include caller identity (IAM principal) allocation data.&amp;#8221; Existing exports don&amp;#8217;t gain the column retroactively, so this is a new export. Principal tags then appear in the tags map with an &lt;code&gt;iamPrincipal/&lt;/code&gt; prefix, which makes the question simple: which callers have spend and no owner?&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: sql; gutter: false; title: ; notranslate"&gt;
+SQL
+SELECT
+  line_item_iam_principal AS principal,
+  element_at(tags, &amp;#039;iamPrincipal/owner&amp;#039;) AS owner,
+  SUM(line_item_unblended_cost) AS cost
+FROM cur_table
+WHERE line_item_product_code IN (&amp;#039;AmazonBedrock&amp;#039;, &amp;#039;AmazonBedrockService&amp;#039;)
+  AND billing_period = DATE_FORMAT(CURRENT_DATE, &amp;#039;%Y-%m&amp;#039;)
+  AND line_item_iam_principal IS NOT NULL
+  AND (element_at(tags, &amp;#039;iamPrincipal/owner&amp;#039;) IS NULL
+       OR NOT regexp_like(element_at(tags, &amp;#039;iamPrincipal/owner&amp;#039;),
+                          &amp;#039;^&amp;#x5B;^@\s]+@&amp;#x5B;^@\s]+\.&amp;#x5B;^@\s]+$&amp;#039;))
+GROUP BY 1, 2
+ORDER BY cost DESC
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;The query is adapted from the Athena examples in &lt;a href="https://aws.amazon.com/blogs/machine-learning/part-2-amazon-bedrock-cost-attribution-with-amazon-athena-and-cudos/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS&amp;#8217;s cost attribution series&lt;/a&gt;. It returns every role or user with Bedrock spend this month whose &lt;code&gt;owner&lt;/code&gt; tag is missing or isn&amp;#8217;t an email address, so a team name or an agent&amp;#8217;s name fails the same test as a blank. &lt;code&gt;element_at&lt;/code&gt; returns null for a missing key instead of failing. Rows with no caller identity at all are excluded; those are Bedrock charges attributed to nobody, and they deserve a count of their own.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Two limits belong next to it. AWS attribution covers Bedrock model inference, so compute, storage, and tool costs bill as they always did. As usual, the result is a list of questions, not convictions: each row is a role someone asked for once, and that someone must be known.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Give the manager a budget&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;An expense report tells you what was spent. A budget tells someone before it&amp;#8217;s spent. Once an owner is active as a cost allocation tag, AWS Budgets can filter on it, so each owner can get an alert when the roles they answer for cross a threshold. No extra tooling is involved, and it&amp;#8217;s the closest thing to a spending limit a role with &lt;a href="https://thenewstack.io/22842541cognition-devin-hierarchical-budgets/" data-type="link" data-id="https://thenewstack.io/22842541cognition-devin-hierarchical-budgets/" class="local-link"&gt;unpredictable token counts&lt;/a&gt; can get.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;2 &amp;ndash; No hire without a manager&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The query finds roles that already exist. An env zero &lt;a href="https://docs.envzero.com/guides/policies-governance/approval-policies" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;approval policy&lt;/a&gt; attached to the project where agents deploy can stop new ones from arriving anonymously. The rules are plain OPA/Rego over &lt;a href="https://thenewstack.io/shift-left-hangover-steve-corndell/" data-type="link" data-id="https://thenewstack.io/shift-left-hangover-steve-corndell/" class="local-link"&gt;standard Terraform plan&lt;/a&gt; JSON, so they run anywhere you check plans. They make two demands:&lt;/p&gt;
+
+
+
+&lt;ol class="wp-block-list"&gt;
+&lt;li&gt;Every IAM role or user in the plan must carry an &lt;code&gt;owner&lt;/code&gt; tag holding a person&amp;#8217;s email address.&lt;/li&gt;
+
+
+
+&lt;li&gt;No policy may grant Bedrock or AgentCore actions on every resource, so a role that names its own resources can&amp;#8217;t reach the agent next door.&lt;/li&gt;
+&lt;/ol&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+package env0
+
+import future.keywords.contains
+import future.keywords.every
+import future.keywords.if
+import future.keywords.in
+
+email_pattern := `^&amp;#x5B;^@\s]+@&amp;#x5B;^@\s]+\.&amp;#x5B;^@\s]+$`
+
+# env zero wrapper: reads env zero&amp;#039;s plan input, including Terragrunt run-all.
+# For conftest, delete from here to the core rules and use: resource_changes := input.resource_changes
+
+tf_plan(p) if {
+	is_object(p)
+	p.format_version
+}
+
+standard_plan if {
+	not input.plan.is_run_all
+	tf_plan(input.plan)
+}
+
+run_all_plan if {
+	input.plan.is_run_all == true
+	is_object(input.plan.modules)
+	count(input.plan.modules) &amp;gt; 0
+	every _, m in input.plan.modules {
+		tf_plan(m)
+	}
+}
+
+resource_changes := object.get(input.plan, &amp;quot;resource_changes&amp;quot;, &amp;#x5B;]) if standard_plan
+
+resource_changes := &amp;#x5B;rc |
+	some _, m in input.plan.modules
+	some rc in object.get(m, &amp;quot;resource_changes&amp;quot;, &amp;#x5B;])
+] if run_all_plan
+
+deny contains msg if {
+	not standard_plan
+	not run_all_plan
+	msg := &amp;quot;Unsupported plan format for the role policy&amp;quot;
+}
+
+# Core rules: work with any Terraform plan JSON that defines resource_changes.
+
+# Identities whose Bedrock calls AWS can attribute, and policies that grant those calls.
+principal_types := {&amp;quot;aws_iam_role&amp;quot;, &amp;quot;aws_iam_user&amp;quot;}
+
+policy_types := {&amp;quot;aws_iam_policy&amp;quot;, &amp;quot;aws_iam_role_policy&amp;quot;, &amp;quot;aws_iam_user_policy&amp;quot;}
+
+spend_prefixes := &amp;#x5B;&amp;quot;bedrock:&amp;quot;, &amp;quot;bedrock-agentcore:&amp;quot;]
+
+writes(rc) if &amp;quot;create&amp;quot; in rc.change.actions
+
+writes(rc) if &amp;quot;update&amp;quot; in rc.change.actions
+
+as_list(x) := x if is_array(x)
+
+as_list(x) := &amp;#x5B;x] if not is_array(x)
+
+owner_of(rc) := rc.change.after.tags_all.owner if is_object(rc.change.after.tags_all)
+
+owner_of(rc) := rc.change.after.tags.owner if {
+	not is_object(rc.change.after.tags_all)
+	is_object(rc.change.after.tags)
+}
+
+# Allow statements that reach a Bedrock action on every resource.
+wildcard_grant(doc) if {
+	some st in as_list(doc.Statement)
+	st.Effect == &amp;quot;Allow&amp;quot;
+	some a in as_list(object.get(st, &amp;quot;Action&amp;quot;, &amp;#x5B;]))
+	some p in spend_prefixes
+	startswith(lower(a), p)
+	&amp;quot;*&amp;quot; in as_list(object.get(st, &amp;quot;Resource&amp;quot;, &amp;#x5B;]))
+}
+
+wildcard_grant(doc) if {
+	some st in as_list(doc.Statement)
+	st.Effect == &amp;quot;Allow&amp;quot;
+	&amp;quot;*&amp;quot; in as_list(object.get(st, &amp;quot;Action&amp;quot;, &amp;#x5B;]))
+	&amp;quot;*&amp;quot; in as_list(object.get(st, &amp;quot;Resource&amp;quot;, &amp;#x5B;]))
+}
+
+deny contains msg if {
+	some rc in resource_changes
+	principal_types&amp;#x5B;rc.type]
+	writes(rc)
+	not owner_of(rc)
+	msg := sprintf(&amp;quot;%s: IAM identity needs an owner tag so its spend has a name&amp;quot;, &amp;#x5B;rc.address])
+}
+
+deny contains msg if {
+	some rc in resource_changes
+	principal_types&amp;#x5B;rc.type]
+	writes(rc)
+	o := owner_of(rc)
+	not regex.match(email_pattern, sprintf(&amp;quot;%v&amp;quot;, &amp;#x5B;o]))
+	msg := sprintf(&amp;quot;%s: owner must be a person&amp;#039;s email, got %v&amp;quot;, &amp;#x5B;rc.address, o])
+}
+
+deny contains msg if {
+	some rc in resource_changes
+	policy_types&amp;#x5B;rc.type]
+	writes(rc)
+	rc.change.after_unknown.policy == true
+	msg := sprintf(&amp;quot;%s: policy document not known until apply, cannot be checked&amp;quot;, &amp;#x5B;rc.address])
+}
+
+deny contains msg if {
+	some rc in resource_changes
+	policy_types&amp;#x5B;rc.type]
+	writes(rc)
+	is_string(rc.change.after.policy)
+	not json.is_valid(rc.change.after.policy)
+	msg := sprintf(&amp;quot;%s: policy document is not valid JSON&amp;quot;, &amp;#x5B;rc.address])
+}
+
+deny contains msg if {
+	some rc in resource_changes
+	policy_types&amp;#x5B;rc.type]
+	writes(rc)
+	doc := json.unmarshal(rc.change.after.policy)
+	wildcard_grant(doc)
+	msg := sprintf(&amp;quot;%s: grants Bedrock actions on every resource, scope it to this agent&amp;quot;, &amp;#x5B;rc.address])
+}
+
+allow if count(deny) == 0
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;To run the same rules in conftest or another CI step, delete the block marked as the env zero wrapper, rename the package to main, and add resource_changes := input.resource_changes. Then feed it the output of terraform show -json. The difference is enforcement: a CI check runs only if the pipeline runs it, while an approval policy sits on the project itself, so a deployment can&amp;#8217;t skip it.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The owner is read from &lt;code&gt;tags_all&lt;/code&gt; first, which is where the AWS provider merges &lt;code&gt;default_tags&lt;/code&gt;, then from &lt;code&gt;tags&lt;/code&gt;. Policy documents are parsed from the plan, so a policy that isn&amp;#8217;t known until apply is denied, since nobody can check a value that doesn&amp;#8217;t exist yet, and so is one that isn&amp;#8217;t valid JSON. Allow statements are matched on the &lt;code&gt;bedrock:&lt;/code&gt; and &lt;code&gt;bedrock-agentcore:&lt;/code&gt; prefixes, case-insensitively, plus the all-actions-on-all-resources grant. Deny statements are ignored. The plan handling is the same as before: standard plans and Terragrunt run-all pass; anything unrecognized is denied. The tag cases use plan JSON written to match the provider documentation, so deploy one tagged role with &lt;code&gt;ENV0_PRINT_POLICY_INPUT=true&lt;/code&gt; and check where your provider stores its tags.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;A role shared by several agents is essentially a communal corporate card, and since spend can only be attributed to the role, it somewhat defeats the purpose.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;What it can&amp;#8217;t see matters as much. A managed policy attached by ARN is never inspected. Inline policies, &lt;code&gt;NotAction&lt;/code&gt;, and conditions aren&amp;#8217;t evaluated. Roles created from the console or another pipeline never pass through the check. A role shared by several agents is essentially a communal corporate card, and since spend can only be attributed to the role, it somewhat defeats the purpose. For shared roles, AWS supports a distinct &lt;code&gt;RoleSessionName&lt;/code&gt; or session tags, and the role&amp;#8217;s trust policy has to allow &lt;code&gt;sts:TagSession&lt;/code&gt;.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;3 &amp;ndash; Start the clock, plan the exit&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Attribution doesn&amp;#8217;t backfill, so the date you switch it on is the date the history begins. Tags appear for activation only after the principal has made at least one Bedrock call, and AWS says tag keys can take up to 24 hours to appear and another 24 to activate. &lt;a href="https://docs.aws.eu/bedrock/latest/userguide/cost-mgmt-iam-principal-tracking.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Cost allocation tags aren&amp;#8217;t retroactive&lt;/a&gt;: only costs incurred after activation are tagged, and activation happens from the management account or a standalone one, not a member account. Every week of delay is a week of spend that will never get a name.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The order that works is short. Tag the roles you know about. Activate owner as a cost allocation tag. Create the export with caller identity. Set a budget per owner. Run the query after a day, and again each month.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Then plan the exit. Most agent roles exist for a project, not forever, and &lt;a href="https://thenewstack.io/governing-ai-agent-credentials/" data-type="link" data-id="https://thenewstack.io/governing-ai-agent-credentials/" class="local-link"&gt;a role nobody remembers&lt;/a&gt; is how orphaned spend starts. Where a role is meant to be temporary, put it in an environment with a &lt;a href="https://docs.envzero.com/guides/policies-governance/policy-ttl" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;TTL&lt;/a&gt; so it leaves when the work does.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;You shouldn&amp;#8217;t be learning about a role&amp;#8217;s existence from an invoice. Until it has a manager, it reports to Finance.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Try it yourself, no purchase required. The Rego above runs in conftest for free. If you&amp;#8217;d rather enforce it at deploy time, env zero&amp;#8217;s &lt;a href="https://docs.envzero.com/changelogs/2026/07/free-plan" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Free plan&lt;/a&gt; includes custom approval policies and environment TTL, and &lt;a href="https://www.cloudquery.io/docs/cli/introduction/platform-vs-cli" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;CloudQuery&amp;#8217;s Platform&lt;/a&gt; free tier can sync the roles themselves, so the owner tag can be checked against your directory the &lt;a href="https://thenewstack.io/reassign-cloud-resource-ownership/" class="local-link"&gt;same way it did for resources&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Spend like someone&amp;#8217;s watching&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;You shouldn&amp;#8217;t be learning about a role&amp;#8217;s existence from an invoice. It&amp;#8217;s a hot potato that arrives monthly, is addressed to an account instead of a person, and gets passed around until it lands in the lap of whoever answers emails fastest. While blame was being passed around, the role kept spending because agents only consume the budget; until it has a manager, it reports to Finance.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/attribute-aws-ai-spend/"&gt;Three AI agents share one IAM role. Which one ran up the bill?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Untagged AI agents are corporate cards with no manager. Attribute and control AWS Bedrock spend using CUR 2.0, OPA/Rego, and AWS Budgets.</content:encoded>
+    </item>
+    <item>
+      <title>Why giving AI agents more data can actually make them less reliable</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/ai-agent-data-reliability/</link>
+      <dc:creator>Bonnie Chase</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 15:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>AI Engineering</category>
+      <category>Data</category>
+      <category>sponsor-vespa-ai</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22844894</guid>
+      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/2f70f365-insaanu-studio-m0d5fdh-qnw-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Flowing waves of glowing blue and pink data points against a dark background illustrating signal and noise in AI context windows." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/2f70f365-insaanu-studio-m0d5fdh-qnw-unsplash.jpg" /&gt;&lt;p&gt;There’s a common assumption in agent design: If the model can read everything, give it everything. Load the wiki, the&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-agent-data-reliability/"&gt;Why giving AI agents more data can actually make them less reliable&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/2f70f365-insaanu-studio-m0d5fdh-qnw-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Flowing waves of glowing blue and pink data points against a dark background illustrating signal and noise in AI context windows." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/2f70f365-insaanu-studio-m0d5fdh-qnw-unsplash.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;There’s a common assumption in agent design:&lt;/strong&gt; If the model can read everything, give it everything. Load the wiki, the ticket history, the product docs, and last quarter’s Slack, and let the model sort out what matters. Bigger context windows have made that bet easier to place than ever.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;But more information doesn’t necessarily produce better answers. As context grows, relevant evidence can become harder to identify, while outdated, contradictory, or simply distracting information competes for the model’s attention. The result can be an agent that has the right information available but still reaches the wrong conclusion. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The solution isn’t simply a &lt;a href="https://thenewstack.io/elastic-ai-context-gap/" data-type="link" data-id="https://thenewstack.io/elastic-ai-context-gap/" class="local-link"&gt;bigger context window&lt;/a&gt; or a more capable model. It’s making sure the agent receives the evidence it needs to complete the task, without burying that evidence in unnecessary information. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That sounds obvious, but it isn’t easy. It starts with understanding what relevance means, and why achieving it takes more than finding documents similar to a query.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-more-context-worse-answers-what-the-research-shows" class="wp-block-heading"&gt;More context, worse answers: what the research shows&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Research into long-context language models has exposed several ways additional information can undermine accuracy. &lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Where evidence sits matters.&lt;/strong&gt; In the 2023 “&lt;a href="https://arxiv.org/abs/2307.03172" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Lost in the Middle&lt;/a&gt;” study, Stanford researchers gave models 20 documents, one of which held the answer, and moved that document around. Accuracy was highest when it sat first or last and fell roughly 20 percentage points in the middle.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Similar-but-wrong content does the most damage.&lt;/strong&gt; Chroma’s 2025 “&lt;a href="https://www.trychroma.com/research/context-rot" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Context Rot&lt;/a&gt;” report tested 18 frontier models, including GPT-4.1, Claude 4, Gemini 2.5, and Qwen3. Every one degraded unevenly as input grew, even on simple tasks, and distractors that closely resembled the answer did the most damage. A separate benchmark from LMU Munich and Adobe Research found the same pattern.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Length alone hurts.&lt;/strong&gt; A 2025 paper from the Empirical Methods in Natural Language Processing conference, “&lt;a href="https://arxiv.org/abs/2510.05381" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Context Length Alone Hurts LLM Performance Despite Perfect Retrieval&lt;/a&gt;,” had models recite the relevant evidence word for word before answering. Even with perfect recall, accuracy dropped from 13.9% to 85% across five models as the input grew longer. It dropped even when the extra tokens were blank whitespace.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Missing evidence breeds confident errors.&lt;/strong&gt; Google’s “&lt;a href="https://arxiv.org/abs/2411.06037" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Sufficient Context&lt;/a&gt;” paper found frontier models answer well when retrieved context is complete. When it isn’t, they tend to answer anyway instead of saying they don’t know, and adding more context can make them even less likely to hold back.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;These limitations become more consequential for agents than for traditional chatbots. While a chatbot may retrieve information once to answer a question, an agent may make a dozen or more retrieval calls in a single task as it plans, checks results, and refines its approach. Each call introduces additional tokens, latency, and opportunities for irrelevant or misleading information to influence the next decision. Worse, an incorrect intermediate answer can shape subsequent actions, allowing errors to compound throughout the workflow.  &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Put together, reliability depends on two properties of the context: sufficiency (the evidence needed to complete the task is present) and relevance (the information provided is useful for that task). Filling the context window prioritizes coverage at the expense of relevance, hoping that more information will include everything the agent needs. Effective retrieval aims to achieve both: enough evidence to support the task, without unnecessary information that could distract or mislead the agent.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;What we mean when we say relevance&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Relevance sounds straightforward, but it’s one of the hardest parts of retrieval to get right.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Vespa CEO Jon Bratseth says that “&lt;a href="https://vespa.ai/vespa-voice/#relevance-is-your-moat" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;relevance is your moat&lt;/a&gt;.” As models get more capable and widely available, companies increasingly have access to roughly the same underlying intelligence. What differentiates them is their own information and &lt;a href="https://blog.vespa.ai/perplexity-show-what-great-rag-takes/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;how effectively their systems use it&lt;/a&gt;. For AI agents, that means finding the evidence that actually helps complete a task, not just information on the same topic. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For example, take a question like this one: “Can I enable this feature on our current deployment without upgrading?” &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A semantic search might return the feature documentation, the release announcement, and a technical deep dive on how the feature works. All of them are on topic, and some might even rank highly because their language closely matches the query, but none really answer the question. The agent needs evidence about which versions support the feature, which version this customer is running, and any licensing or configuration requirements.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That’s the difference between topical similarity and task relevance. It’s also where the distinction between relevance and sufficiency becomes practical:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Relevant but insufficient:&lt;/strong&gt; The agent finds documentation about the feature but misses the version requirements needed to answer the question.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Sufficient but noisy:&lt;/strong&gt; The agent retrieves all the necessary evidence, but it’s mixed with outdated release notes, deprecated instructions, and other information that could lead it toward the wrong conclusion. &lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Sufficient and relevant:&lt;/strong&gt; The agent retrieves the current feature requirements and deployment details needed to answer, without unnecessary distractions.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Achieving that last outcome involves more than choosing a good embedding model or retrieving additional documents. Bratseth describes four dimensions of relevance that help explain the engineering involved:&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Dimension&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;What it means for an agent&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;What goes wrong without it&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Comprehensiveness&lt;/td&gt;&lt;td&gt;The agent can find the information it needs in the searchable corpus.&lt;/td&gt;&lt;td&gt;Critical evidence is missing, forcing the agent to work with incomplete information.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Freshness&lt;/td&gt;&lt;td&gt;New and updated information becomes searchable quickly enough to reflect the current state.&lt;/td&gt;&lt;td&gt;The agent relies on outdated documentation or information that no longer applies.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Recall accuracy&lt;/td&gt;&lt;td&gt;Retrieval finds the right candidates, including exact names, codes, and versions, not just text that sounds similar.&lt;/td&gt;&lt;td&gt;The right document never makes it to ranking, so the agent cannot use it.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Ranking quality&lt;/td&gt;&lt;td&gt;The most useful evidence is prioritized so the model can select it for context.&lt;/td&gt;&lt;td&gt;The answer gets buried among less useful results or excluded from the context entirely.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;These dimensions work together. A perfectly ranked result is of little use if the underlying information is outdated. An up-to-date index won’t help if retrieval misses the right document. High recall can introduce more noise if ranking can’t distinguish useful evidence from related content.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;“Similarity tells you whether a piece of text is related to a question. Relevance tells you whether it will help the agent answer the question correctly.”&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Relevance isn’t a fixed property of a document. It depends on what the agent is trying to accomplish. Achieving it requires engineering the entire path from what information is available to what evidence ultimately reaches the model. Similarity tells you whether a piece of text is related to a question. Relevance tells you whether it will help the agent answer the question correctly. Most agent failures happen in the gap between the two.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Where common retrieval approaches fall short&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Many retrieval approaches work well enough at first. The limitations become more apparent as data and traffic volumes grow, information changes, and agents take on more complex, multistep tasks. The problem isn’t necessarily in the technologies themselves, but in how they’re combined. A retrieval pipeline can fail even when the information needed to complete a task exists somewhere in the system. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;These failures generally fall into three categories.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;1. The right evidence never gets retrieved &lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;An agent can’t use information that never makes it into the candidate set. Several common design choices can cause this: &lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Relying on vector similarity alone.&lt;/strong&gt; Vector search is great at finding conceptually related information, but similarity doesn’t capture every task requirement. Exact product names, error codes, version numbers, and business rules may matter more than semantic similarity. Without lexical matching, metadata constraints, or other relevance signals, a system can retrieve documents that sound right while missing those that contain the answer.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Filtering after retrieval.&lt;/strong&gt; Many stacks retrieve the top results by similarity and apply permissions or date filters afterward. The result set shrinks unpredictably, sometimes to nothing, and the agent concludes the information doesn’t exist. Applying constraints during retrieval helps ensure the candidate set contains eligible information.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Expecting reranking to fix poor retrieval.&lt;/strong&gt; A sophisticated reranker can improve the order of candidates, but it can’t recover a document retrieval missed. If the right document never reaches the ranking stage, no amount of downstream scoring can bring it back. &lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;These are fundamentally recall problems. The information may be available and up to date, but the retrieval process fails to surface it.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;2. The right evidence gets buried&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Finding the right information is only half the challenge. The system must also distinguish the most useful evidence from other results that are related to the query but less useful for completing the task. &lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Merging result lists instead of ranking them together.&lt;/strong&gt; Many hybrid setups run keyword and vector search separately, then merge the two lists with a fusion method like reciprocal rank fusion. Fusion only looks at where each result is placed in each list, not why. It can’t tell that one document is the official spec and another is a forum post, or that one matches the customer’s version and another is two releases old. Weighing authority, version compatibility, and freshness requires ranking that scores candidates directly on those signals.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Losing context through chunking.&lt;/strong&gt; Small passages can improve retrieval precision, but they may omit surrounding information needed to interpret them correctly. For example, a configuration instruction might appear relevant until the preceding paragraph reveals that it applies only to an older software version. Ranking passages without access to document-level information can prioritize the wrong evidence.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;These are ranking and evidence-selection problems. The right information has been found, but less useful information may be prioritized or selected instead.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;3. The agent receives the wrong amount of context&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Even when retrieval finds and prioritizes useful evidence, the system still needs to decide how much information to send to the model.&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Using long context as a substitute for retrieval.&lt;/strong&gt; Large context windows let you provide more information, but they don’t eliminate the need to select what matters. Including outdated, contradictory, or loosely related material can make it harder for the model to use the right evidence. For agents making repeated model calls, unnecessary context also increases token costs and latency.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Returning whole documents.&lt;/strong&gt; Sending complete documents preserves surrounding context but can fill the model’s context window with material unrelated to the task. &lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Sending a fixed number of results.&lt;/strong&gt; A rule like “Always send 10 chunks” assumes every question needs the same amount of evidence. Some need one passage, while others may need 15. A fixed cutoff can leave an agent with insufficient evidence or overwhelm it with unnecessary information.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;These are context-selection problems. The objective isn’t to minimize tokens at all costs, but to provide enough relevant evidence for the agent to complete the task without unnecessary distractions.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Across all three categories, the underlying issue is the same: Retrieving information isn’t the same as delivering sufficient, relevant evidence. A larger context window won’t fix missing candidates, poor ranking, or incomplete evidence. Reliable agents need retrieval pipelines that find the right information, prioritize it appropriately, and select what the model actually needs. &lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Engineering retrieval for relevant, sufficient evidence&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Relevance isn’t a setting you turn on. It’s the result of several techniques working together, within a latency budget and against ever-changing data. Getting it right requires engineering the entire retrieval pipeline, from finding candidates to deciding which evidence reaches the model.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Five practices are particularly important. &lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;1. Combine retrieval methods&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Combine &lt;a href="https://docs.vespa.ai/en/learn/tutorials/hybrid-search.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;keyword matching and vector search in the same query&lt;/a&gt;. Keyword matching catches exact names, codes, and version numbers. Vector search catches paraphrases and intent. Agents ask both kinds of questions, often in the same session, so you need both kinds of retrieval working together, not two systems merged after the fact. Combining retrieval methods within a unified query and ranking pipeline also lets you evaluate candidates using shared relevance signals.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;2. Apply constraints during retrieval&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Dates, customers, permissions, regions, and product versions are hard rules, not hints. &lt;a href="https://docs.vespa.ai/en/querying/nearest-neighbor-search-guide" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Applying filters during retrieval&lt;/a&gt; prevents a limited top-K candidate set from being reduced unpredictably by post-filtering. It also ensures the system searches among eligible documents rather than finding the most similar results first and discarding those that don’t qualify. Filtering at retrieval time complements access controls; it doesn’t replace them.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;3. Rank in phases, on more than similarity&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Retrieving the right candidates is only the beginning. The system still needs to determine which results provide the most useful evidence for the task. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://docs.vespa.ai/en/ranking/phased-ranking.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Multiphase ranking&lt;/a&gt; makes it possible to balance relevance quality with computational cost. An inexpensive first phase evaluates candidates using signals such as keyword relevance, &lt;a href="https://thenewstack.io/rag-pipeline-hybrid-search/" data-type="link" data-id="https://thenewstack.io/rag-pipeline-hybrid-search/" class="local-link"&gt;vector similarity&lt;/a&gt;, freshness, or source authority. More sophisticated ranking functions or machine-learned models can then evaluate a smaller set of promising results. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The signals and their relative importance depend on the task. Making these signals explicit allows developers to inspect, evaluate, and tune relevance rather than relying entirely on a model to infer what matters from the text.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;4. Select passages, not entire documents&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Finding the right document doesn’t mean the agent needs to read it all. A lengthy technical guide might contain only two passages relevant to the question. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Returning entire documents preserves context but can consume the model’s token budget with unnecessary information. &lt;a href="https://docs.vespa.ai/en/working-with-chunks.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Retrieving isolated chunks&lt;/a&gt; can be more precise, but those chunks may lack the surrounding information needed to interpret or rank them correctly.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A better approach is to &lt;a href="https://blog.vespa.ai/introducing-layered-ranking-for-rag-applications/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;preserve document-level information while ranking&lt;/a&gt; and selecting the most useful passages to send to the model. This helps retain the context needed to evaluate evidence without requiring the agent to process every paragraph.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;5. Measure relevance and sufficiency separately&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Don’t judge retrieval quality solely by whether the model produces a convincing answer.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://blog.vespa.ai/improving-retrieval-with-llm-as-a-judge/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Build an evaluation set&lt;/a&gt; from real agent tasks and measure whether retrieval finds the necessary evidence, whether ranking places it near the top, and whether the selected passages collectively contain enough information to complete the task. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Retrieval and ranking evaluation can help identify where relevant evidence is lost. Recall measures whether retrieval finds the right candidates. Ranking metrics such as normalized discounted cumulative gain (NDCG), which rewards placing the most useful results near the top, help assess how effectively the system prioritizes useful results. Evidence sufficiency requires an additional check: whether the selected information collectively supports the answer.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;“A convincing answer based on the wrong evidence is still wrong.”&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Test difficult cases deliberately. What happens when evidence is missing, outdated, contradictory, or spread across multiple sources? Does the agent retrieve more information, acknowledge uncertainty, or confidently produce an unsupported answer?&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A &lt;a href="https://thenewstack.io/rag-retrieval-scaling-architecture/" data-type="link" data-id="https://thenewstack.io/rag-retrieval-scaling-architecture/" class="local-link"&gt;convincing answer&lt;/a&gt; based on the wrong evidence is still wrong. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;None of these techniques is new to search. Web search and e-commerce teams have spent decades refining retrieval, ranking, and relevance evaluation. What’s different with agents is how frequently these decisions are made and how directly they influence subsequent actions. A single task can involve repeated retrieval calls, with each result shaping what the agent does next. &lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Before you give your agent a bigger context window&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Before increasing the amount of information an agent can process, make sure it’s getting the right information in the first place. A few practical checks can reveal whether the real limitation is context size or retrieval quality.&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Index everything the agent might need, and keep it current.&lt;/strong&gt; Bring all the relevant sources into the searchable corpus: docs, tickets, release notes, and customer and deployment records. Apply additions, updates, and deletions as they happen, not in periodic batches. Retrieval can’t surface evidence that was never indexed. An index that lags behind reality will hand the agent instructions that no longer apply. A comprehensive index doesn’t mean a bigger context. It gives retrieval more to choose from so it can be more selective about what the agent reads.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Use more than semantic similarity.&lt;/strong&gt; Combine vector search with keyword matching when exact names, error codes, versions, or identifiers matter. Apply permissions and other constraints during retrieval so the right candidates make it into the results.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Make recency and authority rankable.&lt;/strong&gt; Capture metadata like update timestamps and source types so ranking can distinguish current, authoritative information from outdated or less trustworthy material.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Treat context as a limited resource.&lt;/strong&gt; Set a token budget for each step and prioritize the most useful passages rather than entire documents. Put the strongest evidence first, rather than burying it among less relevant material.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Match the amount of evidence to the task.&lt;/strong&gt; Some questions need one authoritative source; others require information from several. Don’t assume a fixed number of retrieved chunks will always be sufficient.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Let agents search again.&lt;/strong&gt; Let agents refine queries and retrieve missing information instead of loading everything into the initial prompt. When the evidence is incomplete, another targeted search may be more useful than a larger context window. &lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Make uncertainty an acceptable outcome.&lt;/strong&gt; When evidence is missing, outdated, or contradictory, the agent should acknowledge the limitation rather than produce an unsupported answer. A reliable agent needs to recognize when it doesn’t have enough information to proceed.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The goal is to provide enough reliable evidence to complete the task without making the agent sort through information it doesn’t need.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;What’s next&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Large context windows are useful. They give agents headroom for long tasks and complex instructions, but they’re capacity, not judgment. An agent can only be as reliable as the evidence it’s given, and that evidence comes from your retrieval and ranking system.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;“More data gives an agent more to read. Relevant data gives it what it needs to get the answer right.”&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That’s why relevance deserves more attention than it usually gets. It isn’t a single feature or a better embedding model. It’s comprehensiveness, freshness, recall accuracy, and ranking quality working together, plus the permission and sufficiency checks agents need on top. Each one takes deliberate engineering.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;More data gives an agent more to read. Relevant data gives it what it needs to get the answer right.&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;To put this into practice, &lt;a href="https://vespa.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Vespa&lt;/a&gt; combines lexical, vector, and structured retrieval with multiphase, layered ranking in one engine. It’s available as open source or as a managed service on Vespa Cloud. The &lt;a href="https://docs.vespa.ai/en/learn/tutorials/rag-blueprint.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;RAG Blueprint&lt;/a&gt; walks you through designing the schema, retrieval, and ranking step by step, and you can start a &lt;a href="https://vespa.ai/free-trial/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;free trial&lt;/a&gt; to build it yourself. &lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-agent-data-reliability/"&gt;Why giving AI agents more data can actually make them less reliable&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>More data makes AI agents less reliable. Discover why relevance beats large context windows and how to engineer better agent retrieval.</content:encoded>
+    </item>
+    <item>
       <title>CloudBolt wants to show which Kubernetes pods run up the GPU bill</title>
       <link>https://web.archive.org/web/https://thenewstack.io/cloudbolt-gpu-cost-kubernetes/</link>
       <dc:creator>Chris J. Preimesberger</dc:creator>
@@ -32,7 +884,7 @@
       <category>Podcast</category>
       <category>Video</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22844786</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/528741cf-thumbnail-26-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon North America 2026, Matt Burns speaks with CloudBolt CEO, Alexander Thomson and CloudBolt COO, Yasmin Rajabi about GPU optimization, Kubernetes resource management and building trust in AI-driven automation." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/528741cf-thumbnail-26.png" /&gt;&lt;p&gt;A cloud bill can tell you what you spent on GPUs. It&amp;#8217;s less helpful when finance asks which workload drove&lt;/p&gt;
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/528741cf-thumbnail-26-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon North America 2026, Matt Burns speaks with CloudBolt CEO, Alexander Thomson and CloudBolt COO, Yasmin Rajabi about GPU optimization, Kubernetes resource management and building trust in AI-driven automation." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/528741cf-thumbnail-26.png" /&gt;&lt;p&gt;A cloud bill can tell you what you spent on GPUs. It&amp;#8217;s less helpful when finance asks which workload drove&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/cloudbolt-gpu-cost-kubernetes/"&gt;CloudBolt wants to show which Kubernetes pods run up the GPU bill&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/528741cf-thumbnail-26-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon North America 2026, Matt Burns speaks with CloudBolt CEO, Alexander Thomson and CloudBolt COO, Yasmin Rajabi about GPU optimization, Kubernetes resource management and building trust in AI-driven automation." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/528741cf-thumbnail-26.png" /&gt;
@@ -43,7 +895,7 @@
 &lt;p class="wp-block-paragraph"&gt;Those are different problems to solve, even if they show up on the same line item.&lt;/p&gt;
 
 
-&lt;p&gt;&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe width="560" height="315" src="https://www.youtube.com/embed/LCMdOAUgzIg?si=wI5sz7ThP98faWzT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;&lt;/p&gt;
+&lt;p&gt;&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/LCMdOAUgzIg?si=wI5sz7ThP98faWzT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;&lt;/p&gt;
 
 
 &lt;p class="wp-block-paragraph"&gt;At the &lt;a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;KubeCon + CloudNativeCon&lt;/a&gt; conference in Salt Lake City, &lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; Matt Burns talked with CloudBolt CEO &lt;a href="https://www.linkedin.com/in/adthomson7/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Alexander Thomson&lt;/a&gt; and COO &lt;a href="https://www.linkedin.com/in/yasminrajabi/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Yasmin Rajabi&lt;/a&gt; about why growing AI infrastructure costs are getting more attention from executives and boards. &lt;/p&gt;
@@ -53,7 +905,7 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
 
 
-&lt;p&gt;&lt;iframe height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/45ff4c93-b9b2-48ac-a965-806d31e8537a?dark=true"&gt;&lt;/iframe&gt;&lt;/p&gt;
+&lt;p&gt;&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/45ff4c93-b9b2-48ac-a965-806d31e8537a?dark=true"&gt;&lt;/iframe&gt;&lt;/p&gt;
 
 
 &lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
@@ -3288,416 +4140,6 @@
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/openclaw-vincent-koc-interview/"&gt;OpenClaw at one: its chief architect on a year of explosive growth, wooing the enterprise, and being Meta&amp;#8217;s muse&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>Vincent Koc spotted OpenClaw’s potential early, joining Peter Steinberger as a core maintainer. Now the Foundation’s chief architect, he’s helping turn a scrappy side project into one of the biggest open source bets in agentic AI.</content:encoded>
-    </item>
-    <item>
-      <title>Vercel will make AI providers prove they don’t keep prompts. Here’s why it matters for developers.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/vercel-audited-zdr-inference/</link>
-      <dc:creator>Luke James</dc:creator>
-      <pubDate>Tue, 24 Nov 2026 12:00:00 +0000</pubDate>
-      <category>AI Infrastructure</category>
-      <category>Compliance</category>
-      <category>Security</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22844499</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/366bd3b9-alex-shuper-nacmb7m2rhi-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Pixelated 3D mouse cursors and pointing hands piled in a dense layer, evoking AI prompts routed across inference providers" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/366bd3b9-alex-shuper-nacmb7m2rhi-unsplash-scaled.jpg" /&gt;&lt;p&gt;Since April, developers using Vercel&amp;#8217;s AI Gateway have been able to request provider-level zero data retention (ZDR). Vercel says its&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/vercel-audited-zdr-inference/"&gt;Vercel will make AI providers prove they don&amp;#8217;t keep prompts. Here&amp;#8217;s why it matters for developers.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/366bd3b9-alex-shuper-nacmb7m2rhi-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Pixelated 3D mouse cursors and pointing hands piled in a dense layer, evoking AI prompts routed across inference providers" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/366bd3b9-alex-shuper-nacmb7m2rhi-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Since April, developers using Vercel&amp;rsquo;s AI Gateway have been able to request&lt;/strong&gt; provider-level zero data retention (ZDR). Vercel says its existing provider-level ZDR routing relies on providers&amp;rsquo; policies and agreements with the company; the new tier adds a requirement for published independent audits.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;On Monday, &lt;a href="https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Vercel announced Audited ZDR&lt;/a&gt;, a tier that will admit providers only after independent security firms test their retention claims against their code, infrastructure, and live traffic and publish the reports. Vercel says a planned team-wide toggle will restrict routing and failover to providers with qualifying published audits. The announcement does not give a separate general-availability date for the toggle.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Vercel says launch partners &lt;a href="https://www.baseten.co/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Baseten&lt;/a&gt;, &lt;a href="https://modal.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Modal&lt;/a&gt;, and &lt;a href="https://www.wafer.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Wafer&lt;/a&gt; have begun their audits, with reports expected by December 8. Each provider will enter the tier once its qualifying report is published.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The announcement follows research published November 19 by industrial cybersecurity firm &lt;a href="https://www.dragos.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Dragos&lt;/a&gt;, which sent about 2 million prompts containing trackable credentials and URLs to AI services. Vercel&amp;rsquo;s announcement does not cite that research. On Sunday, OpenRouter said it&amp;#8217;d removed three providers and stripped 125 endpoints of their ZDR eligibility as a result.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-singing-like-a-canary" class="wp-block-heading"&gt;Singing like a canary&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Dragos&amp;rsquo;s prompts carried canary tokens: AWS keys (real ones, tied to empty, fully logged accounts) and unique links that alert whoever planted them when they&amp;rsquo;re subsequently used. The company says that data from &amp;ldquo;at least three AI providers was exposed,&amp;rdquo; and none of the three knew until Dragos told them.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;The company says that data from &amp;#8216;at least three AI providers was exposed,&amp;#8217; and none of the three knew until Dragos told them.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Dragos also reported cases in which privacy settings appeared not to be honored. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;According to Chief Research Officer &lt;a href="https://www.linkedin.com/in/hdmoore/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;HD Moore&lt;/a&gt;, an unnamed Chinese AI lab&amp;rsquo;s systems fetched unique URLs from more than half the prompts sent to its models between July and October, including roughly two-thirds of requests marked for no data collection or ZDR. Moore attributes such failures to deliberate practices or processing bugs; those findings do not establish that every provider ignores ZDR settings.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Routers can add further intermediaries between an application and the provider running a model, complicating the task of tracing where prompts go. &amp;ldquo;Some routers are open marketplaces where the seller with the lowest price gets the request,&amp;#8221; Moore writes, and a privacy flag &amp;ldquo;only binds the first hop.&amp;rdquo;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Vercel has also offered free stealth models, including &lt;a href="https://vercel.com/changelog/cat-jam-is-now-available-in-stealth-for-free-on-ai-gateway" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Cat Jam&lt;/a&gt;, but its announcement explicitly said ZDR was unavailable and prompts could be retained for safety reasons.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenRouter, &lt;a href="https://thenewstack.io/stripe-acquires-openrouter-tokens/" class="local-link"&gt;which Stripe agreed to buy in August&lt;/a&gt;, published a notice Sunday. It says it off-boarded three providers, pulled 125 endpoints from ZDR eligibility (some purely as a precaution), and notified affected customers. &lt;a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;The notice&lt;/a&gt; does not identify the three off-boarded providers. It separately links to statements from Atlas Cloud, Novita, Phala, and Together, without identifying them as the three removed providers. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenRouter says the findings did not show a breach or unauthorized access of OpenRouter itself. The providers&amp;rsquo; statements describe different issues: &lt;a href="https://www.atlascloud.ai/blog/ai-updates/security-and-privacy-commitment" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Atlas Cloud&lt;/a&gt; and &lt;a href="https://novita.ai/blog/minimax-requests-privacy-notice/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Novita&lt;/a&gt; discuss upstream MiniMax request handling, while &lt;a href="https://phala.com/posts/phala-november-preliminary-incident-report" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Phala&lt;/a&gt; and &lt;a href="https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Together&lt;/a&gt; describe security incidents.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It&amp;rsquo;s also planning to run its own Dragos-style canary tests, &amp;ldquo;adapting the researchers&amp;#8217; testing approach so we can run these checks on an ongoing basis,&amp;rdquo; and will require validation before any endpoint gets ZDR status back.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-receipts-not-promises" class="wp-block-heading"&gt;Receipts, not promises&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In its Audited ZDR announcement, Vercel says contracts and self-attestation aren&amp;rsquo;t enough for proprietary code or regulated data. It asks, among other things, whether prompts end up in debug logs or crash dumps, and whether support tools can find them. Vercel presents Audited ZDR as the next step after April&amp;rsquo;s team-wide ZDR and its own ISO/IEC 42001:2023 certification.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Vercel says contracts and self-attestation aren&amp;#8217;t enough for proprietary code or regulated data.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;An audit would cover everything from request logs, traces, and crash dumps to prompt caches and support tools. The audit would also cover any training, fine-tuning, or eval datasets. To qualify for the audited tier, a provider must also demonstrate that ZDR requests do not fail over to non-ZDR endpoints, tools, or features.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Auditors review the provider&amp;rsquo;s serving-path source code and infrastructure configuration, then send marked prompts through the gateway and search logging, caching, and storage systems for traces. Published reports must disclose exceptions and fix status, with redactions limited to exploit detail.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://vercel.com/changelog/ai-gateway-now-runs-canary-zdr-audits" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Vercel is also running its own canaries&lt;/a&gt;. The gateway creates unique URLs connected to a model, slips them into ZDR-flagged prompts, and logs any request that comes back.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Any request to a canary URL triggers an investigation into the provider and model involved,&amp;rdquo; a Vercel spokesperson tells &lt;em&gt;The New Stack&lt;/em&gt;.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Any request to a canary URL triggers an investigation into the provider and model involved,&amp;rdquo; a Vercel spokesperson tells &lt;em&gt;The New Stack&lt;/em&gt;, though &amp;ldquo;a URL fetch does not by itself establish that a provider retained data.&amp;rdquo;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The canaries have limits, and Vercel says so: they can&amp;rsquo;t detect prompts written to disk and never read. Independent audits examine a provider&amp;rsquo;s systems at a point in time; canaries add monitoring between audits. Neither should be presented as an unconditional guarantee against future breaches.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-where-your-prompts-end-up" class="wp-block-heading"&gt;Where your prompts end up&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Teams can already use ZDR either &lt;a href="https://vercel.com/docs/ai-gateway/security-and-compliance/zdr" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;per request&lt;/a&gt; (&lt;code&gt;zeroDataRetention: true in providerOptions.gatewa&lt;strong&gt;y&lt;/strong&gt;&lt;/code&gt;) or through the team-wide setting, which costs $0.10 per 1,000 requests. Both require a Pro or Enterprise plan or purchased AI Gateway credits. The planned Audited ZDR tier would further restrict routing to providers with qualifying published audits. Its announcement does not specify a separate surcharge. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Existing ZDR also has scope limits: provider-run tools and short-lived prompt caches can be treated differently under provider policies, so teams should check what their chosen route covers.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;With open-weight models, the inference host may be a different company from the model developer, so teams need to check who actually processes their requests; open-weight models &lt;a href="https://thenewstack.io/open-weight-anthropic-spend/" class="local-link"&gt;handled 56% of tokens on Vercel&amp;rsquo;s gateway in August&lt;/a&gt;.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Coding agents add another potential exposure: their requests can include credentials and other sensitive material available in their context. Dragos recommends choosing upstream providers explicitly rather than accepting a router&amp;rsquo;s default pool.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Dragos also recommends planting canaries as an additional detection measure. Separately, Vercel&amp;rsquo;s gateway offers routing controls: teams can filter routing by the country where a provider&amp;rsquo;s parent company is headquartered, or pin inference to the US, Europe, Australia, or Japan. Provider headquarters and inference location are separate controls.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Vercel&amp;rsquo;s announcement does not name the firms auditing the three launch partners, though each report is to be published under its auditor&amp;rsquo;s name. Each provider &amp;ldquo;engages an independent security firm to run the audit,&amp;rdquo; the spokesperson said.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The firm then tests the provider&amp;rsquo;s zero data retention policy across the serving path for every model, endpoint, feature, and tool that handles AI Gateway traffic.&amp;rdquo; The announcement does not specify when other existing ZDR providers might join the audited tier. Providers engage the independent firms; Vercel is not describing audits conducted by its own staff.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Vercel says it expects the launch partners&amp;rsquo; audit reports by December 8. That is an expected report-publication date, rather than a confirmed general-availability date for the entire tier.&amp;nbsp;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/vercel-audited-zdr-inference/"&gt;Vercel will make AI providers prove they don&amp;#8217;t keep prompts. Here&amp;#8217;s why it matters for developers.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Canary tests show privacy flags don&amp;#039;t always stick. Vercel now wants published audits as proof, and Baseten, Modal, and Wafer are up first.</content:encoded>
-    </item>
-    <item>
-      <title>Anthropic’s Claude Ship lets Claude approve routine pull requests</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/anthropic-claude-ship-approvals/</link>
-      <dc:creator>Frederic Lardinois</dc:creator>
-      <pubDate>Mon, 23 Nov 2026 20:24:17 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Agents</category>
-      <category>AI Engineering</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22844479</guid>
-      <description>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/04/4ee2d757-img_0972-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/04/4ee2d757-img_0972-scaled.jpg" /&gt;&lt;p&gt;Anthropic on Monday launched&amp;#160;Claude Ship, a set of three agents that can review pull requests (PRs), fix them, and approve&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/anthropic-claude-ship-approvals/"&gt;Anthropic&amp;#8217;s Claude Ship lets Claude approve routine pull requests&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/04/4ee2d757-img_0972-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/04/4ee2d757-img_0972-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;Anthropic on Monday launched&amp;nbsp;&lt;a target="_blank" rel="noopener external nofollow" href="https://code.claude.com/docs/en/claude-ship" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Claude Ship&lt;/a&gt;, a set of three agents that can review pull requests (PRs), fix them, and approve them &amp;mdash; if the team&amp;#8217;s policy allows.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The first of these three agents,&amp;nbsp;&lt;a href="https://thenewstack.io/anthropic-launches-a-multi-agent-code-review-tool-for-claude-code/" target="_blank" rel="noopener" class="local-link"&gt;Code Review&lt;/a&gt;, already became generally available in October. The other two are new and in beta.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;PR Steward pushes fixes for failing CI checks, merge conflicts, and review feedback, while Claude Approvals reads a policy in the team&amp;#8217;s GitHub repository to determine whether a PR still needs a human reviewer.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For a while now, Anthropic has been saying that&amp;nbsp;&lt;a href="https://thenewstack.io/anthropic-claude-code-verification/" class="local-link"&gt;Claude already writes most of the code&lt;/a&gt;&amp;nbsp;for Claude Code. The slow part, the company argues, now comes after a developer opens a PR. By the time the review comes back, that developer may have already moved on to something else. This means even a minor change means putting that work aside to push a fix, wait for the checks to run again, and track down someone to approve it.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Most companies don&amp;#8217;t work at the pace of Anthropic, but the&amp;nbsp;&lt;a target="_blank" rel="noopener" href="https://thenewstack.io/harness-ai-code-review/" class="local-link"&gt;bottleneck of code reviews&lt;/a&gt;&amp;nbsp;&amp;mdash; and the DevOps lifecycle in general &amp;mdash; is something that slows down virtually all businesses at this point.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="521" src="https://cdn.thenewstack.io/media/2026/11/b9880e31-claude-ship-1-1024x521.png" alt="" class="wp-image-22844480"/&gt;&lt;figcaption class="wp-element-caption"&gt;Credit: Anthropic.&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;h2 id="h-who-has-to-sign-off" class="wp-block-heading"&gt;Who has to sign off?&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Most companies won&amp;#8217;t be willing to completely trust AI to review all code, but as Anthropic notes, maybe it means not every change needs two reviewers to agree, for example. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In practice, this could mean a change to a mission-critical billing service would still need two reviewers besides the author, including someone from the payments team. But for most other code, a clean review from Claude could cut the number of necessary human approvals to just one. And, if the change only touches documentation, that same review lets Claude approve it on its own.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;To set all of this up, teams write those rules in .claude/approvals.yml, where they can also define their own classifiers in natural language. Anthropic recommends running the policy in observe-only mode first to see which PRs Claude would approve, before making its sign-off a required check.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;PR Steward does its work before a PR gets to that point. It can act on feedback from people and other review tools, but it can&amp;#8217;t approve or merge a PR. After each push, it comments on what it changed and how to undo it. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Admins can enable Claude Ship for a whole repository, and developers can also run &lt;code&gt;/ship&lt;/code&gt; in Claude Code to push a change, open a PR, and work through feedback and failing checks. The command runs locally for up to seven days, so the session has to stay open and the computer awake.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="902" src="https://cdn.thenewstack.io/media/2026/11/ae33c083-claude-ship-2-1024x902.png" alt="" class="wp-image-22844481"/&gt;&lt;figcaption class="wp-element-caption"&gt;Credit: Anthropic.&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;h2 id="h-how-github-cursor-and-coderabbit-handle-approvals" class="wp-block-heading"&gt;How GitHub, Cursor, and CodeRabbit handle approvals&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Unsurprisingly, other coding tool vendors are&amp;nbsp;&lt;a target="_blank" rel="noopener" href="https://thenewstack.io/entire-trails-agentic-code-review/" class="local-link"&gt;tackling the same bottleneck&lt;/a&gt;. GitHub, for example,&amp;nbsp;&lt;a target="_blank" rel="noopener" href="https://thenewstack.io/github-reviewbench-code-review/" class="local-link"&gt;introduced approvals for Copilot code review&lt;/a&gt;&amp;nbsp;on Sept. 1 and made them generally available on Oct. 28. Admins can restrict which paths Copilot can approve.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Cursor&amp;#8217;s PR Routing &amp;amp; Approval agent applies a team&amp;#8217;s risk threshold and reads the APPROVAL_POLICY.md file closest to the changed file.&amp;nbsp;&lt;a target="_blank" rel="noopener" href="https://thenewstack.io/the-new-bottleneck-ai-that-codes-faster-than-humans-can-review/" class="local-link"&gt;CodeRabbit&lt;/a&gt;&amp;nbsp;lets teams set separate limits for merge risk and security risk in .coderabbit.yaml.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;GitHub&amp;#8217;s Max review level, now in public preview, also uses models from different providers and reconciles their findings. In Claude Ship, all three agents use Claude.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-how-anthropic-uses-claude-ship" class="wp-block-heading"&gt;How Anthropic uses Claude Ship&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic says the Claude Code team uses Claude Ship on many of its own PRs. When a customer flagged a misleading passage in the Analytics API docs, for example, a product manager asked&amp;nbsp;&lt;a href="https://thenewstack.io/anthropic-claude-tag-slack/" target="_blank" rel="noopener" class="local-link"&gt;Claude &lt;/a&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://thenewstack.io/anthropic-claude-tag-slack/" target="_blank" rel="noopener" class="local-link"&gt;Tag&lt;/a&gt;, the company&amp;#8217;s Slack agent, about it. Tag opened a PR, Code Review found nothing blocking it, and a docs reviewer signed off. The fix merged that evening.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;From June to September, the company says, the team&amp;nbsp;&lt;a target="_blank" rel="noopener" href="https://thenewstack.io/anthropic-claude-code-verification/" class="local-link"&gt;more than doubled the number of PRs it merged&lt;/a&gt;&amp;nbsp;while the share it reverted fell by more than 40 percent.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It&amp;#8217;s worth noting, though, that Claude Ship covers only part of that overall process. The team&amp;#8217;s own engineering post from October, for example, also describes a separate security review that can block a merge. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;TELUS Digital and Carvana are among the early customers. In a statement Anthropic provided, Vatsal Bhatt, director of engineering at TELUS Digital, says, &amp;#8220;We keep a human in the loop.&amp;#8221; He adds that PR Steward has helped contributors fix issues Code Review caught before a person got to the PR.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Carvana&amp;#8217;s pilot uses PR Steward to work through review feedback, according to Alex Devkar, its senior vice president of engineering and analytics. Neither customer describes using Claude to approve a PR on its own.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-pricing-and-availability" class="wp-block-heading"&gt;Pricing and availability&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Team and Enterprise customers can enable Claude Ship for GitHub repositories unless they use Zero Data Retention, Anthropic&amp;#8217;s HIPAA configuration, or customer-managed encryption keys.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic bills by the token. At Code Review&amp;#8217;s launch in March, the company put the average cost at $15 to $25 per review (which isn&amp;#8217;t exactly cheap, but cheaper than shipping broken code&amp;hellip;).&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Running &lt;code&gt;/ship&lt;/code&gt; counts as regular Claude Code usage, and while Claude Approvals has no base charge of its own, classifiers consume billable tokens just like any other model use. Policies that call for Code Review trigger a paid review, even in observe-only mode. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;There is a bit of a trial period, though. Eligible Enterprise customers have until Jan. 15, 2027, to claim &amp;#8220;at least&amp;#8221; $10,000 in Claude Ship credits, Anthropic says, but they have to use them within 30 days of claiming those credits.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/anthropic-claude-ship-approvals/"&gt;Anthropic&amp;#8217;s Claude Ship lets Claude approve routine pull requests&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Anthropic&amp;#039;s new Claude Ship agents review pull requests, fix failing checks, and can approve routine changes under a policy each team writes.</content:encoded>
-    </item>
-    <item>
-      <title>Google’s AI agents cut quantum computing costs 290-fold — now you can check their work</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/deepmind-lean-quantum-verification/</link>
-      <dc:creator>Amanda Caswell</dc:creator>
-      <pubDate>Mon, 23 Nov 2026 20:08:34 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>Open Source</category>
-      <category>Science</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22844478</guid>
-      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/a4389c06-brecht-corbeel-2jyl5vvrheo-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="loating processor, glowing purple ring and geometric structures" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/a4389c06-brecht-corbeel-2jyl5vvrheo-unsplash-scaled.jpg" /&gt;&lt;p&gt;Google DeepMind has open-sourced the Lean 4 framework used to verify quantum algorithms developed by its Gemini 4 agents, including&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/deepmind-lean-quantum-verification/"&gt;Google&amp;#8217;s AI agents cut quantum computing costs 290-fold — now you can check their work&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/11/a4389c06-brecht-corbeel-2jyl5vvrheo-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="loating processor, glowing purple ring and geometric structures" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/a4389c06-brecht-corbeel-2jyl5vvrheo-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Google DeepMind has open-sourced the Lean 4 framework&lt;/strong&gt; used to verify quantum algorithms developed by its Gemini 4 agents, including one that reduced estimated computational costs by 290 times.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The &lt;a href="https://github.com/google-deepmind/formal-quantum-computation" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;GitHub repository&lt;/a&gt; contains the mathematical definitions, specifications, and verified solutions, but Google has kept the system that coordinated the agents&amp;#8217; work internal.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Monday&amp;rsquo;s release follows &amp;ldquo;&lt;a href="https://arxiv.org/abs/2611.09822" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Discovering Formally Verified Quantum Programs with AI&lt;/a&gt;,&amp;rdquo; a paper Google posted to arXiv on November 6 that describes how it combined multi-agent algorithm discovery with machine-checked proofs. &lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;The agents used a theorem prover to check whether their quantum programs met predefined requirements for correctness and computational cost. &lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The agents used a theorem prover to check whether their quantum programs met predefined requirements for correctness and computational cost. Google recently took a similar approach when it used &lt;a href="https://thenewstack.io/gemini-4-carbon-swarm/" class="local-link"&gt;Gemini 4 Carbon to prove properties of Signal&amp;rsquo;s encryption&lt;/a&gt; in Lean.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-inside-the-lean-4-framework" class="wp-block-heading"&gt;Inside the Lean 4 framework&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Google built the framework on &lt;a href="https://lean-lang.org/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Lean 4&lt;/a&gt;, extending the Mathlib and Physlib libraries to support quantum programming and verify its computational costs; the same theorem prover underpins code-focused projects such as &lt;a href="https://thenewstack.io/leanstral-formal-verification-code/" class="local-link"&gt;Mistral&amp;rsquo;s Leanstral&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;QuantumComputation contains the core quantum programming tools and mathematical definitions, while QuantumComputationSpecs defines the problems the agents were tasked with solving and the requirements their solutions had to meet.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The framework supports both classical control flow and quantum operations, using quantum Hoare logic to prove that programs behave as expected. It also calculates the resources each algorithm requires, with Google measuring computational cost by multiplying the number of logical qubits by the number of T gates.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Developers can build the repository using Lean&amp;rsquo;s Lake build system.&lt;/p&gt;
-
-
-
-&lt;pre class="wp-block-preformatted"&gt;lake exe cache getlake build&lt;/pre&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;br&gt;The company keeps the verified algorithms in a separate discoveries branch and has released the software under Apache 2.0. Google also plans to expand its cost models to account for classical computation and control flow.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-how-the-agent-teams-coordinated" class="wp-block-heading"&gt;How the agent teams coordinated&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Independent teams of Gemini 4 Carbon agents worked on optimization problems with fixed mathematical specifications. The agents refined their algorithms in response to Lean&amp;#8217;s verification results. &lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;The most collaborative effort involved a non-Born-Oppenheimer photochemistry simulation, with as many as seven teams working in parallel.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The most collaborative effort involved a non-Born-Oppenheimer photochemistry simulation, with as many as seven teams working in parallel.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The teams maintained a shared wiki of verified results and met virtually every four hours to compare their progress and build on one another&amp;#8217;s discoveries.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-stopping-agents-from-gaming-proofs" class="wp-block-heading"&gt;Stopping agents from gaming proofs&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Because the agents could modify files in their own environments, there was a risk they might weaken specifications or introduce assumptions simply to make their proofs pass. Submissions were therefore checked in clean sandboxes against fixed specifications, with Lean Comparator flagging changes to definitions and theorems and rejecting proofs containing placeholders or unauthorized axioms.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The separation resembles the approach Anthropic&amp;rsquo;s Claude Code team uses, relying on &lt;a href="https://thenewstack.io/anthropic-claude-code-verification/" class="local-link"&gt;automated checks rather than human review to evaluate AI-written code&lt;/a&gt;. Google has published the formal verification libraries and solutions, but not the infrastructure that coordinates the Gemini agents.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-what-the-algorithms-save" class="wp-block-heading"&gt;What the algorithms save&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The largest gain came from a fixed-point arcsin algorithm, where estimated resource costs fell by a factor of 290. The revised circuit requires 100 logical qubits and 3,698 T gates, compared with 245 qubits and at least 440,576 T gates in the original implementation. Classical testing produced the initial improvements, with formal verification enabling more complex circuit designs that cut costs by another 11%.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Photochemical simulation costs fell roughly eightfold, while a simulation involving cytochrome P450 saw a 2.5-fold improvement.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For an inertial confinement fusion simulation, the agents reduced estimated costs by a factor of 11.8 and lowered the logical qubit requirement from 5,650 to 4,338. Photochemical simulation costs fell roughly eightfold, while a simulation involving cytochrome P450 saw a 2.5-fold improvement.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;These are formally verified resource estimates, not performance measurements from quantum hardware; scientific simulations remain beyond the capabilities of current quantum computers.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Developers can independently check the published proofs using the repository&amp;#8217;s pinned Lean, Mathlib and Physlib dependencies, with the verified algorithms available in a separate branch. Reproducing the discovery process is another matter, since Google&amp;#8217;s agent orchestration system remains proprietary.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The framework&amp;#8217;s resource model also has limitations. As noted in Google&amp;#8217;s &lt;a href="https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;research announcement&lt;/a&gt;, it does not yet fully account for classical computation and control flow, which the team plans to address in future updates.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/deepmind-lean-quantum-verification/"&gt;Google&amp;#8217;s AI agents cut quantum computing costs 290-fold — now you can check their work&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Google DeepMind open-sourced the Lean 4 framework its Gemini 4 agents used to find and formally verify quantum algorithms, with machine-checked proofs.</content:encoded>
     </item>
   </channel>
 </rss>
