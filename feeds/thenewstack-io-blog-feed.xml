@@ -5,7 +5,7 @@
     <atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
     <link>https://thenewstack.io/blog/</link>
     <description />
-    <lastBuildDate>Fri, 04 Dec 2026 21:36:15 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 03:06:03 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,866 @@
       <height>32</height>
     </image>
     <item>
+      <title>Amazon Ergo vs. GPT-6.2 Astra: Nearly identical performance at 2x the cost and 280% slower</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/</link>
+      <dc:creator>Jessica Wachtel</dc:creator>
+      <pubDate>Sat, 05 Dec 2026 17:30:00 +0000</pubDate>
+      <category>AI Engineering</category>
+      <category>AI Models</category>
+      <category>Large Language Models</category>
+      <category>Software Testing</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845573</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/0eb729fd-steve-a-johnson-wj_lplw2rns-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Two 3D wireframe faces, teal and lavender, facing off nose to nose on black, evoking an AI coding model comparison" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/0eb729fd-steve-a-johnson-wj_lplw2rns-unsplash-scaled.jpg" /&gt;&lt;p&gt;AWS Ergo, which debuted on Tuesday at the annual AWS re:Invent conference, is an AI model built for coding work.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/"&gt;Amazon Ergo vs. GPT-6.2 Astra: Nearly identical performance at 2x the cost and 280% slower&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/0eb729fd-steve-a-johnson-wj_lplw2rns-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Two 3D wireframe faces, teal and lavender, facing off nose to nose on black, evoking an AI coding model comparison" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/0eb729fd-steve-a-johnson-wj_lplw2rns-unsplash-scaled.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;AWS Ergo, which &lt;a href="https://thenewstack.io/aws-ergo-model/" class="local-link"&gt;debuted on Tuesday&lt;/a&gt; at the annual&lt;/strong&gt; AWS re:Invent conference, is an AI model built for coding work. Its weights are open, meaning anyone can download and run it on their own hardware. Along with the model, AWS published a table of 12 benchmarks comparing Ergo with its competitors, including Astra and OpenAI’s model.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://thenewstack.io/aws-ergo-model/#:~:text=AWS%20Ergo%20agentic%20coding%20benchmarks.%20Credit%3A%20AWS." class="local-link"&gt;Two rows of that table&lt;/a&gt; point in opposite directions, though: On DeepSWE, a public benchmark made of coding tasks that were written from scratch for the test, Ergo beats Astra, 74.2% to 71.2%, though Epoch AI’s audit found errors in at least 23 of DeepSWE’s 113 tasks. On AI SWE, an internal AWS coding benchmark, Astra wins by 15 points, 80.8% to 65.4%.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;So which one should you believe? If the first chart is right, Ergo is as accurate as Astra, so you might be paying more for little to no performance gain. Ergo costs $1 per million input tokens and $3 per million output tokens. &lt;a href="https://thenewstack.io/astra-hides-coding-failures/" class="local-link"&gt;GPT-6.2 Astra&lt;/a&gt;, the current version, costs $8 and $40. Cached input tokens cost $0.03 per million for Ergo and $0.40 for Astra, which is why the totals below are far lower than the token counts times the list price. If the second chart is right, that higher price buys you better work. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;My earlier testing also suggests Astra uses fewer tokens, so the two bills may end up closer than the price lists make it look.&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;AWS’s table uses GPT-6 Astra. I tested GPT-6.2 Astra, which OpenAI released on November 17, because it’s the one you’d use today. I ran both models on three kinds of coding work to see which chart my results match.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-tests" class="wp-block-heading"&gt;The tests&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I ran each model once per test, with the same instructions and the same tools for reading files, editing files, and running commands. I planned to run Ergo directly on Amazon Bedrock, but my AWS account blocks Bedrock models, so I ran it through OpenRouter, which serves Ergo from Bedrock. Astra ran through OpenAI’s API. Both used their default settings.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I first checked each test’s difficulty with OpenAI’s GPT-5. Here are the final versions of each test, with GPT-5’s score for reference.&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Tasks written for a test (400 points)&lt;/strong&gt; – I wrote five tasks inside jmespath.py, an open-source library for querying JSON. I added four features to its query language, plus a fifth that builds a tool to turn the library’s internal syntax trees back into text. This is DeepSWE work. &lt;em&gt;GPT-5 scored 319&lt;/em&gt;&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Fix real bugs (67 points)&lt;/strong&gt; – I undid 13 recent bug fixes in &lt;a href="https://github.com/tobymao/sqlglot" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;SQLGlot&lt;/a&gt;, an open-source tool that translates SQL between databases, and asked each model to fix them again. I used hidden checks taken from real fixes to grade. This is the closest I can get to AWS’s internal test. &lt;em&gt;GPT-5 scored 7&lt;/em&gt;&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Build a tool from a written spec (600 points)&lt;/strong&gt; – Each model got the CommonMark specification, the 9,800-line document that defines the Markdown format, and had to build a Markdown-to-HTML converter from scratch. I graded each one on 600 hidden documents. &lt;em&gt;GPT-5 scored 315&lt;/em&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 id="h-tasks-written-for-a-test" class="wp-block-heading"&gt;Tasks written for a test&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Both models got a perfect score, 400 out of 400. That lines up with the DeepSWE row in AWS’s table, where the two were only three points apart. When the task is clearly spelled out, Ergo is as accurate as Astra.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I didn’t want to stop at a tie, so I tested the code each model wrote on 1,217 harder cases. Astra passed all of them. Ergo missed 2. That’s as good as a tie. You’d get the same result from either one.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Astra finished in 29 turns. Ergo needed 211, and every one of those turns costs tokens.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;What you wouldn’t get is the same bill. I expected Ergo to be cheaper, and it cost about five times as much as Astra. It also took five times as long. Astra finished in 29 turns. Ergo needed 211 turns, and each one costs tokens.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;Ergo: 211 turns, 52,596,882 in, 510,085 out (429,672 reasoning), $6.83, 2,254 s.&lt;/li&gt;
+
+
+
+&lt;li&gt;GPT-6.2 Astra: 29 turns, 751,893 in, 17,836 out (6,922 reasoning), $1.39, 443 s.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 id="h-fix-real-bugs" class="wp-block-heading"&gt;Fix real bugs&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Here’s where the results start to differ. Astra scored 55, and Ergo scored 42 out of 67 possible. That gap, 82% to 63%, points the same way as the 15 points on AI SWE, AWS’s internal benchmark.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Neither one misunderstood a bug. Both got at least partial credit on all 13. The difference was how thorough they were. Each bug report came with one example, but we all know a real bug usually breaks more than what meets the surface. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Astra fully fixed 6 of the 13 bugs, and Ergo fully fixed 3. On the rest, both models left part of the bug in place, but Astra left less. Ergo also broke something that was working before, and Astra didn’t.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Here’s where AWS’s marketing really starts to break down. The two cost almost exactly the same on this test, and Astra finished in well under half the time.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;Ergo: 457 turns, 65,373,971 in, 240,428 out (189,372 reasoning), $4.50, 2,212 s.&lt;/li&gt;
+
+
+
+&lt;li&gt;GPT-6.2 Astra: 79 turns, 5,859,464 in, 30,187 out (8,202 reasoning), $4.58, 847 s.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 id="h-build-a-tool-from-a-written-spec" class="wp-block-heading"&gt;Build a tool from a written spec&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Both models scored a perfect 600. I ran two harder rounds, adding 1,500 more documents in all, and Ergo missed one. Each model read a long spec and built a complete, correct converter from scratch. I couldn’t find a real difference in what they produced on this hard job. &lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;When the instructions are complete, Ergo matches Astra on accuracy, and Astra gets there with far less effort.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This test looks like the “tasks written for a test” in every way. When the instructions are complete, Ergo matches Astra on accuracy, and Astra gets there with far less effort. Astra was finished in 5 minutes for $1.20. Ergo took 26 minutes and $3.88.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;Ergo: 210 turns, 37,332,230 in, 323,682 out (281,068 reasoning), $3.88, 1,577 s.&lt;/li&gt;
+
+
+
+&lt;li&gt;GPT-6.2 Astra: 30 turns, 734,986 in, 13,168 out (3,161 reasoning), $1.20, 301 s.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2 id="h-results" class="wp-block-heading"&gt;Results&lt;/h2&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Amazon Ergo&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;GPT-6.2 Astra&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;GPT-5 (difficulty check)&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Tasks written for a test (400 points)&lt;/td&gt;&lt;td&gt;400&lt;/td&gt;&lt;td&gt;400&lt;/td&gt;&lt;td&gt;319&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Fix real bugs (67 points)&lt;/td&gt;&lt;td&gt;42&lt;/td&gt;&lt;td&gt;55&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Build from a spec (600 points)&lt;/td&gt;&lt;td&gt;600&lt;/td&gt;&lt;td&gt;600&lt;/td&gt;&lt;td&gt;315&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total tokens in&lt;/td&gt;&lt;td&gt;155,303,083&lt;/td&gt;&lt;td&gt;7,346,343&lt;/td&gt;&lt;td&gt;16,317,631&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total tokens out&lt;/td&gt;&lt;td&gt;1,074,195&lt;/td&gt;&lt;td&gt;61,191&lt;/td&gt;&lt;td&gt;155,891&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$15.21&lt;/td&gt;&lt;td&gt;$7.17&lt;/td&gt;&lt;td&gt;$4.04&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total time&lt;/td&gt;&lt;td&gt;6,043 s&lt;/td&gt;&lt;td&gt;1,591 s&lt;/td&gt;&lt;td&gt;1,741 s&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;My results matched both rows of AWS’s table. Ergo scored the same as Astra when the task was clearly spelled out, and it fell behind when it had to fix real bugs. &lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Ergo’s price per token is much lower, but it used so many more tokens that it cost twice as much as Astra to run.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I didn’t expect what happened with the cost. Ergo’s price per token is much lower, but it used so many more tokens that it cost twice as much to run as Astra.&lt;/p&gt;
+
+
+
+&lt;h3 id="h-what-do-i-think" class="wp-block-heading"&gt;What do I think?&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Ergo is definitely more suited to tasks written for a test and building a tool from a written spec than to &lt;a href="https://thenewstack.io/amazon-ergo-vs-claude-opus-5-5/" class="local-link"&gt;some of the tasks I tested against Opus 5.5&lt;/a&gt;. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Other than fixing real bugs, which Ergo just isn’t suited to do  (Astra also struggled but did better), there were no performance gains from either model. Aside from identical performance, Astra is the clear winner on cost and speed. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I assumed Ergo’s high token usage would bring cost and speed closer than the list price makes it seem, but the real numbers surprised me. Across all three tests, Ergo cost $15.21, and Astra cost $7.17. Ergo took about 101 minutes to finish, and Astra took about 27. Ergo also used 21 times as many input tokens: 155 million, compared to Astra’s 7 million.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/"&gt;Amazon Ergo vs. GPT-6.2 Astra: Nearly identical performance at 2x the cost and 280% slower&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Amazon&amp;#039;s open-weights Ergo charges a fraction of GPT-6.2 Astra&amp;#039;s per-token price. In my coding tests, it burned so many tokens it cost twice as much.</content:encoded>
+    </item>
+    <item>
+      <title>We have high output but low confidence: 11 leaders on the AI agent trust problem</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/ai-agent-trust-gap/</link>
+      <dc:creator>TNS Staff</dc:creator>
+      <pubDate>Sat, 05 Dec 2026 17:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>AI Infrastructure</category>
+      <category>Security</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845584</guid>
+      <description>&lt;img width="1024" height="587" src="https://cdn.thenewstack.io/media/2026/12/4f99e311-a-c-ktfjpi2k4cm-unsplash-1024x587.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D digital render of twisted, translucent blue glass waves warping under tension, illustrating the infrastructure and trust gap in autonomous AI agents." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/4f99e311-a-c-ktfjpi2k4cm-unsplash.jpg" /&gt;&lt;p&gt;Over the past month, The New Stack recorded podcast interviews at two conferences: AGNTCon + MCPCon in San Jose, California,&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-agent-trust-gap/"&gt;We have high output but low confidence: 11 leaders on the AI agent trust problem&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="587" src="https://cdn.thenewstack.io/media/2026/12/4f99e311-a-c-ktfjpi2k4cm-unsplash-1024x587.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D digital render of twisted, translucent blue glass waves warping under tension, illustrating the infrastructure and trust gap in autonomous AI agents." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/4f99e311-a-c-ktfjpi2k4cm-unsplash.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;Over the past month, &lt;em&gt;The New Stack&lt;/em&gt; recorded podcast interviews at two conferences: AGNTCon + MCPCon in San Jose, California, and KubeCon + CloudNativeCon North America in Salt Lake City. We talked with founders, foundation leaders and engineers building the infrastructure that AI agents run on. One tension came up in nearly every conversation: agents can now do far more than the systems around them were built to verify.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That gap is where much of the most interesting engineering work is happening right now. Here&amp;#8217;s how 11 of the people doing that work describe it, in their own words.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-angie-jones-vp-agentic-ai-foundation" class="wp-block-heading"&gt;Angie Jones, VP, Agentic AI Foundation&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;It is a roller coaster ride. Developers are not sure if to be excited or to be terrified. A lot of developers pride themselves on the craft of building software. And now we have this genie, as Kent Beck likes to call it, that can pretty much do that in a matter of seconds.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=N4JL7flTJpU" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;&amp;ldquo;It is a rollercoaster ride&amp;rdquo;: Angie Jones of the Agentic AI Foundation on keeping up with AI agents&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Jeu George, co-founder and CEO, Orkes&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;In the older world, if you wanted an application to do something, you could give it a credential, put it in a secret store, and you could trust that that system will do exactly what you tell it to do. In the agentic world, that&amp;#8217;s not true anymore, which means that you need to have this &lt;a href="https://thenewstack.io/aws-greenlight-automated-reasoning/" data-type="link" data-id="https://thenewstack.io/aws-greenlight-automated-reasoning/" class="local-link"&gt;concept of guardrails.&lt;/a&gt;&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=JLpOzs1zFjE" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;How Orkes ParticleDB turns an impressive demo into a remarkable application&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Boris Kurktchiev, field CTO, Teleport&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;I don&amp;#8217;t care how small or large your model is, if there is some sort of credential material living in a sandbox, it will find it. It will find a reason to use it. It will definitely use it. So just &lt;a href="https://thenewstack.io/ai-agent-runtime-observability/" data-type="link" data-id="https://thenewstack.io/ai-agent-runtime-observability/" class="local-link"&gt;having a sandbox&lt;/a&gt; is not enough.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;I don&amp;#8217;t care how small or large your model is, if there is some sort of credential material living in a sandbox, it will find it. So just having a sandbox is not enough.&amp;rdquo; &amp;mdash; Boris Kurktchiev, Teleport&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=kBrNFSAWmKE" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;&amp;ldquo;Sandboxing AI agents isn&amp;rsquo;t enough&amp;rdquo;: Teleport&amp;rsquo;s Boris Kurktchiev on securing autonomous AI&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Mike Chambers, senior AI developer experience engineer, AWS&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;You don&amp;#8217;t want the agent to be marking its own homework. You don&amp;#8217;t want the agent to be deciding, yeah, the thing I decided to do, I definitely think I should do.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=AiC47db6eEA" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;Does your AI agent need an LLM to decide what to do next?&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Bianca Lewis, executive director, OpenSearch Software Foundation&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;An agent is not going to give me back an error 500 message anymore because it might erroneously call the wrong API, but it&amp;#8217;s not going to be an error. It&amp;#8217;s not going to show up as an error. So it&amp;#8217;s changed how we need to think about our applications and how we &lt;a href="https://thenewstack.io/ai-observability-through-interoperability/" data-type="link" data-id="https://thenewstack.io/ai-observability-through-interoperability/" class="local-link"&gt;need to observe them&lt;/a&gt;.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=GC58GOJk1Qc" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;&amp;ldquo;We are not querying like humans anymore&amp;rdquo;: OpenSearch&amp;rsquo;s Bianca Lewis on why AI agents fail&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Shahar Azulay, CEO and co-founder, groundcover&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;An agent can go into a two-, three-hour journey with 5,000 tool calls and MCP connections to make a decision or kind of go through a coding process. What it means to even say that it&amp;#8217;s okay, healthy? What it means to sample it? How do you sample such a non-deterministic behavior?&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=HiJVR8n1CYE" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;Why groundcover&amp;rsquo;s CEO says agents are the power users of observability&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Sajjan Gundapunnedi, senior engineering manager, Amazon EKS, AWS&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;An agentic workload is basically an untrusted, potentially untrusted LLM-generated code. &amp;#8230; You would want every agent to have its own identity, so that when it talks to some other agent, it can say, &amp;#8216;Hey, I&amp;#8217;m this. Am I allowed to talk to you or not?&amp;#8217;&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=9_P9h3iI3yM" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;Getting a GPU is only the beginning. Ask AWS EKS.&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Dan Garfield, VP of open source, Octopus Deploy&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;We have high output, but we don&amp;#8217;t have high confidence in the output.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;We have high output, but we don&amp;#8217;t have high confidence in the output.&amp;rdquo; &amp;mdash; Dan Garfield, Octopus Deploy&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=qc94J4nL4qE" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;AI is flooding the software pipeline. Octopus Deploy says CD is the next bottleneck&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Sean O&amp;rsquo;Dell, developer experience, Dynatrace&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The hard part is let&amp;#8217;s have guardrails, but not prevent innovation. &amp;#8230; We engineers want to go, but we&amp;#8217;ve seen far too many issues.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=k_f4tvbZPiM" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;Dynatrace unveils its AI observability playbook at KubeCon&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Todd Willey, chief architect, EDB&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;There are things that I&amp;#8217;m going to trust my agent to go generate. I&amp;#8217;ll make web apps all day long, but I&amp;#8217;m not going to make a new data store. I&amp;#8217;m not going to trust my IRS audit six years from now to data that my agent decided how to store.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=G0eW8LSplkc" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;&amp;ldquo;The data layer is very sticky&amp;rdquo;: EDB on why AI agents still need trusted databases&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Manik Surtani, co-founder and CTO, Agentic AI Foundation&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Asked whether the AI stack will ever solidify: &amp;ldquo;My guess is no, I&amp;#8217;ll be honest with you. I think it won&amp;#8217;t. I think it&amp;#8217;s always going to be fluid.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=KY7oz7qOpXI" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;&amp;ldquo;Be ready for change&amp;rdquo;: AAIF&amp;rsquo;s CTO on why the agent stack won&amp;rsquo;t settle&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Watch all of our recent interviews on &lt;em&gt;The New Stack&lt;/em&gt;&amp;#8216;s YouTube channel, and subscribe so you don&amp;#8217;t miss the next ones.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-agent-trust-gap/"&gt;We have high output but low confidence: 11 leaders on the AI agent trust problem&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>AI agents are outpacing our ability to trust them. Eleven tech leaders break down the security, observability, and guardrail gaps.</content:encoded>
+    </item>
+    <item>
+      <title>Why are we still fighting agents over code review?</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/review-decisions-not-diffs/</link>
+      <dc:creator>Ankit Jain</dc:creator>
+      <pubDate>Sat, 05 Dec 2026 16:30:00 +0000</pubDate>
+      <category>AI Engineering</category>
+      <category>Software Development</category>
+      <category>Tech Culture</category>
+      <category>sponsor-aviator</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845594</guid>
+      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/ee9cf8d0-patrycja-jadach-avyepwvp5c8-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Swirling translucent shapes in deep purple, gold, and slate blue refracting light, representing shifting boundaries between software engineers and AI coding agents." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/ee9cf8d0-patrycja-jadach-avyepwvp5c8-unsplash.jpg" /&gt;&lt;p&gt;Engineers are fighting a turf war with agents, and most of us are defending the wrong territory. The part of&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/review-decisions-not-diffs/"&gt;Why are we still fighting agents over code review?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/ee9cf8d0-patrycja-jadach-avyepwvp5c8-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Swirling translucent shapes in deep purple, gold, and slate blue refracting light, representing shifting boundaries between software engineers and AI coding agents." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/ee9cf8d0-patrycja-jadach-avyepwvp5c8-unsplash.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;Engineers are fighting a turf war with agents, and most of us are defending the wrong territory. The part of the job we hold onto hardest is the part we were never very good at.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I see the friction on almost every team I talk to. Engineers worry that agents are coming for their jobs. Leadership wants AI doing more, engineers push back on how much it should touch, and the argument keeps coming back to the same two questions: who writes the code, and who reviews it.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The part of the job we hold onto hardest is the part we were never very good at.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Those are the wrong things to fight over. The work worth protecting is judgment, and we keep burying it under work agents already handle better than we do.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-humans-were-never-good-at-reviewing-diffs" class="wp-block-heading"&gt;Humans were never good at reviewing diffs&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Think about how a human reviews a pull request. One person opens one diff view, reads it once, and tries to hold the rest of the system in their head from memory. They don&amp;#8217;t see the files that didn&amp;#8217;t change. They skim the parts that look familiar and move on.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;When someone tells me agents aren&amp;#8217;t good at code review, my answer is that neither are we. Reviewing a diff is hard, and the diff is a bad place to do it.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Agents are getting better at exactly the part we struggle with. They can pull context from the whole codebase, run the checks a human would skip, and they keep getting better at &lt;a href="https://thenewstack.io/ai-code-review-pipelines/" data-type="link" data-id="https://thenewstack.io/ai-code-review-pipelines/" class="local-link"&gt;finding bugs&lt;/a&gt;. Many companies already run AI review on 50% to 80% of their PRs. I wrote about what that leaves for human review in &lt;a href="https://thenewstack.io/kill-code-review-theater/" class="local-link"&gt;Kill the code review theater, keep the review&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Defending line-by-line review means defending the one job where we&amp;#8217;re losing on merit. Tribal knowledge is still important. That is why companies seek out and retain tenured engineers. We ask for reviews from tenured engineers because they understand trade-offs or remember what broke production last time.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;However, those are still the things that aren&amp;#8217;t written down, or even if they exist in a postmortem, we forget them over time or don&amp;#8217;t reference them. If we read it once, we might not remember every incident.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Losing the identity&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;What sits under this turf war is actually an identity crisis. Most of us became engineers because we liked solving problems and building things. We liked holding a messy system in our heads and turning it into something that runs.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I spoke to &lt;a href="https://www.aviator.co/podcast/from-software-engineers-to-agent-managers" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Annie Vella on The Hangar DX podcast&lt;/a&gt;, and she best described that discomfort in one line: &amp;#8220;We&amp;#8217;re used to being the creators, not the &lt;a href="https://thenewstack.io/engineers-become-process-engineers/" data-type="link" data-id="https://thenewstack.io/engineers-become-process-engineers/" class="local-link"&gt;managers of creators.&lt;/a&gt;&amp;#8220;&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"&gt;&lt;div class="wp-block-embed__wrapper"&gt;
+&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" title="From Software Engineers to Agent Managers with Annie Vella, Distinguished Engineer at Westpac" width="500" height="281" src="https://www.youtube.com/embed/z8JDaltttVQ?start=890&amp;amp;feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In her recent post on &lt;a href="https://annievella.com/posts/supervisory-engineering-work/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;supervisory engineering work&lt;/a&gt;, Annie defines the new job as directing AI, evaluating its output, and correcting it when it&amp;#8217;s wrong. She also names what that shift costs engineers: &amp;#8220;It challenges &lt;a href="https://thenewstack.io/ai-engineering-roles-emerging/" data-type="link" data-id="https://thenewstack.io/ai-engineering-roles-emerging/" class="local-link"&gt;the very identity&lt;/a&gt; they&amp;#8217;ve built their careers around.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;We&amp;#8217;re used to being the creators, not the managers of creators.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;When that identity is gone, engineering stops being fun.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Give up or become a &amp;#8216;meat proxy&amp;#8217;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Engineers deal with that identity crisis in several ways. Some of them have decided to surrender and become managers of &lt;a href="https://www.aviator.co/podcast/ray-myers-dark-factory" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;software factories&lt;/a&gt;. They build the factory: write a specification, hand it to agents, and wait for the output. It feels like the end of the fight. In practice, they do the same amount of work, just in a boring way. The prototyping, the iterating, and the hours inside the code where you figure out what you actually want &amp;mdash; all of that is gone.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In her post, Annie points to studies showing the same pattern in actual factories: operator workload didn&amp;#8217;t drop even with full automation, and to Lisanne Bainbridge&amp;#8217;s 1983 description of monitoring work as &amp;#8220;very boring but very responsible.&amp;#8221; That&amp;#8217;s a fair description of running a software factory.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The second way is trying to keep the identity by fighting for every line. You don&amp;#8217;t trust anything the agent produced, so you read all of it, and you become the &amp;lsquo;meat proxy&amp;rsquo; and the bottleneck on your own team. You keep the code and lose the time to think about anything that matters.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Dancing with agents&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;But what if we invested in a god harness? By harness I mean the tooling around an engineer: the context, the &lt;a href="https://thenewstack.io/ai-code-review-burnout/" data-type="link" data-id="https://thenewstack.io/ai-code-review-burnout/" class="local-link"&gt;checks, the invariants, and the review loop&lt;/a&gt;. A software factory works like a relay race. You hand off the baton and never think about it again. Working with agents in a good harness feels more like a dance. You give control, you take it back, and the skill is knowing which moment calls for which.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;A software factory works like a relay race. You hand off the baton and never think about it again. Working with agents in a good harness feels more like a dance.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Annie&amp;#8217;s research gives a hard reason to keep taking control back. In the studies she cites, situational awareness dropped as automation increased, and operators were slower to do the task by hand after the system broke down. An engineer who never takes control back loses the mental model they need on the day the agent gets it wrong.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Review decisions, not diffs.&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The part of the job worth keeping is decisions. A decision is any point where the change could have gone another way: where state lives, what happens when a dependency fails, whether to reuse a helper or write a new one.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I made the full case in &lt;a href="https://thenewstack.io/review-decisions-not-code/" class="local-link"&gt;How to review AI code without reading the code&lt;/a&gt;. The short version: humans shouldn&amp;#8217;t have to worry about code correctness anymore. Automated checks and &lt;a href="https://www.aviator.co/blog/ai-code-review-invariants/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;invariants&lt;/a&gt; (or your anti-slop register, the standards your team keeps repeating in review, written down once and verified on every change) can make sure the code is correct. &lt;a href="https://docs.aviator.co/verify/concepts/decisions" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Decisions&lt;/a&gt; are where human-to-human collaboration happens, and a reviewer who knows them can explain a change without reading every line.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Judgment was always the part of engineering that belonged to us. It&amp;#8217;s also the part that makes the work fun.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Separate the human work from the agent work&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Most of the friction comes from tools that can&amp;#8217;t tell agents and humans apart.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;When someone sends me a pull request today, I don&amp;#8217;t know how much thinking went into it. It might be a change they spent a day reasoning through. It might be a Jira ticket they handed to an agent and forwarded straight to review. With no signal, I fall back to reading line by line, because I don&amp;#8217;t trust the system. That loss of trust keeps the turf war going.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The fix is separation of identity and responsibility. A change should clearly separate what the agent did from what the human decided. A reviewer who can see that split can follow the author&amp;#8217;s thinking and know where to push.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Review comments need the same split. Correctness comments from the AI review and judgment comments from teammates land in the same thread. Authors miss the judgment calls in the noise, or they hand the whole thread to their agent to fix. Either way, we&amp;#8217;ve put a wall between author and reviewer by never separating what agents do from what humans do.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That&amp;#8217;s how we imagine &lt;a href="https://docs.aviator.co/verify/concepts/decisions" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Decisions&lt;/a&gt; working in &lt;a href="https://www.aviator.co/verify" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Aviator Verify&lt;/a&gt;: Agents check correctness against invariants, and decisions surface for humans to debate.&amp;nbsp;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/review-decisions-not-diffs/"&gt;Why are we still fighting agents over code review?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Engineers are losing the turf war over code diffs. Learn how to shift from reviewing AI output line-by-line to defending human judgment.</content:encoded>
+    </item>
+    <item>
+      <title>Your coffee breaks could be driving up your Claude API bill — Anthropic explains why</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/claude-prompt-cache-costs/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Sat, 05 Dec 2026 15:30:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Developer tools</category>
+      <category>FinOps</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845521</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/bb6610ae-gustopo-dak95kknony-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="splashing coffee cup illustration" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/bb6610ae-gustopo-dak95kknony-unsplash-1-scaled.jpg" /&gt;&lt;p&gt;During a Claude Opus 5.5 coding session carrying 210,000 tokens of context, an eight-minute coffee break can turn a $0.04&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-prompt-cache-costs/"&gt;Your coffee breaks could be driving up your Claude API bill — Anthropic explains why&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/bb6610ae-gustopo-dak95kknony-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="splashing coffee cup illustration" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/bb6610ae-gustopo-dak95kknony-unsplash-1-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;During a Claude Opus 5.5 coding session carrying 210,000 tokens of context,&lt;/strong&gt; an eight-minute coffee break can turn a $0.04 cache read into a $1.05 cache write, according to &lt;a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Requesty&lt;/a&gt;, an AI gateway provider that published its analysis of 30 days of production traffic on Tuesday.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Requesty analyzed coding-agent traffic through its gateway between October 24 and November 22 across Claude Code, OpenCode, Codex, Pi, and Kilo. The company found that the additional cost of rebuilding expired prompt caches after pauses of five to 30 minutes accounted for 15.2% of observed Claude API spending, compared with 0.8% for &lt;a href="https://thenewstack.io/openai-prompt-caching-costs/" class="local-link"&gt;GPT models&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic tells &lt;em&gt;The New Stack&lt;/em&gt; that its five-minute default is based on the frequency of requests during agent execution.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The 5-minute cache costs less to write, so it&amp;rsquo;s usually the better value when requests come close together, as they often do when an agent is working.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The 5-minute cache costs less to write, so it&amp;rsquo;s usually the better value when requests come close together, as they often do when an agent is working,&amp;rdquo; the company says.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In its own &lt;a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#pick-the-cache-duration" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;tests with Claude Opus 5.5 and Sonnet 5.5&lt;/a&gt;, Anthropic found that five-minute caching cost 15% to 19% less than one-hour caching when requests arrived seconds apart.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-five-minute-cache-trap" class="wp-block-heading"&gt;The five-minute cache trap&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Claude Sonnet 5.5 and &lt;a href="https://thenewstack.io/openai-gpt-6-1-sol/" class="local-link"&gt;GPT-6.1 Sol&lt;/a&gt; have identical pricing at $2 per million input tokens and $10 per million output tokens, with cache writes costing 1.25 times the input rate and reads costing 0.05 times the rate.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Sonnet 5.5 missed the cache 81.2% of the time following pauses of five to 30 minutes, compared with 2.3% for GPT-6.1 Sol, according to Requesty.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The five-minute TTL on &lt;a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Anthropic&amp;rsquo;s API&lt;/a&gt; includes the time the model spends generating a response, leaving developers roughly a minute to review the output and submit another request if a reasoning turn takes four minutes.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Requesty estimates that a 20-person engineering team using Opus 5.5 could spend an additional $1,380 a month rebuilding expired caches, assuming each developer takes four breaks of five to 30 minutes per workday over a 20-day working month.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic notes that for pauses exceeding 30 minutes, when both providers&amp;#8217; default caches expire, the additional costs account for 7.8% of Claude spending and 8.5% of GPT spending.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-what-code-review-costs" class="wp-block-heading"&gt;What code review costs&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For engineering teams that require developers to inspect diffs and approve agent actions, cache expiration can increase human oversight costs when reviews take longer than the remaining TTL.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Developers should take the time they need to review code.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Developers should take the time they need to review code,&amp;rdquo; Anthropic tells &lt;em&gt;The New Stack&lt;/em&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company clarifies that &lt;a href="https://code.claude.com/docs/en/prompt-caching" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Claude Code defaults to a one-hour cache&lt;/a&gt; for the main conversation when developers operate within their subscription&amp;rsquo;s included usage. The five-minute default applies when developers authenticate with API keys, use cloud providers or consume paid usage credits after exceeding their subscription allowance.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Requesty&amp;rsquo;s billing data does not reveal what developers were doing between requests.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-when-one-hour-caching-wins" class="wp-block-heading"&gt;When one-hour caching wins&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Writing to a one-hour cache costs twice Anthropic&amp;rsquo;s standard input rate. Requesty found that using the longer TTL for every conversation would increase costs for 87% to 89% of individual sessions. About 76% of the Claude coding conversations in its dataset finish within five minutes, but those lasting more than an hour account for roughly 80% of spending.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;If pauses between 5 minutes and 1 hour are common, choose the 1-hour cache at the start of the conversation, since switching partway through means rebuilding the cache.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;If pauses between 5 minutes and 1 hour are common, choose the 1-hour cache at the start of the conversation, since switching partway through means rebuilding the cache,&amp;rdquo; Anthropic says.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In tests on Anthropic&amp;rsquo;s API and Google Cloud&amp;rsquo;s Vertex AI, Requesty found that changing the TTL of an active cache from five minutes to one hour required rewriting the entire cached prefix. Waiting until the cache expired before switching to one hour in conversations that had reached at least 10 turns reduced overall Claude spending by an estimated 5% to 7% in Requesty&amp;rsquo;s simulations.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As of Claude Code v2.1.242, developers can &lt;a href="https://code.claude.com/docs/en/prompt-caching" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;set promptCacheTtl to 1h&lt;/a&gt; for the main conversation and keep subagents on five-minute caching using subagentPromptCacheTtl.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-keep-the-cache-alive" class="wp-block-heading"&gt;Keep the cache alive&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Requesty also tested a keep-alive mechanism in which the harness resends the previous API request after 4.5 minutes of inactivity with max_tokens set to zero and streaming disabled. By limiting keep-alive requests according to conversation depth, Requesty estimated net savings of 8% to 9%.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The approach requires retaining the previous request body and using the same provider, region, and credentials. It is incompatible with explicitly enabled thinking, structured outputs, forced tool selection, and Message Batches.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Despite the overall savings, keep-alive requests increased costs for 43% to 52% of long sessions in Requesty&amp;rsquo;s simulations.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Claude Code v2.1.251 or later &lt;a href="https://code.claude.com/docs/en/prompt-caching" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;reports cache hit ratios and miss counts&lt;/a&gt; through /usage, while OpenTelemetry tracks cache read and creation tokens by user and session.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-prompt-cache-costs/"&gt;Your coffee breaks could be driving up your Claude API bill — Anthropic explains why&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Requesty’s analysis finds Claude’s five-minute prompt cache quietly inflates coding-agent bills when developers pause to review code. Here’s the fix.</content:encoded>
+    </item>
+    <item>
+      <title>Anthropic packaged the software factory. Verification is the piece you need to build.</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/claude-ship-verification-bottleneck/</link>
+      <dc:creator>Arjun Iyer</dc:creator>
+      <pubDate>Sat, 05 Dec 2026 15:30:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Microservices</category>
+      <category>Software Testing</category>
+      <category>sponsor-signadot</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845589</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/88b86a62-paul-campbell-43yip_d_woa-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract digital signal spike made of glowing particle dots on black, representing distributed systems testing and automated pull request checks." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/88b86a62-paul-campbell-43yip_d_woa-unsplash.jpg" /&gt;&lt;p&gt;Anthropic has introduced Claude Ship, a set of agents that take a pull request (PR) from opened to approved. Code&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-ship-verification-bottleneck/"&gt;Anthropic packaged the software factory. Verification is the piece you need to build.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/88b86a62-paul-campbell-43yip_d_woa-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract digital signal spike made of glowing particle dots on black, representing distributed systems testing and automated pull request checks." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/88b86a62-paul-campbell-43yip_d_woa-unsplash.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Anthropic has&lt;/strong&gt; &lt;a href="https://thenewstack.io/anthropic-claude-ship-approvals/" class="local-link"&gt;&lt;strong&gt;introduced Claude Ship&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;, a set of agents&lt;/strong&gt; that take a pull request (PR) from opened to approved. Code Review reads the change and posts findings. PR Steward responds to those findings, to failing continuous integration (CI) checks, and to merge conflicts by pushing fixes.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Claude Approvals reads a policy file in the repository and decides which changes can be approved without a person. A developer who finishes a change in Claude Code runs /ship and moves on to the next task.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic built this for itself first. The Claude Code team, where &lt;a href="https://thenewstack.io/anthropic-claude-code-verification/" data-type="link" data-id="https://thenewstack.io/anthropic-claude-code-verification/" class="local-link"&gt;Claude writes most&lt;/a&gt; of the code, &lt;a href="https://claude.dev/blog/solving-code-review-at-anthropic" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;reports&lt;/a&gt; that from June to September, merged pull requests to Claude Code&amp;#8217;s codebase more than doubled while the share that had to be reverted fell by more than 40 percent. That result came from several layers: pre-PR checks, required CI, AI review, risk-tiered human approval, a merge queue, feature flags, and fast rollback. Claude Ship turns part of that internal process into a product.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Writing code is no longer the slow step. What remains is everything after the code is written: verifying the change, fixing what fails, and deciding whether it can merge.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The shape of the product shows where the work is moving. Writing code is no longer the slow step. What remains is everything after the code is written: verifying the change, fixing what fails, and deciding whether it can merge. Claude Ship automates all three.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;But a system that turns feedback into fixes can only be as good as the feedback it gets. For teams running distributed systems, the signal that matters most is still the hardest one to produce.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-claude-ship-packages-the-work-that-happens-after-the-code-is-written" class="wp-block-heading"&gt;Claude Ship packages the work that happens after the code is written&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The post-code part of the software development lifecycle (SDLC) comes down to three jobs. Verification answers whether the change does what it should. Remediation turns a failure into a new commit. Approval decides whether the result is safe to merge and whether a human needs to see it first. Until now, teams assembled those jobs from separate tools and people: a CI system, a review queue, a CODEOWNERS file, and an engineer who reads failure logs and pushes fixes.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Claude Ship assigns an agent to each job. Code Review covers verification, PR Steward covers remediation, and Claude Approvals covers approval. Anthropic describes Approvals as a smarter CODEOWNERS file, and the comparison fits. Ownership rules route every matching change to a person. A policy file can route only the changes that need judgment.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;GitHub &lt;a href="https://github.blog/changelog/2026-05-18-one-click-fixes-for-failing-actions-with-copilot-cloud-agent/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;added&lt;/a&gt; one-click fixes for failing Actions workflows with Copilot cloud agent in May. The post-code pipeline is turning into a standard loop: a signal arrives, an agent writes a fix, and the checks run again.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Code review was the most tractable signal to automate&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Starting with review makes sense. A review agent needs two inputs, the repository and the intent behind the change, and both already sit in the PR. It does not need a running copy of the system or access to a test environment. It returns findings in minutes, runs in parallel for as many PRs as a team opens, and costs scale with tokens rather than infrastructure.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic has pushed this signal far. Code Review looks at a change through multiple lenses, then adversarially checks its own findings before posting them.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Review is the cheapest signal to produce, not the one that shows the change works.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Review still reasons about code it has not run. The Claude Code team &lt;a href="https://claude.dev/blog/solving-code-review-at-anthropic" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;says&lt;/a&gt; so directly: Each layer catches some problems and misses others. A diff can look correct while breaking a contract with a downstream service, publishing a message an older consumer cannot parse, or running a migration that fails on production data. Those failures appear only when the change runs next to the services, data, and traffic it will meet after release. Review is the cheapest signal to produce, not the one that shows the change works.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;PR Steward will fix whatever its signals can see&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;PR Steward is the center of Claude Ship, because it closes the loop. It watches a PR, takes feedback from Code Review, other review tools, teammates, and failing checks, and pushes a fix. The checks run again, and the steward keeps going until the PR is green.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The steward does not care where a signal comes from. That is a strength, because any check a team adds becomes something the agent can act on. It also sets the ceiling. If the only signals in the loop are review findings, builds, and unit tests, the steward produces code that reads well and compiles. It cannot fix a broken integration that nothing in the loop detected.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;So the question for a team adopting Claude Ship is which failures the loop can detect before merge. Every failure the loop cannot see goes to production, where it costs an incident instead of a commit.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="597" src="https://cdn.thenewstack.io/media/2026/12/a76d987d-image-1024x597.png" alt="Diagram illustrating the feedback signals feeding into the fix loop." class="wp-image-22845590"/&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Distributed systems run into the old CI bottleneck&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For an application that CI can build and test in one place, the loop closes inside the runner. The checks the Claude Code team lists are lint, types, cross-platform tests, build, and packaging. That way, a developer tool can be exercised in full. A system of dozens of services, databases, and message queues cannot.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Testing a change to one of those services means running it next to the services it calls and the ones that call it. Integration and end-to-end tests need a production-like environment, and for most teams that means one &lt;a href="https://thenewstack.io/merging-to-test-is-killing-your-microservices-velocity/" data-type="link" data-id="https://thenewstack.io/merging-to-test-is-killing-your-microservices-velocity/" class="local-link"&gt;shared staging environment&lt;/a&gt;. SeatGeek&amp;#8217;s engineers &lt;a href="https://chairnerd.seatgeek.com/ephie" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;describe&lt;/a&gt; a conflict at the heart of the shared staging environment: teams deploy over each other&amp;#8217;s services, and staging spends much of its time broken.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;An agent loop makes both problems worse. Each fix the steward pushes triggers another test run, so a steward working across many PRs adds load to an environment that can test only a few changes at a time. Results also get noisy. When another team&amp;#8217;s deploy breaks staging, the failure lands on your PR, and the steward will try to fix code that was never broken.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Approval policies can only trust the evidence they get&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Claude Approvals moves the same problem to the merge decision. A team writes a policy that says which changes are routine enough to approve automatically and which need human sign-off. Anthropic recommends starting in observe-only mode, then requiring the approval through branch protection once the team trusts it.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;What a team can safely call routine depends on the evidence attached to the PR. If a change has passed review and unit tests only, a careful policy has to send anything that touches an API, a schema, or a message format to a human. In a microservices codebase, that covers a large share of the changes that matter, and the human review queue comes back.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The scope of automatic approval grows with the depth of verification behind it, which makes verification, more than the approval agent, the limit on how much of the pipeline runs without a person.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;When every PR carries proof that the change ran against the surrounding services and passed integration tests, the policy can approve more changes with confidence. The scope of automatic approval grows with the depth of verification behind it, which makes verification, more than the approval agent, the limit on how much of the pipeline runs without a person.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Production-like environments at the speed of code review&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Closing the gap means producing the runtime signal the way review is produced: per change, in parallel and in minutes. That takes environments in two places.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The first is the agent&amp;#8217;s own loop, before /ship. A coding agent that can run its change in a production-like environment while it works catches most integration failures before a PR exists. Fewer failures reach CI, and the steward has less to fix.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The second is CI. Every PR, including every fix the steward pushes, gets its &lt;a href="https://thenewstack.io/engineers-become-process-engineers/" data-type="link" data-id="https://thenewstack.io/engineers-become-process-engineers/" class="local-link"&gt;own isolated environment&lt;/a&gt;, so tests run in parallel, and each failure belongs to the change that caused it. A full copy of the stack per PR is too slow and costly at agent volume. The workable model is a virtualized full-stack environment. It deploys only the services the change touched, shares a single set of stable versions of everything else, and carries an environment identity on each request.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Hence, test traffic reaches the version under test and isolates the databases and queues the change writes to. An environment like that starts in seconds and costs one extra deployment, not another copy of the stack.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The test results then reach Claude Ship like any other check, with the turnaround and isolation of a review. This is the pattern Signadot provides for teams running microservices, both in the agent&amp;#8217;s inner loop and for pre-merge verification of every PR.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="614" src="https://cdn.thenewstack.io/media/2026/12/f7a953a9-image-1024x614.png" alt="Diagram comparing one shared staging environment against an environment per change." class="wp-image-22845591"/&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;The factory is built, and feedback decides what it ships&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic has packaged the structure of a software factory: verification, remediation, and approval, wired into the PR and running at agent speed. Claude Team and Enterprise customers on GitHub can turn it on, so the structure is no longer an advantage. The difference between teams will be the quality of the feedback they feed into that loop. Review tells the steward whether the code reads correctly, and only a production-like environment tells it whether the change works.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;If you want that signal as fast as a code review, &lt;a href="https://www.signadot.com/?utm_source=tns&amp;amp;utm_medium=sponsorship&amp;amp;utm_campaign=q4_26_sponsored_content" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Signadot&lt;/a&gt; is a practical place to start.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-ship-verification-bottleneck/"&gt;Anthropic packaged the software factory. Verification is the piece you need to build.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Claude Ship automates post-code PR workflows, but AI agents need isolated runtime verification to catch distributed system failures.</content:encoded>
+    </item>
+    <item>
       <title>What keeps CTOs up at night? An AI agent’s next move.</title>
       <link>https://web.archive.org/web/https://thenewstack.io/kubernetes-ai-agent-approvals/</link>
       <dc:creator>Chris J. Preimesberger</dc:creator>
@@ -33,7 +893,7 @@
       <category>Sponsored</category>
       <category>Video</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22845237</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/f8d8338f-thumbnail-31-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt=". In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Nick Lucchesi speaks with Deepak Goel, chief technology officer for cloud native at Nutanix, about building infrastructure that supports safe and scalable agentic AI deployments." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f8d8338f-thumbnail-31.png" /&gt;&lt;p&gt;The Kubernetes dashboard is green. The customer record is gone. For a CTO running AI agents in production, the question&lt;/p&gt;
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/f8d8338f-thumbnail-31-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt=". In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Nick Lucchesi speaks with Deepak Goel, chief technology officer for cloud native at Nutanix, about building infrastructure that supports safe and scalable agentic AI deployments." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f8d8338f-thumbnail-31.png" /&gt;&lt;p&gt;The Kubernetes dashboard is green. The customer record is gone. For a CTO running AI agents in production, the question&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/kubernetes-ai-agent-approvals/"&gt;What keeps CTOs up at night? An AI agent’s next move.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/f8d8338f-thumbnail-31-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt=". In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Nick Lucchesi speaks with Deepak Goel, chief technology officer for cloud native at Nutanix, about building infrastructure that supports safe and scalable agentic AI deployments." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f8d8338f-thumbnail-31.png" /&gt;
@@ -44,7 +904,7 @@
 &lt;p class="wp-block-paragraph"&gt;A demo can show that an agent works with predictable inputs and people watching. Production adds real customers, more agents, and tools that can change the state of the business. The dashboard can tell you the pod is alive. It says little about the wisdom of issuing a refund.&lt;/p&gt;
 
 
-&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe width="560" height="315" src="https://www.youtube.com/embed/UmrnTVgHoOg?si=-Iqad8I69BGic-NG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
+&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/UmrnTVgHoOg?si=-Iqad8I69BGic-NG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
 
 
 &lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/deepakgoel9/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Deepak Goel&lt;/a&gt;, chief technology officer for cloud native at &lt;a href="https://www.nutanix.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Nutanix&lt;/a&gt;, has stayed up nights thinking about these issues. He took up both questions with &lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; Nick Lucchesi at &lt;a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;KubeCon + CloudNativeCon&lt;/a&gt; last month in Salt Lake City.&amp;nbsp;&lt;/p&gt;
@@ -54,7 +914,7 @@
 &lt;p class="wp-block-paragraph"&gt;When TNS asked Goel if the probabilistic outcomes associated with LLMs keep CTOs up at night, he offered this: &amp;#8220;They do, frankly, for now. And they do not [keep CTOs up at night] because of the outcome, but because of the system dependency. Can we catch them at the right time, before they make a significant change in the system that is irreversible?&amp;#8221;&lt;/p&gt;
 
 
-&lt;iframe height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/371394fc-8e63-4803-96c0-fbfbeacd7d87?dark=true"&gt;&lt;/iframe&gt;
+&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/371394fc-8e63-4803-96c0-fbfbeacd7d87?dark=true"&gt;&lt;/iframe&gt;
 
 
 &lt;h2 id="h-put-the-approval-where-the-action-happens" class="wp-block-heading"&gt;Put the approval where the action happens&lt;/h2&gt;
@@ -3293,730 +4153,6 @@ $(document).ready(function() {
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/edb-altinity-postgres-clickhouse-kubecon/"&gt;What EDB and Altinity want to make boring about AI databases&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>AI agents can build a dashboard in an afternoon. In an interview with The New Stack, EDB explains why the database beneath it matters even more.</content:encoded>
-    </item>
-    <item>
-      <title>OpenAI just turned on dots by default in ChatGPT Enterprise. Here’s what they can access.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/openai-dots-plus-enterprise/</link>
-      <dc:creator>Amanda Caswell</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 14:29:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>Model Context Protocol (MCP)</category>
-      <category>Security</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22845256</guid>
-      <description>&lt;img width="1024" height="562" src="https://cdn.thenewstack.io/media/2026/09/7922f74a-screenshot-2026-09-29-at-13.38.46-1024x562.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/09/7922f74a-screenshot-2026-09-29-at-13.38.46.png" /&gt;&lt;p&gt;On Wednesday, OpenAI is enabling dots by default in ChatGPT Enterprise and expanding access to Plus subscribers and all Business&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/openai-dots-plus-enterprise/"&gt;OpenAI just turned on dots by default in ChatGPT Enterprise. Here’s what they can access.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="562" src="https://cdn.thenewstack.io/media/2026/09/7922f74a-screenshot-2026-09-29-at-13.38.46-1024x562.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/09/7922f74a-screenshot-2026-09-29-at-13.38.46.png" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;On Wednesday, OpenAI is enabling dots by default in ChatGPT Enterprise&lt;/strong&gt; and expanding access to Plus subscribers and all Business seats, including eligible users in the European Economic Area, the U.K., and Switzerland. These background agents inherit the app permissions users have already granted ChatGPT.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;These background agents inherit the app permissions users have already granted ChatGPT.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Since &lt;a href="https://thenewstack.io/openai-dots-gpt6-agents/" class="local-link"&gt;launching dots on Pro in September&lt;/a&gt;, OpenAI has expanded the family of models that powers them. Plus and Pro subscribers have different daily usage limits, with Pro receiving a higher allowance, though OpenAI hasn&amp;rsquo;t published either figure.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-agent-permissions-and-scope" class="wp-block-heading"&gt;Agent permissions and scope&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenAI says dots are now &amp;ldquo;better at knowing when to follow through and when to check in&amp;rdquo; and are less likely to request approval for actions users have already authorized. Users still determine when human approval is required.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt; &amp;ldquo;better at knowing when to follow through and when to check in.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;h2 id="h-codex-and-bug-triage" class="wp-block-heading"&gt;Codex and bug triage&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Engineering teams already use dots during bug bashes to triage reports, run tests, and update Linear tickets, according to OpenAI. A dot can also start and manage threads in Codex and ChatGPT Work on a user&amp;rsquo;s behalf.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The announcement doesn&amp;rsquo;t specify which tasks, if any, those teams delegated to Codex or when a dot can open a Codex thread without further approval.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-signing-in-and-checking-out" class="wp-block-heading"&gt;Signing in and checking out&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;With the user&amp;rsquo;s approval, a dot can sign in to a website from its cloud computer using a login saved in a personal 1Password vault or ChatGPT&amp;rsquo;s Password Manager. Once it&amp;rsquo;s in, the dot still needs separate authorization for every purchase it makes through ChatGPT Wallet.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;At checkout, ChatGPT Wallet requires users to review the order and payment details before authorizing each purchase with a security check such as Face ID. Neither the merchant nor the dot sees the actual card details, according to OpenAI. In the U.S., OpenAI is expanding Wallet access beyond Pro to eligible Plus subscribers.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-more-than-10-000-plugins-and-a-cloud-browser" class="wp-block-heading"&gt;More than 10,000 plugins and a cloud browser&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;ChatGPT&amp;rsquo;s plugin directory now has more than 10,000 entries, according to OpenAI, but dots can also interact with supported websites directly through a browser on their cloud computers.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A team using &lt;a href="https://thenewstack.io/openais-apps-sdk-a-developers-guide-to-getting-started/" class="local-link"&gt;OpenAI&amp;rsquo;s MCP-based Apps SDK&lt;/a&gt; for bug triage could restrict its integration to appending test results to Linear issues, yet a dot with browser access could potentially reassign or close those same issues depending on the account&amp;rsquo;s permissions.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-prompt-injection-risk" class="wp-block-heading"&gt;Prompt injection risk&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Disabling browser access doesn&amp;rsquo;t eliminate the risk of &lt;a href="https://thenewstack.io/securing-ai-agent-systems" class="local-link"&gt;indirect prompt injection&lt;/a&gt; either, since an external bug report could contain instructions that manipulate what the dot posts through the integration.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company says it has run independent checks on agent actions and will continue to evaluate their effectiveness alongside the model&amp;rsquo;s safeguards through human red teaming and automated testing.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-what-a-dot-remembers" class="wp-block-heading"&gt;What a dot remembers&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenAI tells &lt;em&gt;The New Stack,&lt;/em&gt; &amp;#8220;disabling ChatGPT Memory prevents the exchange of new memories between ChatGPT and a dot.&amp;#8221; A dot can still draw on the context it has accumulated and learn from subsequent conversations and authorized apps.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Users can ask a dot to stop referencing certain information, though the information may remain in its memory. &lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company has no mechanism for deleting individual dot memories, so users must delete the dot itself to erase its retained context and manage any associated chats, files, and ChatGPT memories separately. OpenAI tells &lt;em&gt;The New Stack&lt;/em&gt;, &amp;#8220;Users can ask a dot to stop referencing certain information, though the information may remain in its memory.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-enterprise-clock-is-already-ticking" class="wp-block-heading"&gt;The Enterprise clock is already ticking&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Enterprise teams have until January 13, 2027, to evaluate dots at no additional charge before billing starts on January 14. During the trial, work a dot initiates in Codex or ChatGPT Work counts toward existing usage allowances and incurs charges at the organization&amp;rsquo;s usual billable rates.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenAI hasn&amp;rsquo;t said whether its planned Activity view, which gives users oversight of a dot&amp;rsquo;s work across ChatGPT, Slack and text, will be available before the trial ends.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/openai-dots-plus-enterprise/"&gt;OpenAI just turned on dots by default in ChatGPT Enterprise. Here’s what they can access.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-    </item>
-    <item>
-      <title>Anthropic’s Claude goes on-prem for the first time, locked in an AWS cage</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/claude-aws-on-prem/</link>
-      <dc:creator>Frederic Lardinois</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 14:00:00 +0000</pubDate>
-      <category>AI</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22845244</guid>
-      <description>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/8a13eaa9-img_6173-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/8a13eaa9-img_6173-scaled.jpg" /&gt;&lt;p&gt;At AWS re:Invent on Wednesday, AWS and Anthropic announced that enterprises and governments can now run Anthropic&amp;#8217;s Claude models inside&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-aws-on-prem/"&gt;Anthropic&amp;#8217;s Claude goes on-prem for the first time, locked in an AWS cage&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/8a13eaa9-img_6173-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/8a13eaa9-img_6173-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;At &lt;a target="_blank" rel="noopener external nofollow" href="https://reinvent.awsevents.com/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS re:Invent&lt;/a&gt; on Wednesday, AWS and Anthropic announced that enterprises and governments can now run Anthropic&amp;#8217;s Claude models inside their own data centers.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;But there&amp;#8217;s a catch: this is a solution for some of the world&amp;#8217;s largest enterprises that can afford a 5- to 10-megawatt commitment to support all of the dedicated hardware and thousands of GPUs in a data center.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Still, this is the first time Anthropic is making its proprietary models available on-premises, and for now, the only way to get them there is &lt;a target="_blank" rel="noopener external nofollow" href="https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS AI Factories&lt;/a&gt;, the managed on-prem AI infrastructure service AWS launched at last year&amp;#8217;s re:Invent conference.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In addition, the two companies also launched a preview of &lt;a target="_blank" rel="noopener external nofollow" href="https://aws.amazon.com/bedrock/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Claude Managed Agents for Amazon Bedrock&lt;/a&gt;. Anthropic &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/with-claude-managed-agents-anthropic-wants-to-run-your-ai-agents-for-you/" class="local-link"&gt;launched Managed Agents&lt;/a&gt; in April as a service that runs on its own platform, and it added a &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/self-hosted-claude-managed-agents/" class="local-link"&gt;self-hosted version&lt;/a&gt; in private beta in November. The new Bedrock version now runs this same agent harness inside customers&amp;#8217; own AWS accounts.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As for the AI Factories, though, AWS and Anthropic will allow customers to run Claude Opus, Sonnet, and Haiku, with Claude Fable limited to certain geographies.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Customers access the models through Bedrock running in those local deployments (AWS will work with every customer to create a bespoke solution that will typically include other AWS services they need as well), just as they would in an AWS region, and can run Claude Code, Claude Cowork, and the Claude chat app on top of that.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Turkish bank Akbank and Brazilian legal tech company Forlex are among the first customers, while Brazilian energy company Petrobras says it&amp;#8217;s still exploring the option.&lt;/p&gt;
-
-
-
-&lt;h3 id="h-ai-factories-aren-t-for-everyone" class="wp-block-heading"&gt;AI Factories aren&amp;#8217;t for everyone&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In terms of hardware, AI Factories put AWS-managed racks, with either &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/openai-bedrock-trainium-silicon/" class="local-link"&gt;Trainium chips&lt;/a&gt; or Nvidia GPUs, and a set of AWS services like Bedrock and &lt;a target="_blank" rel="noopener external nofollow" href="https://aws.amazon.com/sagemaker/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;SageMaker AI&lt;/a&gt; into a customer&amp;#8217;s own facility. The customer has to bring the building, the power, and the cooling. AWS runs everything else.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Obviously, this is not a product for the average enterprise. A typical AI Factory starts at thousands of GPUs and somewhere between 5 and 10 megawatts of power, Thierry Pellegrino, director of advanced computing in AWS&amp;#8217;s Worldwide Specialist Organization, tells &lt;em&gt;The New Stack&lt;/em&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;It&amp;#8217;s not for everybody. It&amp;#8217;s not for me. I&amp;#8217;m going to assume it&amp;#8217;s not for you,&amp;#8221; he says. Even among the Fortune 500, he notes, not every company has the appetite for GPU deployments at that scale.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;But there is interest from healthcare, financial services, and manufacturing companies, he says, as well as from countries with strict sovereignty rules.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sometimes, Pellegrino notes, the reasons for keeping data on-premises aren&amp;#8217;t even strictly technical.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;If I&amp;#8217;m a company and my business is running on my data, I may be told every day your data is secure, it&amp;#8217;s encrypted, it&amp;#8217;s all that. The emotional aspect might be so tough to overcome that you decide I got to keep my data in my environment,&amp;#8221; he says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That&amp;#8217;s an expensive emotion to have, but as Pellegrino points out, some of those companies are very successful and can afford it.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Setting up an AI Factory isn&amp;#8217;t fast, either, and it&amp;#8217;s quite a process. AWS first vets the customer&amp;#8217;s data center and its available power, cooling, and physical security, which Pellegrino says can take around six months. Deploying the racks and loading the AWS services a customer needs takes another three to six months.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;We don&amp;#8217;t compromise on those aspects because it will still be running AWS, the platform on top of it,&amp;#8221; Pellegrino says. &amp;#8220;And if you compromise, then you just created a Trojan horse for our security claim. We hate that.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;AI Factories build on AWS&amp;#8217;s Dedicated Local Zones, which put a subset of an AWS region into a customer&amp;#8217;s facility, he explains. Each installation is scoped to what that customer needs instead of shipping every service AWS offers in its regions.&lt;/p&gt;
-
-
-
-&lt;h3 id="h-why-anthropic-picked-aws" class="wp-block-heading"&gt;Why Anthropic picked AWS&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For a model provider, putting its weights into someone else&amp;#8217;s building is a big ask, too, and not something they will likely take lightly.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;AWS argues that its &lt;a target="_blank" rel="noopener external nofollow" href="https://aws.amazon.com/ec2/nitro/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Nitro System&lt;/a&gt;, which now provides what it calls Zero Operator Access for Nvidia GPUs as well as its own Trainium chips, is one of the reasons Anthropic agreed. AWS even claims it&amp;#8217;s the only provider that meets Anthropic&amp;#8217;s security requirements.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The customer cannot peek into the [closed-weight] model from our partners at Anthropic,&amp;#8221; Pellegrino says, &amp;#8220;and then Anthropic cannot see the data that the customer uses and cannot train or retrain or continue to train on the data.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As for physical security, Pellegrino notes that the AI Factory sits in a locked enclosure inside the data center that only approved AWS employees can enter.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;I can&amp;#8217;t go in that cage,&amp;#8221; Pellegrino says.&lt;/p&gt;
-
-
-
-&lt;h3 id="h-bespoke-deals-not-just-claude" class="wp-block-heading"&gt;Bespoke deals, not just Claude&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;How customers then pay for Claude is another question.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;There&amp;#8217;s &amp;#8220;no cookie-cutter answer,&amp;#8221; Pellegrino says. Because AI Factory customers make large commitments, each contract is negotiated individually &amp;#8212; and that includes how they consume Claude.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Customers aren&amp;#8217;t limited to Claude, though. They can also run open-weights models, including Amazon&amp;#8217;s new &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/aws-ergo-model/" class="local-link"&gt;Ergo model&lt;/a&gt;, as well as their own workloads on EKS, EC2 bare metal, or SageMaker.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Most of the conversations so far have centered on Nvidia-based AI Factories, Pellegrino notes, but AWS&amp;#8217;s own Trainium chips are an option, and he says AWS already has a long list of interested customers, including several in Europe.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The largest deployment Pellegrino can name is Saudi AI company Humain&amp;#8217;s, which he says will come online in 2028 at 58 megawatts.&lt;/p&gt;
-
-
-
-&lt;h3 id="h-google-got-there-first" class="wp-block-heading"&gt;Google got there first&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic isn&amp;#8217;t the first frontier model maker to &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/frontier-ai-models-now-becoming-available-for-takeout/" class="local-link"&gt;go on-prem&lt;/a&gt;, though. Google made Gemini generally available on the air-gapped version of &lt;a target="_blank" rel="noopener external nofollow" href="https://cloud.google.com/blog/topics/hybrid-cloud/gemini-is-now-available-anywhere" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Google Distributed Cloud&lt;/a&gt; (GDC) in August 2025, and &lt;a target="_blank" rel="noopener external nofollow" href="https://itbrief.com.au/story/google-adds-ai-partner-tools-to-air-gapped-cloud" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Gemini 3.5 Flash&lt;/a&gt; became generally available there in October.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Google&amp;#8217;s air-gapped option runs on Google-supplied hardware and is fully disconnected from Google Cloud and the public internet. Google says it can&amp;#8217;t remotely shut those systems down, and GDC air-gapped is authorized for U.S. government Secret and Top Secret missions. GDC as a whole also scales down much further, from a single server to hundreds of racks.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;AI Factories, however, connect to a customer-selected AWS region over AWS&amp;#8217;s own &lt;a href="https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;network&lt;/a&gt;, and with a starting point of thousands of GPUs, they are in a different weight &amp;#8212; and cost &amp;#8212; class.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-aws-on-prem/"&gt;Anthropic&amp;#8217;s Claude goes on-prem for the first time, locked in an AWS cage&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>AWS and Anthropic bring Claude on-prem via AWS AI Factories, but it&amp;#039;s built for enterprises that can commit 5 to 10 megawatts of power.</content:encoded>
-    </item>
-    <item>
-      <title>AI agents write code faster than humans ever could. So why does it still take so long to ship?</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/engineers-become-process-engineers/</link>
-      <dc:creator>Arjun Iyer</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 03:58:48 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>Platform Engineering</category>
-      <category>Software Development</category>
-      <category>sponsor-signadot</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22843121</guid>
-      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/07/d96c31ee-karolina-grabowska-etar05rp9ec-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract macro photograph of structured, wavy parallel ridges resembling organic layers, representing the complex context layer and infrastructure of AI agents." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/07/d96c31ee-karolina-grabowska-etar05rp9ec-unsplash.jpg" /&gt;&lt;p&gt;For most of software&amp;#8217;s history, the scarce resource was people who could write code. Every process the industry built accepted&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/engineers-become-process-engineers/"&gt;AI agents write code faster than humans ever could. So why does it still take so long to ship?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/07/d96c31ee-karolina-grabowska-etar05rp9ec-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract macro photograph of structured, wavy parallel ridges resembling organic layers, representing the complex context layer and infrastructure of AI agents." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/07/d96c31ee-karolina-grabowska-etar05rp9ec-unsplash.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;For most of software&amp;#8217;s history&lt;/strong&gt;, the scarce resource was people who could write code. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Every process the industry built accepted this fundamental truth.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sprints, code review, staging, and release trains: They were all designed around the idea that humans were doing the work by hand.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That assumption is gone. &lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Work is moving to machines, but the process around that work hasn&amp;#8217;t caught up.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;By September, &lt;a href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;more than 40% of pull requests on GitHub started with an agent&amp;#8217;s first draft&lt;/a&gt; &amp;mdash; up from 17% in March. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Work is moving to machines, but the process around that work hasn&amp;#8217;t caught up.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Agents made &lt;a href="https://thenewstack.io/ai-coding-tools-in-2025-welcome-to-the-agentic-cli-era/" data-type="link" data-id="https://thenewstack.io/ai-coding-tools-in-2025-welcome-to-the-agentic-cli-era/" class="local-link"&gt;generating code cheap&lt;/a&gt; and fast. For the most part, they have not yet had the same impact on shipping it. CircleCI&amp;#8217;s 2026 delivery data showed &lt;a href="https://circleci.com/blog/five-takeaways-2026-software-delivery-report" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;average daily workflow runs grew 59% year over year&lt;/a&gt;, with the top 5% of teams up 97% and the bottom quartile showing no measurable increase. A study of one company that mandated doubling pull request output found that &lt;a href="https://arxiv.org/abs/2607.01904" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;load per reviewer doubled&lt;/a&gt; and automated review overtook human review in coverage within months.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;When work gets automated in any industry, the people don&amp;#8217;t disappear. They stop doing the work and start designing the system the work runs through.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When work gets automated in any industry, the people don&amp;#8217;t disappear. Their job changes. They stop doing the work and start designing the system the work runs through. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Software engineers are becoming process engineers, and what they build is a software factory.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-three-manufacturing-lessons-carry-over-to-agents" class="wp-block-heading"&gt;Three manufacturing lessons carry over to agents&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Software is not a car plant. A factory builds the same product thousands of times, and software never ships the same change twice. But three ideas carry over, because they are about running a system where machines do the work.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The first is that people design the system, not the output. Ford&amp;#8217;s Model T went from &lt;a href="https://www.thehenryford.org/collections/explore/articles/ford-methods-and-the-ford-shops" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;12.5 hours per car to one every 93 minutes by 1914&lt;/a&gt;, and the workers did not get eight times faster. Engineers redesigned the line.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Second, quality gets built in at every step. Sakichi Toyoda invented &lt;a href="https://www.lean.org/lexicon-terms/jidoka/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;a loom that stopped automatically when any thread broke&lt;/a&gt;, so one operator could run many machines instead of watching one. Toyota built its production system around that idea, and W. Edwards Deming spent decades telling manufacturers to stop relying on end-of-line inspection.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The third is that the slowest step sets the pace. That was Eliyahu Goldratt&amp;#8217;s point in &amp;#8220;The Goal.&amp;#8221; Speed up any step other than the bottleneck, and you pile up work in front of it. Agents sped up coding, and the pile is now in review and verification.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-a-software-factory-is-a-network-of-agents" class="wp-block-heading"&gt;A software factory is a network of agents&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A software factory runs on many specialized agents, each good at one job, passing work to others across the lifecycle. A research agent turns usage data and customer calls into a brief, and a spec agent writes requirements with acceptance criteria. A coding agent writes the change, and a review agent reviews the change. A test agent runs the change and sends failures back, and a release agent rolls it out behind feature flags. A site reliability engineering (SRE) agent triages what breaks in production and opens the next piece of work.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Most handoffs in that loop are agent-to-agent, and that changes what a handoff is. Between humans, a handoff can be a Slack thread and some shared context. Between agents, it has to be a contract that states what gets passed, in what shape, and with what proof. A spec without acceptance criteria gives the coding agent nothing to aim at, and a change without test evidence gives the release agent nothing to trust.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;A spec without acceptance criteria gives the coding agent nothing to aim at, and a change without test evidence gives the release agent nothing to trust.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Agent-to-agent work also fails in new ways. Errors compound, because each agent builds on the last one&amp;#8217;s output. Agents can agree too easily, or loop forever trading the same fix back and forth. A factory of agents needs what a factory of machines needs: checks between the stations, and someone who decides where those checks go.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="350" src="https://cdn.thenewstack.io/media/2026/11/24891d2a-image-1024x350.png" alt="Diagram of an agent network" class="wp-image-22843122"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-software-engineers-become-process-engineers" class="wp-block-heading"&gt;Software engineers become process engineers&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That someone is the software engineer. The job moves from writing code to designing the system that writes, tests, and ships it. That is more technical, not less, because you are now responsible for how all the code gets made. The work comes down to four jobs, and the first is designing the flow: which agents exist, what each one owns, what runs in parallel, and what each handoff must contain.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The second is defining good. An agent can&amp;#8217;t hit a target nobody wrote down. Specs, acceptance criteria, performance budgets, and API contracts used to live in people&amp;#8217;s heads. Now they have to be explicit enough for a machine to check.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The third is improving the line. When an agent ships a bug, the useful question is not why the agent did that but why the line let it through. Every escaped defect is a process bug.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The fourth is placing the human gates. Humans belong where a mistake is expensive, and the call takes judgment. Line-by-line human review of every agent pull request is a craft-era habit, the factory equivalent of hand-inspecting every bolt.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;When an agent ships a bug, the useful question is not why the agent did that but why the line let it through. Every escaped defect is a process bug.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Agents write code and fix tests. A schema migration is costly to get wrong but cheap for a machine to check, so agents run it behind hard checks. User interface (UI) copy tastes but is cheap to change, so a human reviews it after it ships. What to build and where a security boundary sits gets a human gate.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="512" src="https://cdn.thenewstack.io/media/2026/11/efd4a054-image-1024x512.png" alt="Diagram of the human gates, placed according to the amount of judgment needed and the cost of a mistake." class="wp-image-22843123"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-quality-gets-built-into-every-change-not-inspected-at-the-end" class="wp-block-heading"&gt;Quality gets built into every change, not inspected at the end&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Most teams still run the old model of quality assurance. Changes pile up, then go through one inspection at the end: a shared staging environment and a human reviewer. That is a single test bench for the whole plant, and once agents multiply the number of changes, it becomes the &lt;a href="https://thenewstack.io/merge-gate-coding-agents/" data-type="link" data-id="https://thenewstack.io/merge-gate-coding-agents/" class="local-link"&gt;bottleneck Goldratt described&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Toyoda&amp;#8217;s loom freed the operator because it checked every thread as it ran and stopped the moment one broke. Agent-written code needs the same mechanism. In a working software factory, the test agent checks every change as it is made, the coding agent fixes what fails, and nothing moves until it passes.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That check only means something if it runs where the failure would show up. Mocks don&amp;#8217;t count, because they tell you a change works in a world that doesn&amp;#8217;t exist. They were a stopgap that made sense when the pace of change was slow and standing up a production-like environment for every change was hard.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;So, each change gets its own environment that behaves like production, with the services, databases, and APIs it will meet after release. A human only sees the change if it hits a gate, and by then it already works, with the evidence attached.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That model needs a test station for every change, cheap enough to use on every attempt. In practice, that means an environment that comes up in seconds, deploys only what the change touched and shares everything else so that you can verify the change end to end before merge.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="606" src="https://cdn.thenewstack.io/media/2026/11/47fd00eb-image-1024x606.png" alt="Diagram comparing one inspection at the end vs. every change being verified on its own." class="wp-image-22843124"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-guardrails-belong-in-the-line-not-in-the-prompt" class="wp-block-heading"&gt;Guardrails belong in the line, not in the prompt&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Verification catches mistakes. Guardrails stop the ones that would cost too much to catch late. Assume agents will do anything the line allows, and design the line so that everything it allows is safe.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Manufacturing calls this error-proofing. You don&amp;#8217;t put up a sign telling workers to insert the part the right way. You build a fixture that fits only one way. For agents, an instruction in a prompt is a sign on the wall, and a permission boundary is a fixture.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;So each agent holds only the access its station needs, and the coding agent never holds production credentials. Every run is isolated, so one agent&amp;#8217;s test can&amp;#8217;t corrupt another&amp;#8217;s. Required checks are enforced, every release can roll back on its own, and when a check can&amp;#8217;t run, the change stops.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A line that quietly skips a broken inspection is worse than no inspection, because everyone believes it&amp;#8217;s working. Agent-to-agent work adds one more rule: trust doesn&amp;#8217;t pass down the chain. A review agent approving a change shouldn&amp;#8217;t widen what the release agent can do.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-judgment-stays-human-and-it-becomes-most-of-the-job" class="wp-block-heading"&gt;Judgment stays human, and it becomes most of the job&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Factories didn&amp;#8217;t get rid of engineers. They created industrial engineering. You can&amp;#8217;t design a line for work you don&amp;#8217;t understand, so the best factory builders will be engineers who know what good code, good tests, and a safe rollout look like from doing it by hand.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Some work stays off the line. The first version of something new, a strange production bug, and a design nobody has tried are bench work. They stay hands-on until they are understood well enough to standardize.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Some decisions never move to a machine: what&amp;#8217;s worth building, what a customer means rather than what they said, when to trade speed for risk and who answers for what ships. Those were always the hard part of the job. Now they&amp;#8217;re most of it.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-best-process-wins-not-the-best-model" class="wp-block-heading"&gt;The best process wins, not the best model&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Agents made code cheap, and every team can reach for the same models. What separates the teams pulling ahead is the line they build around those agents, with contracts between stations, human gates where judgment matters, and &lt;a href="https://thenewstack.io/ci-bottleneck-agent-verification/" data-type="link" data-id="https://thenewstack.io/ci-bottleneck-agent-verification/" class="local-link"&gt;verification on every change&lt;/a&gt;. Designing that line is now the software engineer&amp;#8217;s job. We built &lt;a href="https://www.signadot.com/?utm_source=tns&amp;amp;utm_medium=sponsorship&amp;amp;utm_campaign=q4_26_sponsored_content" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Signadot&lt;/a&gt; to give every change its own test station, and it is a practical place to start building yours.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/engineers-become-process-engineers/"&gt;AI agents write code faster than humans ever could. So why does it still take so long to ship?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>As AI agents automate coding, engineers become process engineers—designing the automated pipelines and human gates of the software factory.</content:encoded>
-    </item>
-    <item>
-      <title>“There is no scalable way to find them all”: AWS Continuum wants to illuminate agent security blind spots</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/aws-continuum-agent-security-blindspots/</link>
-      <dc:creator>Adrian Bridgwater</dc:creator>
-      <pubDate>Tue, 01 Dec 2026 21:27:12 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Agents</category>
-      <category>Security</category>
-      <category>Software Development</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22845148</guid>
-      <description>&lt;img width="1024" height="557" src="https://cdn.thenewstack.io/media/2026/12/e89293d1-img_6163-1024x557.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e89293d1-img_6163-scaled.jpg" /&gt;&lt;p&gt;In mathematics, a continuum is a theory or model that defines and guarantees a gradual transition from one condition to&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/aws-continuum-agent-security-blindspots/"&gt;“There is no scalable way to find them all”: AWS Continuum wants to illuminate agent security blind spots&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="557" src="https://cdn.thenewstack.io/media/2026/12/e89293d1-img_6163-1024x557.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e89293d1-img_6163-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;In mathematics, a continuum is a theory or model that defines and guarantees a gradual transition from one condition to another, without any abrupt changes. Appropriately then, &lt;a href="https://aws.amazon.com/continuum/?trk=77f1fbea-4ad5-4c1d-b16e-e5634ca5086e&amp;amp;sc_channel=ps&amp;amp;ef_id=Cj0KCQiA_bnYBhDcARIsANd3ZIoDv5GsZk0QOrm2xFjUDvnSLVuEe0lEG5fLbcHFg5LHrckRxk9XlYUaArRKEALw_wcB:G:s&amp;amp;gads_camp=23532472972&amp;amp;gads_ag=200881312961&amp;amp;gads_ad=832697233570&amp;amp;gads_kw=aws%20application%20security%20agent&amp;amp;gads_matchtype=p&amp;amp;gads_network=g&amp;amp;gads_device=c&amp;amp;gads_geo=9007872&amp;amp;gad_campaignid=23532472972&amp;amp;gbraid=0AAAAADjHtp-0RTI07d93GJ-CTaw3Grmqx&amp;amp;gclid=Cj0KCQiA_bnYBhDcARIsANd3ZIoDv5GsZk0QOrm2xFjUDvnSLVuEe0lEG5fLbcHFg5LHrckRxk9XlYUaArRKEALw_wcB" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS Continuum&lt;/a&gt; was introduced in June of this year as an autonomous security service that continuously discovers, prioritizes, validates, and remediates security risks to ensure the continuity of system uptime.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;At its most basic level, this is a software supply chain play; the technology works to detect and block &lt;a href="https://thenewstack.io/malicious-code-in-linux-xz-libraries-endangers-ssh/" class="local-link"&gt;malicious open source&lt;/a&gt; packages, &lt;a href="https://thenewstack.io/ai-agents-or-skills-why-the-answer-is-both/" class="local-link"&gt;agent skills&lt;/a&gt;, and connections to nefarious &lt;a href="https://thenewstack.io/mcp-best-practices-for-secure-agent-database-interoperability/" class="local-link"&gt;MCP servers&lt;/a&gt; before code can be inserted into live production applications.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As part of its opening salvo of announcements at &lt;a href="https://aws.amazon.com/events/reinvent/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS re:Invent&lt;/a&gt; this year, the organization announced three new capabilities in AWS Continuum on Tuesday.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;New capabilities in AWS Continuum are designed to continuously secure and protect software and AI agents by challenging system defenses to check what agents can access and measure how they behave.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-there-is-no-scalable-way-to-find-all-agents" class="wp-block-heading"&gt;There is no scalable way to find all agents&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;According to an AWS launch statement, &amp;ldquo;As agents spread, security teams face a new challenge: there is no scalable way to find them all. A single developer can build and deploy an agent in minutes without registering it, submitting it for security review, or applying policies and &lt;a href="https://thenewstack.io/skiplabs-ai-guardrails-skipper/" class="local-link"&gt;guardrails&lt;/a&gt;. This creates the problem of shadow agents that enterprise security tools cannot see or secure, which means customers cannot detect what agents are in their environment, what actions they are taking, or if they are going rogue.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;As agents spread, security teams face a new challenge: there is no scalable way to find them all.&amp;rdquo;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;h2 id="h-a-combo-of-the-latest-frontier-models" class="wp-block-heading"&gt;A combo of the latest frontier models&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;AWS said that Continuum today combines the latest frontier models, including &lt;a href="https://thenewstack.io/anthropic-claude-mythos-cybersecurity/" class="local-link"&gt;Anthropic&amp;rsquo;s Mythos&lt;/a&gt; and OpenAI&amp;rsquo;s &lt;a href="https://thenewstack.io/openai-gpt6-cyber-exploits/" class="local-link"&gt;GPT-6 Cyber&lt;/a&gt;, with a &amp;#8220;deep understanding of a customer&amp;rsquo;s environment&amp;#8221; to provide context-aware AI protection. AWS also stated that it learns from &lt;a href="https://aws.amazon.com/blogs/security/real-time-malware-defense-leveraging-aws-network-firewall-active-threat-defense/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS&amp;rsquo;s threat detection network&lt;/a&gt;, which it claims processes 200 billion events each minute.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The new capabilities help companies keep vulnerable and malicious packages out of their software supply chains, detect and respond to validated threats against live applications, and discover and secure AI agents running in their environments.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-open-source-maintenance-chasm" class="wp-block-heading"&gt;The open source maintenance chasm&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;AWS points to the reality of developers today using open source code that they themselves don&amp;#8217;t maintain. This can lead to the presence of a compromised package (or at least one with unpatched vulnerabilities) getting into production, which can bring that exposure straight into an application.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;We can also consider scenarios where third-party agents and MCP servers that agents connect to carry hidden instructions that redirect them to steal credentials or send data to unknown servers. This turns the tools meant to speed up development into a new way for threat actors to get in.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-behavioral-detection-engine-blocklist" class="wp-block-heading"&gt;Behavioral detection engine blocklist&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This technology uses a behavioral detection engine to vet packages, determine if they are malicious, and create a blocklist that automatically stops developers and AI agents from installing them. Amazon has further claimed to have contributed more than 195,000 malicious package reports to the Open Source Security Foundation (OpenSSF) &lt;a href="https://openssf.org/projects/malicious-packages/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Malicious Packages database&lt;/a&gt;, which amounts to over 80% of all reports in the database.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;[Continuum] uses a behavioral detection engine to vet packages, determine if they are malicious, and create a blocklist that automatically stops developers and AI agents from installing them.&amp;rdquo;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In addition to blocking malicious packages, security teams can restrict versions of packages that contain unpatched vulnerabilities that are above a specific severity threshold or are known to be actively exploited by threat actors. These capabilities protect users from incorporating problematic open source code into their products, enabling developers and AI agents to build securely and ship quickly.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Continuum finds agents by reading code, detecting the virtual machines they are built on, and identifying data sources they are connected to. For each agent, Continuum analyzes how it was built, including the model and frameworks it uses, along with what permissions it has to access company data. This insight enables customers to see if an agent has drifted from its original scope and if an agent has more access than its scope requires.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Financial services company &lt;a href="https://robinhood.com/us/en/?wpsrc=Organic+Search&amp;amp;wpsn=robinhood.com" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Robinhood&lt;/a&gt; served as an early co-design partner on the project and is currently a Continuum customer.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;AI-driven attacks are moving faster than ever, and teams need defenses that move at machine speed,&amp;rdquo; said &lt;a href="https://www.linkedin.com/in/mchenrye/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Evan McHenry&lt;/a&gt;, chief information security officer at Robinhood. &amp;ldquo;Through our work with AWS on Continuum, we&amp;rsquo;re helping design solutions to the challenges our security team faces, including identifying the threats that matter most and acting on them quickly, while reducing time spent on false positives.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-aws-vs-specialist-software-supply-chain-vendors" class="wp-block-heading"&gt;AWS vs specialist software supply chain vendors &lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Software application development pros will obviously have their own opinions about how effective and exhaustive an AWS tool like this will be in their daily workflow. Some will (arguably) feel that AWS offers girth, scope and scale to make its overall technology proposition here comparatively unmatched &amp;#8211; remember, AWS did say it has contributed 195,000 malicious package reports.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Others may prefer to think of AWS as a cloud hyperscaler purist and keep software supply chain security provisioning and control in the hands of specialist vendors, where the usual suspect list might include &lt;a href="https://thenewstack.io/jfrog-ai-supply-chain-security/" class="local-link"&gt;JFrog&lt;/a&gt;, &lt;a href="https://thenewstack.io/security-firm-snyk-tackles-ai-codings-perfect-storm/" class="local-link"&gt;Snyk&lt;/a&gt;, &lt;a href="https://thenewstack.io/chainguard-repository-ai-agents/" class="local-link"&gt;Chainguard&lt;/a&gt;, Sonatype, Wiz (&lt;a href="https://cloud.google.com/blog/products/identity-security/google-completes-acquisition-of-wiz" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;now part of Google Cloud&lt;/a&gt;), &lt;a href="https://thenewstack.io/aqua-security-uncovers-major-kubernetes-attacks/" class="local-link"&gt;Aqua Security&lt;/a&gt;, Cloudsmith and GitLab.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Where the niche players may win is in artifact-centric enterprise software estates where cross-cloud, multi-cloud, heterogeneous continuous integration &amp;amp; continuous deployment (CI/CD) deployments exist. Even where this is so, AWS has said that Continuum for agents will build its inventory across AWS, Microsoft Azure and Google Cloud, so the agent-discovery process isn&amp;rsquo;t necessarily tied to AWS workloads.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In the case of specific software supply chain management, it may be a different matter. A package check works at the point where the package is pulled and, in most enterprises, that means an artifact repository every pipeline passes through, whichever cloud it ends up on. That is where Sonatype and JFrog make their living, with fine-grained open source and package policy analysis and enforcement. Whether AWS can follow the packages out of its own estate is another question.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;All of that said, AWS generally gets a good reception for every new and updated service it tables at re:Invent, so there will be plenty of AWS Continuum converts too, and that number may grow as a result of the company choosing to augment its functions this season.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/aws-continuum-agent-security-blindspots/"&gt;“There is no scalable way to find them all”: AWS Continuum wants to illuminate agent security blind spots&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>AWS Continuum aims to expose hidden AI agents and block malicious code before it reaches production. But can hyperscaler security beat specialist vendors?</content:encoded>
-    </item>
-    <item>
-      <title>Google spells out how third-party tools can run Antigravity</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/google-antigravity-orchestration-terms/</link>
-      <dc:creator>Amanda Caswell</dc:creator>
-      <pubDate>Tue, 01 Dec 2026 20:58:30 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>AI Strategy</category>
-      <category>Developer tools</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22845209</guid>
-      <description>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/7caa9234-ubaid-e-alyafizi-f1n95dhtrpg-unsplash-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Man against a brick wall" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/7caa9234-ubaid-e-alyafizi-f1n95dhtrpg-unsplash-scaled.jpg" /&gt;&lt;p&gt;Google has revised its Antigravity terms of service to spell out how third-party tools can invoke its coding agent. An&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/google-antigravity-orchestration-terms/"&gt;Google spells out how third-party tools can run Antigravity&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/7caa9234-ubaid-e-alyafizi-f1n95dhtrpg-unsplash-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Man against a brick wall" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/7caa9234-ubaid-e-alyafizi-f1n95dhtrpg-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;Google has revised its &lt;a href="https://antigravity.google/terms" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Antigravity terms of service&lt;/a&gt; to spell out how third-party tools can invoke its coding agent. An &lt;a href="https://discuss.ai.google.dev/t/tos-clarification-is-t3-code-official-antigravity-acp-agent-permitted-under-the-antigravity-terms-of-service/192027/2" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;October reply on Google&amp;rsquo;s developer forum&lt;/a&gt; had already said T3 Code could use the official Antigravity agent for single-user, interactive development.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The revised terms address integrations through the Agent Client Protocol (ACP) and Antigravity&amp;rsquo;s headless CLI. Developers who want to use Gemini directly in their own agent loops still need separate API access.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-what-the-revised-terms-allow" class="wp-block-heading"&gt;What the revised terms allow&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Letta CEO &lt;a href="https://www.linkedin.com/in/charles-packer/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Charles Packer&lt;/a&gt; &lt;a href="https://x.com/charlespacker/status/2127230829655204181" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;criticized the wording of Google&amp;rsquo;s previous terms on X&lt;/a&gt; shortly after Google&amp;rsquo;s November 18 launch of &lt;a href="https://antigravity.google/blog/gemini-4-neon-in-google-antigravity" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Gemini 4 Neon&lt;/a&gt;. He pointed to the emergence of &amp;ldquo;meta-harnesses&amp;rdquo; that &lt;a href="https://thenewstack.io/openai-cursor-coordinator-agents/" class="local-link"&gt;coordinate coding agents from multiple providers&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Humans are moving further up the stack &amp;mdash; explicitly banning A2A is a crazy choice right as the &amp;lsquo;meta-harness&amp;rsquo; concept is just taking off,&amp;rdquo; Packer writes.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;While Packer refers to A2A, the integrations addressed in the revised terms include ACP and programmatic invocation of Antigravity through its CLI.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;The New Stack&lt;/em&gt; reached out to Packer for his assessment of the revised terms but has not received a response.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-google-draws-the-new-lines" class="wp-block-heading"&gt;Google draws the new lines&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Google Antigravity lead &lt;a href="https://www.linkedin.com/in/varunkmohan/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Varun Mohan&lt;/a&gt; &lt;a href="https://x.com/_mohansolo/status/2127598572006744189" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;says the company revised its terms&lt;/a&gt; in response to developer feedback.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The revised terms explicitly allow third-party tools to invoke Antigravity through ACP or its headless CLI using Google&amp;rsquo;s unmodified runtime. Google still prohibits the use of Antigravity credentials outside that runtime, inference proxying, and subscription pooling across users.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Google&amp;rsquo;s &lt;a href="https://antigravity.google/docs/faq" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;updated FAQ&lt;/a&gt; directs developers running their own Gemini-powered agent loops to obtain API access through Google AI Studio or Gemini Enterprise Agent Platform. Google can suspend a developer&amp;rsquo;s access to Antigravity for violations, and developers can appeal that decision.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Google CEO &lt;a href="https://www.linkedin.com/in/sundarpichai/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Sundar Pichai&lt;/a&gt; &lt;a href="https://x.com/sundarpichai/status/2127606738878874103" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;responded to Mohan&amp;rsquo;s announcement&lt;/a&gt;, saying he had met with the Antigravity team to prioritize improvements to account security, internal processes, and customer support.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-orchestrating-agents-across-providers" class="wp-block-heading"&gt;Orchestrating agents across providers&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In March, Letta co-founder and CTO &lt;a href="https://www.linkedin.com/in/wooders/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Sarah Wooders&lt;/a&gt; described how she &lt;a href="https://www.letta.com/blog/orchestrating-coding-agents/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;uses Letta Code to orchestrate Claude Code and Codex&lt;/a&gt; as subagents. Her primary agent retains knowledge of her preferences, codebase, and previous decisions while delegating individual assignments to agents operating with isolated context.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Wooders sends implementation plans to subagents for review without sharing the conversations that produced them. Letta Code can also pick up previous conversations with its subagents if she has follow-up questions.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-antigravity.md" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;T3 Code&lt;/a&gt; runs Google&amp;rsquo;s official Antigravity ACP agent alongside Claude, Codex, and other coding agents. On November 25, T3 Code developer Julius &lt;a href="https://x.com/jullerino/status/2125728001572921473" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;said on X&lt;/a&gt; that the team had been asked to remove Antigravity usage-limit reporting because it violated Google&amp;rsquo;s terms. He said the team asked Google to expose that information through ACP so it could restore the feature.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;T3 Code CEO &lt;a href="https://x.com/theo/status/2127607375725224359" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Theo Browne welcomed the revised wording&lt;/a&gt;, and Google DeepMind&amp;rsquo;s &lt;a href="https://x.com/PatrickToulme/status/2127604760190857651" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Patrick Toulme said&lt;/a&gt; that T3 Code&amp;rsquo;s &lt;code&gt;delegate_task&lt;/code&gt; functionality should be permitted under the revised terms.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-subscription-rules-shape-the-stack" class="wp-block-heading"&gt;Subscription rules shape the stack&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Asked on X whether invoking Antigravity from T3 Code with a Google subscription would consume the user&amp;rsquo;s existing quota or incur separate API charges, Browne &lt;a href="https://x.com/theo/status/2127611661649596471" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;responds&lt;/a&gt;, &amp;ldquo;Quota!&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Google&amp;rsquo;s &lt;a href="https://antigravity.google/docs/plans" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Antigravity plans&lt;/a&gt; provide usage quotas based on subscription tier. On Tuesday, Mohan &lt;a href="https://x.com/_mohansolo/status/2127648858826223888" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;announced a Gemini quota reset&lt;/a&gt; for all Antigravity users. Last week, Mohan &lt;a href="https://x.com/_mohansolo/status/2125641696377712968" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;reported&lt;/a&gt; that caching and harness optimizations had increased effective Neon usage under the subscription by nearly 75% over five days.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic has &lt;a href="https://code.claude.com/docs/en/legal-and-compliance" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;similar rules&lt;/a&gt; for Claude Code. Third-party platforms operating under Anthropic&amp;rsquo;s commercial terms can run the unmodified Claude Code binary and let users authenticate with their own subscriptions but cannot &lt;a href="https://thenewstack.io/anthropic-agent-sdk-confusion/" class="local-link"&gt;handle those credentials on users&amp;rsquo; behalf&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;[&lt;strong&gt;Correction&lt;/strong&gt; &amp;mdash; An earlier version of this article implied that Google&amp;rsquo;s revised terms first permitted T3 Code&amp;rsquo;s interactive Antigravity integration. An October reply on Google&amp;rsquo;s developer forum had already said that single-user, interactive use was permitted through the official Antigravity ACP agent. We&amp;rsquo;ve updated the headline and article to reflect that guidance].&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/google-antigravity-orchestration-terms/"&gt;Google spells out how third-party tools can run Antigravity&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>After developer pushback, Google revised its Antigravity terms to let the coding agent run inside rival harnesses — and the “meta-harness” era is here.</content:encoded>
     </item>
   </channel>
 </rss>
