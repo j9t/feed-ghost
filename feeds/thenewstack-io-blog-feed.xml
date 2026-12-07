@@ -5,7 +5,7 @@
     <atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
     <link>https://thenewstack.io/blog/</link>
     <description />
-    <lastBuildDate>Sat, 05 Dec 2026 03:06:03 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 02:52:59 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,591 @@
       <height>32</height>
     </image>
     <item>
+      <title>The migration pattern that turns rollback into a config change, not a fire drill</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/compute-pointer-migration-rollback/</link>
+      <dc:creator>Shubham Thakur</dc:creator>
+      <pubDate>Sun, 06 Dec 2026 16:30:00 +0000</pubDate>
+      <category>Cloud Native Ecosystem</category>
+      <category>Data</category>
+      <category>Platform Engineering</category>
+      <category>sponsor-acceldata</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845637</guid>
+      <description>&lt;img width="1024" height="479" src="https://cdn.thenewstack.io/media/2026/12/f1785c15-a-c-acjcd7euha0-unsplash-1024x479.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark blue abstract digital landscape with layered ridges and shadows illustrating data platform architecture." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f1785c15-a-c-acjcd7euha0-unsplash.jpg" /&gt;&lt;p&gt;Every data platform migration has the same hidden variable: the cost of a bad rollback. That one number &amp;#8212; how&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/compute-pointer-migration-rollback/"&gt;The migration pattern that turns rollback into a config change, not a fire drill&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="479" src="https://cdn.thenewstack.io/media/2026/12/f1785c15-a-c-acjcd7euha0-unsplash-1024x479.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark blue abstract digital landscape with layered ridges and shadows illustrating data platform architecture." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f1785c15-a-c-acjcd7euha0-unsplash.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;Every data platform migration has the same hidden variable: the cost of a bad rollback. That one number &amp;mdash; how long it takes to get back to a working state, and how many people have to be in the room when it happens &amp;mdash; quietly sets the pace of the whole project.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;When rollback is expensive, teams compensate rationally:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;More validation per wave than the wave actually needs&lt;/li&gt;
+
+
+
+&lt;li&gt;Longer parallel-run periods&lt;/li&gt;
+
+
+
+&lt;li&gt;More sign-offs before cutover.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;None of those are bad decisions in isolation. They&amp;#8217;re all the right response to a high cost of being wrong.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The pattern that fixes this isn&amp;#8217;t better testing. It&amp;#8217;s a change to what actually moves during a migration, so that being wrong costs a config change instead of a weekend.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-problem-what-a-bad-migration-rollback-actually-costs" class="wp-block-heading"&gt;The problem: what a bad migration rollback actually costs&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Not &amp;#8220;if&amp;#8221; something breaks during a migration wave &amp;mdash; when.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A timezone-naive backfill silently shifts a partition key by a few hours, and a downstream job starts double-counting a day&amp;#8217;s worth of records &amp;mdash; the kind of failure that doesn&amp;#8217;t surface until someone notices a reconciliation report that&amp;#8217;s slightly, persistently wrong.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The question that actually decides whether a migration project survives contact with production isn&amp;#8217;t whether something breaks. It&amp;#8217;s: when it does, how long does it take to get back to a working state, and who has to be in the room when it happens.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For most platform migrations, the honest answer is a bad one. Rolling back means re-platforming in reverse:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;Standing infrastructure back up&lt;/li&gt;
+
+
+
+&lt;li&gt;Re-pointing connection strings&lt;/li&gt;
+
+
+
+&lt;li&gt;Re-running backfills&lt;/li&gt;
+
+
+
+&lt;li&gt;Hoping the data hasn&amp;#8217;t drifted out from under you in the meantime&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Teams that have actually done this tend to describe it as a multi-day exercise, closer in scope to the original cutover than to an undo. That&amp;#8217;s not a rollback. That&amp;#8217;s a second migration, done under worse conditions, at 2am, with an incident channel open.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;That&amp;#8217;s not a rollback. That&amp;#8217;s a second migration, done under worse conditions, at 2am, with an incident channel open.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;There&amp;#8217;s a structural reason this is so painful, and it comes down to one design decision made early in most migration tooling: the table and the compute that reads it are treated as a single, atomic unit that moves together.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Move the data, and every job, catalog entry, and downstream reference that pointed at the old location has to be found and updated along with it &amp;mdash; because nothing separates &amp;#8220;what the table is called&amp;#8221; from &amp;#8220;where the table&amp;#8217;s bytes currently sit.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;The mechanism: separating where the data lives from what reads it&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The alternative pattern is simpler than it sounds: migrate the compute pointer, not the data.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This isn&amp;#8217;t a new idea. Apache Iceberg &lt;a href="https://thenewstack.io/from-etl-to-autonomy-data-engineering-in-2026/" data-type="link" data-id="https://thenewstack.io/from-etl-to-autonomy-data-engineering-in-2026/" class="local-link"&gt;separates a table&amp;#8217;s logical&lt;/a&gt; identity from the physical snapshot it currently reads via a metadata pointer; blue-green deployments do the same thing at the infrastructure layer &lt;a href="https://thenewstack.io/amazon-ecs-deployment-strategies/" data-type="link" data-id="https://thenewstack.io/amazon-ecs-deployment-strategies/" class="local-link"&gt;with a load-balancer rule&lt;/a&gt;. &lt;strong&gt;What&amp;#8217;s less common is applying the same indirection at the compute-routing layer of a platform migration &amp;mdash; where the unit being re-pointed is a workload assignment rather than a file path or a DNS record.&lt;/strong&gt; That&amp;#8217;s the specific move this pattern makes.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The alternative pattern is simpler than it sounds: migrate the compute pointer, not the data.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Concretely &amp;mdash; the underlying tables stay exactly where they are, on whatever storage layer they currently live on. What moves during a migration wave is a single routing entry in the catalog layer: the record that maps a table&amp;#8217;s logical name to the compute engine currently responsible for serving it. A Spark job, a notebook, a scheduled query &amp;mdash; none of them have to care whether that catalog entry currently points at the legacy platform or the new one, because from their point of view, nothing about the table&amp;#8217;s identity changed. Only the catalog&amp;#8217;s routing entry changed.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This has one immediate, practical consequence: a migration wave that fails reconciliation in production can revert by flipping the pointer back. Not a restore from backup. Not a rebuild. A configuration change, executed in the time it takes to redeploy a routing rule &amp;mdash; because the data that a rollback would otherwise need to &amp;#8220;un-migrate&amp;#8221; never actually went anywhere. Stripped down, that revert is just one line in whatever system tracks the table-to-location mapping:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+# pseudocode &amp;mdash; the actual call depends on your catalog layer
+
+# e.g. ALTER TABLE orders_raw SET LOCATION &amp;#039;s3a://bucket/previous-path&amp;#039; in Iceberg/Hive
+
+set_table_location(table=&amp;quot;orders_raw&amp;quot;, location=&amp;quot;previous&amp;quot;)
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;No data moved. No restore run. Just a lookup changing what it points to.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;It&amp;#8217;s worth being precise about why this isn&amp;#8217;t just &amp;#8220;good backups.&amp;#8221; A backup strategy still requires noticing a problem, deciding to roll back, and executing a restore bounded by how recently you last snapshotted. Pointer-based migration skips the restore step entirely &amp;mdash; there&amp;#8217;s nothing to restore, because the data was never duplicated or moved. Old path and new path are just two ways of reading the same unmoved dataset.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Why this matters more as migrations get bigger&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The pointer-indirection pattern on its own doesn&amp;#8217;t make a migration safe &amp;mdash; it just makes a bad wave cheap to undo. The two have to go together, because the whole reason this pattern earns its keep is that it changes the cost-benefit calculation of moving fast.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That dynamic plays out exactly like the validation, parallel-run, and sign-off pattern above &amp;mdash; all reasonable when a mistake is expensive to walk back. Cheap reversal changes that math: a team can migrate a wave, watch it in production for a day, and if something&amp;#8217;s off, revert it without drama and try again, because &amp;#8220;try again&amp;#8221; doesn&amp;#8217;t mean &amp;#8220;redo a week of infrastructure work,&amp;#8221; it means &amp;#8220;flip the pointer and figure out what broke.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The cost of being wrong drops from &amp;#8216;incident&amp;#8217; to &amp;#8216;non-event,&amp;#8217; which lets teams run smaller, more frequent waves instead of a small number of high-stakes, all-or-nothing cutovers.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That&amp;#8217;s the actual argument for this pattern: the cost of being wrong drops from &amp;#8220;incident&amp;#8221; to &amp;#8220;non-event,&amp;#8221; which lets teams run smaller, more frequent waves instead of a small number of high-stakes, all-or-nothing cutovers.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Where this pattern shows up in practice&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The pattern shows up at different layers depending on what&amp;#8217;s being migrated. Apache Iceberg implements it at the file level &amp;mdash; the metadata pointer separates the logical table from the physical snapshot it currently reads, so a schema evolution or partition change doesn&amp;#8217;t require rewriting the data underneath.Databricks Unity Catalog&amp;#8217;s external location model applies the same principle at the storage layer: the logical table name and the physical path are decoupled, so moving data between storage locations is a catalog operation rather than a code change.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;One concrete implementation of this pattern: Acceldata&amp;#8217;s xDP platform supports two ways a Spark job can be written to access its data, described in its&amp;nbsp;&lt;a href="https://www.google.com/url?q=https://docs.acceldata.io/xdp/xdp/xdp-documentation/migrating-spark-jobs-to-xdp&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1796444369986496&amp;amp;usg=AOvVaw3j5ESTVbAHQo7tKzWlEH8g" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Migrating Spark Jobs to xDP&lt;/a&gt;&amp;nbsp;guide as Datastore mode and xStore mode.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In Datastore mode, the job assembles the storage location and connector config itself &amp;mdash; it knows where the bytes are:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: python; gutter: false; title: ; notranslate"&gt;
+access_key = os.environ.get(&amp;quot;DATASTORE_AWS_ACCESS_KEY_ID&amp;quot;)
+
+bucket = os.environ.get(&amp;quot;DATASTORE_S3_BUCKET_NAME&amp;quot;)
+
+input_path = os.environ.get(&amp;quot;DATASTORE_S3_FILE_PATH&amp;quot;)
+
+
+hadoop_conf.set(&amp;quot;fs.s3a.access.key&amp;quot;, access_key)
+
+df = spark.read.csv(f&amp;quot;s3a://{bucket}/{input_path}&amp;quot;, 
+header=True, inferSchema=True)
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;In xStore mode, the job names the table and nothing else. Location, credentials, and policy are resolved at submit time by the platform:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: python; gutter: false; title: ; notranslate"&gt;
+df = spark.sql(&amp;quot;SELECT * FROM catalog.schema.table&amp;quot;)
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;In the first, &lt;code&gt;s3a://bucket/path&lt;/code&gt;&amp;nbsp;is compiled into the application &amp;mdash; move the data, and every job holding that string has to be found and changed. In the second, the only durable reference is a logical name; the catalog resolves it when the job is submitted. That&amp;#8217;s what makes a bad wave cheap to undo: when the data binding is resolved at submit time rather than baked into the application, a revert doesn&amp;#8217;t have to un-migrate anything &amp;mdash; the reference the job holds was never a location to begin with.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;What this doesn&amp;#8217;t solve&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Worth being honest about the limits. Pointer-based rollback protects you from a bad migration wave. It does not protect you from bad data &amp;mdash; if the source table itself has quality problems, both the old and new compute paths will faithfully read the same bad data, because the pointer pattern never touched the data layer in the first place. That&amp;#8217;s a separate problem, solved by separate tooling that has to run before a wave is declared safe to route traffic to, not as a substitute for cheap reversal:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;Schema-drift detection&lt;/li&gt;
+
+
+
+&lt;li&gt;Reconciliation checks&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;a href="https://thenewstack.io/ai-production-data-problem/" data-type="link" data-id="https://thenewstack.io/ai-production-data-problem/" class="local-link"&gt;Data quality rules&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The two are complementary, not interchangeable: validation decides whether a wave should go live; pointer indirection decides what happens fast if the decision turns out to be wrong anyway.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/compute-pointer-migration-rollback/"&gt;The migration pattern that turns rollback into a config change, not a fire drill&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Migrate the compute pointer, not the data. See how separating logical routing from physical storage turns migration rollbacks into a one-line fix.</content:encoded>
+    </item>
+    <item>
+      <title>Try again, please: Why coding agents should go back and check their work.</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/coding-agents-try-again/</link>
+      <dc:creator>Adrian Bridgwater</dc:creator>
+      <pubDate>Sun, 06 Dec 2026 16:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>AI Agents</category>
+      <category>AI Engineering</category>
+      <category>Software Testing</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845511</guid>
+      <description>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/9f1f6bac-prakasit-khuansuwan-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9f1f6bac-prakasit-khuansuwan-scaled.jpg" /&gt;&lt;p&gt;If at first you don&amp;#8217;t succeed, try, try again. It&amp;#8217;s a saying so old that nobody is quite sure who&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/coding-agents-try-again/"&gt;Try again, please: Why coding agents should go back and check their work.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/9f1f6bac-prakasit-khuansuwan-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9f1f6bac-prakasit-khuansuwan-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;If at first you don&amp;#8217;t succeed, try, try again&lt;/strong&gt;. It&amp;rsquo;s a saying so old that nobody is quite sure who said it first, although it was popularized in Edward Hickson&amp;#8217;s &amp;#8220;&lt;a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1767250/#:~:text=%E2%80%9CIf%20at%20first%20you%20don%27t%20succeed%2C%20try%2C%20try%20again.%E2%80%9D%20The%20origins%20of%20this%20phrase%20are%20not%20entirely%20clear%2C%20having%20been%20quoted%20as%20far%20back%20as%201840%20but%20popularised%20in%20Edward%20Hickson%27s%20Moral%20Song%20(1857)." class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Moral Song&lt;/a&gt;&amp;#8221; in the 1800s.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Unified data intelligence platform company &lt;a href="https://www.databricks.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Databricks&lt;/a&gt; thinks this truism carries forward into our use of AI agents.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;In practice, developers routinely ask agents to revise their work. It&amp;rsquo;s therefore important to evaluate how well agents can incorporate feedback, rethink their approach and fix their own mistakes,&amp;rdquo; note &lt;a href="https://www.linkedin.com/in/krista-opsahl-ong-86b096103/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Krista Opsahl-Ong&lt;/a&gt;, &lt;a href="https://www.linkedin.com/in/ivanzhouyq/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Ivan Zhou&lt;/a&gt;, and &lt;a href="https://www.linkedin.com/in/erichkelsen/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Erich Elsen&lt;/a&gt; of the Databricks AI Research Team &lt;a href="https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;in a blog post&lt;/a&gt; published Thursday.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-have-another-go-try-again" class="wp-block-heading"&gt;Have another go, try again&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This is what has led the company to introduce its &amp;#8220;Try Again&amp;#8221; evaluation for coding benchmarks that measures how agents perform on what the company calls &amp;ldquo;representative tasks&amp;rdquo; today.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As for what &amp;#8220;representative tasks&amp;#8221; mean, we can reasonably infer that the company is referring to coding tasks that reflect the practical software development challenges agents are expected to handle in real-world, increasingly live production environments.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;According to the&amp;nbsp;Databricks&amp;nbsp;AI Research Team, the problem is that most evaluations measure only &amp;ldquo;single-turn execution,&amp;rdquo; i.e., one attempt to deliver on a developer&amp;rsquo;s request in relation to any given codebase, environment, test, or prompt. The agent is then graded only on that first attempt.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;In practice, developers routinely ask agents to revise their work. It&amp;rsquo;s therefore important to evaluate how well agents can incorporate feedback, rethink their approach, and fix their own mistakes.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;That tells us what an agent can solve in one-shot, but doesn&amp;rsquo;t capture its ability to recover when its first attempt fails. In practice, developers routinely ask agents to revise their work. It&amp;rsquo;s therefore important to evaluate how well agents can incorporate feedback, rethink their approach, and fix their own mistakes,&amp;rdquo; write Opsahl-Ong, Zhou, and Elsen.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The problem, it appears, is that we&amp;rsquo;ve been too kind to agents in terms of first-pass feedback, returning analysis at the level shown below:&lt;/p&gt;
+
+
+&lt;div class="wp-block-image"&gt;
+&lt;figure class="aligncenter size-large is-resized"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="208" src="https://cdn.thenewstack.io/media/2026/12/a2cc56d9-image-1024x208.png" alt="" class="wp-image-22845552" style="aspect-ratio:4.894308943089431;width:602px;height:auto"/&gt;&lt;/figure&gt;
+&lt;/div&gt;
+
+
+&lt;h2 id="h-using-human-agents-in-the-loop" class="wp-block-heading"&gt;Using Human(agents)-in-the-Loop&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Databricks has stated that evaluating agentic behavior at scale typically requires creating a &amp;ldquo;simulated environment to model this feedback loop&amp;rdquo; in practice. But the team contends that software engineering units often build this in by using a second agent as a human-in-the-loop reviewer to generate tailored, multi-turn critiques.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;However, this approach adds extra complexity and new failure modes. For example, the simulator must diagnose specific bugs without leaking ground-truth solutions or test criteria, injecting variability and bias into the experiment,&amp;rdquo; note the authors.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;To cross the chasm here, the team decided, rather than building a complex simulator to mimic human feedback, to analyze whether coding agents can self-correct and improve their work when given just a light feedback signal (agents are also told how many checks passed, though not which ones failed or why), simply knowing their first attempt is wrong.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-agent-you-have-five-attempts-then-you-re-out" class="wp-block-heading"&gt;Agent, you have five attempts; then you&amp;rsquo;re out&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The Databricks team tested this approach on two coding benchmarks, &lt;a href="https://swe-bench-live.github.io/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;SWE-bench Live&lt;/a&gt; and Databricks Bench V2, using &lt;a href="https://thenewstack.io/openais-codex-is-now-on-windows/" class="local-link"&gt;Codex&lt;/a&gt; and &lt;a href="https://thenewstack.io/claude-code-and-the-rise-of-personal-software/" class="local-link"&gt;Claude Code&lt;/a&gt; agents powered by frontier models from OpenAI and Anthropic, respectively. In these scenarios, the agent is given up to five total attempts, each continuing from its previous solution in the same workspace.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The evaluation ends once the agent succeeds or exhausts its attempts.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;GPT-6 Sol improves over multiple attempts and ultimately overtakes Sonnet by 5 percentage points ahead. On Databricks Bench V2, iteration brings models closer together as performance begins to saturate. For example, GPT-6 Astra starts with a 9-11 point lead over both Sonnet 5.5 and GPT-6 Sol, but all three models converge to 95%-97% success by the fifth attempt,&amp;rdquo; write the authors.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;CTO &lt;a href="https://www.linkedin.com/in/aronbrand/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Aron Brand&lt;/a&gt; of data management and intelligence platform company&amp;nbsp;&lt;a href="https://www.ctera.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Ctera&lt;/a&gt; tells &lt;em&gt;The New Stack&lt;/em&gt; that every time an agent stops to ask him to approve a change or check its output, he has one more decision to shoulder. Because developers now run several agents in parallel, that could add up to hundreds of decisions a day.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Developers should give agents tasks with a clear automated check, let them retry against it on their own up to a set limit, and review only the final result.&amp;rdquo;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;A good test suite can tell an agent to try again without a person,&amp;rdquo; Brand says. &amp;ldquo;Developers should give agents tasks with a clear automated check, let them retry against it on their own up to a set limit, and review only the final result. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;In the agentic era, the agents write the code, and the developer&amp;#8217;s main job is judgment and taste: deciding what to build and recognizing when the result is good.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-reject-absolutism-embrace-iterative-pragmatism" class="wp-block-heading"&gt;Reject absolutism, embrace iterative pragmatism&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;VP of AI and architecture at software quality and testing company &lt;a href="https://smartbear.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;SmartBear&lt;/a&gt;, &lt;a href="https://www.linkedin.com/in/fitz-nowlan/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Fitz Nowlan&lt;/a&gt;, isn&amp;rsquo;t a fan of one-size-fits-all AI services. He reminds us of the not-too-distant past when AI agents did 80% of a task, then erased those gains by forcing developers to switch contexts.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;If you&amp;rsquo;re still waiting to bring AI agents into development or testing until they can do 100% of the work, you might as well consider yourself already out of a job,&amp;rdquo; Nowlan says. &amp;ldquo;Today&amp;rsquo;s agents can iterate alongside developers and QA engineers, picking up strong signals from minimal human input on each turn. Talented teams amplify their advantage by rejecting absolutism (i.e. perfect moonshots) and instead build on the high-quality blocks that a more iterative, pragmatic approach to AI can deliver.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;General manager of product and engineering at open source platform and tools company &lt;a href="https://www.suse.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Suse&lt;/a&gt;, &lt;a href="https://www.linkedin.com/in/rickspencer3/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Rick Spencer&lt;/a&gt;, tells &lt;em&gt;The New Stack &lt;/em&gt;that he has strong opinions in this space.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The idea that any real software engineering is done by &amp;lsquo;one-shotting&amp;rsquo; with AI is a na&amp;iuml;ve and destructive view held by some industry leaders, so this research aligns with real world software engineering.&amp;rdquo;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The idea that any real software engineering is done by &amp;lsquo;one-shotting&amp;rsquo; with AI is a na&amp;iuml;ve and destructive view held by some industry leaders, so this research aligns with real-world software engineering,&amp;rdquo; Spencer says.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;He urges us to think about the notion that &amp;ldquo;real software engineers&amp;rdquo; (in his view) take accountability for ensuring that all requirements and constraints are met by the software they produce, with or without AI.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;This requires considerable amounts of iteration. In fact, good software engineers start by iterating on an overall architecture with the LLM, and then work with the LLM to implement each component. Iterating on each component and the overall system until the requirements and constraints are met. These findings are extremely useful for real-world evaluation,&amp;#8221; adds Spencer.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-a-one-shot-benchmark-is-a-pretty-poor-proxy-for-software-builds" class="wp-block-heading"&gt;A one-shot benchmark is a pretty poor proxy for software builds&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;CTO &lt;a href="https://www.linkedin.com/in/sergiogh/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Sergio Gago&lt;/a&gt; of hybrid cloud architecture platform&amp;nbsp;&lt;a href="https://www.cloudera.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Cloudera&lt;/a&gt; tells &lt;em&gt;The New Stack&lt;/em&gt; he agrees that a one-shot benchmark is &amp;ldquo;a pretty poor proxy for how software actually gets built&amp;rdquo; in live production environments.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Developers iterate constantly,&amp;rdquo; Gago says. &amp;ldquo;They test, learn from what breaks, and adjust. Coding agents should be held to the same standard. It&amp;#8217;s a more complex problem than whether an agent can get the answer right on its first attempt; you need to ensure said agent can understand why an approach failed, challenge its own assumptions, and take a genuinely different path.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Otherwise, says Gago, giving it five attempts just means giving it five chances to make the same mistake.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;This is why thorough evaluations (evals) and benchmarks are key on any agentic harness. The LLM behind the agent may change, but the quality of the output and the decision-making accuracy can&amp;#8217;t fail,&amp;rdquo; he adds.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-location-location-iteration" class="wp-block-heading"&gt;Location, location, Iteration&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Databricks suggests that its work with &amp;#8220;Try Again&amp;#8221; highlights a limitation of traditional one-shot evaluations: the model that&amp;#8217;s best at solving a problem on its first attempt isn&amp;#8217;t necessarily the model that&amp;#8217;s best at solving it through iteration.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The team concludes by saying that this work matters for Genie (Databricks&amp;rsquo; AI assistant for interacting with data through natural-language conversations) and Smart Routing (Databricks&amp;rsquo; AI model-selection and optimization mechanism), where a model&amp;rsquo;s ability to make improvements in response to user feedback delivers a more productive user experience, especially where there is a need to better reflect multi-turn workflows.&amp;nbsp;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/coding-agents-try-again/"&gt;Try again, please: Why coding agents should go back and check their work.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Most agent benchmarks grade only the first attempt. Databricks found that letting agents retry can reshuffle which model comes out on top.</content:encoded>
+    </item>
+    <item>
+      <title>Camille Fournier: Your optimization won’t matter if downstream systems can’t keep up</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/camille-fournier-system-context/</link>
+      <dc:creator>Cynthia Dunlop</dc:creator>
+      <pubDate>Sun, 06 Dec 2026 15:30:00 +0000</pubDate>
+      <category>Backend development</category>
+      <category>Platform Engineering</category>
+      <category>Tech Culture</category>
+      <category>sponsor-scylladb</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845600</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/3d86490b-mohamed-nohassi-1yoik-upyhm-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract dark digital light waves refracting through vertical ripples, illustrating system scaling and downstream bottlenecks." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/3d86490b-mohamed-nohassi-1yoik-upyhm-unsplash.jpg" /&gt;&lt;p&gt;Camille Fournier, author of The Manager&amp;#8217;s Path and Platform Engineering, opened her Monster Scale Summit keynote earlier this year with&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/camille-fournier-system-context/"&gt;Camille Fournier: Your optimization won’t matter if downstream systems can’t keep up&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/3d86490b-mohamed-nohassi-1yoik-upyhm-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract dark digital light waves refracting through vertical ripples, illustrating system scaling and downstream bottlenecks." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/3d86490b-mohamed-nohassi-1yoik-upyhm-unsplash.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;Camille Fournier, author of &lt;em&gt;The Manager&amp;rsquo;s Path&lt;/em&gt; and &lt;em&gt;Platform Engineering&lt;/em&gt;, opened her Monster Scale Summit keynote earlier this year with a rule from the architect Eliel Saarinen:&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Always design a thing by considering it in its next larger context. A chair in a room, a room in a house, a house in an environment, an environment in a city plan.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The same principle applies to systems.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Systems don&amp;#8217;t just work or not,&amp;rdquo; Fournier argued. &amp;ldquo;They work depending upon the context they are deployed within. We need to understand our context if we&amp;#8217;re going to build and scale our systems effectively.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;You can watch or read the highlights below.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"&gt;&lt;div class="wp-block-embed__wrapper"&gt;
+&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" title="Monster SCALE Summit 2026 | What Engineering Leaders Get Wrong About Scale by Camille Fournier" width="500" height="281" src="https://www.youtube.com/embed/ZqW0F5KL7rM?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Note: If you&amp;rsquo;re interested in extreme scale engineering, &lt;a href="https://lp.scylladb.com/monster-scale-summit-2027?latest_sfdc_campaign=701jo000001vmto&amp;amp;campaign_status=Submitted&amp;amp;utm_campaign=smo%20new%20stack%202027-03-10%20monster%20scale%20summit&amp;amp;utm_medium=social%20media%20-%20organic&amp;amp;utm_source=the%20new%20stack&amp;amp;lead_source_type=the%20new%20stack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;here&amp;rsquo;s a free pass to Monster Scale Summit 2027&lt;/a&gt;. It&amp;rsquo;s intentionally virtual, so you can learn from engineers at Stripe, Airbnb, Perplexity, Pinterest, Supabase, Honeycomb, Disney+, and more &amp;ndash; from wherever you like.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-three-contexts-to-consider" class="wp-block-heading"&gt;Three contexts to consider&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Fournier presented three categories of context that engineers should consider as they aim to scale their systems &amp;ndash; as well as the impact of their work:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;System interactions:&lt;/strong&gt; This includes all the surrounding systems, processes, and human users that touch the codebase you&amp;rsquo;re working on. Your work optimizing &amp;ldquo;your&amp;rdquo; piece might not matter if adjacent systems can&amp;rsquo;t keep up or users don&amp;rsquo;t care.&amp;nbsp;&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Business and organizational context:&lt;/strong&gt; Understanding the real-world purpose that your system serves and how it relates to your company&amp;rsquo;s needs. Aligning your work with what matters to decision-makers is a better way to increase impact than starting a revolution for innovation&amp;#8217;s sake.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Time (past and future):&lt;/strong&gt; Evaluate historical design assumptions against hardware evolution, and plan 6 to 12 months. Looking back might expose some outdated assumptions, while having a plan &amp;ndash; even with milestones you might miss &amp;ndash; pulls you out of reactive two-week thinking.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Your optimization might not matter&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Faced with a scaling challenge, engineers instinctively gravitate to inspecting their own work:&amp;nbsp; profiling hot paths, tuning thread pools, or shaving latency off a database query. Better numbers &lt;em&gt;feel&lt;/em&gt; productive. But Fournier reminded us to consider the impact:&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;If you optimize your system, but you have downstream systems that need to consume what you&amp;#8217;re producing &amp;ndash; and they simply can&amp;#8217;t scale to consume any more if you produce it faster &amp;ndash;&amp;nbsp; what does it matter?&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;If you optimize your system, but you have downstream systems that need to consume what you&amp;#8217;re producing &amp;ndash; and they simply can&amp;#8217;t scale to consume any more if you produce it faster &amp;ndash; what does it matter?&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Fournier emphasized that understanding system interactions should go beyond technical tinkering. It&amp;rsquo;s just as important (often, more so) to sync with the humans on the other side of the screen. Engineers might spend weeks optimizing some query or widget that they feel is too slow. However, the responsiveness might be perfectly acceptable for the user. &amp;ldquo;Maybe they would much rather you spend your precious time adding new features to the system,&amp;rdquo; she thought.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Thinking back to the Saarinen analogy: before you focus on improving the chair&amp;#8217;s specifics, you need to see how people really function in the room.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Base projects on the business, not the buzz&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Fournier said the &amp;ldquo;next larger context&amp;rdquo; for business software is what it does for the company: how it makes money, saves money, or helps the business optimize its operations. Suppose an engineer takes requirements without asking about the underlying &lt;em&gt;why&lt;/em&gt;; it&amp;rsquo;s hard for them to make the right decisions for that project. Knowing that can also help you defend your project if defunding is ever threatened.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In infrastructure engineering and platform engineering, it&amp;rsquo;s easy to get distracted by the latest shiny object &amp;ndash; what&amp;rsquo;s getting all the attention at conferences or on Hacker News. But to increase your impact, Fournier recommends looking at the common problems teams closer to the business are already solving for themselves. When you spot a proven solution that works in your company, assimilate it &lt;a href="https://thenewstack.io/mandatory-vs-optional-platforms/" data-type="link" data-id="https://thenewstack.io/mandatory-vs-optional-platforms/" class="local-link"&gt;into the core platform&lt;/a&gt; and expand it so it&amp;rsquo;s more useful to others.&amp;nbsp;&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Echoing advice in her &lt;a href="https://www.oreilly.com/library/view/platform-engineering/9781098153632/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;Platform Engineering&lt;/em&gt;&lt;/a&gt; book, Fournier warns:&amp;nbsp; &amp;ldquo;You should be driving evolution, not revolution. You don&amp;rsquo;t need to be bringing the comet to hit your company and disrupt everything, kill all the dinosaurs and bring something new.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;You should be driving evolution, not revolution. You don&amp;rsquo;t need to be bringing the comet to hit your company and disrupt everything, kill all the dinosaurs and bring something new.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;She proposes an alternative: &amp;ldquo;Instead, make sure that it&amp;rsquo;s easy for people to prune off the old technologies that no longer drive value while adopting the new ones.&amp;rdquo; This approach gets leaders&amp;rsquo; new ideas into production while letting laggards move when they&amp;rsquo;re ready.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Question old assumptions&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Old design assumptions deserve a second look, especially when the underlying technology evolves. One example: early in her own career, Fournier built a bespoke distributed in-memory cache for an interactive data mining system. As data grew, it could no longer fit on one server, so going distributed was the pragmatic path forward.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;She reflected, &amp;ldquo;That was a fun project, and I&amp;#8217;m very proud of the work that I did there, but I&amp;#8217;m not going to pretend like a distributed system that I built in 2008 didn&amp;#8217;t have some rough edges and challenges, and probably is pretty challenging to operate and modify over time.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A few years after she left that team, a new engineer looked at the distributed system. They noticed scaling issues starting to surface &amp;ndash; and also knew that SSDs had become cheaper, faster, and more readily available than when the system was built. By offloading some data and queries to SSDs, they eliminated the need for a large distributed system &amp;ndash; simplifying operations while still meeting user needs.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;The comfort zone = the career danger zone&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;When asked what contexts are most often overlooked, Fournier said that all three contexts get missed because people play it safe: &amp;ldquo;Our comfort zone is: I want to solve this problem. I&amp;rsquo;ve got this bug. I&amp;rsquo;m just going through my Jira and reacting to the requests that are coming in, and not planning forward.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That push is important at all career levels: &amp;ldquo;If you&amp;rsquo;re a very senior person, you&amp;rsquo;re probably good at this, but you want to go even bigger. You have to get out of the comfort zone of what you&amp;rsquo;ve been doing&amp;#8230; and look for the next bigger thing that nobody&amp;rsquo;s really looking at yet.&amp;rdquo; She&amp;rsquo;s noticed that the most experienced developers, those who were already good coders to begin with, are thriving with AI: &amp;ldquo;The skills that you learn by building code for a long time and seeing how things fail can be &lt;a href="https://thenewstack.io/fastly-senior-devs-ship-2-5x-more-ai-code-than-juniors/" data-type="link" data-id="https://thenewstack.io/fastly-senior-devs-ship-2-5x-more-ai-code-than-juniors/" class="local-link"&gt;translated into AI&lt;/a&gt;, and it makes them that much faster.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Will junior engineers in &lt;a href="https://thenewstack.io/ai-agents-junior-engineers/" data-type="link" data-id="https://thenewstack.io/ai-agents-junior-engineers/" class="local-link"&gt;today&amp;rsquo;s hiring environment&lt;/a&gt; ever reach that point? Fournier is bullish on their potential. She suspects many AI natives have already generated more code than she has. They bring distinctly different experiences and perspectives, which is a good thing. &amp;ldquo;They might have wacky ideas of how to do things,&amp;rdquo; Fournier shared. &amp;ldquo;And they test whether you are being naive or you&amp;#8217;re being stuck in your ways and not actually questioning your own assumptions.&amp;rdquo;&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;That next larger context is often a little bit ambiguous. Getting comfortable in that ambiguity is tough, but I think it&amp;rsquo;s really important for scaling your systems and for yourself.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Fournier is more worried about another group: &amp;ldquo;I think that the interesting and challenging bit is actually engineers in the middle of their careers that are not adapting to AI and are not eager to just figure out how to make the most use of it for themselves.&amp;rdquo; Those who resist learning are in &amp;ldquo;the danger zone.&amp;rdquo; Her advice to those who aren&amp;rsquo;t yet AI-pilled: &amp;ldquo;You&amp;rsquo;ve got to occasionally get out of that comfort zone, test the limits, figure out how to use it to make your life easier.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Parting thoughts from Fournier: &amp;ldquo;That next larger context is often a little bit ambiguous. Getting comfortable in that ambiguity is tough, but I think it&amp;rsquo;s really important for scaling your systems and for yourself.&amp;rdquo;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/camille-fournier-system-context/"&gt;Camille Fournier: Your optimization won’t matter if downstream systems can’t keep up&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Camille Fournier explains why system optimizations fail without broader context, urging engineers to align scaling with business value.</content:encoded>
+    </item>
+    <item>
       <title>Amazon Ergo vs. GPT-6.2 Astra: Nearly identical performance at 2x the cost and 280% slower</title>
       <link>https://web.archive.org/web/https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/</link>
       <dc:creator>Jessica Wachtel</dc:creator>
@@ -29,10 +614,10 @@
       <category>Large Language Models</category>
       <category>Software Testing</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22845573</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/0eb729fd-steve-a-johnson-wj_lplw2rns-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Two 3D wireframe faces, teal and lavender, facing off nose to nose on black, evoking an AI coding model comparison" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/0eb729fd-steve-a-johnson-wj_lplw2rns-unsplash-scaled.jpg" /&gt;&lt;p&gt;AWS Ergo, which debuted on Tuesday at the annual AWS re:Invent conference, is an AI model built for coding work.&lt;/p&gt;
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/0eb729fd-steve-a-johnson-wj_lplw2rns-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Two 3D wireframe faces, teal and lavender, facing off nose to nose on black, evoking an AI coding model comparison" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/0eb729fd-steve-a-johnson-wj_lplw2rns-unsplash-scaled.jpg" /&gt;&lt;p&gt;AWS Ergo, which debuted on Tuesday at the annual AWS re:Invent conference, is an AI model built for coding work.&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/"&gt;Amazon Ergo vs. GPT-6.2 Astra: Nearly identical performance at 2x the cost and 280% slower&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/0eb729fd-steve-a-johnson-wj_lplw2rns-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Two 3D wireframe faces, teal and lavender, facing off nose to nose on black, evoking an AI coding model comparison" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/0eb729fd-steve-a-johnson-wj_lplw2rns-unsplash-scaled.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;AWS Ergo, which &lt;a href="https://thenewstack.io/aws-ergo-model/" class="local-link"&gt;debuted on Tuesday&lt;/a&gt; at the annual&lt;/strong&gt; AWS re:Invent conference, is an AI model built for coding work. Its weights are open, meaning anyone can download and run it on their own hardware. Along with the model, AWS published a table of 12 benchmarks comparing Ergo with its competitors, including Astra and OpenAI’s model.&lt;/p&gt;
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/0eb729fd-steve-a-johnson-wj_lplw2rns-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Two 3D wireframe faces, teal and lavender, facing off nose to nose on black, evoking an AI coding model comparison" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/0eb729fd-steve-a-johnson-wj_lplw2rns-unsplash-scaled.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;AWS Ergo, which &lt;a href="https://thenewstack.io/aws-ergo-model/" class="local-link"&gt;debuted on Tuesday&lt;/a&gt; at the annual&lt;/strong&gt; AWS re:Invent conference, is an AI model built for coding work. Its weights are open, meaning anyone can download and run it on their own hardware. Along with the model, AWS published a table of 12 benchmarks comparing Ergo with its competitors, including Astra and OpenAI’s model.&lt;/p&gt;
 
 
 
@@ -228,7 +813,7 @@
       <category>AI Infrastructure</category>
       <category>Security</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22845584</guid>
-      <description>&lt;img width="1024" height="587" src="https://cdn.thenewstack.io/media/2026/12/4f99e311-a-c-ktfjpi2k4cm-unsplash-1024x587.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D digital render of twisted, translucent blue glass waves warping under tension, illustrating the infrastructure and trust gap in autonomous AI agents." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/4f99e311-a-c-ktfjpi2k4cm-unsplash.jpg" /&gt;&lt;p&gt;Over the past month, The New Stack recorded podcast interviews at two conferences: AGNTCon + MCPCon in San Jose, California,&lt;/p&gt;
+      <description>&lt;img width="1024" height="587" src="https://cdn.thenewstack.io/media/2026/12/4f99e311-a-c-ktfjpi2k4cm-unsplash-1024x587.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D digital render of twisted, translucent blue glass waves warping under tension, illustrating the infrastructure and trust gap in autonomous AI agents." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/4f99e311-a-c-ktfjpi2k4cm-unsplash.jpg" /&gt;&lt;p&gt;Over the past month, The New Stack recorded podcast interviews at two conferences: AGNTCon + MCPCon in San Jose, California,&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-agent-trust-gap/"&gt;We have high output but low confidence: 11 leaders on the AI agent trust problem&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="587" src="https://cdn.thenewstack.io/media/2026/12/4f99e311-a-c-ktfjpi2k4cm-unsplash-1024x587.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D digital render of twisted, translucent blue glass waves warping under tension, illustrating the infrastructure and trust gap in autonomous AI agents." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/4f99e311-a-c-ktfjpi2k4cm-unsplash.jpg" /&gt;
@@ -558,142 +1143,6 @@
       <content:encoded>Engineers are losing the turf war over code diffs. Learn how to shift from reviewing AI output line-by-line to defending human judgment.</content:encoded>
     </item>
     <item>
-      <title>Your coffee breaks could be driving up your Claude API bill — Anthropic explains why</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/claude-prompt-cache-costs/</link>
-      <dc:creator>Amanda Caswell</dc:creator>
-      <pubDate>Sat, 05 Dec 2026 15:30:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>Developer tools</category>
-      <category>FinOps</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22845521</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/bb6610ae-gustopo-dak95kknony-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="splashing coffee cup illustration" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/bb6610ae-gustopo-dak95kknony-unsplash-1-scaled.jpg" /&gt;&lt;p&gt;During a Claude Opus 5.5 coding session carrying 210,000 tokens of context, an eight-minute coffee break can turn a $0.04&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-prompt-cache-costs/"&gt;Your coffee breaks could be driving up your Claude API bill — Anthropic explains why&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/bb6610ae-gustopo-dak95kknony-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="splashing coffee cup illustration" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/bb6610ae-gustopo-dak95kknony-unsplash-1-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;During a Claude Opus 5.5 coding session carrying 210,000 tokens of context,&lt;/strong&gt; an eight-minute coffee break can turn a $0.04 cache read into a $1.05 cache write, according to &lt;a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Requesty&lt;/a&gt;, an AI gateway provider that published its analysis of 30 days of production traffic on Tuesday.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Requesty analyzed coding-agent traffic through its gateway between October 24 and November 22 across Claude Code, OpenCode, Codex, Pi, and Kilo. The company found that the additional cost of rebuilding expired prompt caches after pauses of five to 30 minutes accounted for 15.2% of observed Claude API spending, compared with 0.8% for &lt;a href="https://thenewstack.io/openai-prompt-caching-costs/" class="local-link"&gt;GPT models&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic tells &lt;em&gt;The New Stack&lt;/em&gt; that its five-minute default is based on the frequency of requests during agent execution.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The 5-minute cache costs less to write, so it&amp;rsquo;s usually the better value when requests come close together, as they often do when an agent is working.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The 5-minute cache costs less to write, so it&amp;rsquo;s usually the better value when requests come close together, as they often do when an agent is working,&amp;rdquo; the company says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In its own &lt;a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#pick-the-cache-duration" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;tests with Claude Opus 5.5 and Sonnet 5.5&lt;/a&gt;, Anthropic found that five-minute caching cost 15% to 19% less than one-hour caching when requests arrived seconds apart.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-five-minute-cache-trap" class="wp-block-heading"&gt;The five-minute cache trap&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Claude Sonnet 5.5 and &lt;a href="https://thenewstack.io/openai-gpt-6-1-sol/" class="local-link"&gt;GPT-6.1 Sol&lt;/a&gt; have identical pricing at $2 per million input tokens and $10 per million output tokens, with cache writes costing 1.25 times the input rate and reads costing 0.05 times the rate.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sonnet 5.5 missed the cache 81.2% of the time following pauses of five to 30 minutes, compared with 2.3% for GPT-6.1 Sol, according to Requesty.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The five-minute TTL on &lt;a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Anthropic&amp;rsquo;s API&lt;/a&gt; includes the time the model spends generating a response, leaving developers roughly a minute to review the output and submit another request if a reasoning turn takes four minutes.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Requesty estimates that a 20-person engineering team using Opus 5.5 could spend an additional $1,380 a month rebuilding expired caches, assuming each developer takes four breaks of five to 30 minutes per workday over a 20-day working month.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic notes that for pauses exceeding 30 minutes, when both providers&amp;#8217; default caches expire, the additional costs account for 7.8% of Claude spending and 8.5% of GPT spending.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-what-code-review-costs" class="wp-block-heading"&gt;What code review costs&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For engineering teams that require developers to inspect diffs and approve agent actions, cache expiration can increase human oversight costs when reviews take longer than the remaining TTL.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Developers should take the time they need to review code.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Developers should take the time they need to review code,&amp;rdquo; Anthropic tells &lt;em&gt;The New Stack&lt;/em&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company clarifies that &lt;a href="https://code.claude.com/docs/en/prompt-caching" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Claude Code defaults to a one-hour cache&lt;/a&gt; for the main conversation when developers operate within their subscription&amp;rsquo;s included usage. The five-minute default applies when developers authenticate with API keys, use cloud providers or consume paid usage credits after exceeding their subscription allowance.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Requesty&amp;rsquo;s billing data does not reveal what developers were doing between requests.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-when-one-hour-caching-wins" class="wp-block-heading"&gt;When one-hour caching wins&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Writing to a one-hour cache costs twice Anthropic&amp;rsquo;s standard input rate. Requesty found that using the longer TTL for every conversation would increase costs for 87% to 89% of individual sessions. About 76% of the Claude coding conversations in its dataset finish within five minutes, but those lasting more than an hour account for roughly 80% of spending.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;If pauses between 5 minutes and 1 hour are common, choose the 1-hour cache at the start of the conversation, since switching partway through means rebuilding the cache.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;If pauses between 5 minutes and 1 hour are common, choose the 1-hour cache at the start of the conversation, since switching partway through means rebuilding the cache,&amp;rdquo; Anthropic says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In tests on Anthropic&amp;rsquo;s API and Google Cloud&amp;rsquo;s Vertex AI, Requesty found that changing the TTL of an active cache from five minutes to one hour required rewriting the entire cached prefix. Waiting until the cache expired before switching to one hour in conversations that had reached at least 10 turns reduced overall Claude spending by an estimated 5% to 7% in Requesty&amp;rsquo;s simulations.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As of Claude Code v2.1.242, developers can &lt;a href="https://code.claude.com/docs/en/prompt-caching" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;set promptCacheTtl to 1h&lt;/a&gt; for the main conversation and keep subagents on five-minute caching using subagentPromptCacheTtl.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-keep-the-cache-alive" class="wp-block-heading"&gt;Keep the cache alive&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Requesty also tested a keep-alive mechanism in which the harness resends the previous API request after 4.5 minutes of inactivity with max_tokens set to zero and streaming disabled. By limiting keep-alive requests according to conversation depth, Requesty estimated net savings of 8% to 9%.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The approach requires retaining the previous request body and using the same provider, region, and credentials. It is incompatible with explicitly enabled thinking, structured outputs, forced tool selection, and Message Batches.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Despite the overall savings, keep-alive requests increased costs for 43% to 52% of long sessions in Requesty&amp;rsquo;s simulations.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Claude Code v2.1.251 or later &lt;a href="https://code.claude.com/docs/en/prompt-caching" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;reports cache hit ratios and miss counts&lt;/a&gt; through /usage, while OpenTelemetry tracks cache read and creation tokens by user and session.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-prompt-cache-costs/"&gt;Your coffee breaks could be driving up your Claude API bill — Anthropic explains why&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Requesty’s analysis finds Claude’s five-minute prompt cache quietly inflates coding-agent bills when developers pause to review code. Here’s the fix.</content:encoded>
-    </item>
-    <item>
       <title>Anthropic packaged the software factory. Verification is the piece you need to build.</title>
       <link>https://web.archive.org/web/https://thenewstack.io/claude-ship-verification-bottleneck/</link>
       <dc:creator>Arjun Iyer</dc:creator>
@@ -878,6 +1327,142 @@
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-ship-verification-bottleneck/"&gt;Anthropic packaged the software factory. Verification is the piece you need to build.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>Claude Ship automates post-code PR workflows, but AI agents need isolated runtime verification to catch distributed system failures.</content:encoded>
+    </item>
+    <item>
+      <title>Your coffee breaks could be driving up your Claude API bill — Anthropic explains why</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/claude-prompt-cache-costs/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Sat, 05 Dec 2026 15:30:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Developer tools</category>
+      <category>FinOps</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845521</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/bb6610ae-gustopo-dak95kknony-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="splashing coffee cup illustration" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/bb6610ae-gustopo-dak95kknony-unsplash-1-scaled.jpg" /&gt;&lt;p&gt;During a Claude Opus 5.5 coding session carrying 210,000 tokens of context, an eight-minute coffee break can turn a $0.04&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-prompt-cache-costs/"&gt;Your coffee breaks could be driving up your Claude API bill — Anthropic explains why&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/bb6610ae-gustopo-dak95kknony-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="splashing coffee cup illustration" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/bb6610ae-gustopo-dak95kknony-unsplash-1-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;During a Claude Opus 5.5 coding session carrying 210,000 tokens of context,&lt;/strong&gt; an eight-minute coffee break can turn a $0.04 cache read into a $1.05 cache write, according to &lt;a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Requesty&lt;/a&gt;, an AI gateway provider that published its analysis of 30 days of production traffic on Tuesday.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Requesty analyzed coding-agent traffic through its gateway between October 24 and November 22 across Claude Code, OpenCode, Codex, Pi, and Kilo. The company found that the additional cost of rebuilding expired prompt caches after pauses of five to 30 minutes accounted for 15.2% of observed Claude API spending, compared with 0.8% for &lt;a href="https://thenewstack.io/openai-prompt-caching-costs/" class="local-link"&gt;GPT models&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic tells &lt;em&gt;The New Stack&lt;/em&gt; that its five-minute default is based on the frequency of requests during agent execution.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The 5-minute cache costs less to write, so it&amp;rsquo;s usually the better value when requests come close together, as they often do when an agent is working.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The 5-minute cache costs less to write, so it&amp;rsquo;s usually the better value when requests come close together, as they often do when an agent is working,&amp;rdquo; the company says.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In its own &lt;a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#pick-the-cache-duration" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;tests with Claude Opus 5.5 and Sonnet 5.5&lt;/a&gt;, Anthropic found that five-minute caching cost 15% to 19% less than one-hour caching when requests arrived seconds apart.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-five-minute-cache-trap" class="wp-block-heading"&gt;The five-minute cache trap&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Claude Sonnet 5.5 and &lt;a href="https://thenewstack.io/openai-gpt-6-1-sol/" class="local-link"&gt;GPT-6.1 Sol&lt;/a&gt; have identical pricing at $2 per million input tokens and $10 per million output tokens, with cache writes costing 1.25 times the input rate and reads costing 0.05 times the rate.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Sonnet 5.5 missed the cache 81.2% of the time following pauses of five to 30 minutes, compared with 2.3% for GPT-6.1 Sol, according to Requesty.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The five-minute TTL on &lt;a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Anthropic&amp;rsquo;s API&lt;/a&gt; includes the time the model spends generating a response, leaving developers roughly a minute to review the output and submit another request if a reasoning turn takes four minutes.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Requesty estimates that a 20-person engineering team using Opus 5.5 could spend an additional $1,380 a month rebuilding expired caches, assuming each developer takes four breaks of five to 30 minutes per workday over a 20-day working month.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic notes that for pauses exceeding 30 minutes, when both providers&amp;#8217; default caches expire, the additional costs account for 7.8% of Claude spending and 8.5% of GPT spending.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-what-code-review-costs" class="wp-block-heading"&gt;What code review costs&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For engineering teams that require developers to inspect diffs and approve agent actions, cache expiration can increase human oversight costs when reviews take longer than the remaining TTL.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Developers should take the time they need to review code.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Developers should take the time they need to review code,&amp;rdquo; Anthropic tells &lt;em&gt;The New Stack&lt;/em&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company clarifies that &lt;a href="https://code.claude.com/docs/en/prompt-caching" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Claude Code defaults to a one-hour cache&lt;/a&gt; for the main conversation when developers operate within their subscription&amp;rsquo;s included usage. The five-minute default applies when developers authenticate with API keys, use cloud providers or consume paid usage credits after exceeding their subscription allowance.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Requesty&amp;rsquo;s billing data does not reveal what developers were doing between requests.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-when-one-hour-caching-wins" class="wp-block-heading"&gt;When one-hour caching wins&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Writing to a one-hour cache costs twice Anthropic&amp;rsquo;s standard input rate. Requesty found that using the longer TTL for every conversation would increase costs for 87% to 89% of individual sessions. About 76% of the Claude coding conversations in its dataset finish within five minutes, but those lasting more than an hour account for roughly 80% of spending.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;If pauses between 5 minutes and 1 hour are common, choose the 1-hour cache at the start of the conversation, since switching partway through means rebuilding the cache.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;If pauses between 5 minutes and 1 hour are common, choose the 1-hour cache at the start of the conversation, since switching partway through means rebuilding the cache,&amp;rdquo; Anthropic says.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In tests on Anthropic&amp;rsquo;s API and Google Cloud&amp;rsquo;s Vertex AI, Requesty found that changing the TTL of an active cache from five minutes to one hour required rewriting the entire cached prefix. Waiting until the cache expired before switching to one hour in conversations that had reached at least 10 turns reduced overall Claude spending by an estimated 5% to 7% in Requesty&amp;rsquo;s simulations.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As of Claude Code v2.1.242, developers can &lt;a href="https://code.claude.com/docs/en/prompt-caching" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;set promptCacheTtl to 1h&lt;/a&gt; for the main conversation and keep subagents on five-minute caching using subagentPromptCacheTtl.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-keep-the-cache-alive" class="wp-block-heading"&gt;Keep the cache alive&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Requesty also tested a keep-alive mechanism in which the harness resends the previous API request after 4.5 minutes of inactivity with max_tokens set to zero and streaming disabled. By limiting keep-alive requests according to conversation depth, Requesty estimated net savings of 8% to 9%.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The approach requires retaining the previous request body and using the same provider, region, and credentials. It is incompatible with explicitly enabled thinking, structured outputs, forced tool selection, and Message Batches.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Despite the overall savings, keep-alive requests increased costs for 43% to 52% of long sessions in Requesty&amp;rsquo;s simulations.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Claude Code v2.1.251 or later &lt;a href="https://code.claude.com/docs/en/prompt-caching" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;reports cache hit ratios and miss counts&lt;/a&gt; through /usage, while OpenTelemetry tracks cache read and creation tokens by user and session.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-prompt-cache-costs/"&gt;Your coffee breaks could be driving up your Claude API bill — Anthropic explains why&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Requesty’s analysis finds Claude’s five-minute prompt cache quietly inflates coding-agent bills when developers pause to review code. Here’s the fix.</content:encoded>
     </item>
     <item>
       <title>What keeps CTOs up at night? An AI agent’s next move.</title>
@@ -3764,395 +4349,6 @@ $(document).ready(function() {
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/subquadratic-savant-context-window/"&gt;4 million tokens for 40 cents — the economics of RAG just changed&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>Subquadratic’s SubQ Savant puts a 4-million-token context window into production for about 40 cents a fill, reshaping how developers handle retrieval.</content:encoded>
-    </item>
-    <item>
-      <title>The CNCF’s Tech Radar report explores why a boring tool can be a developer’s first recommendation</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/cncf-tech-radar-2026/</link>
-      <dc:creator>Chris J. Preimesberger</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 18:57:05 +0000</pubDate>
-      <category>AI</category>
-      <category>Cloud Native Ecosystem</category>
-      <category>Kubecon Cloudnativecon NA 2026</category>
-      <category>Platform Engineering</category>
-      <category>Podcast</category>
-      <category>sponsor-cncf</category>
-      <category>Sponsored</category>
-      <category>sponsored-podcast</category>
-      <category>Video</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22844734</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/b4f2619b-thumbnail-28-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="n this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon in Salt Lake City, Matt Burns speaks with Liam Bollmann-Dodd of SlashData and Bob Killen of the Cloud Native Computing Foundation (CNCF) about findings from the CNCF Technology Radar and evolving developer trends." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/b4f2619b-thumbnail-28.png" /&gt;&lt;p&gt;A tool can be thoroughly unexciting and still be the first thing a developer recommends. Liam Bollmann-Dodd of SlashData hears&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/cncf-tech-radar-2026/"&gt;The CNCF&amp;#8217;s Tech Radar report explores why a boring tool can be a developer’s first recommendation&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/b4f2619b-thumbnail-28-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="n this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon in Salt Lake City, Matt Burns speaks with Liam Bollmann-Dodd of SlashData and Bob Killen of the Cloud Native Computing Foundation (CNCF) about findings from the CNCF Technology Radar and evolving developer trends." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/b4f2619b-thumbnail-28.png" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;A tool can be thoroughly unexciting &lt;/strong&gt;and &lt;em&gt;still&lt;/em&gt; be the first thing a developer recommends. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/liamadodd/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Liam Bollmann-Dodd&lt;/a&gt; of &lt;a href="https://www.slashdata.co/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;SlashData&lt;/a&gt; hears this when he asks developers about the projects they rely on. They may have little to say about a tool that does its job every day. &lt;/p&gt;
-
-
-&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/fgUKO5aS6cw?si=CoyzmAoPRJUzSclH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;It does its job so well at this point.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Ask whether they&amp;rsquo;d put it on someone else&amp;rsquo;s stack, though, and suddenly they have an opinion.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;It does its job so well at this point,&amp;rdquo; Bollmann-Dodd told &lt;em&gt;The New Stack.&lt;/em&gt;&lt;/p&gt;
-
-
-&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/c96ca741-07a3-4e93-b126-7a88a6fd6cd1?dark=true"&gt;&lt;/iframe&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;That kind of distinction is important in reports like the &lt;a href="https://www.cncf.io/reports/the-cncf-technology-radar-q3-2026/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Cloud Native Computing Foundation&amp;rsquo;s &lt;em&gt;Tech Radar&lt;/em&gt;&lt;/a&gt;, which the CNCF produces with SlashData. At the recent &lt;a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;KubeCon + CloudNativeCon&lt;/a&gt; conference in Salt Lake City, &lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; Matt Burns sat down with Bollmann-Dodd and CNCF&amp;rsquo;s &lt;a href="https://www.linkedin.com/in/mrbobbytables/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Bob Killen&lt;/a&gt; to discuss what the research tells developers about choosing tools and how teams are fitting AI into their platforms.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-ai-adoption-is-a-platform-question" class="wp-block-heading"&gt;AI adoption is a platform question&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Killen highlighted a gap in the research. About 75% of cloud-native developers reported using AI, compared with 55% of other developers. He sees a possible explanation in what infrastructure teams already know. &lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;So much of the tooling relies on cloud native components.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Developers accustomed to running pods and extending Kubernetes with operators have familiar tools and concepts to deploy when they take on AI workloads.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;So much of the tooling relies on cloud native components,&amp;rdquo; Killen said.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Bollmann-Dodd has seen another pattern across three waves of research. Organizations with deliberate platform strategies tend to make a clear choice about AI workflows. Some integrate them fully into existing systems. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Others keep them separate. Where platform responsibilities are spread among people with other jobs, teams more often end up with a mix of tools and approaches. The survey shows an association. Killen&amp;rsquo;s explanation is that a dedicated team has more room to build shared deployment practices and put consistent access controls in place.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That matters when the users include people who have never deployed software before. SlashData has started surveying people it calls builders, who use AI to create automations without a traditional development background. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A prototype can be useful long before its creator has thought about who can reach it, what data it can use, or what it costs to run. The interview asks how platform teams can make those decisions easier as more people start building.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-read-the-radar-before-you-pick-a-tool" class="wp-block-heading"&gt;Read the radar before you pick a tool&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;SlashData typically surveys 300 to 400 developers every six months for the &lt;em&gt;Tech Radar&lt;/em&gt; report, focusing on those working in cloud-native development, platform engineering, or infrastructure. &lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;A mature project that you know can be easily depended on might be perceived differently by users.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Respondents rate tools they know on maturity, reliability, usefulness in their own projects, and whether they would recommend them. That gives developers looking at an unfamiliar project a way to see how peers experience it in practice.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;A mature project that you know can be easily depended on might be perceived differently by users,&amp;rdquo; Killen told &lt;em&gt;TNS&lt;/em&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Killen points to &lt;a href="https://comet.tech/dragonfly/home" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Dragonfly&lt;/a&gt;, a graduated CNCF project that landed in the radar&amp;rsquo;s Assess category. It has substantial adoption in China, he says, and Chinese developers made up just 1% of respondents in that wave. SlashData plans to target 10% to 15% in future waves. For a developer using the radar to build a short list, the example shows why it pays to look at who answered the survey as well as where a tool landed.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Bollmann-Dodd singles out &lt;a href="https://opentelemetry.io/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;OpenTelemetry&lt;/a&gt; for its strong ratings on maturity, reliability, and recommendations.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Watch the &lt;strong&gt;full interview&lt;/strong&gt; on &lt;a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; YouTube channel&lt;/a&gt; to hear why that made for an awkward chart, how the researchers interpret a project&amp;rsquo;s movement between categories, and what the choice between hosted AI services and self-hosted models means for the teams that have to run them.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/cncf-tech-radar-2026/"&gt;The CNCF&amp;#8217;s Tech Radar report explores why a boring tool can be a developer’s first recommendation&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Cloud native developers use AI far more than their peers. In an interview with The New Stack, CNCF and SlashData explain what that gap reveals.</content:encoded>
-    </item>
-    <item>
-      <title>Cloudflare’s open source shopping spree has netted Astro, VoidZero, and Deno. Now it’s going for secrets management.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/cloudflare-acquires-varlock-secrets/</link>
-      <dc:creator>Paul Sawers</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 17:51:20 +0000</pubDate>
-      <category>AI</category>
-      <category>Developer tools</category>
-      <category>Open Source</category>
-      <category>Security</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22845266</guid>
-      <description>&lt;img width="1024" height="698" src="https://cdn.thenewstack.io/media/2026/12/8ee6d2fc-shiuly-suherni-n0u2yg0r3gq-unsplash-1024x698.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An illustration of a computer with files stretching out of the screen, depicting the concept of secrets management." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/8ee6d2fc-shiuly-suherni-n0u2yg0r3gq-unsplash-scaled.png" /&gt;&lt;p&gt;Cloudflare&amp;#8217;s collection of open source developer tools is getting bigger, with news that it has snapped up the team behind&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/cloudflare-acquires-varlock-secrets/"&gt;Cloudflare&amp;#8217;s open source shopping spree has netted Astro, VoidZero, and Deno. Now it&amp;#8217;s going for secrets management.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="698" src="https://cdn.thenewstack.io/media/2026/12/8ee6d2fc-shiuly-suherni-n0u2yg0r3gq-unsplash-1024x698.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An illustration of a computer with files stretching out of the screen, depicting the concept of secrets management." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/8ee6d2fc-shiuly-suherni-n0u2yg0r3gq-unsplash-scaled.png" /&gt;
-&lt;p class="wp-block-paragraph"&gt;Cloudflare&amp;rsquo;s collection of open source developer tools is getting bigger, with news that it has snapped up the team behind &lt;a href="https://varlock.dev/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Varlock&lt;/a&gt;, a toolkit for managing application configuration and keeping sensitive credentials secure.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In a &lt;a href="https://blog.cloudflare.com/varlock-joins-cloudflare/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;blog post&lt;/a&gt; announcing the acquisition on Wednesday, &lt;a href="https://www.linkedin.com/in/theo-ephraim/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Theo Ephraim&lt;/a&gt;, co-founder of Varlock developer &lt;a href="https://dmno.dev/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;DMNO&lt;/a&gt;, and Cloudflare senior director of product &lt;a href="https://www.linkedin.com/in/brendanirvinebroque/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Brendan Irvine-Broque&lt;/a&gt;, confirm that Varlock will remain under the MIT open source license and continue to support other vendors&amp;rsquo; platforms and tools. Ephraim, meanwhile, &lt;a href="https://x.com/theozero/status/2128135117059350631?a=bcncU2k-01HUertEInM&amp;amp;s=20" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;took to X to confirm&lt;/a&gt; that his new remit at Cloudflare will extend beyond Varlock itself.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;I&amp;#8217;ll be working on secrets DX [developer experience] across the entire platform,&amp;#8221; he writes. &lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;I&amp;#8217;ll be working on secrets DX across the entire platform.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;h2 id="h-cloudflare-s-secret-sauce" class="wp-block-heading"&gt;Cloudflare&amp;#8217;s secret sauce&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Founded in 2024 by Ephraim and &lt;a href="https://www.linkedin.com/in/themillman/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Phil Miller&lt;/a&gt;, DMNO initially developed an &lt;a href="https://dmno.dev/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;eponymous open source configuration engine&lt;/a&gt; that allowed developers to define, validate, and manage application settings and secrets in TypeScript. The following year, the company &lt;a href="http://www.linkedin.com/posts/themillman_tldr-weve-launched-something-new-its-share-7344052794229706752-j4oZ/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;introduced Varlock&lt;/a&gt;, designed as a simpler alternative built around the familiar &lt;code&gt;.env&lt;/code&gt; file format, and has since shifted all active development to the newer project. Miller, meanwhile, left the company &lt;a href="https://lnkd.in/p/ew4Jiw_Q" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;in September&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;With Varlock, developers can specify which environment variables an application requires, what constitutes a valid value, and where sensitive values should be retrieved from. A developer could, for example, configure an application to retrieve a Stripe API key directly from 1Password, without having to store the credential in plaintext on their machine. Varlock also has safeguards designed to prevent credentials from inadvertently appearing in application logs or being exposed to AI coding agents.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;There was already some history between Varlock and Cloudflare, with the former &lt;a href="https://varlock.dev/blog/march-2026-recap/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;introducing&lt;/a&gt; a dedicated &lt;a href="https://varlock.dev/integrations/cloudflare/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;integration for Cloudflare Workers&lt;/a&gt; back in March. And as recently as two months ago, Ephraim was extolling the virtues of Cloudflare, particularly as an affordable platform for hosting self-built software in the AI era. He even compiled a list of open source alternatives to commercial software that developers could host on their own Cloudflare accounts.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;I&amp;#8217;m incredibly bullish on Cloudflare as the best place to build and host stuff in this new AI driven DIY/personalized/self-hosted/slop-forked software world,&amp;rdquo; Ephraim &lt;a href="https://lnkd.in/p/eeXhdqt3" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;wrote on LinkedIn&lt;/a&gt; at the time.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Indeed, while Varlock had yet to introduce its own hosted offering, Cloudflare was already the likely home for such a service. According to Wednesday&amp;rsquo;s acquisition announcement, those development efforts will now go into &lt;a href="https://developers.cloudflare.com/secrets-store/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Cloudflare Secrets Store&lt;/a&gt;, a centralized service for storing and sharing credentials across applications &lt;a href="https://blog.cloudflare.com/secrets-store-beta/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;launched in April last year&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-a-growing-javascript-empire" class="wp-block-heading"&gt;&lt;strong&gt;A growing JavaScript empire&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Much of Varlock&amp;rsquo;s early development centered on the JavaScript ecosystem, with the team &lt;a href="https://varlock.dev/blog/july-2025-recap/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;introducing integrations for Vite and Astro&lt;/a&gt; within a month of its launch. And both of these open source projects, it&amp;#8217;s worth noting, have since found a home at Cloudflare.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In January, &lt;a href="https://thenewstack.io/cloudflare-acquires-team-behind-open-source-framework-astro/" class="local-link"&gt;the company acquired the team behind Astro&lt;/a&gt;, the web framework for building content-driven websites, before &lt;a href="https://thenewstack.io/cloudflare-voidzero-acquisition-vite/" class="local-link"&gt;snapping up VoidZero in June&lt;/a&gt;, bringing the developers behind Vite, Vitest, Rolldown, and Oxc into its ranks. Then in October, &lt;a href="https://thenewstack.io/cloudflare-acquires-deno-ryan-dahl/" class="local-link"&gt;Cloudflare also acquired Deno&lt;/a&gt;, the startup co-founded by Node.js creator Ryan Dahl, whose engineers are now working on making &lt;a href="https://www.cloudflare.com/products/workers/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Cloudflare&amp;rsquo;s Workers&lt;/a&gt; programming model easier to run on independently managed infrastructure.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/stevenfaulkner/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Steve Faulkner&lt;/a&gt;, senior director of developer engineering at Cloudflare, says the JavaScript ecosystem is central to the company&amp;#8217;s strategy, given that Workers has relied on Google&amp;#8217;s &lt;a href="https://v8.dev/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;V8&lt;/a&gt; engine and web standards since its inception.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;JavaScript and TypeScript are the default languages of the web, and we&amp;#8217;re seeing the same thing with AI coding agents.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;JavaScript and TypeScript are the default languages of the web, and we&amp;#8217;re seeing the same thing with AI coding agents,&amp;rdquo; Faulkner tells &lt;em&gt;The New Stack&lt;/em&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;And there are already signs that these acquisitions could lead to closer integration between the respective projects. Responding to one developer on X &lt;a href="https://x.com/developerzeke/status/2128150295192522962?a=rKFOzXYCMwztZr5PZig&amp;amp;s=20" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;who expressed hope&lt;/a&gt; that Varlock would be integrated into &lt;a href="https://viteplus.dev/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Vite+&lt;/a&gt;, VoidZero&amp;rsquo;s unified JavaScript development toolchain, Ephraim &lt;a href="https://x.com/theozero/status/2128150430756839580?a=_VebJY2-1Beq9Z7aC5Y&amp;amp;s=20" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;confirmed&lt;/a&gt; that discussions were imminent.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Talking with the Vite+ team soon! Will try to make it happen,&amp;rdquo; he wrote.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-embed is-type-rich is-provider-x wp-block-embed-x"&gt;&lt;div class="wp-block-embed__wrapper"&gt;
-&lt;blockquote class="twitter-tweet" data-width="500" data-dnt="true"&gt;&lt;p lang="en" dir="ltr"&gt;talking with the Vite+ team soon! will try to make it happen&lt;/p&gt;&amp;mdash; Theo Ephraim &amp;#129497;&amp;zwj;&amp;#9794;&amp;#65039; (@theozero) &lt;a href="https://x.com/theozero/status/2128150430756839580?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;December 2, 2026&lt;/a&gt;&lt;/blockquote&gt;&lt;script async src="https://platform.x.com/widgets.js" charset="utf-8"&gt;&lt;/script&gt;
-&lt;/div&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;There&amp;#8217;s no escaping the AI elephant in the room, either. In October, &lt;a href="https://thenewstack.io/cloudflare-voidzero-void-vibe-coding/" class="local-link"&gt;Cloudflare open-sourced Void&lt;/a&gt;, a deployment platform for Vite applications that VoidZero had originally intended to commercialize, giving IT departments oversight of the applications employees build using AI. As with Varlock, Cloudflare&amp;rsquo;s acquisition meant the team could abandon plans for its own commercial offering, with Cloudflare standing to benefit from the use of its underlying infrastructure.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;And one of the motivations behind the Deno acquisition was to make Cloudflare&amp;rsquo;s distributed computing model more accessible, with Dahl &lt;a href="https://deno.com/blog/cloudflare" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;highlighting&lt;/a&gt; its particular suitability for running AI agents.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Varlock, meanwhile, brings expertise in another area where agents are creating new demands: how applications and the agents building them access sensitive credentials.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Secrets management underpins almost every application, yet most projects lack a single source of truth and rely on bespoke logic to load and validate configuration,&amp;#8221; Ephraim and Irvine-Broque write. &amp;#8220;Coding agents turned this fragile chore into an immediate security risk.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For Cloudflare, the acquisitions constitute part of a broader effort to cater to developers and their AI counterparts throughout the entire software development process.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Our goal is to have the best end-to-end solution for building and deploying applications, for both humans and agents.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Our goal is to have the best end-to-end solution for building and deploying applications, for both humans and agents,&amp;#8221; Faulkner says. &amp;#8220;Achieving that requires investing at every layer of the stack, not just in our own infrastructure or the pieces that run on Cloudflare.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-question-of-stewardship" class="wp-block-heading"&gt;The question of stewardship&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Cloudflare&amp;#8217;s growing collection of open source projects also raises questions about their long-term direction. In their blog post, Ephraim and Irvine-Broque point to Cloudflare&amp;#8217;s handling of two of these recent acquisitions to reassure Varlock users.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Varlock isn&amp;#8217;t going anywhere,&amp;#8221; they write. &amp;#8220;With the recent acquisitions of Astro and VoidZero, Cloudflare has a proven track record of supporting open source dev tools for the common good and staying neutral. Varlock will remain open source (MIT license) and is committed to being a flexible open toolkit, with first-party plugins for the most popular secret vaults and frameworks.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;There&amp;#8217;s a notable omission here, though. While Cloudflare has committed to continuing development of Astro and Vite, Deno&amp;#8217;s standalone runtime is &lt;a href="https://thenewstack.io/cloudflare-acquires-deno-ryan-dahl/" class="local-link"&gt;being wound down&lt;/a&gt;, with any further work left to the community. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Asked how Cloudflare determines the future of open source projects following an acquisition, Faulkner points to the extent of duplication with its existing technologies and the ambitions of the incoming engineers.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;It comes down to whether a project is complementary to what we already build or overlapping with it, and what the team itself wants to build next,&amp;rdquo; Faulkner says. &amp;ldquo;Astro, Vite, and Varlock each solve distinct problems across the developer stack, and they are most valuable when they stay actively developed, open source, and vendor-neutral.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Deno, for its part, was a &amp;ldquo;different situation,&amp;rdquo; insofar as Dahl and his team were already developing their own implementation of Cloudflare&amp;rsquo;s Workers and Durable Objects programming model with &lt;a href="https://celld.dev/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Celld&lt;/a&gt;, and Cloudflare already maintained an open source runtime in &lt;a href="https://github.com/cloudflare/workerd" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Workerd&lt;/a&gt;. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Maintaining two overlapping runtimes didn&amp;#8217;t make sense for either team,&amp;rdquo; Faulkner says.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/cloudflare-acquires-varlock-secrets/"&gt;Cloudflare&amp;#8217;s open source shopping spree has netted Astro, VoidZero, and Deno. Now it&amp;#8217;s going for secrets management.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Varlock helps developers keep credentials away from AI coding agents. Its new owner promises the project will stay open source and vendor-neutral.</content:encoded>
-    </item>
-    <item>
-      <title>What EDB and Altinity want to make boring about AI databases</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/edb-altinity-postgres-clickhouse-kubecon/</link>
-      <dc:creator>Chris J. Preimesberger</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 17:25:00 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Agents</category>
-      <category>Databases</category>
-      <category>Kubernetes</category>
-      <category>Podcast</category>
-      <category>sponsor-enterprisedb</category>
-      <category>Sponsored</category>
-      <category>sponsored-podcast</category>
-      <category>Video</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22844693</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/d8d1a221-thumbnail-21-copy-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Frederic Lardinois speaks with Robert Hodges, senior vice president of real-time analytics at EDB, and Todd Hodges, chief architect at EDB, about the company’s recent acquisition of Altinity and its vision for unifying PostgreSQL and ClickHouse capabilities." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/d8d1a221-thumbnail-21-copy.png" /&gt;&lt;p&gt;An AI agent can help a developer build a dashboard in an afternoon. The database behind it still has to&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/edb-altinity-postgres-clickhouse-kubecon/"&gt;What EDB and Altinity want to make boring about AI databases&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/11/d8d1a221-thumbnail-21-copy-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Frederic Lardinois speaks with Robert Hodges, senior vice president of real-time analytics at EDB, and Todd Hodges, chief architect at EDB, about the company’s recent acquisition of Altinity and its vision for unifying PostgreSQL and ClickHouse capabilities." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/11/d8d1a221-thumbnail-21-copy.png" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;An AI agent can help a developer build a dashboard in an afternoon.&lt;/strong&gt; The database behind it still has to answer the query, enforce access rules, and be there tomorrow. That&amp;rsquo;s the kind of boring task developers can get behind, especially when they&amp;rsquo;re on call.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/berkeleybob2105/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Robert Hodges&lt;/a&gt;, former CEO of &lt;a href="https://altinity.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Altinity&lt;/a&gt; and now &lt;a href="https://www.enterprisedb.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Enterprise Database&amp;#8217;s (EDB)&lt;/a&gt; senior vice president for real-time analytics, spoke with &lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; Frederic Lardinois at the recent &lt;a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;KubeCon + CloudNativeCon&lt;/a&gt; in Salt Lake City. EDB architect &lt;a href="https://www.linkedin.com/in/toddwilley/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Todd Willey&lt;/a&gt; joined him. EDB&amp;rsquo;s acquisition of Altinity had closed eight days earlier in November, putting a longtime &lt;a href="https://www.enterprisedb.com/products/pgdownload.do" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Postgres&lt;/a&gt; company and a specialist in &lt;a href="https://clickhouse.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;ClickHouse&lt;/a&gt; support and cloud services under the same roof.&lt;/p&gt;
-
-
-&lt;p&gt;&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/G0eW8LSplkc?si=DHSt4PbKm3wXbuwY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;&lt;/p&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The pairing lets developers think about two familiar jobs together. Postgres can handle the transactions that keep an application running. ClickHouse can answer analytical questions across large volumes of data, including the events that the application generates. &lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Boring for them (agents), fun for us.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-&lt;p&gt;&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/d19af80c-ff8d-47ec-bd70-1e4819ded414?dark=true"&gt;&lt;/iframe&gt;&lt;/p&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;As agents begin to query those systems directly, Willey and Hodges see an opportunity to govern access across both while letting each engine do the work it&amp;rsquo;s suited for.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Boring for them (agents), fun for us,&amp;rdquo; Hodges told TNS about the common procedure of building and maintaining a dashboard.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-two-database-engines-one-familiar-platform" class="wp-block-heading"&gt;Two database engines, one familiar platform&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For Willey, the attraction of running Postgres on Kubernetes starts with the time between having an idea and having a database to try it on.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;I&amp;rsquo;m creating databases kind of as needed without a lot of pre-planning upfront,&amp;rdquo; Willey said.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://cloudnative-pg.io/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;CloudNativePG&lt;/a&gt;, the Kubernetes operator for Postgres, lets teams offer that capability as a service so every application developer doesn&amp;rsquo;t have to figure out how to operate a database. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In our interview, Willey discusses the project&amp;rsquo;s move to CNCF incubation and &lt;a href="https://www.hpcwire.com/bigdatawire/this-just-in/edb-introduces-klio-backup-and-recovery-for-postgres-on-kubernetes/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;EDB&amp;rsquo;s announcement of Klio&lt;/a&gt;, an open-source backup tool designed to bring a near-zero recovery point objective to the operator. The goal is to minimize how much recent data a team might lose when it has to restore a database.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Hodges tells a parallel story: Altinity began building its open-source ClickHouse operator in 2019 after a financial services customer asked for Kubernetes support. Altinity later used the operator in its own cloud. For developers and platform teams, that shared Kubernetes approach becomes quite important when a workload moves between clouds &amp;mdash; or when sensitive data must stay inside a customer&amp;rsquo;s network.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-work-behind-a-predictable-upgrade" class="wp-block-heading"&gt;The work behind a predictable upgrade&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A database that agents can reach is only as useful as the controls around it. Willey also speaks on the importance of bringing multiple engines and access methods under common governance, so teams can tell where data came from, who is allowed to use it, and why. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Hodges sees an upside for users who can ask an agent to query source data and build a dashboard without first becoming SQL specialists. Someone still has to decide which data that agent can see.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The duo also get into the less glamorous work of delivering security fixes. For enterprise teams, a fast patch release is only one part of the job. They &lt;em&gt;also&lt;/em&gt; need to know how to roll out the update safely and how to roll it back if something breaks. Hodges says Altinity spent years investing in the build system it leaned on when vulnerability reports surged.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;To move fast takes a really, really long time.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;To move fast takes a really, really long time,&amp;rdquo; Hodges said, with that irony not lost on him.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Watch the full interview&lt;/strong&gt; on &lt;a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; YouTube channel&lt;/a&gt; to hear how Altinity learned to run ClickHouse on Kubernetes, what Willey and Hodges want to bring together across the two database ecosystems, and why the rise of agent-built applications makes predictable database operations more valuable.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/edb-altinity-postgres-clickhouse-kubecon/"&gt;What EDB and Altinity want to make boring about AI databases&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>AI agents can build a dashboard in an afternoon. In an interview with The New Stack, EDB explains why the database beneath it matters even more.</content:encoded>
     </item>
   </channel>
 </rss>
