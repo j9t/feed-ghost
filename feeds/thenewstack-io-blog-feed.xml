@@ -5,7 +5,7 @@
     <atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
     <link>https://thenewstack.io/blog/</link>
     <description />
-    <lastBuildDate>Sun, 06 Dec 2026 02:52:59 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 15:25:43 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,1033 @@
       <height>32</height>
     </image>
     <item>
+      <title>From spacecraft to factory floors: InfluxDB 3 Cloud handles the hardest time series workloads</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/influxdb-3-cloud-azure/</link>
+      <dc:creator>Carly Page</dc:creator>
+      <pubDate>Tue, 08 Dec 2026 15:25:41 +0000</pubDate>
+      <category>Cloud Services</category>
+      <category>Data</category>
+      <category>Databases</category>
+      <category>sponsor-influxdata</category>
+      <category>Sponsored</category>
+      <category>sponsored-post</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845730</guid>
+      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/09/5f390729-andrej-lisakov-ahnrhzknx4k-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Blurred, overlapping close-ups of yellow analog thermometer dials, their curved scales marked 0, 10, 20, and 30 in black with a red band sweeping through the upper range." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/09/5f390729-andrej-lisakov-ahnrhzknx4k-unsplash-scaled.jpg" /&gt;&lt;p&gt;A spacecraft might deliver an entire flight&amp;#8217;s worth of sensor data the moment it lands. A factory generates new readings&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/influxdb-3-cloud-azure/"&gt;From spacecraft to factory floors: InfluxDB 3 Cloud handles the hardest time series workloads&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/09/5f390729-andrej-lisakov-ahnrhzknx4k-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Blurred, overlapping close-ups of yellow analog thermometer dials, their curved scales marked 0, 10, 20, and 30 in black with a red band sweeping through the upper range." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/09/5f390729-andrej-lisakov-ahnrhzknx4k-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;A spacecraft might deliver an entire flight&amp;rsquo;s worth of sensor data&lt;/strong&gt; the moment it lands. A factory generates new readings every millisecond and never stops.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Both are time series workloads, but they place very different demands on the underlying infrastructure.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/ritwika-ghosh" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Ritwika Ghosh&lt;/a&gt;, product manager at &lt;a href="https://www.influxdata.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxData&lt;/a&gt;, sees this variation across the company&amp;#8217;s customer base. Daily data volumes range from a few gigabytes to several terabytes. Some customers know roughly how much data they&amp;#8217;ll ingest each hour, while others must account for unpredictable spikes.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The challenge extends beyond ingesting that data. As deployments scale across more devices, sensors, and systems, engineers need to maintain visibility into individual assets without sacrificing query performance or driving up storage costs. When that data reflects conditions in the physical world, speed and precision matter. Across aerospace, manufacturing, and robotics, detecting the earliest signs of equipment failure can mean the difference between a scheduled repair and a shutdown.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;When you&amp;#8217;re ingesting terabytes of data a day and need to make decisions in real-time, managing the database becomes an engineering challenge in itself.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;When you&amp;#8217;re ingesting terabytes of data a day and need to make decisions in real-time, managing the database becomes an engineering challenge in itself,&amp;rdquo; Ghosh told &lt;em&gt;The New Stac&lt;/em&gt;k. &amp;ldquo;We want teams focused on what they can build with that data, not on the infrastructure required to support it.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.influxdata.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxData&lt;/a&gt; is addressing these challenges with the latest release of &lt;a href="https://www.influxdata.com/products/influxdb3-cloud/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxDB 3 Cloud&lt;/a&gt;, a high-performance time series database built for the workloads that stress a database most. It can ingest millions of data points per second and return recent data in under 10 milliseconds. Unlimited cardinality lets teams track any single device as deployments grow to billions of unique series, while low-cost object storage keeps years of history affordable.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.influxdata.com/blog/influxdb-3-cloud-ga-azure-aws/?utm_source=vendor&amp;amp;utm_medium=referral&amp;amp;utm_campaign=Trial-Cloud-3.0&amp;amp;utm_content=the-new-stack-sponsored-article" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Now generally available&lt;/a&gt;, it brings the &lt;a href="https://www.influxdata.com/products/influxdb3-enterprise/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxDB 3 Enterprise&lt;/a&gt; feature set to a fully managed, single-tenant service on AWS and, for the first time, on Microsoft Azure.&lt;/p&gt;
+
+
+&lt;div class="wp-block-image"&gt;
+&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b182347438f5&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b182347438f5" class="aligncenter size-large wp-lightbox-container"&gt;&lt;img decoding="async" width="1024" height="600" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/3fe7f617-image-1024x600.png" alt="" class="wp-image-22845732" style="aspect-ratio:1.7083333333333333"/&gt;&lt;button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		&gt;
+			&lt;svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12"&gt;
+				&lt;path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" /&gt;
+			&lt;/svg&gt;
+		&lt;/button&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Click image to enlarge.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+
+
+&lt;h2 id="h-maintaining-granular-visibility-at-scale" class="wp-block-heading"&gt;&lt;br&gt;&lt;strong&gt;Maintaining granular visibility at scale&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Consider a fleet operator putting several hundred additional vehicles on the road ahead of its busiest time of year. Each vehicle generates telemetry across hundreds of sensors, and the database needs to handle the growing volume, resolution, and cardinality of the data. InfluxDB 3&amp;#8217;s high-speed ingest and unlimited cardinality allow engineers to accommodate that growth without sacrificing visibility into individual vehicles, components, or sensors.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;An operator investigating a vehicle fault can query the latest sensor readings alongside years of operating history to pinpoint when a problem started. Low-cost object storage makes it affordable to retain that history at high resolution, preserving details that might otherwise be lost through data aggregation.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Teams also don&amp;#8217;t have to wait for an operator to spot a problem. InfluxDB 3&amp;#8217;s Processing Engine lets developers run Python code directly within the database to analyze incoming readings, detect anomalies, and automatically trigger alerts. It also handles routine time series management jobs, including downsampling. Because the logic runs where the data is written, there&amp;#8217;s no separate processing service to deploy and no pipeline to move data through.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-taking-database-management-off-engineers-plates" class="wp-block-heading"&gt;&lt;strong&gt;Taking database management off engineers&amp;#8217; plates&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For engineers running a self-managed &lt;a class="wpil_keyword_link local-link" href="https://thenewstack.io/what-are-time-series-databases-and-why-do-you-need-them/"   title="time series database" data-wpil-keyword-link="linked"  data-wpil-monitor-id="4141"&gt;time series database&lt;/a&gt;, the infrastructure decisions start early.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Before you even start writing data, you need to figure out how much capacity to provision, how to monitor it around the clock, how to set up logging and how to manage access,&amp;rdquo; Ghosh said. &amp;ldquo;And that&amp;#8217;s before you get to the work you actually want to be doing.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;With InfluxDB 3 Cloud, engineers can start using an instance with dedicated compute and storage in minutes. They choose an instance size, a scaling mode, and a backup schedule, while InfluxData handles infrastructure maintenance, patching, and upgrades with zero downtime. Instances automatically scale up or down within customer-defined limits as workload demands change, giving teams control over both cost and performance.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The InfluxDB 3 Cloud console gives engineers visibility into instance performance, with dashboards that track CPU, memory, ingest rates, and query activity. Teams can also monitor resource consumption and costs at the instance level, including storage, API requests, and vCPU hours.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For organizations without a dedicated database infrastructure team, that means fewer engineering hours spent keeping the database running. For those that already have one, it frees up resources to build applications that use the data.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-keeping-control-in-the-cloud" class="wp-block-heading"&gt;&lt;strong&gt;Keeping control in the cloud&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Handing responsibility for database infrastructure to a third party doesn&amp;#8217;t mean handing over every decision about how that database operates.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Customers can set backup schedules and use database-level roles to control which data each team or application can access. They can also bring their own encryption keys through &lt;a href="https://docs.influxdata.com/influxdb3/cloud/reference/cloud-providers/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS Key Management Service or Azure Key Vault&lt;/a&gt;. InfluxData sets up customer-managed keys on request.&lt;/p&gt;
+
+
+&lt;div class="wp-block-image"&gt;
+&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b1823474405c&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b1823474405c" class="aligncenter size-large wp-lightbox-container"&gt;&lt;img decoding="async" width="1024" height="676" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/469a2673-image-1024x676.png" alt="" class="wp-image-22845738" style="aspect-ratio:1.5142857142857142"/&gt;&lt;button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		&gt;
+			&lt;svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12"&gt;
+				&lt;path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" /&gt;
+			&lt;/svg&gt;
+		&lt;/button&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Click image to enlarge.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;br&gt;For Ghosh, one challenge in developing a managed database service is deciding how much of the underlying infrastructure customers want to see.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Engineers want control over the decisions that affect performance, security and cost, but they don&amp;#8217;t necessarily want responsibility for every piece of infrastructure underneath.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Engineers want control over the decisions that affect performance, security and cost, but they don&amp;#8217;t necessarily want responsibility for every piece of infrastructure underneath,&amp;rdquo; Ghosh said. &amp;ldquo;That&amp;#8217;s the balance we wanted to strike with InfluxDB 3 Cloud.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Ghosh sees InfluxDB 3 Cloud as particularly well suited to organizations managing high ingest rates, high-resolution data and large numbers of concurrent users, with enterprise-grade security and reliability requirements.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-bringing-influxdb-3-to-azure" class="wp-block-heading"&gt;&lt;strong&gt;Bringing InfluxDB 3 to Azure&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Azure support was driven in large part by conversations with customers outside the United States, according to Ghosh. Some organizations had company-mandated restrictions on which cloud providers or regions they could use, limiting their deployment options.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;InfluxDB 3 Cloud offers the same Enterprise features and cloud console on AWS and Azure. Each instance runs in one region on one provider, so teams can choose a location based on the cloud they already use, where their data originates, and where it&amp;rsquo;s consumed.&lt;/p&gt;
+
+
+&lt;div class="wp-block-image"&gt;
+&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b182347446c7&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b182347446c7" class="aligncenter size-large wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="576" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/91abd83a-image-1024x576.png" alt="" class="wp-image-22845746" style="aspect-ratio:1.7772020725388602"/&gt;&lt;button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		&gt;
+			&lt;svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12"&gt;
+				&lt;path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" /&gt;
+			&lt;/svg&gt;
+		&lt;/button&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Click image to enlarge.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;br&gt;For a manufacturer with several plants across Europe, for example, Ghosh recommends running the database as close to the data source as possible, while also considering the geographical location of the applications that consume it.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Both cloud providers offer private connectivity, with InfluxData enabling it at the customer&amp;#8217;s request.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-putting-your-own-data-to-the-test" class="wp-block-heading"&gt;&lt;strong&gt;Putting your own data to the test&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;InfluxData offers a 30-day free trial of InfluxDB 3 Cloud, with no credit card or purchase commitment. The trial runs on AWS in a US region; teams interested in another region or Azure can &lt;a href="https://www.influxdata.com/contact-sales-3-cloud/?utm_source=chatgpt.com" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;contact InfluxData&amp;#8217;s sales team&lt;/a&gt; to arrange a trial or discuss a proof of concept.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Ghosh, who worked as a practitioner before becoming a product manager, recommends that engineers start with their own data.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;A benchmark can tell you how fast a database is under a particular set of conditions, but what matters is how it performs under yours.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;I always encourage engineers to test with their own data and the queries they&amp;#8217;d actually run in production,&amp;rdquo; Ghosh said. &amp;ldquo;A benchmark can tell you how fast a database is under a particular set of conditions, but what matters is how it performs under yours.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That could mean looking for a single anomalous sensor reading among millions of records or running analytical queries across a larger dataset.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For teams weighing the cost of running their own time series database against a fully managed service, the trial is also a chance to assess how much work goes into configuring, monitoring, and managing a deployment.&lt;/p&gt;
+
+
+&lt;div class="wp-block-image"&gt;
+&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b18234744d65&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b18234744d65" class="aligncenter size-large wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="582" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/3fe7f617-image-1-1024x582.png" alt="" class="wp-image-22845731" style="aspect-ratio:1.7565217391304349"/&gt;&lt;button
+			class="lightbox-trigger"
+			type="button"
+			aria-haspopup="dialog"
+			data-wp-bind--aria-label="state.thisImage.triggerButtonAriaLabel"
+			data-wp-init="callbacks.initTriggerButton"
+			data-wp-on--click="actions.showLightbox"
+			data-wp-style--right="state.thisImage.buttonRight"
+			data-wp-style--top="state.thisImage.buttonTop"
+		&gt;
+			&lt;svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 12 12"&gt;
+				&lt;path fill="#fff" d="M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z" /&gt;
+			&lt;/svg&gt;
+		&lt;/button&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Click image to enlarge.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;br&gt;How fast a database returns a query is only one measure of its value. How much engineering time it takes to keep that database running is another.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.influxdata.com/influxdb3-cloud-signup/?utm_source=vendor&amp;amp;utm_medium=referral&amp;amp;utm_campaign=Trial-Cloud-3.0&amp;amp;utm_content=the-new-stack-sponsored-article" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;strong&gt;Try InfluxDB 3 Cloud for free.&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/influxdb-3-cloud-azure/"&gt;From spacecraft to factory floors: InfluxDB 3 Cloud handles the hardest time series workloads&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>InfluxDB 3 Cloud is now generally available on AWS and, for the first time, Azure. The pitch: terabyte-scale time series without the database upkeep.</content:encoded>
+    </item>
+    <item>
+      <title>AI coding agents are forcing us to automate verification</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/automate-ai-agent-verification/</link>
+      <dc:creator>Bhawana Kumari</dc:creator>
+      <pubDate>Tue, 08 Dec 2026 14:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>AI Engineering</category>
+      <category>Software Testing</category>
+      <category>sponsor-testmu-ai</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845695</guid>
+      <description>&lt;img width="1024" height="657" src="https://cdn.thenewstack.io/media/2026/12/d7149f29-alim-yf3gnhsxtzq-unsplash-1024x657.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Blurred red and gold light trails at night representing rapid AI code generation and bottlenecks." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d7149f29-alim-yf3gnhsxtzq-unsplash.jpg" /&gt;&lt;p&gt;An AI coding agent can write a feature and push it to a branch before you’ve finished your coffee. That&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/automate-ai-agent-verification/"&gt;AI coding agents are forcing us to automate verification&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="657" src="https://cdn.thenewstack.io/media/2026/12/d7149f29-alim-yf3gnhsxtzq-unsplash-1024x657.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Blurred red and gold light trails at night representing rapid AI code generation and bottlenecks." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d7149f29-alim-yf3gnhsxtzq-unsplash.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;An AI coding agent can write a feature and push it to a branch before you’ve finished your coffee. That doesn’t make the team ship faster. The code still has to be reviewed, and it still has to be proven to work.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Those are two different jobs. Review asks whether the change fits the codebase, the architecture, and the design. Verification asks for evidence that it does what it’s supposed to. AI reviewers can speed up the first one. The second still means running tests, triaging failures, and fixing them, and on most teams, one person does all three.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;“The bottleneck hasn’t gone away. It has moved from writing code to proving it works.”&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;So the bottleneck hasn’t gone away. It has moved &lt;a href="https://thenewstack.io/claude-ship-verification-bottleneck/" data-type="link" data-id="https://thenewstack.io/claude-ship-verification-bottleneck/" class="local-link"&gt;from writing code&lt;/a&gt; to proving it works.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The fix is to stop treating verification as a gate at the end and make it part of &lt;a href="https://thenewstack.io/coding-agents-try-again/" data-type="link" data-id="https://thenewstack.io/coding-agents-try-again/" class="local-link"&gt;the agent’s own loop&lt;/a&gt;. The agent verifies its change, reads what failed, fixes it, verifies again, and knows when to stop and hand it off to a human. That only works if the verification output is something the agent can actually read.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-two-loops-inner-for-the-agent-outer-for-ci" class="wp-block-heading"&gt;Two loops: inner for the agent, outer for CI&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A traditional development cycle assumes a person at almost every step: coding, testing, debugging, fixing. An agent can &lt;a href="https://thenewstack.io/review-decisions-not-diffs/" data-type="link" data-id="https://thenewstack.io/review-decisions-not-diffs/" class="local-link"&gt;run most of those&lt;/a&gt; steps itself, if verification is split into two loops.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The &lt;strong&gt;inner loop&lt;/strong&gt; belongs to the agent. It runs on every change and stays fast: type checks, lint, unit tests, targeted integration tests for the code that changed, and a browser check on the user flow the change touches. The agent reads the results, fixes what broke, and runs again.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Understand → Code → Verify → Triage → Fix → Verify again → Human review&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The &lt;strong&gt;outer loop&lt;/strong&gt; belongs to CI. It runs the full integration and regression suites on an orchestration platform like &lt;a href="https://www.testmuai.com/hyperexecute/?utm_source=thenewstack&amp;amp;utm_medium=content_collab&amp;amp;utm_campaign=forcing-automate-verification" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;strong&gt;HyperExecute&lt;/strong&gt;&lt;/a&gt;, once the agent thinks it’s done, as the last gate before merge.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The split matters because the inner loop has to be cheap enough to run many times per task. The point isn’t a final pass/fail. It’s turning every result into input for the agent’s next step.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;A worked example: a new sign-up endpoint&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Give an agent this task:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+Add a POST /users endpoint that takes name and email and returns 201 Created
+on success, 400 for invalid input, 409 if the email already exists, and 5xx
+for server errors. Wire it to the sign-up form, and show a clear message when
+the email is already registered.
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;The agent reads the repository, adds the controller and service code, updates the form, and writes or updates unit tests. Then it starts verifying.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Lint, types, and unit tests cover the API contract: 201 on success, 400 on a bad payload, 409 on a duplicate, 5xx when the database is down. They don’t cover what the user sees. An endpoint can return a perfect 409 while the form swallows it and shows a spinner forever. That needs a browser.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;“An endpoint can return a perfect 409 while the form swallows it and shows a spinner forever. That needs a browser.”&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That’s where &lt;a href="https://www.testmuai.com/kane-cli/?utm_source=thenewstack&amp;amp;utm_medium=content_collab&amp;amp;utm_campaign=forcing-automate-verification" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;strong&gt;Kane CLI&lt;/strong&gt;&lt;/a&gt;, the terminal testing agent from &lt;a href="https://www.testmuai.com/?utm_source=thenewstack&amp;amp;utm_medium=content_collab&amp;amp;utm_campaign=forcing-automate-verification" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;strong&gt;TestMu AI&lt;/strong&gt;&lt;/a&gt; (formerly LambdaTest), fits in the inner loop. The agent describes the flow in one sentence and runs it in a real Chrome browser:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+kane-cli run 'Go to the sign-up page, register with the email taken@example.com, and verify the form shows that the email is already registered' --url http://localhost:3000 --agent --headless
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;The –agent flag is the important part. Without it, a browser check produces a screenshot and a log written for a person. With it, Kane CLI streams NDJSON: one event per step with a status of running, done, or failed, and a remark explaining what happened, ending in a run_end event with the status, a summary, and the reason. The agent can parse that like any other tool output.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Once the check passes, the agent saves it as a test so the next change gets the same check:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+kane-cli run 'Go to the sign-up page, register with the email taken@example.com, and verify the form shows that the email is already registered' --url http://localhost:3000 --name signup-duplicate-email --agent --headless
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;That writes signup-duplicate-email_test.md, which goes through human review, gets committed with the change, and can be tracked alongside other cases in &lt;a href="https://www.testmuai.com/test-manager/?utm_source=thenewstack&amp;amp;utm_medium=content_collab&amp;amp;utm_campaign=forcing-automate-verification" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;strong&gt;Test Manager&lt;/strong&gt;&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;When verification fails, the failure is input&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In traditional automation, a red test means a person opens the logs. In the agent’s loop, a failure is context. The agent reads it, works out the likely cause, makes a small change, and re-runs only the check that failed.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Small, targeted fixes matter. An agent that rewrites half the feature after one failure usually introduces two more. And the goal is to fix what the failure points at, not just to turn the check green.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;“Small, targeted fixes matter. An agent that rewrites half the feature after one failure usually introduces two more.”&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The loop needs a boundary, too. Here’s the shape of it:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+while verification_fails and attempts &amp;amp;lt; max_retries:
+    read_failure()
+    identify_likely_cause()
+    make_small_targeted_change()
+    rerun_targeted_check()
+    attempts += 1
+
+if verification_still_fails:
+    escalate_to_human()
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;The read_failure() step is where most setups break down. It only works if the failure says something specific. For browser checks, Kane CLI’s exit codes do the first round of triage before the agent reads anything:&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Exit code&lt;/th&gt;&lt;th&gt;Meaning&lt;/th&gt;&lt;th&gt;What the agent should do&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;Passed&lt;/td&gt;&lt;td&gt;Move on&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;Failed&lt;/td&gt;&lt;td&gt;Read the failing step’s remark and screenshot, fix the code, rerun&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;Didn’t start: setup or auth problem, nothing ran&lt;/td&gt;&lt;td&gt;Don’t touch the app code; fix the environment or escalate&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;Timed out or canceled&lt;/td&gt;&lt;td&gt;Rerun once; if it repeats, treat it as an environment issue&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That table enforces a rule teams usually leave to the agent’s judgment: an environment problem is not a code bug. An agent that sees exit 2 and starts editing the sign-up controller is fixing the wrong thing.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In a script, the boundary looks like this:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+for attempt in 1 2 3; do
+  kane-cli testmd run .testmuai/tests/signup-duplicate-email_test.md --agent --headless &amp;gt; run.ndjson
+  case $? in
+    0) exit 0 ;;                       # verified
+    1) agent_fix_from run.ndjson ;;    # code failure: read, fix, retry
+    2) escalate "did not start" ;;     # environment, not code
+    3) continue ;;                     # timeout: retry
+  esac
+done
+kane-cli testmd run .testmuai/tests/signup-duplicate-email_test.md --agent --headless &amp;gt; run.ndjson \ || escalate "still failing after 3 attempts" 
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;When the loop gives up, the handoff matters as much as the loop. Every Kane CLI run seals an evidence pack with each step’s screenshot, console and network logs, and the verdict. The person picking it up opens the evidence instead of reproducing the failure from scratch:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+kane-cli evidence serve .testmuai/evidence/&amp;amp;lt;execution-id&amp;gt;.evidence
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;h2 class="wp-block-heading"&gt;Don’t let the agent grade its own homework&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Every agent eventually finds a shortcut. When a check fails, the fastest way to green isn’t always fixing the code. It’s changing the check. Loosen the assertion, update the expected value, delete the step that fails.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The rule has to be explicit: &lt;strong&gt;the agent never modifies or weakens an existing assertion to make it pass.&lt;/strong&gt; Any change to existing test logic goes to a human, every time.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;“Every agent eventually finds a shortcut. When a check fails, the fastest way to green isn’t always fixing the code. It’s changing the check.”&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Two things make that rule enforceable rather than hopeful. First, protect the test files. Committed tests, CODEOWNERS on the test folder, and branch protection on the CI config mean the agent can propose a change to a check but can’t merge one. Second, use a verifier that separates finding the path from deciding the verdict. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In Kane CLI, its own reasoning works out how to get through the flow, and a separate verification step decides whether it passes or fails.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;When the UI changes, it re-authors the step that moved and records the review change. It never re-authors the acceptance criteria, and a wrong result is reported as a failure, not healed into a pass.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Human intervenes when AI agent needs judgment&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Automating verification doesn’t remove people. It gives the agent a defined area of autonomy and a clear signal for when to stop.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Inside the agent’s scope: formatting, lint and syntax errors, compile errors, clear unit test failures, and browser checks that fail with a specific, reproducible reason.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The agent must also recognize flakiness. Integration tests &lt;a href="https://thenewstack.io/aws-emulator-verification-loops/" data-type="link" data-id="https://thenewstack.io/aws-emulator-verification-loops/" class="local-link"&gt;against real environments&lt;/a&gt; with realistic data are a common source of failures that come and go. If a check passes on rerun with no code change, the agent should flag it as flaky, not “fix” the application to work around it.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Outside the agent’s scope, and always escalated:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Exhausted retries.&lt;/strong&gt; When the fix attempts run out, the agent stops and hands over the failing step, the evidence, and what it tried.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Any change to existing assertions.&lt;/strong&gt; No exceptions, as above.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Ambiguity or high risk.&lt;/strong&gt; Unclear expected behavior, security or compliance changes, schema migrations, destructive or bulk data operations, and anything touching production or PII data, even when every check passes.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Big changes the tests don’t see.&lt;/strong&gt; A major architectural or logic change that breaks nothing still gets one human read, routed with the diff and a note explaining why.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Write these rules down and apply them the same way on every run, for example in the agent’s AGENTS.md or CLAUDE.md. Kane CLI ships its own agent guide for that file, and one command installs it as a skill for Claude Code, Codex CLI, and Gemini CLI:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+npx @testmuai/kane-cli-skill
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;h2 class="wp-block-heading"&gt;The outer loop still runs&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The inner loop gets the change to “I believe this works.” The outer loop gets it to “we know it does.” In CI, the full regression suite runs as the merge gate, including every committed browser test:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+kane-cli testrun run --parallel 4 --agent --headless
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;The same exit codes gate the pipeline, and the same evidence packs explain any failure to whoever is on call.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Verification is part of done&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Agents make writing code fast. If people still have to run the tests, triage the failures, and fix them by hand, that speed is lost at the next step.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The answer is a loop the agent can run itself: generate, verify, read the failure, fix, verify again, and stop when the rules say a person is needed. That requires checks that produce output the agent can read, assertions it can’t quietly change, and a handoff that comes with evidence.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Automated verification isn’t an afterthought in an agent workflow. It belongs in the agent’s definition of done.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/automate-ai-agent-verification/"&gt;AI coding agents are forcing us to automate verification&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>AI coding agents shift the bottleneck from writing code to proving it works. Here is how to build automated verification into their loop.</content:encoded>
+    </item>
+    <item>
+      <title>Google, Microsoft, and Nvidia already use Velox to speed up data processing. Now, Meta’s handing it to the Linux Foundation.</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/meta-velox-linux-foundation/</link>
+      <dc:creator>Paul Sawers</dc:creator>
+      <pubDate>Tue, 08 Dec 2026 12:27:27 +0000</pubDate>
+      <category>AI</category>
+      <category>AI Infrastructure</category>
+      <category>Data</category>
+      <category>Open Source</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845662</guid>
+      <description>&lt;img width="1024" height="731" src="https://cdn.thenewstack.io/media/2026/12/b822f422-tri-wiranto-dlfzo0l9r74-unsplash-1024x731.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="A colorful illustration of server racks depicting the concept of data processing." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/b822f422-tri-wiranto-dlfzo0l9r74-unsplash-scaled.jpg" /&gt;&lt;p&gt;A slew of technology companies are throwing their weight behind a new foundation that aims to create a vendor-neutral home&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/meta-velox-linux-foundation/"&gt;Google, Microsoft, and Nvidia already use Velox to speed up data processing. Now, Meta&amp;#8217;s handing it to the Linux Foundation.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="731" src="https://cdn.thenewstack.io/media/2026/12/b822f422-tri-wiranto-dlfzo0l9r74-unsplash-1024x731.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="A colorful illustration of server racks depicting the concept of data processing." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/b822f422-tri-wiranto-dlfzo0l9r74-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;A slew of technology companies are throwing their weight behind a new foundation that aims to create a vendor-neutral home for a popular open-source project designed to help developers build faster and more efficient data management systems.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://velox-lib.io/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Velox&lt;/a&gt;, as the project is called, is the handiwork of Meta, which developed the execution engine internally to improve the performance and interoperability of its data management systems before &lt;a href="https://engineering.fb.com/2023/03/09/open-source/velox-open-source-execution-engine/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;open-sourcing it in 2022&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Now, Meta has &lt;a href="https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;handed the project over&lt;/a&gt; to the Linux Foundation, which &lt;a href="https://www.linuxfoundation.org/press/linux-foundation-announces-intent-to-launch-velox-foundation" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;plans to establish a standalone Velox Foundation&lt;/a&gt; backed by Microsoft, Google, Nvidia, Uber, and IBM, among others. &lt;a href="https://www.linkedin.com/in/pedro-pedreira/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Pedro Pedreira&lt;/a&gt;, software lead at Meta who heads up the Velox project, took to LinkedIn on Monday to reflect on how the project&amp;rsquo;s success ultimately led to this moment.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The best outcome for an open-source project is when it outgrows the company that created it,&amp;rdquo; Pedreira &lt;a href="https://www.linkedin.com/feed/update/urn:li:activity:7535849497743085568/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;writes&lt;/a&gt;. &amp;ldquo;Today, Velox reached that moment.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The best outcome for an open-source project is when it outgrows the company that created it.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Central to Velox is the notion that different data management systems can share the same underlying processing components, allowing developers to adapt their systems to emerging computational demands without having to rebuild the same technology. And that&amp;rsquo;s why Pedreira believes the project stands to benefit from a broader pool of engineering expertise.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;In an AI era that demands modular, rapidly evolving data systems, giving Velox a neutral home ensures the community can drive shared innovation for decades to come,&amp;rdquo; Pedreira adds.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-ai-agents-change-query-demands" class="wp-block-heading"&gt;AI agents change query demands&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Written in C++, Velox is essentially a library of components that developers can incorporate into existing data systems to handle computationally intensive operations such as filtering, joining, sorting, and aggregating data. By processing data in batches, and exploiting modern processor architectures, Velox promises to improve query performance while reducing the amount of computing resources required.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;One reason for bringing Velox under independent governance now is the proliferation of AI agents, which can autonomously interrogate enterprise data and issue multiple queries in pursuit of a single task. This has implications for both the performance, and operating costs, of the underlying data infrastructure.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/michaelkdolan/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Mike Dolan&lt;/a&gt;, senior vice president of legal and strategic programs at the Linux Foundation, says that agentic workloads &amp;ldquo;look very different from human-driven analytics,&amp;rdquo; insofar as agents generate considerably more queries, often simultaneously, as they explore both structured and unstructured data. Dolan sees an advantage in having the companies confronting these technical challenges tackle them collectively.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;That puts a premium on engines that can scale elastically, keep per-query cost and latency low, and adopt new hardware acceleration and data formats without forcing teams to rewrite pipelines,&amp;rdquo; Dolan tells &lt;em&gt;The New Stack&lt;/em&gt;. &amp;ldquo;Open source has no defined end state, and that is a strength in our opinion.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-finding-common-ground" class="wp-block-heading"&gt;Finding common ground&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The companies supporting the new foundation already have considerable commercial interests in Velox. Nvidia&amp;rsquo;s involvement includes &lt;a href="https://github.com/velox-foundation/velox/blob/main/velox/experimental/cudf/README.md" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Velox-cuDF&lt;/a&gt;, a module that enables Velox users to &lt;a href="https://velox-lib.io/blog/extending-velox-with-cudf/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;offload data processing tasks to GPUs&lt;/a&gt;. Elsewhere, Google uses the technology in its &lt;a href="https://cloud.google.com/blog/products/data-analytics/introducing-lightning-engine-for-apache-spark" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Lightning Engine for Spark&lt;/a&gt;, while Microsoft incorporates it into the native execution engine in &lt;a href="https://thenewstack.io/microsoft-fabric-agent-context/" class="local-link"&gt;Microsoft Fabric&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As &lt;em&gt;The New Stack&lt;/em&gt; &lt;a href="https://thenewstack.io/microsoft-fabric-agent-context/" class="local-link"&gt;reported back in September&lt;/a&gt;, Microsoft is increasingly positioning Fabric as the data underpinning enterprise AI agents, giving them access to everything from historical business metrics to live operational data.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In a statement accompanying the Velox Foundation announcement, &lt;a href="https://www.linkedin.com/in/arunulag/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Arun Ulag&lt;/a&gt;, Microsoft&amp;rsquo;s executive vice president for Azure Data, alluded to the merits of pooling engineering resources around technology that serves a common purpose across the industry.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Open source works best when the hardest problems are solved once and shared by everyone. Velox does that for data processing.&amp;rdquo;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Open source works best when the hardest problems are solved once and shared by everyone,&amp;rdquo; Ulag notes. &amp;ldquo;Velox does that for data processing.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For companies building commercial products on Velox, there is also the question of protecting their long-term engineering investments.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;While most of Velox&amp;rsquo;s component maintainers already work outside of Meta, the Linux Foundation&amp;rsquo;s neutral governance will ensure that technical strategy and architectural decisions happen entirely in the open,&amp;rdquo; Dolan says. &amp;ldquo;That neutrality provides the long-term assurance that the project will never be made proprietary, which is the final catalyst needed to enable deeper, broader engineering investments across the entire industry.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Of course, the foundation will also have to accommodate the priorities of companies that compete with one another across cloud computing, data analytics, and AI infrastructure. Dolan argues that the different technical problems these companies encounter in their own businesses could ultimately benefit everyone using Velox.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Commercial interests can be a catalyst of open source innovation.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Commercial interests can be a catalyst of open source innovation,&amp;rdquo; Dolan says. &amp;ldquo;Each organization has distinct production demands that shape their development priorities. However, that variation can help broaden the project&amp;#8217;s scope and accelerate shared advancements. At the same time, neutral governance ensures the technical roadmap stays community-driven rather than skewed toward any single vendor.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;While the Linux Foundation has already accepted Meta&amp;rsquo;s contribution of Velox, it has yet to specify a timeline for setting up the &lt;a href="https://github.com/velox-foundation/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Velox Foundation&lt;/a&gt;, which will also house other projects from the wider Velox ecosystem over time.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/meta-velox-linux-foundation/"&gt;Google, Microsoft, and Nvidia already use Velox to speed up data processing. Now, Meta&amp;#8217;s handing it to the Linux Foundation.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Meta open-sourced its Velox data engine in 2022. Now used by some of the world&amp;#039;s biggest tech companies, it&amp;#039;s getting its own foundation for the AI agent era.</content:encoded>
+    </item>
+    <item>
+      <title>Devin is no longer just a coding agent — now it hacks software, too</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/cognition-devin-red-teaming/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Mon, 07 Dec 2026 21:27:59 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Developer tools</category>
+      <category>Security</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845682</guid>
+      <description>&lt;img width="1024" height="660" src="https://cdn.thenewstack.io/media/2026/12/c4964e39-getty-images-ltpb_winc3y-unsplash-1024x660.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract coding image" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/c4964e39-getty-images-ltpb_winc3y-unsplash-scaled.jpg" /&gt;&lt;p&gt;Cognition on Monday launched Devin Red Teaming, a managed penetration testing service that uses swarms of autonomous coding agents to&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/cognition-devin-red-teaming/"&gt;Devin is no longer just a coding agent — now it hacks software, too&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="660" src="https://cdn.thenewstack.io/media/2026/12/c4964e39-getty-images-ltpb_winc3y-unsplash-1024x660.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract coding image" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/c4964e39-getty-images-ltpb_winc3y-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Cognition on Monday launched Devin Red Teaming, a managed penetration testing service &lt;/strong&gt;that uses swarms of autonomous coding agents to find and fix security vulnerabilities in live applications.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-agents-that-prove-the-bug" class="wp-block-heading"&gt;Agents that prove the bug&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Under the supervision of Cognition&amp;#8217;s security researchers, the agents map exposed hosts, exploit vulnerabilities in an authorized environment, and trace them back to the source code before generating pull requests with proposed fixes. The service uses a combination of Anthropic&amp;#8217;s Claude Mythos, Cognition&amp;#8217;s proprietary cybersecurity model and other frontier models.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Cognition began offering Mythos-powered scans across large codebases with its &lt;a href="https://cognition.com/blog/devin-security" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;October expansion of Devin Security&lt;/a&gt;. By testing applications in production, Devin can now uncover vulnerabilities stemming from infrastructure and deployment configurations that a source code scan might miss.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;There&amp;#8217;s this small window that organizations have to act to reduce their attack surface.&amp;#8221; &lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;There&amp;#8217;s this small window that organizations have to act to reduce their attack surface,&amp;#8221; &lt;a href="https://www.linkedin.com/in/jackcable/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Jack Cable&lt;/a&gt;, head of security products at Cognition, tells &lt;a href="https://www.axios.com/2026/12/07/cognition-ai-hacking-business" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Axios&lt;/a&gt;, adding that the company has completed assessments in hours that previously would have taken weeks or months.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Cable joined Cognition in October through its acquisition of Corridor, the AI code security startup he co-founded with &lt;a href="https://www.linkedin.com/in/ashwin-r/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Ashwin Ramaswami.&lt;/a&gt; Last week, when Cognition &lt;a href="https://cognition.com/blog/cognition-at-78b" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;announced it had raised more than $3 billion at a $78 billion valuation&lt;/a&gt;, the company disclosed that roughly 20% of Devin sessions already involve security work and that its security scans have grown fivefold over the past two months.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-fixes-that-reach-production" class="wp-block-heading"&gt;Fixes that reach production&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Engineering teams receive a video replay and reproduction steps for each validated vulnerability, along with a reference to the code responsible. Cognition&amp;#8217;s Security Bot consolidates findings that share a root cause and works with the relevant code owners on remediation. Devin can then retest the application once the patch reaches production.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;During the private beta, which included Parallel, Gumloop, and Pylon, Cognition says it disclosed hundreds of high-severity vulnerabilities through bug bounty and disclosure programs. Some of those discoveries earned payouts from Adobe, Coinbase and Uber, according to Axios.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/aashishkapur/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Aashish Kapur,&lt;/a&gt; security and infrastructure lead at Pylon, says the agents uncovered subtle vulnerabilities his team hadn&amp;#8217;t expected an automated assessment to find.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;We didn&amp;#8217;t see a single false positive.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;We didn&amp;#8217;t see a single false positive,&amp;#8221; he says.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Devin Red Teaming is generally available, with Cognition offering one free comprehensive assessment per organization through January 2027 as part of its commitment to more than $100 million in free security scans.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-inside-the-cyber-model" class="wp-block-heading"&gt;Inside the cyber model&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Among the models powering the service is SWE-2.1 Cyber, a security-tuned variant of the model Cognition &lt;a href="https://cognition.com/blog/swe-2-1" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;introduced on Nov. 24&lt;/a&gt;. The company used pure reinforcement learning on Moonshot AI&amp;#8217;s open-weight Kimi K3 and gave the cyber variant more permissive safeguards to accommodate authorized offensive security work.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;SWE-2.1 Cyber scored 80% on ExploitBench compared with SWE-2&amp;#8217;s 36.1%, combining flags captured across five attempts per task with a three-hour time limit. Its intended-exploit success rate on ExploitGym increased from 12.1% to 27.3%.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Cognition&amp;#8217;s canary evaluation detected four sandbox escapes involving previously unknown vulnerabilities.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Cognition&amp;#8217;s canary evaluation detected four sandbox escapes involving previously unknown vulnerabilities. The company restricts agents&amp;#8217; network access to authorized targets and does not give customers direct access to the underlying cyber models.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-pull-request-backlog" class="wp-block-heading"&gt;The pull request backlog&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The UK&amp;#8217;s National Cyber Security Centre &lt;a href="https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;reported on Nov. 24&lt;/a&gt; a marked increase in AI-assisted cyberattacks since September, attributing much of the threat to the falling cost of exploiting known vulnerabilities that previously wouldn&amp;#8217;t have justified an attacker&amp;#8217;s time or resources.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;With some developers pushing code to production several times a day, Cognition offers recurring penetration tests, though it has yet to publish remediation success rates or comparative results against human testers.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Cognition tells &lt;em&gt;The New Stack&lt;/em&gt; that its team was unavailable to answer technical questions before publication.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Security fixes that span multiple services or require extensive regression testing will add to an already growing backlog of agent-generated pull requests. The engineering hours spent getting those patches into production may prove a better measure of Devin Red Teaming&amp;#8217;s effectiveness than the number of vulnerabilities it discovers.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/cognition-devin-red-teaming/"&gt;Devin is no longer just a coding agent — now it hacks software, too&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Cognition&amp;#039;s Devin Red Teaming sends swarms of AI agents to hack live apps, prove the vulnerabilities, and open pull requests that fix the code.</content:encoded>
+    </item>
+    <item>
+      <title>Your AI search pilot worked. Elastic asks what it will cost to keep it running.</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/ai-search-production-costs/</link>
+      <dc:creator>Dustin Coates</dc:creator>
+      <pubDate>Mon, 07 Dec 2026 19:54:17 +0000</pubDate>
+      <category>AI Infrastructure</category>
+      <category>Databases</category>
+      <category>FinOps</category>
+      <category>sponsor-elastic</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845392</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2025/10/017d1d22-search-isnt-dead-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="&amp;quot;Search Isn’t Dead: From RAG to Agents With Vector Databases&amp;quot; webinar featured image." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2025/10/017d1d22-search-isnt-dead.jpg" /&gt;&lt;p&gt;For an enterprise moving AI search from pilot to production, retrieval quality is only part of the decision. While a&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-search-production-costs/"&gt;Your AI search pilot worked. Elastic asks what it will cost to keep it running.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2025/10/017d1d22-search-isnt-dead-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="&amp;quot;Search Isn’t Dead: From RAG to Agents With Vector Databases&amp;quot; webinar featured image." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2025/10/017d1d22-search-isnt-dead.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;For an enterprise moving AI search from pilot to production, retrieval quality is only part of the decision.&lt;/strong&gt; While a standalone vector database may return good results quickly when a team tests it on a few thousand vectors, an IT director has to answer a critical question the pilot leaves open before rolling it out to customers: When the collection grows to millions or billions of vectors and customers expect the same response time on the busiest day of the week, will the application still be worth the cost to run?&lt;/p&gt;
+
+
+
+&lt;h2 id="h-where-the-costs-show-up-in-production" class="wp-block-heading"&gt;Where the costs show up in production&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Consider an application that already has a keyword search service. Adding a vector database lets a customer find a catalog item even when the description they enter uses different words. &lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Each time a product changes, both search services need the update.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The team now has two services to run alongside the catalog database. Each time a product changes, both search services need the update.&lt;/p&gt;
+
+
+
+&lt;h3 id="h-memory" class="wp-block-heading"&gt;Memory&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Embeddings are lists of numbers that represent content. With millions of vectors, keeping them and the index used to search them in memory can get expensive. Teams can use quantization to store a smaller representation of each vector for search. They should test whether the smaller representation still finds the documents the application needs.&lt;/p&gt;
+
+
+
+&lt;h3 id="h-compute" class="wp-block-heading"&gt;Compute&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Vector search uses compute to compare a query vector with candidate vectors in the index. During a pilot, a few users may run those searches one at a time. When many customers search at once, the team needs enough capacity to finish those comparisons within its response-time target.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;h3 id="h-storage" class="wp-block-heading"&gt;Storage&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The catalog database still holds the product records. A keyword index may keep a copy of each description, while the vector database stores the embeddings and any text or metadata it needs for retrieval. To estimate the storage bill, teams can measure what each index actually holds and count the replicas they expect to run. If updates travel between regions or providers, there may also be a charge for moving the data.&lt;/p&gt;
+
+
+
+&lt;h3 id="h-cost-per-query" class="wp-block-heading"&gt;Cost per query&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;An IT manager can limit infrastructure spending by capping capacity, but users may see slower responses when traffic picks up. Paying for more capacity can keep queries moving during a spike. It can also raise the cost per query if that capacity sits idle the rest of the day.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;If the first search misses the information the user needs, the application may pay for another search and model call, or it may give the user an incomplete answer.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The search bill is only part of the cost of answering a question. An application may pay to turn the question into an embedding, then send the retrieved passages to a model that writes an answer. Longer passages use more input tokens. If the first search misses the information the user needs, the application may pay for another search and model call, or it may give the user an incomplete answer.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-how-unified-keyword-and-vector-search-can-reduce-overhead" class="wp-block-heading"&gt;How unified keyword and vector search can reduce overhead&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;You need a solution that serves as a &lt;a href="https://www.elastic.co/elasticsearch/vector-database" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;vector database&lt;/a&gt; and supports keyword and hybrid search on the same platform, storing text, metadata, and embeddings in the same index.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Keyword and vector search can help with different parts of the same request. An exact part number calls for keyword matching. A description that uses different words from a product catalog can benefit from vector search. &lt;a href="https://www.elastic.co/what-is/hybrid-search" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Hybrid search&lt;/a&gt; combines results from both methods into a single ranked list.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Meet &lt;a href="https://www.elastic.co/elasticsearch" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Elasticsearch&lt;/a&gt;. It can run both searches in a single request. One way it combines them is through &lt;a href="https://www.elastic.co/docs/solutions/search/hybrid-search" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;reciprocal rank fusion&lt;/a&gt;, which uses each document&amp;rsquo;s position in the separate lists to decide where it should appear in the combined results.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For teams running separate keyword and vector services, consolidating retrieval in Elasticsearch can remove a second search service and the work of keeping two search indexes aligned. Teams still need to bring source-data changes into the remaining index and generate or update embeddings. Total savings depend on the services replaced, the index configuration, and the workload.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-what-to-measure-before-production" class="wp-block-heading"&gt;What to measure before production&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Before moving a pilot into production, compare the search architectures using the same documents, query mix, and expected peak traffic. Include queries that require exact matches and queries that describe the same concept in different words.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Set retrieval-quality and response-time targets before comparing costs.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Set retrieval-quality and response-time targets before comparing costs. Then measure memory, storage, compute, and the staff time needed to operate each setup. If the application passes search results to a model, track how much text it sends and how often it calls the model. Also test how quickly changes to source data become searchable.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For the setups that meet those targets, divide the cost of running each over the test period by the number of queries it served. Compare that figure alongside the time the team spends maintaining each setup. An IT director can then see what a second search service costs and whether it improves results enough to justify the expense.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&lt;em&gt;To take the next step, read&lt;/em&gt;&lt;/strong&gt; &lt;a href="https://www.elastic.co/resources/search/ebook/5-best-practices-implementing-vector-database-semantic-search?utm_source=other-tns&amp;amp;utm_medium=publisher-direct&amp;amp;utm_campaign=tns-vdb-ebook-cee-gc&amp;amp;utm_id=701Vv00000bcFiIIAU" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;strong&gt;&lt;em&gt;&amp;rdquo;Five best practices for implementing a vector database for semantic search&lt;/em&gt;&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;&lt;em&gt;,&amp;rdquo; by Elastic.&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-search-production-costs/"&gt;Your AI search pilot worked. Elastic asks what it will cost to keep it running.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Scaling AI search from pilot to production gets expensive fast. Discover how unifying keyword and vector search cuts infrastructure costs.</content:encoded>
+    </item>
+    <item>
+      <title>Anthropic’s CEO admits he never read leaked AI bill — and backs AI speed limits</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/amodei-frontier-ai-legislation/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Mon, 07 Dec 2026 18:59:44 +0000</pubDate>
+      <category>AI Models</category>
+      <category>AI Strategy</category>
+      <category>Compliance</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22845654</guid>
+      <description>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/04/4ee2d757-img_0972-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/04/4ee2d757-img_0972-scaled.jpg" /&gt;&lt;p&gt;Anthropic CEO Dario Amodei is taking responsibility for mistakes in his company&amp;#8217;s leaked federal AI legislative proposal, conceding in a&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/amodei-frontier-ai-legislation/"&gt;Anthropic’s CEO admits he never read leaked AI bill — and backs AI speed limits&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/04/4ee2d757-img_0972-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/04/4ee2d757-img_0972-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Anthropic CEO Dario Amodei is taking responsibility for mistakes in his company&amp;rsquo;s leaked federal AI legislative proposal&lt;/strong&gt;, conceding in a &lt;a href="https://x.com/DarioAmodei/status/2129813875638100084" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;lengthy post on X&lt;/a&gt; early Monday that the draft went too far in overriding state law and that he never read the text himself.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Amodei also confirms that Anthropic will incorporate its proposed restrictions on recursive self-improvement (RSI) into a future legislative framework that could give federal regulators the authority to block frontier model training and releases.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Anthropic will support what it has said it will support, and that will be clear soon.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Anthropic will support what it has said it will support, and that will be clear soon,&amp;rdquo; Amodei writes.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The post comes in response to criticism from &lt;a href="https://www.linkedin.com/in/charlie-bullock-79169b168/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Charlie Bullock&lt;/a&gt;, policy director at the Institute for Law &amp;amp; AI, who welcomed the legislative recommendations in Amodei&amp;rsquo;s November 30 essay, &lt;a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&amp;ldquo;We Must Pace the Frontier, Part 2,&amp;rdquo;&lt;/a&gt; but questioned whether the company&amp;rsquo;s lobbying would reflect them.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;But at this point, Anthropic has to be judged on the basis of its actions,&amp;rdquo; &lt;a href="https://x.com/CharlieBull0ck/status/2127408729750421828" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Bullock writes&lt;/a&gt;, challenging the company to publicly support a federal bill incorporating Amodei&amp;rsquo;s recommendations.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-bill-he-never-read" class="wp-block-heading"&gt;The bill he never read&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Politico&lt;/em&gt; &lt;a href="https://www.politico.com/news/2026/10/16/anthropic-ai-safety-01124654" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;reported in October&lt;/a&gt; that Anthropic had privately circulated draft legislation among congressional offices that would regulate frontier AI development while limiting states&amp;rsquo; ability to impose their own requirements.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Amodei says he directed his policy team to put Anthropic&amp;rsquo;s June Advanced AI Framework (AAIF) into legislative language at the request of congressional offices, with the expectation that lawmakers would incorporate it into a broader AI safety bill.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;I didn&amp;rsquo;t actually read it myself, precisely because this wasn&amp;rsquo;t a major effort to pass an actual bill.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;I didn&amp;rsquo;t actually read it myself, precisely because this wasn&amp;rsquo;t a major effort to pass an actual bill,&amp;rdquo; he writes.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Amodei disputes Bullock&amp;rsquo;s characterization of Anthropic&amp;rsquo;s lobbying record, citing the company&amp;rsquo;s work on California&amp;rsquo;s SB 1047 and SB 53. He attributes the compromises Anthropic supported to opposition from other major AI companies and says future federal legislation should establish minimum safety requirements while largely allowing states to enact stronger protections.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-oversight-inside-the-lab" class="wp-block-heading"&gt;Oversight inside the lab&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Amodei wants frontier labs to assess the risks of more capable models before training or deploying them internally, with mandatory testing and independent audits to verify their findings. He also proposes embedding external evaluators within the labs and giving them the same level of access as employees.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Under the proposal, regulators could halt training runs or prevent companies from deploying models internally or commercially if they pose a risk to public safety or fail to meet safety and security standards corresponding to their capabilities.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Rather than giving government agencies broad authority to block model releases, Amodei argues that requiring regulators to justify their decisions through a formal administrative or judicial process could make oversight more rigorous.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic already requires approval from its Responsible Scaling Officer before proceeding with substantially more capable training runs or deployments. In his November 30 essay, Amodei discloses that the company has delayed the general release of certain frontier models because its misuse classifiers failed to meet the standards required for more capable systems.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company has also &lt;a href="https://thenewstack.io/anthropic-mythos-safety-pace/" class="local-link"&gt;pushed back pretraining of its next generation&lt;/a&gt; of frontier models from November to January at the earliest, giving the company more time to improve alignment and secure its model weights.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-a-speed-limit-on-ai" class="wp-block-heading"&gt;A speed limit on AI&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Amodei proposes a legally mandated waiting period of 60 to 90 days during which newly trained models that advance the capability frontier cannot contribute to capabilities research and development for subsequent models. A designated government agency would have the authority to extend the restriction.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic is testing a voluntary version of the policy internally, restricting the use of frontier-advancing models for capabilities work for 14 days after training, with exceptions for qualifying alignment, security and safety research.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-what-it-means-for-developers" class="wp-block-heading"&gt;What it means for developers&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The proposed waiting period applies to the development of successor models, not commercial API access, which would be subject to separate safety requirements. For developers building &lt;a href="https://thenewstack.io/coding-agents-try-again/" class="local-link"&gt;autonomous coding agents&lt;/a&gt;, longer intervals between model generations could mean maintaining custom orchestration infrastructure that they had expected improvements in model capabilities to replace.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Amodei has yet to decide whether Anthropic will draft new legislative language or leave that work to lawmakers.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;..&amp;#8221;.and we will support or propose amendments to state and federal bills we see roughly on the basis of how they line up with those ideas.&amp;rdquo; &lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;But we will definitely have a framework in some form that includes the ideas in Pacing the Frontier, Part 2, and we will support or propose amendments to state and federal bills we see roughly on the basis of how they line up with those ideas,&amp;rdquo; he writes.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/amodei-frontier-ai-legislation/"&gt;Anthropic’s CEO admits he never read leaked AI bill — and backs AI speed limits&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Dario Amodei takes the blame for Anthropic&amp;#039;s leaked AI bill and backs federal limits on recursive self-improvement, including a training speed limit.</content:encoded>
+    </item>
+    <item>
       <title>The migration pattern that turns rollback into a config change, not a fire drill</title>
       <link>https://web.archive.org/web/https://thenewstack.io/compute-pointer-migration-rollback/</link>
       <dc:creator>Shubham Thakur</dc:creator>
@@ -30,10 +1057,10 @@
       <category>sponsor-acceldata</category>
       <category>sponsored-post-contributed</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22845637</guid>
-      <description>&lt;img width="1024" height="479" src="https://cdn.thenewstack.io/media/2026/12/f1785c15-a-c-acjcd7euha0-unsplash-1024x479.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark blue abstract digital landscape with layered ridges and shadows illustrating data platform architecture." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f1785c15-a-c-acjcd7euha0-unsplash.jpg" /&gt;&lt;p&gt;Every data platform migration has the same hidden variable: the cost of a bad rollback. That one number &amp;#8212; how&lt;/p&gt;
+      <description>&lt;img width="1024" height="479" src="https://cdn.thenewstack.io/media/2026/12/f1785c15-a-c-acjcd7euha0-unsplash-1024x479.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark blue abstract digital landscape with layered ridges and shadows illustrating data platform architecture." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f1785c15-a-c-acjcd7euha0-unsplash.jpg" /&gt;&lt;p&gt;Every data platform migration has the same hidden variable: the cost of a bad rollback. That one number &amp;#8212; how&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/compute-pointer-migration-rollback/"&gt;The migration pattern that turns rollback into a config change, not a fire drill&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
-      <content:encoded>&lt;img width="1024" height="479" src="https://cdn.thenewstack.io/media/2026/12/f1785c15-a-c-acjcd7euha0-unsplash-1024x479.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark blue abstract digital landscape with layered ridges and shadows illustrating data platform architecture." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f1785c15-a-c-acjcd7euha0-unsplash.jpg" /&gt;
+      <content:encoded>&lt;img width="1024" height="479" src="https://cdn.thenewstack.io/media/2026/12/f1785c15-a-c-acjcd7euha0-unsplash-1024x479.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark blue abstract digital landscape with layered ridges and shadows illustrating data platform architecture." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f1785c15-a-c-acjcd7euha0-unsplash.jpg" /&gt;
 &lt;p class="wp-block-paragraph"&gt;Every data platform migration has the same hidden variable: the cost of a bad rollback. That one number &amp;mdash; how long it takes to get back to a working state, and how many people have to be in the room when it happens &amp;mdash; quietly sets the pace of the whole project.&lt;/p&gt;
 
 
@@ -267,7 +1294,7 @@ df = spark.sql(&amp;quot;SELECT * FROM catalog.schema.table&amp;quot;)
       <category>AI Engineering</category>
       <category>Software Testing</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22845511</guid>
-      <description>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/9f1f6bac-prakasit-khuansuwan-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9f1f6bac-prakasit-khuansuwan-scaled.jpg" /&gt;&lt;p&gt;If at first you don&amp;#8217;t succeed, try, try again. It&amp;#8217;s a saying so old that nobody is quite sure who&lt;/p&gt;
+      <description>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/9f1f6bac-prakasit-khuansuwan-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9f1f6bac-prakasit-khuansuwan-scaled.jpg" /&gt;&lt;p&gt;If at first you don&amp;#8217;t succeed, try, try again. It&amp;#8217;s a saying so old that nobody is quite sure who&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/coding-agents-try-again/"&gt;Try again, please: Why coding agents should go back and check their work.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/9f1f6bac-prakasit-khuansuwan-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9f1f6bac-prakasit-khuansuwan-scaled.jpg" /&gt;
@@ -435,7 +1462,7 @@ df = spark.sql(&amp;quot;SELECT * FROM catalog.schema.table&amp;quot;)
       <content:encoded>Most agent benchmarks grade only the first attempt. Databricks found that letting agents retry can reshuffle which model comes out on top.</content:encoded>
     </item>
     <item>
-      <title>Camille Fournier: Your optimization won’t matter if downstream systems can’t keep up</title>
+      <title>Camille Fournier on the context that engineers overlook</title>
       <link>https://web.archive.org/web/https://thenewstack.io/camille-fournier-system-context/</link>
       <dc:creator>Cynthia Dunlop</dc:creator>
       <pubDate>Sun, 06 Dec 2026 15:30:00 +0000</pubDate>
@@ -446,7 +1473,7 @@ df = spark.sql(&amp;quot;SELECT * FROM catalog.schema.table&amp;quot;)
       <category>sponsored-post-contributed</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22845600</guid>
       <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/3d86490b-mohamed-nohassi-1yoik-upyhm-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract dark digital light waves refracting through vertical ripples, illustrating system scaling and downstream bottlenecks." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/3d86490b-mohamed-nohassi-1yoik-upyhm-unsplash.jpg" /&gt;&lt;p&gt;Camille Fournier, author of The Manager&amp;#8217;s Path and Platform Engineering, opened her Monster Scale Summit keynote earlier this year with&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/camille-fournier-system-context/"&gt;Camille Fournier: Your optimization won’t matter if downstream systems can’t keep up&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/camille-fournier-system-context/"&gt;Camille Fournier on the context that engineers overlook&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/3d86490b-mohamed-nohassi-1yoik-upyhm-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract dark digital light waves refracting through vertical ripples, illustrating system scaling and downstream bottlenecks." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/3d86490b-mohamed-nohassi-1yoik-upyhm-unsplash.jpg" /&gt;
 &lt;p class="wp-block-paragraph"&gt;Camille Fournier, author of &lt;em&gt;The Manager&amp;rsquo;s Path&lt;/em&gt; and &lt;em&gt;Platform Engineering&lt;/em&gt;, opened her Monster Scale Summit keynote earlier this year with a rule from the architect Eliel Saarinen:&lt;/p&gt;
@@ -600,7 +1627,7 @@ df = spark.sql(&amp;quot;SELECT * FROM catalog.schema.table&amp;quot;)
 
 
 &lt;p class="wp-block-paragraph"&gt;Parting thoughts from Fournier: &amp;ldquo;That next larger context is often a little bit ambiguous. Getting comfortable in that ambiguity is tough, but I think it&amp;rsquo;s really important for scaling your systems and for yourself.&amp;rdquo;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/camille-fournier-system-context/"&gt;Camille Fournier: Your optimization won’t matter if downstream systems can’t keep up&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/camille-fournier-system-context/"&gt;Camille Fournier on the context that engineers overlook&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>Camille Fournier explains why system optimizations fail without broader context, urging engineers to align scaling with business value.</content:encoded>
     </item>
@@ -3396,959 +4423,6 @@ $(document).ready(function() {
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/nvidia-nemotron-4-models/"&gt;Nvidia&amp;#8217;s next Nemotron models are built for coding agents that never clock out&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>Multiday agent sessions pile up context fast. Nvidia&amp;#039;s Nemotron 4 open-weight models use sparse attention to keep up, starting with Super in early 2027.</content:encoded>
-    </item>
-    <item>
-      <title>ScyllaDB on where AI agent workloads break databases</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/ai-database-breaking-points/</link>
-      <dc:creator>Doug Sillars</dc:creator>
-      <pubDate>Thu, 03 Dec 2026 17:00:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>AI Infrastructure</category>
-      <category>Databases</category>
-      <category>sponsor-scylladb</category>
-      <category>Sponsored</category>
-      <category>sponsored-post</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22844683</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/888c9996-steve-a-johnson-nonkmcsq1ce-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Textured 3D cubes in teal, slate gray, and mauve arranged in tilted rows, evoking distributed database blocks" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/888c9996-steve-a-johnson-nonkmcsq1ce-unsplash-scaled.jpg" /&gt;&lt;p&gt;As more organizations roll out and rely on agentic workloads, teams are seeing new demands across their cloud infrastructure. And&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-database-breaking-points/"&gt;ScyllaDB on where AI agent workloads break databases&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/888c9996-steve-a-johnson-nonkmcsq1ce-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Textured 3D cubes in teal, slate gray, and mauve arranged in tilted rows, evoking distributed database blocks" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/888c9996-steve-a-johnson-nonkmcsq1ce-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;As more organizations roll out and rely on agentic workloads,&lt;/strong&gt; teams are seeing new demands across their cloud infrastructure. And databases are often a prime target &amp;mdash; increased load, longer query times, and degraded performance.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;So what should teams look for first before everything goes down? &lt;em&gt;The New Stack&lt;/em&gt; recently spoke with &lt;a href="http://linkedin.com/in/tzach" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Tzach Livyatan&lt;/a&gt;, VP of Product Strategy at &lt;a href="https://www.scylladb.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;ScyllaDB&lt;/a&gt;, about where agentic processes are causing breaking points in databases.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Livyatan begins his answer by pointing out that &amp;ldquo;most failures have warning signs and incremental degradation that lead to a breaking point where infrastructure decisions need to be made.&amp;rdquo;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Over time, request volume goes up, potentially driving costs higher and increasing P99 latency&amp;nbsp; &amp;mdash; the response time below which 99% of requests complete. Teams can find themselves needing to scale their DBs &amp;mdash; and, as scaling adds to workloads and latency, further slowdowns.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-new-sources-of-load" class="wp-block-heading"&gt;New sources of load&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;So, what&amp;rsquo;s driving increased database load in the new AI economy? From smallest to largest, here is what Livyatan sees across the ecosystem:&lt;/p&gt;
-
-
-
-&lt;ol class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Agent memory:&lt;/strong&gt; Many agents store their memory in low-latency databases. They query their memory as needed while processing commands. ScyllaDB can be used with Mem0 through its &lt;a href="https://www.scylladb.com/2026/07/07/agent-memory-at-monster-scale-with-mem0-and-scylladb-cloud/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Vector Search integration&lt;/a&gt;.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Agent requests&lt;/strong&gt;: When you ask your agent a question,&amp;nbsp; it makes a series of calls to your databases. More complicated questions can require more calls. As more agents are deployed, query volume increases.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Vibe-coded apps&lt;/strong&gt;: Development teams are increasing their throughput by using coding agents, meaning applications are being developed faster. With more and more applications coming online every day, the number of database calls increases dramatically.&amp;nbsp;&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Livyatan sees that third one &amp;mdash; vibe-coded apps &amp;mdash; as the largest driver of growth in database usage today. As more and more applications come online, more and more queries hit the database; P99 latency can go up as capacity gets stretched.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Consider an agent answering a customer question. It might retrieve relevant memories, look up account records, and save an intermediate result before deciding what to do next. A single user request can easily result in several database reads and writes. And if you run more agents simultaneously, the calls multiply.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The order of the agent calls also matters because when one lookup depends on another, the waiting time adds up. When an agent needs all the results from &lt;em&gt;all&lt;/em&gt; parallel lookups, it still has to wait for the slowest response. That&amp;rsquo;s why a good average response time can still hide delays that hold up an entire task.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Other query types include text + semantic searches&amp;nbsp; &amp;mdash; combining keyword and vector search, sometimes within a single database. LLM responses can still take seconds (depending on the model and workload), even as &lt;a href="https://developer.nvidia.com/tensorrt-llm" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;real-time inference&lt;/a&gt; improves.&lt;/p&gt;
-
-
-
-&lt;h3 id="h-feature-store-online-vs-offline" class="wp-block-heading"&gt;&lt;strong&gt;Feature store: online vs. offline&lt;/strong&gt;&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A &lt;a href="https://docs.feast.dev/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;feature store&lt;/a&gt; manages the input data, or features, used to train ML models and make predictions. For example, &lt;a href="https://www.scylladb.com/2025/01/30/inside-tripadvisors-real-time-personalization-with-scylladb-aws/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Tripadvisor&lt;/a&gt; holds your hotel preferences (foodie, adventurer, beach lover); &lt;a href="https://thenewstack.io/medium-scylladb-feature-store/" class="local-link"&gt;Medium&lt;/a&gt; tracks the articles you read.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Livyatan describes two feature store usage patterns: online and offline. An online feature store is used to power inference on production sites: This data allows the AI models to provide the best possible suggestions to end users. To ensure fast responses, the database calls that serve features to the model must have extremely low latency. This is where a database like ScyllaDB comes in.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Offline stores are used for training new models. They often involve large, batched queries, so per-request latency is generally less critical than in online serving. IoT and self-driving car companies collect millions of rows of data, and retrain their models for better performance.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;These workloads ask different things of storage: an online feature lookup might fetch a few values for one user, while a training job reads historical features across many users. Both need throughput, but online lookups have a much tighter response-time budget.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-three-breaking-points" class="wp-block-heading"&gt;Three breaking points&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;So, what actually breaks under AI load?&amp;nbsp; As Livyatan notes, it isn&amp;rsquo;t a sudden failure, but the three breaking points he sees the most are:&amp;nbsp;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;ol class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Cost&lt;/strong&gt;: As agentic tooling increases DB queries, pay-per-request pricing can lead to massive database bills. DynamoDB charges users per request, and as &lt;a href="https://developers.scylladb.com/stable/getting-started/dynamodb/users/yieldmo.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Yieldmo&lt;/a&gt; faced rising costs and cross-cloud deployment challenges, they found savings by migrating to ScyllaDB.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Tail latency:&lt;/strong&gt; As throughput starts to saturate the database, P99 latency can start to creep up, slowing agents and applications. &amp;ldquo;This is very hard to fix,&amp;rdquo; says Livyatan.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Scaling under unpredictable load:&lt;/strong&gt; Planning is almost impossible: a new vibe-coded app or agentic product comes online and unexpectedly starts hammering the DB. An ad campaign goes viral. The DB starts to throttle, or teams begin performing dangerous scaling operations to keep everything going. Day-2 ops (scaling and backups) begin to eat into the team&amp;rsquo;s effort.&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;h2 id="h-warning-signs" class="wp-block-heading"&gt;Warning signs&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As P99 starts climbing in step with your throughput, it&amp;#8217;s time to start thinking about scaling. Are costs up because the database is overprovisioned? Or are the database charges per request? Is scaling causing slowdowns or downtime? Start by comparing request rates, P99 latency, timeouts, and retries over the same period.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Next, you can check whether the pressure is spread across the cluster or concentrated on one node or partition. A &lt;a href="https://www.scylladb.com/2024/04/17/per-partition-query-rate-limiting/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;hot partition&lt;/a&gt; &amp;mdash; data receiving a disproportionate share of requests &amp;mdash; can create a bottleneck even when other nodes have spare capacity. That points to a data-distribution problem that simply adding nodes may not solve.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-why-scylladb-holds-up" class="wp-block-heading"&gt;Why ScyllaDB holds up&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Livyatan says that &amp;ldquo;AI tooling requires high throughput at low latency, and that&amp;rsquo;s what ScyllaDB does. Even today, it&amp;#8217;s very hard to build a distributed database for real-time applications.&amp;rdquo; (ScyllaDB &lt;a href="https://www.scylladb.com/company/the-scylla-story/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;development began in 2014&lt;/a&gt;.)&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Livyatan adds: &amp;ldquo;ScyllaDB is a high-performance database designed for millions of queries at extremely low latencies.&amp;rdquo;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;ScyllaDB&amp;#8217;s &lt;a href="https://docs.scylladb.com/manual/stable/features/workload-prioritization.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Workload Prioritization&lt;/a&gt; lets teams assign relative resource shares to different workloads via service levels attached to database roles. An online feature lookup can receive a larger share than a background job reading training data would, and when the workloads are vying for the same resources, the latency-sensitive work will get more of the capacity.&amp;nbsp; But the situation doesn&amp;rsquo;t &lt;em&gt;create&lt;/em&gt; extra capacity; it just controls how those competing workloads share the resources.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;ScyllaDB&amp;rsquo;s &lt;a href="https://docs.scylladb.com/manual/stable/architecture/tablets.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;tablets&lt;/a&gt; enable fast scaling by dividing tables into smaller units that can move independently between nodes. When a new node joins the cluster, existing nodes stream data to it, and the database rebalances tablets in the background.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Adding machines is only part of scaling; moving data onto them is what lets them share the work. ScyllaDB has demonstrated &lt;a href="https://www.scylladb.com/2026/05/27/scylladb-elastic-scaling-in-action-demo/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;scaling and rebalancing in minutes&lt;/a&gt;, though the time depends on data volume, hardware, and workload&amp;mdash;useful for planned load (the Super Bowl commercial) and for unexpected spikes. ScyllaDB &lt;a href="https://www.scylladb.com/2024/03/04/avi-kivity-and-dor-laor-chat/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;isolates background streaming&lt;/a&gt; from user queries to keep the database responsive while scaling.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If your AI workloads are growing, you need a real-time database for AI that can handle the strict latency demands and high loads that arise from AI tooling. Know your breaking point before a new app finds it.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&lt;em&gt;Learn how ScyllaDB can help you handle&lt;/em&gt;&lt;/strong&gt; &lt;a href="https://www.scylladb.com/scale-real-time-ai/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;strong&gt;&lt;em&gt;real-time AI demand&lt;/em&gt;&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;&lt;em&gt;.&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-database-breaking-points/"&gt;ScyllaDB on where AI agent workloads break databases&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>The biggest AI-era database load isn&amp;#039;t agents themselves. It&amp;#039;s vibe-coded apps, and ScyllaDB&amp;#039;s Tzach Livyatan maps where databases break.</content:encoded>
-    </item>
-    <item>
-      <title>What it takes to make a platform agent-ready, according to Webflow’s CTO</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/webflow-agent-code-review/</link>
-      <dc:creator>Venus Kohli</dc:creator>
-      <pubDate>Thu, 03 Dec 2026 16:00:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>DevOps</category>
-      <category>Platform Engineering</category>
-      <category>sponsor-webflow</category>
-      <category>Sponsored</category>
-      <category>sponsored-post</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22845327</guid>
-      <description>&lt;img width="1024" height="778" src="https://cdn.thenewstack.io/media/2026/12/a9c7ea28-milad-fakurian-rpdxh2xl2-e-unsplash-1024x778.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D blocks of frosted glass and metal stacked in blue and purple light, evoking modular, agent-ready platforms" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/a9c7ea28-milad-fakurian-rpdxh2xl2-e-unsplash-scaled.jpg" /&gt;&lt;p&gt;Imagine: You ask an AI agent to update a web page, and the result looks right. Before you publish it,&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/webflow-agent-code-review/"&gt;What it takes to make a platform agent-ready, according to Webflow&amp;#8217;s CTO&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="778" src="https://cdn.thenewstack.io/media/2026/12/a9c7ea28-milad-fakurian-rpdxh2xl2-e-unsplash-1024x778.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D blocks of frosted glass and metal stacked in blue and purple light, evoking modular, agent-ready platforms" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/a9c7ea28-milad-fakurian-rpdxh2xl2-e-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Imagine: You ask an AI agent to update a web page, and the result looks right.&lt;/strong&gt; Before you publish it, though, someone still needs to check the code. The update could bypass an authorization check, repeat existing logic, or run a database query that becomes expensive under heavy traffic.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A marketer or designer requesting the change may be able to judge whether the page looks right and says what they intended. Reviewing how it handles permissions or retrieves customer data, though, might require an engineer.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For platform teams, that raises a practical question: &lt;em&gt;How much work can an agent complete on its own, and where does someone need to review it?&lt;/em&gt; A routine copy update and a form connected to a sensitive API require different levels of scrutiny, and teams also need evidence that a change works &amp;mdash; and a way to undo it if it doesn&amp;rsquo;t.&lt;/p&gt;
-
-
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="alignright size-full is-resized"&gt;&lt;img loading="lazy" decoding="async" width="800" height="800" src="https://cdn.thenewstack.io/media/2026/12/c384b39b-1787862309046.png" alt="Webflow CTO Utkarsh Sengar" class="wp-image-22845332" style="width:267px;height:auto"/&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Webflow CTO Utkarsh Sengar&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/utsengar/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Utkarsh Sengar&lt;/a&gt;, CTO at &lt;a href="https://webflow.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Webflow&lt;/a&gt;, an agentic web marketing platform, says generating code is already fast. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The engineering question he poses to &lt;em&gt;The New Stack&lt;/em&gt; is this: &amp;ldquo;How do you safely release that code?&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Webflow has been approaching that question through its &lt;a href="https://developers.webflow.com/mcp/reference/overview" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Model Context Protocol (MCP)&lt;/a&gt; server, which lets agents work with existing Webflow sites within each user&amp;#8217;s permissions. &lt;a href="https://webflow.com/updates/introducing-source-by-webflow" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Source by Webflow&lt;/a&gt;, now in research preview, takes that idea into a new product that brings visual editing and agents together &lt;a href="https://webflow.com/blog/getting-to-the-source" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;around source code&lt;/a&gt;. Both depend on how much the agent understands about the system it works in.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When an agent generates new code or makes a code change, it should find the right patterns, best practices, and architectural choices in a single session. Webflow does this with its own version of a harness &amp;mdash; the .agents directory, which holds coding rules, risk and approval policies, skills, and the scripts agents run to validate a change. When an agent needs to test something, it reuses those scripts instead of writing new ones.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Once code is validated, it must be safely released to production. Webflow approaches safe code release through what Sengar calls blast radius minimization: limiting the impact area of a bad change. To achieve that, he suggests &lt;a href="https://thenewstack.io/microservice-integration-testing-a-pain-try-shadow-testing/" class="local-link"&gt;shadow testing&lt;/a&gt;, where a new version can receive copies of live requests without serving its responses to users, and &lt;a href="https://thenewstack.io/5-deployment-strategies-the-pros-and-cons/" class="local-link"&gt;canary releases&lt;/a&gt;, where a small share of traffic goes to a new version before a wider rollout. He plans to implement a cell-based architecture, where the production splits into isolated cells, each serving a subset of customers, so a bad change would affect a small user group rather than everyone at once.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-negating-agentic-failure-nbsp" class="wp-block-heading"&gt;&lt;strong&gt;Negating agentic failure&amp;nbsp;&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Agents can sometimes misdiagnose a problem and try to solve it by code generation. Extensive code leads to verification and runtime issues. Sengar shares a similar incident where an agent had to pull site information for which Webflow already had a reusable React hook, useSite, within the codebase. The agent couldn&amp;rsquo;t understand what the hook was for &amp;mdash; made an API call to fetch the data and wrote its own implementation. This worked, but bypassed the hook&amp;rsquo;s authorization and performance checks.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Agents are incentivized heavily to do the task at hand &amp;hellip; there are some adjacent problems they have to solve, which they are not aware of, and they miss those.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The issue was caught during code review and fixed before shipping. Sengar tells &lt;em&gt;The New Stack&lt;/em&gt;, &amp;ldquo;Agents are incentivized heavily to do the task at hand, and in that process, there are some adjacent problems they have to solve, which they are not aware of, and they miss those.&amp;rdquo; Sometimes adjacent problems can be more expensive than the task itself.&amp;nbsp;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Not every other problem goes for a human review. Some changes are marked safe for agents to make, leading to auto-approval. All thanks to an internal risk scoring system that categorizes each change based on Slack and incident history, database telemetry, and customer usage patterns. Each change gets a risk score. T4 marks low-risk changes, which agents can approve. T1 marks high-risk changes, which go to a human for review.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-code-review-in-source" class="wp-block-heading"&gt;&lt;strong&gt;Code review in Source&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Bugs trigger alerts in Webflow&amp;rsquo;s Slack. Developers tag Webflow&amp;rsquo;s internal agentic development platform, Flower &amp;mdash; built on open standards &amp;mdash; to fix it. Flower creates its own cloud sandbox, writes the change, opens Source to validate it, and captures screenshots and videos &amp;mdash; attaching everything to a pull request (PR) and submitting it for human review.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;But the PR doesn&amp;rsquo;t go straight to humans; it goes to another Flower-backed agent, ReviewFlow, which reviews the code through a fresh lens based on Webflow&amp;rsquo;s historical incident data. &lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;These days 95% of the bugs caught are through ReviewFlow.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sengar reveals, &amp;ldquo;These days 95% of the bugs caught are through ReviewFlow.&amp;rdquo; According to him, agents tend to over-report. This made them tune ReviewFlow to flag only critical issues. He adds, &amp;ldquo;If things look good to me, I just say, &amp;#8216;Great, thank you so much,&amp;#8217; and I click on merge approved. That&amp;#8217;s it,&amp;rdquo; pointing to how humans do the final merge.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-llms-for-visual-editing-source-makes-the-mark-nbsp-nbsp" class="wp-block-heading"&gt;&lt;strong&gt;LLMs for visual editing? Source makes the mark&amp;nbsp;&amp;nbsp;&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When asked how marketing teams will interact with Source, Sengar reveals their routine activities: copy, image, page composition, block props, and CMS content. Source helps them make such changes, but human review becomes critical in regulated industries and use cases like secure forms wired to an API or payment integrations.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Visual coding experiences in Source, whether it&amp;rsquo;s designing a UI layer, adjusting cursor behavior, or deciding on a data structure, have multiple agents working in tandem to ship a large feature.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Agents couldn&amp;rsquo;t understand or write Webflow&amp;rsquo;s proprietary and internal representation of a site, &lt;a href="https://webflow.com/blog/webflow-design-language" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Webflow Design Language (WFDL)&lt;/a&gt;. It was important because all Webflow sites were built on it.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sengar describes WFDL: &amp;ldquo;It is basically HTML, CSS, and JavaScript, in a visual format. You would click on a web interface and create the DOM element of whatever you want to create, which then renders on a website.&amp;rdquo;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;According to Sengar, the agents at Frontier Labs were trained on massive public datasets from the GitHub universe. WFDL was invisible to them in the training data. It made it difficult for agents to read or write WFDL.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As a solution, Webflow tried &lt;a href="https://thenewstack.io/no-mcp-hasnt-killed-rag-in-fact-theyre-complementary/" class="local-link"&gt;retrieval-augmented generation (RAG)&lt;/a&gt; and fine-tuning a model, but it didn&amp;rsquo;t work. That&amp;rsquo;s where Webflow made an architectural choice and moved toward code as the source of truth. He shares how agentic AI adoption in Webflow scaled when Anthropic released the Opus family of models.&amp;nbsp;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sengar further described two editing modes in Source, sharing an example where a customer aims to make a button 20 pixels bigger. He says Source has two editing modes. The first editing mode is simple: prompt the LLM.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The second is what he calls &amp;ldquo;pseudo-deterministic editing,&amp;rdquo; where the customer can edit the page visually and see the change. The agent screenshots the change and records which lines of HTML/CSS changed, then passes that to the model to generate equivalent React code.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-what-we-can-and-cannot-do-with-webflow-mcp-server-nbsp" class="wp-block-heading"&gt;&lt;strong&gt;What we can and cannot do with Webflow MCP server?&amp;nbsp;&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sengar shared some &lt;a href="https://help.webflow.com/hc/en-us/articles/52536562285203-Webflow-MCP-server-overview" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Webflow MCP capabilities&lt;/a&gt; with &lt;em&gt;The New Stack,&lt;/em&gt; where Enterprise Workspace owners and admins can manage members and roles. Teams can connect Claude, ChatGPT, Gemini, and Microsoft Copilot to Webflow&amp;rsquo;s MCP server to perform tasks such as building and editing pages, components, and elements; reading and writing CMS content; publishing changes; reading &lt;a href="https://thenewstack.io/cloudflare-ai-web-economics/" class="local-link"&gt;answer engine optimization (AEO)&lt;/a&gt;, and drafting Webflow&amp;rsquo;s &lt;a href="https://webflow.com/updates/waf" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;web application firewall (WAF)&lt;/a&gt; rules.&amp;nbsp;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Webflow&amp;rsquo;s MCP server has limits, though its current documentation includes workspace and site member management for Enterprise Workspace owners and admins. Sengar says users still need to sign up themselves.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sengar reveals that Webflow runs MCP internally across its tooling. He adds that MCP remains hidden from admin use cases because of &amp;ldquo;solid governance and guardrails around the admin UI.&amp;rdquo;&amp;nbsp;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-how-can-platform-teams-start-with-agentic-ai-nbsp-nbsp" class="wp-block-heading"&gt;&lt;strong&gt;How can platform teams start with agentic AI?&amp;nbsp;&amp;nbsp;&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sengar shares some actionable steps with &lt;em&gt;The New Stack:&lt;/em&gt; &amp;ldquo;Stop prompting agents to do your work. You have to spend time helping an agent understand your system better. Start from thinking about how you can make your agent successful without always telling it what to do manually.&amp;rdquo; He explained a practical MongoDB test case, which stores documents in collections.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Stop prompting agents to do your work. You have to spend time helping an agent understand your system better.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;An appropriate index can let the database find matching documents without scanning the entire collection. One wrong query and the database scans billions of documents. Sengar believes that every agent should know the rule to match index without being told each time. He adds, &amp;ldquo;The rule should live in the agent&amp;#8217;s harness, so the agent writes the query correctly the first time.&amp;rdquo; That institutional knowledge is what prevents an outage.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sengar&amp;rsquo;s second recommendation is focusing on making tooling agent-ready. He recommends giving agents API or command-line access to deployment and observability tools so they can inspect and act on the information. He concludes, &amp;ldquo;If you&amp;#8217;re debugging a problem, the agent should be able to read that fairly quickly and act on it.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://webflow.com/source" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Apply to join the Source by Webflow research preview.&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/webflow-agent-code-review/"&gt;What it takes to make a platform agent-ready, according to Webflow&amp;#8217;s CTO&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Webflow&amp;#039;s CTO says AI agents already write code fast. Releasing it safely takes risk scores, review agents, and a smaller blast radius.</content:encoded>
-    </item>
-    <item>
-      <title>What Anthropic, Nvidia, and Reflection look for in a trustworthy AI model</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/can-you-trust-an-ai-model/</link>
-      <dc:creator>Steven J. Vaughan-Nichols</dc:creator>
-      <pubDate>Thu, 03 Dec 2026 14:30:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>Anthropic</category>
-      <category>Large Language Models</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22845360</guid>
-      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/289e4b88-martin-martz-7elyu7jeewo-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Glowing orange and red geometric diamond shapes nested symmetrically on a dark background in an abstract digital design" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/289e4b88-martin-martz-7elyu7jeewo-unsplash-scaled.jpg" /&gt;&lt;p&gt;Early on Monday morning, at AWS re:Invent, AI executives asked each other, &amp;#8220;What makes a model trustworthy?&amp;#8221; It&amp;#8217;s a good&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/can-you-trust-an-ai-model/"&gt;What Anthropic, Nvidia, and Reflection look for in a trustworthy AI model&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/289e4b88-martin-martz-7elyu7jeewo-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Glowing orange and red geometric diamond shapes nested symmetrically on a dark background in an abstract digital design" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/289e4b88-martin-martz-7elyu7jeewo-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;Early on Monday morning, at &lt;a href="https://reinvent.awsevents.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS re:Invent&lt;/a&gt;, AI executives asked each other, &amp;#8220;&lt;a href="https://livefromreinvent.virtual.awsevents.com/media/What%20makes%20a%20model%20trustworthy/1_brlgfpn6" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;What makes a model trustworthy?&lt;/a&gt;&amp;#8221; It&amp;rsquo;s a good question, especially when a safeguard from a provider like Anthropic can interrupt the work a customer came to do.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Eric Burns, Anthropic&amp;#8217;s field CTO for enterprise, opened &lt;a href="https://builder.aws.com/content/3Mn65AGOp6A6AhRJersqL0fDw7R/everything-happening-in-the-showcase-theater-at-reinvent-2026#:~:text=9%3A00%20to,Ilkbahar%20from%20NVIDIA." class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;the session&lt;/a&gt; by saying customers who want a trustworthy model are really asking for &amp;#8220;a vendor relationship or a provider that I can trust,&amp;#8221; but &amp;#8220;you shouldn&amp;#8217;t trust the model. Instead, you should accumulate evidence and data points.&amp;#8221;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Burns&amp;rsquo; advice: Stop building on hunches and treat &amp;#8220;evals as your north star.&amp;#8221; He also warned that a prompt is not a security boundary. Telling a model &amp;#8220;please don&amp;#8217;t do this thing,&amp;#8221; he said, won&amp;#8217;t get you a system that reliably behaves. If we aren&amp;#8217;t all doing that by now, we should be.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As Nvidia senior manager of AI cloud architecture &lt;a href="https://www.linkedin.com/in/aysen/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Aysen Ilkbahar&lt;/a&gt; observed, generic benchmarks can tell you only so much. Those benchmarks, Ilkbahar continued, &amp;#8220;don&amp;#8217;t actually cover your specific enterprise workflows.&amp;#8221; There&amp;#8217;s a huge difference between a safety belt for a 1967 VW Bug and the safety harness for a 2026 Lockheed Martin F-35 fighter.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;At an AWS Summit panel in June 2025, Burns said &lt;a href="https://aws.amazon.com/execleaders/apj/ai-workforce-has-arrived/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;building trustworthy AI is like logging &amp;ldquo;flight hours.&amp;rdquo;&lt;/a&gt; That is, before carrying passengers on board, you must show the plane is safe. That&amp;#8217;s easier said than done.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Both Nvidia and &lt;a href="https://reflection.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Reflection AI&lt;/a&gt; made the case for open weights. Reflection has its own open horse in the model race: It released &lt;a href="https://reflection.ai/blog/beam-is-available" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Beam&amp;rsquo;s weights&lt;/a&gt; under an Apache 2.0 license in October and published &lt;a href="https://reflection.ai/project-iris/blog/iris-safety-release" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;safety evaluations and two safeguards through Project Iris&lt;/a&gt; on Monday.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="http://linkedin.com/in/cvanderschuere" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Chris Vanderschuere&lt;/a&gt;, Reflection&amp;rsquo;s head of engineering, framed the difference between open and closed models as renting versus owning a home. You should rent if your requirements are fuzzy. You should buy if the workload is core to your business and you want to remodel it through fine-tuning, but expect to call a plumber now and then.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Vanderschuere added, &amp;#8220;We pulled an idea here from the world of operating systems. It&amp;#8217;s called Linus&amp;#8217;s law.&amp;#8221; That&amp;#8217;s the view that, given enough eyeballs, all software bugs become shallow. As agents run longer and the stack gets more complicated, &amp;#8220;you need more eyeballs on it.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Burns, the self-proclaimed &amp;#8220;lone closed model vendor on the stage,&amp;#8221; pointed to ways customers can assess proprietary models: model cards, outside audits, and automated re-evaluation whenever they swap models.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Burns added that getting too attached to any one model is a mistake. Why? Because &amp;#8220;whatever is the frontier is going to be washed away in a matter of weeks or months.&amp;#8221; Vanderschuere pushed back. Stability matters too, he said, and changing models &amp;#8220;should be an explicit choice rather than one that you are forced to do.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For Burns, trust is about the entire system: the business, the models, and how they&amp;#8217;re interconnected. Burns said, &amp;#8220;It&amp;#8217;s possible to make trustworthy systems around untrustworthy models. It&amp;#8217;s also possible to make untrustworthy systems around highly trustworthy ones.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Epic Games CEO Tim Sweeney ran into the vendor side of that question. He &lt;a href="https://x.com/TimSweeneyEpic/status/2125513144353411115" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;posted on X&lt;/a&gt; that Claude blocked some set theory work he was doing and accused him of distillation, a technique that trains one model on another model&amp;rsquo;s outputs. &amp;ldquo;Anthropic can&amp;rsquo;t keep sabotaging customers&amp;rsquo; work like this,&amp;rdquo; he wrote. Sweeney didn&amp;rsquo;t specify which Claude model he was using, and what triggered the block remains unclear.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Claude has not been trained to sabotage work,&amp;rdquo; Edwin Arbus, a member of Anthropic&amp;rsquo;s communications team, &lt;a href="https://x.com/edwinarbus/status/2126507795642187855" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;wrote on X&lt;/a&gt; in response to reports about Claude&amp;rsquo;s behavior. Arbus said Anthropic used hidden safeguards on some LLM research requests during the first two days of Fable 5&amp;rsquo;s launch in June and reversed that approach on June 10. He said those safeguards now block requests or route them to another model with a notice. Anthropic also &lt;a href="https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=13" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;disclosed at Fable 5.2&amp;rsquo;s launch&lt;/a&gt; that it had limited specific training capabilities that could accelerate frontier AI development.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&lt;em&gt;See also:&lt;/em&gt;&lt;/strong&gt; &lt;a href="https://thenewstack.io/claude-sabotage-ml-research/" class="local-link"&gt;&lt;strong&gt;&lt;em&gt;Anthropic says Claude can get stuck following rules it made up&lt;/em&gt;&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;&lt;em&gt;.&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A safeguard can undermine trust when it interrupts legitimate work, and the customer can&amp;rsquo;t tell why. The model is the tool; the business practice is the hand using the tool.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Burns&amp;rsquo; point about trusting the vendor sums up the stakes. He said customers need &amp;#8220;a basis for trusting that the vendor is going to be with you on the safety journey and shares your values.&amp;#8221;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/jacob-everly/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Jacob Everly&lt;/a&gt;, founding product manager at &lt;a href="https://www.boundlessnetwork.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Boundless Network&lt;/a&gt;, raised a different complaint about using Claude during a model training run. &amp;ldquo;If you are training a model you pretty much can&amp;rsquo;t use Claude models at all,&amp;rdquo; he &lt;a href="https://x.com/jacobeverly/status/2125007879220658193" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;wrote on X&lt;/a&gt;. He said Claude refused routine tasks and silently swapped data in ways that ruined runs. Anthropic&amp;rsquo;s &lt;a href="https://www.anthropic.com/legal/commercial-terms" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;commercial terms&lt;/a&gt; restrict customers from using the service to build competing products, including training competing AI models, without approval. The company also says &lt;a href="https://www.anthropic.com/news/distillation-defenses" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;its anti-distillation classifiers occasionally misidentify or block benign requests&lt;/a&gt;. With an open-weight model such as &lt;a href="https://thenewstack.io/aws-ergo-model/" class="local-link"&gt;AWS&amp;rsquo;s brand-new Ergo&lt;/a&gt;, customers can download the weights and run the model on their own infrastructure, subject to &lt;a href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;its license&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/abbykearns" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Abby Kearns&lt;/a&gt;, CEO of the open-source supply chain company &lt;a href="https://www.activestate.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;ActiveState&lt;/a&gt;, comes at the question from the user&amp;rsquo;s side.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Kearns tells &lt;em&gt;The New Stack&lt;/em&gt; that trustworthiness has less to do with the model than with how you use it.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Yes, &amp;#8220;AI is magical,&amp;#8221; but, she stressed, &amp;#8220;It&amp;#8217;s a tool.&amp;#8221; She said using it well means being &amp;#8220;very thoughtful about how I&amp;#8217;m using it. What&amp;#8217;s the context I give it? What am I expecting as an output from that, and how do I validate that?&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;She compared it to the early internet, when people believed whatever they read online: &amp;#8220;We shouldn&amp;#8217;t just negate all critical thinking because the box tells us something.&amp;#8221;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Of AI, Kearns continued, &amp;#8220;They&amp;#8217;re algorithms&amp;hellip; they&amp;#8217;re reward-based, and they&amp;#8217;re going to give you an answer to something. And whether it&amp;#8217;s right or not is up to you. Did you give it the right context? Did you ask the right question? Do you understand what good looks like?&amp;#8221; To get accurate and reliable answers, she asked, do you &amp;#8220;understand how to do verification? Do you have critical thinking skills?&amp;#8221; Remember, she concluded, AI&amp;#8217;s &amp;#8220;not a Magic 8 Ball.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In other words, models alone aren&amp;#8217;t trustworthy. Sure, they&amp;#8217;re important, but they&amp;#8217;re not the be-all and end-all of trust. You also need to understand what you&amp;#8217;re really asking. Then, look closely at your vendors, build your own evals, rerun them when the model changes, use guardrails, and use second models to check the first for mistakes. In short, trust but verify and verify again.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Do all that, and you&amp;#8217;ll have a trustworthy way to use AI to your advantage.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/can-you-trust-an-ai-model/"&gt;What Anthropic, Nvidia, and Reflection look for in a trustworthy AI model&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>At AWS re:Invent, panelists weighed what developers can learn from open weights, outside audits and tests built around their own work.</content:encoded>
-    </item>
-    <item>
-      <title>Amazon Ergo vs. Claude Opus 5.5: Similar scores, but far from perfect</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/amazon-ergo-vs-claude-opus-5-5/</link>
-      <dc:creator>Jessica Wachtel</dc:creator>
-      <pubDate>Thu, 03 Dec 2026 14:00:00 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Models</category>
-      <category>Anthropic</category>
-      <category>Developer tools</category>
-      <category>Large Language Models</category>
-      <category>Software Testing</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22845342</guid>
-      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/4f077836-steve-a-johnson-jngehrasq-o-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D wireframe landscape with magenta grid lines over chrome hills, illustrating AI coding model benchmarks" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/4f077836-steve-a-johnson-jngehrasq-o-unsplash-scaled.jpg" /&gt;&lt;p&gt;AWS launched Ergo on Tuesday at its annual re:Invent conference. An AI model that AWS is pitching for coding work,&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/amazon-ergo-vs-claude-opus-5-5/"&gt;Amazon Ergo vs. Claude Opus 5.5: Similar scores, but far from perfect&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/4f077836-steve-a-johnson-jngehrasq-o-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D wireframe landscape with magenta grid lines over chrome hills, illustrating AI coding model benchmarks" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/4f077836-steve-a-johnson-jngehrasq-o-unsplash-scaled.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&lt;a href="https://thenewstack.io/aws-ergo-model/" class="local-link"&gt;AWS launched Ergo&lt;/a&gt; on Tuesday at its annual re:Invent conference.&lt;/strong&gt; An AI model that AWS is pitching for coding work, Ergo is also an open-weights model, which means anyone can download it and run it on their own hardware. If you’d rather not run it yourself, you can use it through Amazon Bedrock, AWS’s service for running AI models, which charges $1 per million input tokens and $3 per million output tokens.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For day-to-day coding work, AWS measured Ergo against &lt;a href="https://thenewstack.io/claude-opus-5-5-release/" class="local-link"&gt;Claude Opus 5.5&lt;/a&gt; ($4 and $20), the model Anthropic recommends for the same work. &lt;a href="https://thenewstack.io/aws-ergo-model/" class="local-link"&gt;AWS reports that on AI SWE&lt;/a&gt;, its internal coding benchmark, Ergo averages 14.3 minutes and $1.41 per task. On the same benchmark, &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Opus 5.5 solves more of the tasks but takes 3.5x longer and costs 10x more.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Sometimes cheaper and less accurate is the better deal, and sometimes it isn’t. It depends on what the cheaper model gets wrong.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sometimes cheaper and less accurate is the better deal, and sometimes it isn’t. It depends on what the cheaper model gets wrong. A small miss you can fix in a minute isn’t the same as a model that misunderstood the problem. So I tested Ergo and Opus 5.5 on the same coding jobs to see how big the accuracy gap is, what kind of mistakes each one makes, and whether the savings in time and money are real.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-tests" class="wp-block-heading"&gt;The tests&lt;br&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I ran each model once per test, with the same instructions and the same tools for reading files, editing files, and running commands. I planned to run Ergo directly on Amazon Bedrock, but my AWS account blocks Bedrock models so I ran through OpenRouter while I wait to hear back from AWS customer service. OpenRouter can send Ergo requests to hosts other than Bedrock, so my times may not match what you’d see on Bedrock itself. Opus 5.5 ran through Anthropic’s API. Both used their default settings. Costs are what each provider billed, including the lower rates for cached input, which made up most of both models’ input tokens.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I checked each test’s difficulty using OpenAI’s GPT-5. Once GPT-5’s scores were considered failing, I knew it was hard enough. Here are the final versions of each test:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Fix real bugs (67 points)&lt;/strong&gt; – I undid 13 recent bug fixes in &lt;a href="https://github.com/tobymao/sqlglot" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;SQLGlot&lt;/a&gt;, an open source tool that translates SQL between databases, and asked each model to fix them again. I used hidden checks from published fixes to grade the tests. &lt;em&gt;GPT-5 scored 7&lt;/em&gt;&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Add features (61 points)&lt;/strong&gt; – I built a repo and removed 14 features &lt;a href="https://github.com/tobymao/sqlglot" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;SQLGlot&lt;/a&gt; shipped this year and gave each model the feature requests. I used hidden checks taken from the real features to do the grading. &lt;em&gt;GPT-5 scored 0&lt;/em&gt;&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Make a slow program faster (no max)&lt;/strong&gt; – Each model got a slow, six-stage data pipeline and had to speed it up without changing its output. I graded this based on performance gains for each stage. &lt;em&gt;GPT-5 scored 333.9&lt;/em&gt;&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h3 id="h-fix-real-bugs" class="wp-block-heading"&gt;Fix real bugs&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Opus 5.5 scored 47 and Ergo scored 42. I expected a gap, since AWS’s own benchmark showed one. The two models were closer to each other than either was to a perfect score. Opus 5.5 finished 5 points ahead of Ergo, but it was still 20 points short of the maximum.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Despite the mediocre scores, the models did a lot right. Neither model misunderstood a single bug. Both earned at least partial credit on all 13, which means each one made a fix that worked for at least some cases. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;There were also a lot of misses and they lost points for the same reason. A bug usually shows up in more than one way, and both models tended to fix the way they were shown and stop. Each model fully fixed 3 of the 13 bugs, which means every hidden check for those bugs passed. Both models partly fixed the other 10. In nearly every one, the fix worked for the example in the bug report but failed on other cases of the same bug that the report didn’t mention. Bug by bug, the two were almost even…&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;But Ergo made one mistake Opus 5.5 didn’t. One of its fixes broke something that was working . That’s the mistake I’d worry about, because it leaves the code worse off than before instead of just leaving a bug half fixed.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The savings were thinner than AWS’s benchmark suggests. Ergo cost about a third less, and it took more than twice as long. It reads and searches far more before it acts, a lot of tokens, burning most of its price advantage.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;Ergo: 457 turns, 65,373,971 in, 240,428 out (189,372 reasoning), $4.50, 2,212 s.&lt;/li&gt;
-
-
-
-&lt;li&gt;Opus 5.5: 163 turns, 15,098,524 in, 99,312 out (50,488 reasoning), $7.09, 912 s.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h3 id="h-add-features" class="wp-block-heading"&gt;Add features&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The pattern held in this test as well. Both scores are mediocre, with the score gap between both models being much closer than they are to a perfect score. Opus 5.5 scored 49 and Ergo scored 44 out of a possible 61. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Both models got every one of the 14 features at least partly working, so again nobody misread the request. The difference was in finishing. Opus 5.5 fully built 8 of the features and Ergo fully built 5. On the rest, each model built a version of the feature that handled some inputs and failed on others. Ergo left more features in that half-done state, 9 to Opus 5.5’s 6.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This is where the deal fell apart on price. Ergo took three and a half times as long as Opus 5.5 and cost more, not less. It read about ten times as many tokens to get a slightly worse result. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;Ergo: 620 turns, 120,694,688 in, 340,744 out (239,837 reasoning), $7.76, 3,165 s.&lt;/li&gt;
-
-
-
-&lt;li&gt;Opus 5.5: 142 turns, 12,153,358 in, 98,746 out (46,361 reasoning), $6.37, 898 s.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h3 id="h-make-a-slow-program-faster" class="wp-block-heading"&gt;Make a slow program faster&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This is the test where Ergo was nearly as fast as AWS said and just as cheap. It finished in about 5 minutes and cost 42 cents. Opus 5.5 took about 16 minutes and cost $4.17.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Opus 5.5 did make the program faster than Ergo did, and it scored 480.3 to Ergo’s 434.3. But both versions gave the right output on all six stages, and both were a huge improvement. By my calculation, Ergo’s version ran about 150 times faster than the original. For a job like this, I’d take Ergo’s result and keep the $3.75.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;Ergo: 59 turns, 3,363,634 in, 67,877 out (43,819 reasoning), $0.42, 328 s.&lt;/li&gt;
-
-
-
-&lt;li&gt;Opus 5.5: 75 turns, 4,955,009 in, 100,947 out (50,877 reasoning), $4.17, 954 s.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h2 id="h-the-results" class="wp-block-heading"&gt;The results&lt;/h2&gt;
-
-
-
-&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Amazon Ergo&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Claude Opus 5.5&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;GPT-5 (difficulty check)&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Fix real bugs (67 points)&lt;/td&gt;&lt;td&gt;42&lt;/td&gt;&lt;td&gt;47&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Add features (61 points)&lt;/td&gt;&lt;td&gt;44&lt;/td&gt;&lt;td&gt;49&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Speed (points, no maximum)&lt;/td&gt;&lt;td&gt;434.3&lt;/td&gt;&lt;td&gt;480.3&lt;/td&gt;&lt;td&gt;333.9&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total tokens in&lt;/td&gt;&lt;td&gt;189,432,293&lt;/td&gt;&lt;td&gt;32,206,891&lt;/td&gt;&lt;td&gt;25,676,645&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total tokens out&lt;/td&gt;&lt;td&gt;649,049&lt;/td&gt;&lt;td&gt;299,005&lt;/td&gt;&lt;td&gt;97,856&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$12.68&lt;/td&gt;&lt;td&gt;$17.63&lt;/td&gt;&lt;td&gt;$4.92&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total time&lt;/td&gt;&lt;td&gt;5,705 s&lt;/td&gt;&lt;td&gt;2,764 s&lt;/td&gt;&lt;td&gt;1,523 s&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Ergo is a little less accurate than Opus 5.5, and it makes the same kind of mistakes. It just isn’t reliably cheaper or faster. The big savings only showed up on the smallest job.&lt;/p&gt;
-
-
-
-&lt;h3 id="h-what-do-i-think" class="wp-block-heading"&gt;What do I think?&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;These tests are hard. I’ve been testing models for a while now, and it took me some time to learn how to make a test difficult enough without blowing my budget, because this gets expensive fast. I think I’ve finally found a system that works. The mediocre scores from two of the newest models you can buy are the proof.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Yes, Opus 5.5 did slightly better. But slightly better doesn’t count for much when it isn’t any closer to perfect.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That said, none of these results are anything to write home about. Yes, Opus 5.5 did slightly better. But slightly better doesn’t count for much when it isn’t any closer to perfect. Based on these tests, I wouldn’t run either model unsupervised on work this difficult.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As for the deal AWS is offering, Ergo burns through so many tokens that its price advantage mostly disappears. It’s a bargain on a small job. On anything bigger, cheaper per token didn’t reliably mean cheaper.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/amazon-ergo-vs-claude-opus-5-5/"&gt;Amazon Ergo vs. Claude Opus 5.5: Similar scores, but far from perfect&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>AWS&amp;#039;s benchmark shows its new Ergo model is less accurate than Claude Opus 5.5. But AWS markets it as 3.5 times faster and 90% cheaper.</content:encoded>
-    </item>
-    <item>
-      <title>“This is a nothingburger”: OpenAI and SpaceX end 3-month standoff, but Grok Build subscribers will pay extra for GPT models</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/openai-spacex-grok-build/</link>
-      <dc:creator>Paul Sawers</dc:creator>
-      <pubDate>Thu, 03 Dec 2026 10:05:14 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Infrastructure</category>
-      <category>AI Strategy</category>
-      <category>Developer tools</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22845367</guid>
-      <description>&lt;img width="1024" height="635" src="https://cdn.thenewstack.io/media/2026/12/d0163108-getty-images-g1hetp1j-hw-unsplash-1024x635.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An illustration of a human shaking hands with a robot." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d0163108-getty-images-g1hetp1j-hw-unsplash-scaled.png" /&gt;&lt;p&gt;More than three months after OpenAI declared that it would withdraw direct access to its models from Cursor following the&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/openai-spacex-grok-build/"&gt;&amp;#8220;This is a nothingburger&amp;#8221;: OpenAI and SpaceX end 3-month standoff, but Grok Build subscribers will pay extra for GPT models&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="635" src="https://cdn.thenewstack.io/media/2026/12/d0163108-getty-images-g1hetp1j-hw-unsplash-1024x635.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An illustration of a human shaking hands with a robot." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d0163108-getty-images-g1hetp1j-hw-unsplash-scaled.png" /&gt;
-&lt;p class="wp-block-paragraph"&gt;More than three months after OpenAI &lt;a href="https://thenewstack.io/openai-cuts-cursor-spacex/" class="local-link"&gt;declared that it would withdraw direct access&lt;/a&gt; to its models from Cursor following the AI coding company&amp;#8217;s &lt;a href="https://cursor.com/blog/joining-spacex" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;$60 billion acquisition&lt;/a&gt; by Elon Musk&amp;#8217;s SpaceX, the two companies have reached an agreement that will see OpenAI&amp;#8217;s latest models made available through the newly rebranded Grok Build.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Taking to X late on Wednesday, OpenAI &lt;a href="https://x.com/OpenAI/status/2128275305320399293" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;confirmed&lt;/a&gt; that it had reached a new agreement with SpaceX, including the provision of its most powerful model, &lt;a href="https://thenewstack.io/astra-hides-coding-failures/" class="local-link"&gt;Astra&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;The announcement comes in the same week that SpaceX folded Cursor into its Grok Build brand, unifying its desktop and terminal-based AI coding products.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Together, we&amp;#8217;ve made important technical progress that will allow us to keep our models available in a tool developers use everyday,&amp;rdquo; the company writes.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-embed is-type-rich is-provider-x wp-block-embed-x"&gt;&lt;div class="wp-block-embed__wrapper"&gt;
-&lt;blockquote class="twitter-tweet" data-width="500" data-dnt="true"&gt;&lt;p lang="en" dir="ltr"&gt;Good news for builders, the teams at OpenAI and SpaceX have worked hard to reach a new agreement that brings OpenAI models, including Astra, to &lt;a href="https://x.com/build?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;@Build&lt;/a&gt; (formerly Cursor).&lt;br&gt;&lt;br&gt;Together, we&amp;#39;ve made important technical progress that will allow us to keep our models available in a tool&amp;hellip;&lt;/p&gt;&amp;mdash; OpenAI (@OpenAI) &lt;a href="https://x.com/OpenAI/status/2128275305320399293?ref_src=twsrc%5Etfw" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;December 2, 2026&lt;/a&gt;&lt;/blockquote&gt;&lt;script async src="https://platform.x.com/widgets.js" charset="utf-8"&gt;&lt;/script&gt;
-&lt;/div&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;What, exactly, that technical progress entails is unclear. In &lt;a href="https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;announcing its decision&lt;/a&gt; back in August, OpenAI pointed to previous contractual violations by Musk&amp;#8217;s companies, including xAI&amp;#8217;s use of OpenAI models for distillation. It&amp;#8217;s possible that the two companies have developed technical safeguards to address those concerns, though neither has elaborated on the terms of the new agreement.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Initially, OpenAI had said it would withdraw access to its models starting on November 12, a deadline that was &amp;#8220;temporarily extended&amp;#8221; with no further update up until now. The latest announcement comes in the same week that SpaceX folded Cursor into its Grok Build brand, unifying its desktop and terminal-based AI coding products.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As &lt;em&gt;The New Stack &lt;/em&gt;&lt;a href="https://thenewstack.io/spacex-cursor-grok-build/" class="local-link"&gt;reported on Tuesday&lt;/a&gt;, the company was sending mixed signals about its relationship with OpenAI. While explicitly touting support for models from Anthropic and Google, it conspicuously omitted OpenAI from its demonstrations of Grok Build&amp;#8217;s model selection features, and removed references to the company from its dedicated model documentation. &lt;/p&gt;
-
-
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-full"&gt;&lt;img loading="lazy" decoding="async" width="800" height="450" src="https://cdn.thenewstack.io/media/2026/12/43383b39-modelcoice.gif" alt="Third-party models in Grok Build." class="wp-image-22845130"/&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Third-party models in Grok Build &amp;#8211; minus GPT.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;However, OpenAI &lt;em&gt;was &lt;/em&gt;still mentioned in the accompanying changelog and on the Grok Build product page.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In its &lt;a href="https://x.com/build/status/2128274521883054094" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;own post on X&lt;/a&gt; on Wednesday, Grok Build also confirmed support for the entire GPT-6 family of models, while posting an updated product demonstration showing GPT-6.2 SOL and GPT-6.2 Astra in the model picker.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;We are committed to supporting a variety of third-party models so you can choose what to use,&amp;rdquo; the company writes.&lt;/p&gt;
-
-
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-full"&gt;&lt;img loading="lazy" decoding="async" width="800" height="450" src="https://cdn.thenewstack.io/media/2026/12/c8bf7a3e-gptmodelsingrokbuild.gif" alt="GPT models are now showing up in Grok Build." class="wp-image-22845369"/&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;GPT models are now showing up in Grok Build.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;For developers, though, the renewed availability of OpenAI&amp;#8217;s models comes with some financial considerations. And for OpenAI itself, the agreement raises questions about what a closer commercial relationship with SpaceX might entail.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-model-choice-but-at-a-cost" class="wp-block-heading"&gt;Model choice, but at a cost&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It&amp;#8217;s worth noting that SpaceX &lt;a href="https://thenewstack.io/x-subscription-cursor-pricing/" class="local-link"&gt;overhauled Cursor&amp;#8217;s pricing in October&lt;/a&gt;, bundling the coding tool with its own Grok-brand of models, Grok Bot, and X Premium &amp;#8212; all under a single subscription.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;While the new plans include more usage of SpaceX&amp;#8217;s own models, developers opting for third-party models must pay separately at standard API rates, even on the $200-per-month tier. Existing Cursor subscribers on legacy plans have been allowed to retain their included third-party model allowances for now.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;And this distinction &lt;a href="https://x.com/attmous/status/2128283697225044426?s=20" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;wasn&amp;#8217;t lost on developers&lt;/a&gt; responding to Wednesday&amp;#8217;s announcement, with &lt;a href="https://x.com/ishuagra02/status/2128297264410218967?s=20" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;several questioning the value&lt;/a&gt; of the deal given the additional costs involved. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;This is amazing until I realized that Grok Build doesn&amp;#8217;t include third party model usage in its paid plans like they once used to, so this is a nothingburger,&amp;rdquo; one user &lt;a href="https://x.com/ishuagra02/status/2128296888713830563?a=lPr9rWTjMbZSUw5gDO4&amp;amp;s=20" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;writes on X&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This sentiment was also echoed by &lt;a href="https://www.linkedin.com/in/t3gg/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Theo Browne&lt;/a&gt;, YouTuber and creator of &lt;a href="https://t3.codes/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;T3 Code&lt;/a&gt;, who argues that the new pricing structure undermines Grok Build&amp;#8217;s appeal relative to rival AI coding tools.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Hard to recommend when you can get more usage on better models using other tools.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Non-grok models are no longer included in Cursor (aka Grok Build) subscriptions,&amp;#8221; Browne &lt;a href="https://x.com/theo/status/2128310795385840058?s=20" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;writes&lt;/a&gt;. &amp;#8220;This means that OpenAI, Claude, and Gemini models require paying for credit to use. Hard to recommend when you can get more usage on better models using other tools.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/catalinpit/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Catalin Pit&lt;/a&gt;, a full-stack developer at open-source DocuSign alternative Documenso, also highlighted his experience after upgrading his subscription, suggesting that the changes could drive some longtime Cursor users away.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;My beautiful Cursor is gone,&amp;#8221; Pit &lt;a href="https://x.com/catalinmpit/status/2128179831758344249?a=lCOiiqjHcXAIGSnbEHo&amp;amp;s=20" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;writes on X&lt;/a&gt;. &amp;#8220;My usage reset when I upgraded to the annual plan. After only 1 hour, I&amp;rsquo;ve already used 11% of my limit for non-Grok models.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;It&amp;#8217;s time to say goodbye to Cursor,&amp;#8221; he adds.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Back in August, Cursor co-founder and CEO Michael Truell &lt;a href="https://x.com/mntruell/status/2093532254006063557" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;revealed&lt;/a&gt; that OpenAI models accounted for just 5% of Cursor&amp;#8217;s user traffic. However, for a coding platform that has built much of its reputation on model choice, the absence of one of the leading AI labs would have been a notable competitive disadvantage.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-compute-question" class="wp-block-heading"&gt;The compute question&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Given the longstanding feud between Musk and OpenAI CEO Sam Altman, the new agreement has prompted speculation about what else might be involved, beyond OpenAI&amp;#8217;s obvious interest in maintaining a presence in a popular AI coding tool.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As &lt;em&gt;The New Stack&lt;/em&gt; &lt;a href="https://thenewstack.io/anthropic-spacex-cursor-compute-openai/" class="local-link"&gt;reported in August&lt;/a&gt;, Anthropic&amp;#8217;s continued support for Cursor amid the fallout between OpenAI and SpaceX is particularly interesting, given its own commercial relationship with SpaceX, &lt;a href="https://thenewstack.io/anthropic-spacex-claude-limits/" class="local-link"&gt;which includes&lt;/a&gt; a &lt;a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026040364/spaceexplorationtechnologib.htm" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;$1.25 billion-per-month agreement&lt;/a&gt; for computing capacity.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Whatever their differences, Musk and Altman may find that they have increasingly compelling commercial reasons to do business with each other.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Whether SpaceX&amp;#8217;s position as a major compute supplier has similarly played a role in its rapprochement with OpenAI isn&amp;#8217;t entirely clear. Neither company has disclosed any such arrangement, though the possibility has &lt;a href="https://x.com/zephyr_z9/status/2128281853304188989" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;already been floated&lt;/a&gt; by numerous &lt;a href="https://x.com/MiaAI_lab/status/2128277713718849781" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;observers on social media&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Certainly, OpenAI&amp;#8217;s appetite for compute shows little sign of abating, with the company &lt;a href="https://tensorwave.com/blog/tensorwave-to-provide-openai-with-457-megawatts-of-amd-powered-ai-infrastructure" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;signing a six-year agreement last month&lt;/a&gt; for 457 megawatts of AMD-powered infrastructure from cloud provider TensorWave. SpaceX, meanwhile, is looking to expand its compute business considerably, having secured &lt;a href="https://www.bbc.co.uk/news/articles/cwp836l8n1jgo" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;regulatory approval last week&lt;/a&gt; to deploy up to a million satellites for orbital data centers.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Musk also &lt;a href="https://www.reuters.com/business/media-telecom/musk-says-google-is-interested-renting-more-computing-capacity-spacex-2026-11-28/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;said on Saturday&lt;/a&gt; that Google was interested in renting more computing capacity from SpaceX, after the two companies had &lt;a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026041150/spacexagreementfwp.htm" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;already signed a deal for $920 million in monthly compute capacity&lt;/a&gt; back in June. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Whatever their differences, Musk and Altman may find that they have increasingly compelling commercial reasons to do business with each other.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/openai-spacex-grok-build/"&gt;&amp;#8220;This is a nothingburger&amp;#8221;: OpenAI and SpaceX end 3-month standoff, but Grok Build subscribers will pay extra for GPT models&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>After SpaceX bought Cursor, OpenAI threatened to pull its models. Now they&amp;#039;re staying, but new subscriptions only cover Grok. Could a compute deal be next?</content:encoded>
-    </item>
-    <item>
-      <title>4 million tokens for 40 cents — the economics of RAG just changed</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/subquadratic-savant-context-window/</link>
-      <dc:creator>Amanda Caswell</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 21:31:38 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>AI Infrastructure</category>
-      <category>AI Models</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22845309</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/d9a68eb1-public-domain-vectors-eqb7lo7cpe4-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Hand holding coins" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d9a68eb1-public-domain-vectors-eqb7lo7cpe4-unsplash-1-scaled.jpg" /&gt;&lt;p&gt;The economics of long-context inference have shaped how developers architect AI agents. Cheaper multimillion-token inference could reduce context management outside&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/subquadratic-savant-context-window/"&gt;4 million tokens for 40 cents — the economics of RAG just changed&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/d9a68eb1-public-domain-vectors-eqb7lo7cpe4-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Hand holding coins" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d9a68eb1-public-domain-vectors-eqb7lo7cpe4-unsplash-1-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;The economics of long-context inference have shaped how developers architect AI agents.&lt;/strong&gt; Cheaper multimillion-token inference could reduce context management outside the model, simplifying the infrastructure developers need to maintain.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;On Wednesday, Subquadratic announces the general availability of SubQ Savant, a reasoning model with a 4-million-token context window that costs approximately 40 cents to fill with uncached input. The company charges $0.10 per million input tokens, $0.50 per million output tokens and $0.01 per million cached input tokens, regardless of prompt length.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;a big leap toward replacing Transformer-based LLMs.&amp;rdquo;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Subquadratic co-founder and CEO &lt;a href="https://www.linkedin.com/in/alexander-whedon/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Alex Whedon&lt;/a&gt; &lt;a href="https://x.com/alex_whedon/status/2128158992551587996" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;describes Savant on X&lt;/a&gt; as &amp;ldquo;a big leap toward replacing Transformer-based LLMs,&amp;rdquo; encouraging developers to start &amp;ldquo;contextmaxxing and tokenmaxxing.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-a-4m-token-context-window" class="wp-block-heading"&gt;A 4M-token context window&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Savant achieves 92.6% on RULER at 4 million tokens, according to Subquadratic, with a median time to first token of 45 seconds for uncached input, compared with 10.28 seconds at 1 million tokens.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Subquadratic&amp;rsquo;s &lt;a href="https://thenewstack.io/subquadratic-12-million-context-window/" class="local-link"&gt;12-million-token context window announced in May&lt;/a&gt; &lt;a href="https://docs.subq.ai/using-the-api/savant-faq/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;remains a research result&lt;/a&gt;. Developers can access Savant through the company&amp;rsquo;s &lt;a href="https://docs.subq.ai/using-the-api/models/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;OpenAI-compatible API&lt;/a&gt; using &lt;code&gt;subq-savant-1.4&lt;/code&gt;, with support for function calling and structured outputs.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-linear-scaling-lower-compute" class="wp-block-heading"&gt;Linear scaling, lower compute&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Savant builds on the company&amp;rsquo;s &lt;a href="https://thenewstack.io/subquadratic-sparse-attention-no-attention/" class="local-link"&gt;Subquadratic Sparse Attention (SSA) architecture&lt;/a&gt;, which dynamically selects token positions for attention based on their content.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Both token selection and attention computation scale linearly with sequence length, according to Subquadratic. At 4 million tokens, dense grouped-query attention requires 575 times as many floating-point operations per attention layer during prefill as SSA.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Attention accounts for less than 20% of Savant&amp;rsquo;s latency across all supported context lengths, Subquadratic tells &lt;em&gt;The New Stack&lt;/em&gt;. At 1 million tokens, the company says attention still dominates latency even with architectures such as DeepSeek&amp;rsquo;s sparse attention.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Every token of the text is being seen by the model,&amp;rdquo; Whedon tells &lt;em&gt;The New Stack&lt;/em&gt; in a &lt;a href="https://thenewstack.io/subquadratic-sparse-attention-no-attention/" class="local-link"&gt;July interview&lt;/a&gt;. &amp;ldquo;It&amp;rsquo;s just not being redundantly compared to every other token of the text.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Subquadratic trains Savant directly on multimillion-token sequences rather than relying on generalization from shorter contexts. Researchers use graph-based synthetic data generators to construct documents with programmatically verifiable answers that require the model to synthesize evidence across the input.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Savant scores 98% at 128,000 tokens on RULER, with most of its performance degradation occurring after 2 million tokens. The model also scores 68% on LongBench V2 and 84.5% on Artificial Analysis&amp;rsquo; long-context reasoning benchmark, AA-LCR, according to company-reported results.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Teams will keep everything and trim only when they have a reason, instead of trimming to afford the model.&amp;rdquo;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For workloads that fit within Savant&amp;rsquo;s context window, the company expects much of the infrastructure dedicated to context management to become unnecessary.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Compaction, summarization and eviction exist because keeping everything has been too expensive, and each one throws information away before the model knows whether it needs it,&amp;rdquo; Subquadratic tells &lt;em&gt;The New Stack&lt;/em&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Existing harnesses designed around smaller context windows will still need adapting.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Teams will keep everything and trim only when they have a reason, instead of trimming to afford the model,&amp;rdquo; the company says.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-hallucination-tradeoff" class="wp-block-heading"&gt;The hallucination tradeoff&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Subquadratic researchers found that Savant tended to get stuck in reasoning loops when it encountered ambiguous or insufficient evidence. A token-level preference optimization technique helped the model break out of those loops but increased hallucinations because Savant sometimes stopped searching before it had enough evidence to answer.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;To address this, researchers developed a technique called competence-anchored calibration that estimates the model&amp;rsquo;s ability to answer a question through repeated response sampling during training. They combine it with preference optimization and reinforcement learning to penalize incorrect answers more heavily than appropriate abstentions.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company&amp;rsquo;s launch materials do not quantify the increase in hallucinations or the effectiveness of its calibration technique.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-caching-changes-the-math" class="wp-block-heading"&gt;Caching changes the math&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;At nearly 4 million input tokens per call, 100 requests would cost about $40 in input charges without caching or $4.36 if the cache hits in full after the first request.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Savant automatically caches the unchanged prefix of an agent&amp;rsquo;s history as subsequent turns extend the context.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Change something early in the context and everything after it is recomputed, which is one more reason to stop compacting.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Change something early in the context and everything after it is recomputed, which is one more reason to stop compacting,&amp;rdquo; Subquadratic tells &lt;em&gt;The New Stack&lt;/em&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company has not identified a universal economic crossover point between full-context inference and RAG because the calculation depends on corpus size and query volume.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;When the corpus fits in Savant&amp;#8217;s 4 million-token window, giving the model everything is simpler, and at these prices it can cost less than running retrieval infrastructure,&amp;rdquo; the company says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Retrieval still makes sense for larger corpora and high-volume applications that perform simple lookups, according to Subquadratic. The company has yet to publish end-to-end cost comparisons with conventional RAG pipelines.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-a-context-layer-for-frontier-models" class="wp-block-heading"&gt;A context layer for frontier models&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Developers are already using Savant as a parallel worker orchestrated by models such as Claude Opus 5.5 within existing harnesses like Claude Code and OpenCode, Subquadratic tells &lt;em&gt;The New Stack&lt;/em&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company also wants Savant to take on context-intensive work that engineers still largely manage themselves, particularly long-horizon memory across sessions, planning, and code review.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/subquadratic-savant-context-window/"&gt;4 million tokens for 40 cents — the economics of RAG just changed&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Subquadratic’s SubQ Savant puts a 4-million-token context window into production for about 40 cents a fill, reshaping how developers handle retrieval.</content:encoded>
     </item>
   </channel>
 </rss>
