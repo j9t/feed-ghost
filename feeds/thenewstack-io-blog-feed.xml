@@ -20,6 +20,958 @@
       <height>32</height>
     </image>
     <item>
+      <title>I’m running browser tests from my terminal in natural language</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/natural-language-browser-testing/</link>
+      <dc:creator>Bhawana Kumari</dc:creator>
+      <pubDate>Sun, 13 Dec 2026 15:30:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Developer tools</category>
+      <category>Software Testing</category>
+      <category>sponsor-testmu-ai</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22846313</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/cdb321ba-aakash-dhage-5q0qow4l3le-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark abstract digital glitch art with sharp red and blue geometric fragments symbolizing hidden software bugs caught during AI-assisted development." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/cdb321ba-aakash-dhage-5q0qow4l3le-unsplash.jpg" /&gt;&lt;p&gt;I&amp;#8217;ve found a faster way to test my code: describe what I want to test in plain English, run it&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/natural-language-browser-testing/"&gt;I&amp;#8217;m running browser tests from my terminal in natural language&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/cdb321ba-aakash-dhage-5q0qow4l3le-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark abstract digital glitch art with sharp red and blue geometric fragments symbolizing hidden software bugs caught during AI-assisted development." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/cdb321ba-aakash-dhage-5q0qow4l3le-unsplash.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;I&amp;#8217;ve found a faster way to test my code: describe what I want to test in plain English, run it from my terminal, and let a tool do the clicking.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I needed this because I&amp;#8217;ve been &lt;a href="https://thenewstack.io/ai-agents-outpacing-testing/" data-type="link" data-id="https://thenewstack.io/ai-agents-outpacing-testing/" class="local-link"&gt;using AI coding agents&lt;/a&gt;, especially Claude Code and Codex, to build fast. But speed doesn&amp;#8217;t help if I still have to open the browser manually, click through the app, and confirm everything works. I was doing that every time, for every change.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Speed doesn&amp;#8217;t help if I still have to open the browser manually, click through the app, and confirm everything works.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The tool I used to solve this problem is &lt;a href="https://www.testmuai.com/kane-cli/?utm_source=thenewstack&amp;amp;utm_medium=content_collab&amp;amp;utm_campaign=browser-tests-from-my-terminal" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Kane CLI&lt;/a&gt;, built by TestMu AI (formerly LambdaTest). You give it a plain-English description of what you want it to test, and it opens a real Chrome browser, performs the task you asked for, and tells you whether it worked.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Let me walk you through how I used it to test an application I built, including a bug it caught that I wasn&amp;#8217;t expecting.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-getting-kane-cli-set-up" class="wp-block-heading"&gt;Getting Kane CLI set up&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Before I could use Kane CLI, I had to install it on my local machine. I wasn&amp;#8217;t sure what to expect, but it turned out to be one of the easier parts of the whole process.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I ran this command in my terminal, and within a few seconds, it was ready to go:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+npm install -g @testmuai/kane-cli
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;One thing to know: if you&amp;#8217;re installing with npm, you&amp;#8217;ll need Node.js 18 or higher and Chrome installed separately, since npm doesn&amp;#8217;t bundle it. If you&amp;#8217;re on macOS or Linux, you can also use Homebrew, which installs Chrome for you automatically and skips the Node.js requirement entirely.&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+brew install LambdaTest/kane/kane-cli
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;The &lt;a href="https://www.testmuai.com/docs/kane-cli-installation" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;installation docs&lt;/a&gt; cover platform-specific details if you run into anything unexpected.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;After installing Kane CLI, I needed to log in before I could use it. I ran:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+kane-cli login
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;That command opened my browser and showed me an authorization screen, asking me to confirm that I wanted Kane CLI to access my &lt;a href="https://www.testmuai.com/?utm_source=thenewstack&amp;amp;utm_medium=content_collab&amp;amp;utm_campaign=browser-tests-from-my-terminal" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;strong&gt;TestMu AI&lt;/strong&gt;&lt;/a&gt; account.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;img decoding="async" width="1024" height="582" src="https://cdn.thenewstack.io/media/2026/12/caa1a17e-image1-1024x582.png" alt="Screenshot of Kane CLI requesting access of TestMu AI account." class="wp-image-22846314"/&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;After approval, the browser displayed a quick confirmation. I was signed in, and I could head back to my terminal.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;img decoding="async" width="1024" height="575" src="https://cdn.thenewstack.io/media/2026/12/6e976ee5-image3-1024x575.png" alt="Screenshot of login confirmation." class="wp-image-22846315"/&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;And that was it. Kane CLI was installed, authenticated, and ready to start testing.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Running browser tests from the terminal&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The app I tested is a Next.js project I was already working on. It has a checkout page where you pick a product, choose a quantity, and optionally enter a coupon code before completing a purchase. Nothing too complicated, but enough going on to give Kane CLI something real to test.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That checkout page is what I pointed Kane CLI at for every test in this guide.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Coupon verification&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The first thing I wanted to check was whether applying a coupon code actually changed the total the way it was supposed to. My checkout page has a coupon field, and entering SAVE20 should cut 20% off the price.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;So I described that in plain English and ran it as a command in my terminal. The command has three parts:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;kane-cli run&lt;/code&gt;&lt;/strong&gt;, which tells Kane CLI to start a new test&lt;/li&gt;
+
+
+
+&lt;li&gt;A sentence in quotes, written in plain English, that describes exactly what I want it to check&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--url&lt;/code&gt;&lt;/strong&gt;, followed by the page I want Kane CLI to open and test against&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Here&amp;rsquo;s what I ran:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+kane-cli run &amp;#039;Enter the coupon code SAVE20 and verify the final total shows $80.00&amp;#039; --url http://localhost:3000/checkout
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;Kane CLI opened Chrome, navigated to the checkout page, entered SAVE20 in the coupon field, and read the final total from the order summary to verify it against my expectations.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="581" src="https://cdn.thenewstack.io/media/2026/12/ead3995d-image2-1024x581.png" alt="Screenshot of Kane CLI carrying out the task and passing it in 4 steps." class="wp-image-22846316"/&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;It passed in 4 steps. Kane confirmed the coupon was applied, and the final total came to exactly $80.00, as expected.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Quantity verification&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Next, I wanted to verify that changing the quantity correctly updated the total. If I change the quantity from 1 to 2, the total should double.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I described that and ran it the same way:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+kane-cli run &amp;#039;Change the quantity from 1 to 2 and verify the final total shows $200.00&amp;#039; --url http://localhost:3000/checkout
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;Kane CLI opened the checkout page, updated the quantity field from 1 to 2, and verified the final total against my expectations.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="528" src="https://cdn.thenewstack.io/media/2026/12/8210c94c-image5-1024x528.png" alt="Kane CLI passing the next test in 4 steps." class="wp-image-22846317"/&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;It passed in 4 steps too. The total updated to $200.00, confirming the quantity change was reflected correctly in the order summary.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;A bug Kane CLI caught&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Before I got the discount logic right, Kane CLI &lt;a href="https://thenewstack.io/ai-generated-tests-false-passes/" data-type="link" data-id="https://thenewstack.io/ai-generated-tests-false-passes/" class="local-link"&gt;caught a bug&lt;/a&gt; in my code.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I ran the same coupon test you saw earlier, expecting the same pass:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+kane-cli run &amp;#039;Enter the coupon code SAVE20 and verify the final total shows $80.00&amp;#039; --url http://localhost:3000/checkout
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;Instead, it failed. Kane entered SAVE20, read the final total, and got $90.00 instead of $80.00.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="629" src="https://cdn.thenewstack.io/media/2026/12/ead060a8-image4-1024x629.png" alt="Screenshot of Kane CLI applying the 20% coupon, yet only getting a 10% discount." class="wp-image-22846318"/&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;What made this useful wasn&amp;rsquo;t just that it failed; it was what Kane CLI told me. It noted that the coupon was accepted and applied, but checkout applied only a 10% discount to the $100 item, not the 20% the coupon was supposed to provide. So instead of a $20 discount, it only cut off $10, landing on $90.00 instead of $80.00.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The discount logic was applying the wrong percentage, even though the page copy still said &amp;#8216;SAVE20 applied, 20% discount added.'&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That&amp;rsquo;s when I realized the bug wasn&amp;rsquo;t in my test. It was in my code. The discount logic was applying the wrong percentage, even though the page copy still said &amp;ldquo;SAVE20 applied, 20% discount added.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Once I fixed the calculation, I reran the same test, and it passed with the total landing on $80.00, which is the result you saw in the coupon verification section above.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;What I learned from the experiment&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Plain English objectives worked exactly as expected for both the coupon and quantity checks. I described what I wanted to verify, and Kane CLI did it without me &lt;a href="https://thenewstack.io/automate-ai-agent-verification/" data-type="link" data-id="https://thenewstack.io/automate-ai-agent-verification/" class="local-link"&gt;writing a single line&lt;/a&gt; of test code.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;What stood out more was how Kane CLI explained itself when something failed. It didn&amp;#8217;t just say &amp;#8220;failed&amp;#8221;; it told me exactly why, which made the failure useful instead of just a red X to ignore.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A few things didn&amp;rsquo;t go smoothly on the first try, and they&amp;rsquo;re worth calling out:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Stale browser state&lt;/strong&gt;: One of my early runs failed because text from a previous run was still in the coupon field. Refreshing the page before each run fixed it.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Shell quoting&lt;/strong&gt;: This one had nothing to do with Kane CLI. I originally put &amp;#8220;&lt;strong&gt;$80.00&amp;#8243;&lt;/strong&gt; in double quotes. The shell interpreted &lt;strong&gt;$8&lt;/strong&gt; as a positional parameter and expanded it before Kane CLI ever received the command, turning &lt;strong&gt;$80.00&lt;/strong&gt; into &lt;strong&gt;0.00&lt;/strong&gt;. Switching to single quotes stopped the shell from expanding the &lt;strong&gt;$&lt;/strong&gt;. It&amp;#8217;s an easy trap if your objective contains a dollar sign, especially since Kane CLI never sees the mistake; it just runs whatever the shell hands it. It&amp;#8217;s worth noting that Kane CLI&amp;#8217;s own documentation examples use double quotes, so anyone copying that pattern with a price in their objective could run into the same thing.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;It didn&amp;#8217;t just say &amp;#8216;failed&amp;#8217;; it told me exactly why, which made the failure useful instead of just a red X to ignore.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As for the limitations, Kane CLI only tests what you point it at. It needs a URL it can reach, whether that&amp;#8217;s local, staging, or production, and it checks the specific outcome you describe. It doesn&amp;#8217;t explore your app on its own or look for unrelated issues elsewhere on the page.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Where this workflow fits&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This solved the problem I was facing at the moment. It lets me verify that the code my AI coding agent generates actually works, without having to click through the app myself every time.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;It&amp;#8217;s also useful for quick smoke tests. Sometimes I just want to know if something still works after a change. Writing one plain English sentence for that is faster than writing and maintaining a test script.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;There are probably other places Kane CLI could fit in, such as CI pipelines and regression checks, though I haven&amp;#8217;t tested that myself. For now, this is the problem I needed it to solve, and it&amp;#8217;s not meant to replace a full test suite. It&amp;#8217;s a faster way to confirm that one specific thing works, right when I need to know.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Conclusion&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I didn&amp;#8217;t expect a plain English sentence in my terminal to catch a real bug in my own code. But that&amp;#8217;s exactly what happened. Kane CLI didn&amp;#8217;t just confirm my checkout page worked; it caught something I would&amp;#8217;ve missed if I&amp;#8217;d only glanced at the page myself.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Testing from the terminal, in plain English, turned out to be more than just a faster way to click through a flow. It showed me something a quick manual check probably wouldn&amp;#8217;t have caught.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/natural-language-browser-testing/"&gt;I&amp;#8217;m running browser tests from my terminal in natural language&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Test web apps from your terminal using plain English. See how Kane CLI automates browser checks, verifies AI code, and catches subtle bugs.</content:encoded>
+    </item>
+    <item>
+      <title>Build a zero-shot time series forecast with Chronos-2 and InfluxDB 3</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/zero-shot-forecast-chronos-influxdb/</link>
+      <dc:creator>Peter Barnett</dc:creator>
+      <pubDate>Sun, 13 Dec 2026 14:30:00 +0000</pubDate>
+      <category>AI Engineering</category>
+      <category>Data</category>
+      <category>Databases</category>
+      <category>sponsor-influxdata</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22846298</guid>
+      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/9f3656fa-alex-shuper-pn88e7yhn0w-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D green and black digital waveform surging into sharp peaks, illustrating zero-shot time series forecasting." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9f3656fa-alex-shuper-pn88e7yhn0w-unsplash.jpg" /&gt;&lt;p&gt;On July 22, hourly electricity demand on the Texas grid hit a record 91.1 GW. By then, the window to&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/zero-shot-forecast-chronos-influxdb/"&gt;Build a zero-shot time series forecast with Chronos-2 and InfluxDB 3&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/9f3656fa-alex-shuper-pn88e7yhn0w-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D green and black digital waveform surging into sharp peaks, illustrating zero-shot time series forecasting." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9f3656fa-alex-shuper-pn88e7yhn0w-unsplash.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;On July 22, hourly electricity demand on the Texas grid&lt;/strong&gt; &lt;a href="https://www.eia.gov/todayinenergy/detail.php?id=67906" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;hit a record 91.1 GW&lt;/a&gt;. By then, the window to prepare for that evening&amp;rsquo;s peak had already narrowed. The useful forecast would have come a day earlier, when operators could still act on it. So how close can a model get to predicting when demand will peak, and how high it will go using just three days of hourly readings?&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Classic forecasting can mean fitting and maintaining a model for every series, which breaks down when you have hundreds or thousands. &lt;a href="https://thenewstack.io/google-timesfm-3-multivariate-forecasting/" data-type="link" data-id="https://thenewstack.io/google-timesfm-3-multivariate-forecasting/" class="local-link"&gt;Time series foundation models&lt;/a&gt; change this by forecasting on &lt;a href="https://www.influxdata.com/learn/what-is-time-series-data-and-analysis/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;time series data&lt;/a&gt; they have never seen before, with no training step required. Chronos-2, Amazon&amp;#8217;s open-source time series model, provides a series&amp;#8217; recent history and returns a probabilistic forecast, with no training on your data.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Time series foundation models change this by forecasting on time series data they have never seen before, with no training step required.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In this tutorial, you&amp;#8217;ll pull real ERCOT electricity demand from the US Energy Information Administration every hour and store it in a &lt;a href="https://www.influxdata.com/learn/what-is-time-series-database/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;time series database&lt;/a&gt;. Then you&amp;#8217;ll forecast the next 24 hours with Chronos-2, chart real data against the forecast, and see how the model did on the record day. Everything runs inside InfluxDB 3.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;You&amp;#8217;ll learn how to:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;Run &lt;a href="https://thenewstack.io/how-a-python-processing-engine-speeds-time-series-data-processing/" data-type="link" data-id="https://thenewstack.io/how-a-python-processing-engine-speeds-time-series-data-processing/" class="local-link"&gt;InfluxDB 3&lt;/a&gt; and InfluxDB 3 Explorer with Docker Compose&lt;/li&gt;
+
+
+
+&lt;li&gt;Write a scheduled Processing Engine plugin that ingests data directly from an API&lt;/li&gt;
+
+
+
+&lt;li&gt;Add zero-shot forecasting with the official Chronos-2 plugin&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2 id="h-what-are-time-series-foundation-models" class="wp-block-heading"&gt;What are time series foundation models?&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Time series foundation models are pretrained on massive collections of real and synthetic &lt;a href="https://thenewstack.io/influxdata-ceo-evan-kaplan-interview/" data-type="link" data-id="https://thenewstack.io/influxdata-ceo-evan-kaplan-interview/" class="local-link"&gt;time series data&lt;/a&gt;, the way LLMs are pretrained on text. They work zero-shot: hand the model a series&amp;#8217; history, and it returns a forecast.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;There is no per-series training, tuning, or retraining pipeline. One model serves many series and gives useful forecasts from short histories. The output is probabilistic, so you get quantiles you can turn into prediction intervals. All of this means far less ML operations work. However, they are not magic; check forecasts against simple baselines on your own data before relying on them in production.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;There is no per-series training, tuning, or retraining pipeline. One model serves many series and gives useful forecasts from short histories.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.amazon.science/blog/introducing-chronos-2-from-univariate-to-universal-forecasting" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Chronos-2&lt;/a&gt; is Amazon&amp;#8217;s time series foundation model, released by the Amazon Sciences team. It is a 120M-parameter encoder-only model that handles univariate, multivariate, and covariate forecasting. It returns quantile forecasts, so you get a median plus a range of likely outcomes, and accepts up to 8,192 context tokens. It is Apache 2.0 licensed and runs on CPU, so you don&amp;#8217;t need a GPU for lighter workloads. InfluxData ships an official Chronos forecasting plugin for the &lt;a href="https://docs.influxdata.com/influxdb3/enterprise/plugins/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxDB 3 Processing Engine&lt;/a&gt;, which is what we&amp;#8217;ll use in this tutorial.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Getting started&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Two Processing Engine triggers do all the work. One fetches the latest ERCOT demand every hour; the other forecasts the next 24 hours every 6 hours. &lt;a href="https://docs.influxdata.com/influxdb3/explorer/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxDB Explorer&lt;/a&gt; charts both tables. No extra services, schedulers, or model servers.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="563" src="https://cdn.thenewstack.io/media/2026/12/7629f900-image-1024x563.png" alt="Infographic of the tutorial pipeline." class="wp-image-22846299" /&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Prerequisites&lt;/h3&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;Docker with Compose v2&lt;/li&gt;
+
+
+
+&lt;li&gt;A free EIA API key from &lt;a href="https://www.eia.gov/opendata/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;eia.gov/opendata&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Create the project folder&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The plugins folder will hold your plugin code:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+mkdir chronos-influxdb &amp;amp;amp;&amp;amp;amp; cd chronos-influxdb
+mkdir plugins
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;h3 class="wp-block-heading"&gt;Create a .env file&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This file will hold two secrets: your EIA key and a random key that keeps Explorer&amp;#8217;s saved connection across container restarts. Docker Compose reads &lt;code&gt;.env&lt;/code&gt; automatically and fills in each $&lt;code&gt;{...}&lt;/code&gt; in &lt;code&gt;compose.yaml&lt;/code&gt;. This keeps the EIA key out of trigger settings, which anyone with a token can read. To keep the EIA key out of your shell history, add that line in an editor instead. If you change &lt;code&gt;.env&lt;/code&gt; later, run docker &lt;code&gt;compose up -d&lt;/code&gt; again to apply it.&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+echo &amp;quot;EIA_API_KEY=paste-your-eia-key-here&amp;quot; &amp;amp;gt; .env
+echo &amp;quot;SESSION_SECRET_KEY=$(openssl rand -hex 32)&amp;quot; &amp;amp;gt;&amp;amp;gt; .env
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;h3 class="wp-block-heading"&gt;Create your Docker compose file&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This file configures Docker to run InfluxDB 3 Core with the Processing Engine enabled, plus InfluxDB 3 Explorer.&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+services:
+  influxdb3-core:
+    image: influxdb:3.12.2-core
+    container_name: influxdb3-core
+    ports:
+      - &amp;quot;127.0.0.1:8181:8181&amp;quot;
+    command:
+      - influxdb3
+      - serve
+      - --node-id=node0
+      - --object-store=file
+      - --data-dir=/var/lib/influxdb3/data
+      - --plugin-dir=/plugins
+      - --virtual-env-location=/var/lib/influxdb3/venv
+      # Optional: allow more than 432 Parquet files per query
+      # (for longer history; see the query file limit note).
+      # - --query-file-limit=1000
+    environment:
+      EIA_API_KEY: ${EIA_API_KEY}
+      HF_HOME: /var/lib/influxdb3/hf_cache
+    volumes:
+      - influxdb3-data:/var/lib/influxdb3
+      - ./plugins:/plugins:ro
+
+  explorer:
+    image: influxdata/influxdb3-ui:1.11.2
+    container_name: influxdb3-explorer
+    ports:
+      - &amp;quot;127.0.0.1:8888:8080&amp;quot;
+    environment:
+      SESSION_SECRET_KEY: ${SESSION_SECRET_KEY}
+    volumes:
+      - explorer-db:/db
+
+volumes:
+  influxdb3-data:
+  explorer-db:
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;A few details are worth knowing:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;Both ports bind to &lt;code&gt;127.0.0.1&lt;/code&gt;, so only your machine can reach them, even before you create a token.&lt;/li&gt;
+
+
+
+&lt;li&gt;The &lt;code&gt;influxdb3-data&lt;/code&gt; volume holds your data, the &lt;a class="wpil_keyword_link local-link" href="https://thenewstack.io/the-top-5-python-packages-and-what-they-do" title="Python packages" data-wpil-keyword-link="linked" data-wpil-monitor-id="4143"&gt;Python packages&lt;/a&gt;, and the downloaded model, so all three survive &lt;code&gt;docker compose down&lt;/code&gt; and &lt;code&gt;up&lt;/code&gt;.&lt;/li&gt;
+
+
+
+&lt;li&gt;Your &lt;code&gt;plugins&lt;/code&gt; folder is mounted read-only: InfluxDB can run your plugin code but never change it.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Now, start everything with the following command:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+docker compose up -d
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;h3 class="wp-block-heading"&gt;Create an admin token&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Copy it from the output (it starts with &lt;code&gt;apiv3_&lt;/code&gt; and is shown only once), then export it.&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+docker exec influxdb3-core influxdb3 create token --admin
+&lt;/pre&gt;&lt;/div&gt;
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+export INFLUXDB3_AUTH_TOKEN=&amp;quot;paste-your-token-here&amp;quot;
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;Your shell fills in &lt;code&gt;$INFLUXDB3_AUTH_TOKEN&lt;/code&gt; in the commands below. Export it again in any new terminal.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Create a database&lt;/h3&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+docker exec influxdb3-core influxdb3 create database energy \
+  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot;
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;h3 class="wp-block-heading"&gt;Install the Python packages the Chronos plugin needs&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The first line of this requirements file points pip at PyTorch&amp;#8217;s CPU-only builds&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+cat &amp;amp;gt; plugins/requirements.txt &amp;amp;lt;&amp;amp;lt;&amp;#039;EOF&amp;#039;
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+chronos-forecasting
+influxdata-plugin-utils
+EOF
+&lt;/pre&gt;&lt;/div&gt;
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+docker exec influxdb3-core influxdb3 install package \
+  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
+  -r /plugins/requirements.txt
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;The installation should take a few minutes.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Connect Explorer&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Open http://localhost:8888 and select &lt;strong&gt;Add Server&lt;/strong&gt;, then enter a name, the URL &lt;code&gt;http://influxdb3-core:8181&lt;/code&gt; (the Compose service name), and your token.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="649" src="https://cdn.thenewstack.io/media/2026/12/6bbe6a5c-image-1024x649.png" alt="Screenshot of the &amp;quot;Add New Server&amp;quot; function in Explorer." class="wp-image-22846301" /&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Adding the InfluxDB 3 Core connection in Explorer. The URL uses the Compose service name.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;A note on InfluxDB 3 Core&amp;#8217;s query file limit&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;InfluxDB 3 Core limits each query to 432 Parquet files by default (&lt;a href="https://docs.influxdata.com/influxdb3/core/reference/config-options/#query-file-limit" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;code&gt;--query-file-limit&lt;/code&gt;&lt;/a&gt;). Core stores data in 10-minute files, so that covers up to 72 hours. It covers less if the same 10-minute block is written at different times. This tutorial stays inside the default: it forecasts 72 hours of history, writes each hour of demand only once, and refreshes the forecast every six hours. Always filter queries by time. For longer histories, uncomment &lt;code&gt;--query-file-limit&lt;/code&gt; in &lt;code&gt;compose.yaml&lt;/code&gt;, at the cost of more memory and slower queries. Or use &lt;a href="https://www.influxdata.com/products/influxdb3-enterprise/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxDB 3 Enterprise&lt;/a&gt;, which compacts files to maintain query performance across larger datasets.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Ingesting ERCOT demand every hour&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.eia.gov/electricity/930-content/about.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;EIA-930&lt;/a&gt; is hourly data from balancing authorities across the Lower 48 states. Each UTC timestamp marks the end of its hour. The &lt;a href="https://www.eia.gov/opendata/documentation.php" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;API&lt;/a&gt; returns at most 5,000 rows per request, with values as strings.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Each run asks InfluxDB for the newest hour it has and fetches only newer hours. The first run loads the 72 most recent hours. After that, it writes each hour once.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Create &lt;code&gt;plugins/eia_ingest.py&lt;/code&gt;:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+import json
+import os
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+EIA_URL = &amp;quot;https://api.eia.gov/v2/electricity/rto/region-data/data/&amp;quot;
+
+
+def newest_stored_hour(influxdb3_local, region):
+    &amp;quot;&amp;quot;&amp;quot;Return the newest hour already in grid_demand, or None if there is none.&amp;quot;&amp;quot;&amp;quot;
+    try:
+        rows = influxdb3_local.query(
+            &amp;quot;SELECT max(time) AS last FROM grid_demand &amp;quot;
+            &amp;quot;WHERE region = $region AND time &amp;amp;gt; now() - INTERVAL &amp;#039;3 days&amp;#039;&amp;quot;,
+            {&amp;quot;region&amp;quot;: region},
+        )
+    except Exception:
+        return None  # grid_demand doesn&amp;#039;t exist until the first write
+    if not rows or rows&amp;#x5B;0]&amp;#x5B;&amp;quot;last&amp;quot;] is None:
+        return None
+    return datetime.fromtimestamp(rows&amp;#x5B;0]&amp;#x5B;&amp;quot;last&amp;quot;] / 1e9, tz=timezone.utc)
+
+
+def fetch_eia(api_key, params):
+    url = EIA_URL + &amp;quot;?&amp;quot; + urllib.parse.urlencode(params)
+    request = urllib.request.Request(url, headers={&amp;quot;X-Api-Key&amp;quot;: api_key})
+    with urllib.request.urlopen(request, timeout=30) as resp:
+        return json.load(resp)&amp;#x5B;&amp;quot;response&amp;quot;]&amp;#x5B;&amp;quot;data&amp;quot;]
+
+
+def process_scheduled_call(influxdb3_local, call_time, args=None):
+    args = args or {}
+    region = args.get(&amp;quot;region&amp;quot;, &amp;quot;ERCO&amp;quot;)
+    backfill_hours = int(args.get(&amp;quot;backfill_hours&amp;quot;, &amp;quot;72&amp;quot;))
+    api_key = os.environ.get(&amp;quot;EIA_API_KEY&amp;quot;)
+    if not api_key:
+        influxdb3_local.error(&amp;quot;EIA_API_KEY is not set in the InfluxDB container&amp;quot;)
+        return
+
+    params = {
+        &amp;quot;frequency&amp;quot;: &amp;quot;hourly&amp;quot;,
+        &amp;quot;data&amp;#x5B;0]&amp;quot;: &amp;quot;value&amp;quot;,
+        &amp;quot;facets&amp;#x5B;respondent]&amp;#x5B;]&amp;quot;: region,
+        &amp;quot;facets&amp;#x5B;type]&amp;#x5B;]&amp;quot;: &amp;quot;D&amp;quot;,
+        &amp;quot;sort&amp;#x5B;0]&amp;#x5B;column]&amp;quot;: &amp;quot;period&amp;quot;,
+    }
+    last = newest_stored_hour(influxdb3_local, region)
+    if last is None:
+        # First run: the newest backfill_hours hours that EIA has published.
+        params.update({&amp;quot;sort&amp;#x5B;0]&amp;#x5B;direction]&amp;quot;: &amp;quot;desc&amp;quot;, &amp;quot;length&amp;quot;: backfill_hours})
+    else:
+        # Later runs: only hours newer than the newest one stored.
+        start = last + timedelta(hours=1)
+        params.update({
+            &amp;quot;sort&amp;#x5B;0]&amp;#x5B;direction]&amp;quot;: &amp;quot;asc&amp;quot;,
+            &amp;quot;start&amp;quot;: start.strftime(&amp;quot;%Y-%m-%dT%H&amp;quot;),
+            &amp;quot;length&amp;quot;: 5000,
+        })
+
+    try:
+        rows = fetch_eia(api_key, params)
+    except urllib.error.HTTPError as err:
+        influxdb3_local.error(f&amp;quot;EIA request failed with HTTP {err.code}; check EIA_API_KEY in .env&amp;quot;)
+        return
+    except urllib.error.URLError as err:
+        influxdb3_local.error(f&amp;quot;Cannot reach the EIA API: {err.reason}&amp;quot;)
+        return
+
+    written = 0
+    for row in rows:
+        if row&amp;#x5B;&amp;quot;value&amp;quot;] is None:
+            continue  # EIA sometimes publishes an hour before its value
+        ts = datetime.strptime(row&amp;#x5B;&amp;quot;period&amp;quot;], &amp;quot;%Y-%m-%dT%H&amp;quot;).replace(tzinfo=timezone.utc)
+        line = LineBuilder(&amp;quot;grid_demand&amp;quot;)
+        line.tag(&amp;quot;region&amp;quot;, row&amp;#x5B;&amp;quot;respondent&amp;quot;])
+        line.float64_field(&amp;quot;demand_mwh&amp;quot;, float(row&amp;#x5B;&amp;quot;value&amp;quot;]))
+        line.time_ns(int(ts.timestamp()) * 1_000_000_000)
+        influxdb3_local.write(line)
+        written += 1
+
+    influxdb3_local.info(f&amp;quot;Wrote {written} new hours of {region} demand&amp;quot;)
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;The Processing Engine supplies &lt;code&gt;LineBuilder&lt;/code&gt; and &lt;code&gt;influxdb3_local&lt;/code&gt;. Now create the hourly trigger. &lt;code&gt;--path&lt;/code&gt; is relative to the plugin directory, and &lt;code&gt;--trigger-arguments&lt;/code&gt; sets the region and backfill length.&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+docker exec influxdb3-core influxdb3 create trigger \
+  --database energy \
+  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
+  --path &amp;quot;eia_ingest.py&amp;quot; \
+  --trigger-spec &amp;quot;every:1h&amp;quot; \
+  --trigger-arguments &amp;quot;region=ERCO,backfill_hours=72&amp;quot; \
+  eia_ingest
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;An &lt;code&gt;every:1h&lt;/code&gt; trigger first runs at the top of the next hour, not when you create it. To load data now, create a temporary copy that runs every minute:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+docker exec influxdb3-core influxdb3 create trigger \
+  --database energy \
+  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
+  --path &amp;quot;eia_ingest.py&amp;quot; \
+  --trigger-spec &amp;quot;every:1m&amp;quot; \
+  --trigger-arguments &amp;quot;region=ERCO,backfill_hours=72&amp;quot; \
+  eia_ingest_now
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;Wait a minute for the plugin to run, then check the logs for &lt;code&gt;Wrote 72 new hours of ERCO demand&lt;/code&gt;. If you see an &lt;code&gt;EIA request failed with HTTP 403&lt;/code&gt; instead, fix the key in .env and run &lt;code&gt;docker compose up -d&lt;/code&gt; to confirm your API token is valid and able to request data from the API.&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+docker exec influxdb3-core influxdb3 query --database _internal \
+  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
+  &amp;quot;SELECT event_time, trigger_name, log_text FROM system.processing_engine_logs WHERE event_time &amp;amp;gt; now() - INTERVAL &amp;#039;1 hour&amp;#039; ORDER BY event_time DESC LIMIT 10&amp;quot;
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;Then delete the temporary trigger so the hourly one takes over.&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+docker exec influxdb3-core influxdb3 delete trigger \
+  --database energy \
+  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
+  --force \
+  eia_ingest_now
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;To check the data, open &lt;strong&gt;Query Data &amp;gt; Data Explorer&lt;/strong&gt;, select the energy database, run this query, and switch the view to &lt;strong&gt;Line&lt;/strong&gt;. EIA publishes with a short delay so that the newest point may be an hour or two old. Explorer shows times in your browser&amp;#8217;s time zone, while the data is stored in UTC.&amp;nbsp;&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+SELECT time, demand_mwh
+FROM grid_demand
+WHERE time &amp;amp;gt; now() - INTERVAL &amp;#039;72 hours&amp;#039;
+ORDER BY time
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/25dc148f-image-1024x640.png" alt="Chart showing three days of ERCOT demand." class="wp-image-22846308" /&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Three days of ERCOT demand, loaded by the ingest plugin.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Forecasting the next 24 hours&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The &lt;a href="https://docs.influxdata.com/influxdb3/core/plugins/library/official/chronos-forecasting/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Chronos plugin&lt;/a&gt; reads a window of history, runs Chronos-2, and writes the forecast back as a regular table. The &lt;code&gt;gh:&lt;/code&gt; prefix loads it straight from the &lt;a href="https://docs.influxdata.com/influxdb3/core/plugins/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;plugin library&lt;/a&gt;, so there is nothing to download.&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+docker exec influxdb3-core influxdb3 create trigger \
+  --database energy \
+  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
+  --path &amp;quot;gh:influxdata/chronos_forecasting/chronos_forecasting.py&amp;quot; \
+  --trigger-spec &amp;quot;cron:0 5 */6 * * *&amp;quot; \
+  --trigger-arguments &amp;quot;source_measurement=grid_demand,field=demand_mwh,window=72h,horizon_steps=24,model=amazon/chronos-2,target_measurement=demand_forecast&amp;quot; \
+  chronos_forecast
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;What the arguments do:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;code&gt;source_measurement&lt;/code&gt; and &lt;code&gt;field:&lt;/code&gt; the series to forecast.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;code&gt;window=72h:&lt;/code&gt; 72 hours of history, which stays inside Core&amp;#8217;s default query file limit.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;code&gt;horizon_steps=24&lt;/code&gt;: 24 steps at the data&amp;#8217;s hourly spacing, so 24 hours.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;code&gt;model=amazon/chronos-2&lt;/code&gt;: the plugin defaults to the smaller &lt;code&gt;chronos-bolt-tiny&lt;/code&gt;, so set Chronos-2 explicitly.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;code&gt;target_measurement=demand_forecast&lt;/code&gt;: a simple table name to query.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;code&gt;cron:0 5 */6 * * *&lt;/code&gt;: every 6 hours, at 00:05, 06:05, 12:05 and 18:05 UTC. The 5-minute offset lets the hourly ingest finish first, so each forecast starts from the newest hour. Each run rewrites the next 24 hours, so fewer runs mean fewer files per hour.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Each row in &lt;code&gt;demand_forecast&lt;/code&gt; is one future hour, starting one step after the last actual:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;Fields: &lt;code&gt;forecast&lt;/code&gt; (the median), &lt;code&gt;lower_80/upper_80&lt;/code&gt; and &lt;code&gt;lower_50/upper_50&lt;/code&gt; (the bounds of the 80% and 50% intervals), plus &lt;code&gt;step&lt;/code&gt;, &lt;code&gt;points_read&lt;/code&gt; and &lt;code&gt;run_time&lt;/code&gt;.&lt;/li&gt;
+
+
+
+&lt;li&gt;Tags: &lt;code&gt;field&lt;/code&gt;, &lt;code&gt;model&lt;/code&gt;, &lt;code&gt;source_measurement&lt;/code&gt;, and the series tag &lt;code&gt;region&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For a first forecast now, use the same one-minute trick:&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+docker exec influxdb3-core influxdb3 create trigger \
+  --database energy \
+  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
+  --path &amp;quot;gh:influxdata/chronos_forecasting/chronos_forecasting.py&amp;quot; \
+  --trigger-spec &amp;quot;every:1m&amp;quot; \
+  --trigger-arguments &amp;quot;source_measurement=grid_demand,field=demand_mwh,window=72h,horizon_steps=24,model=amazon/chronos-2,target_measurement=demand_forecast&amp;quot; \
+  chronos_forecast_now
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;The first run also downloads the model weights (about 450 MB). Rerun the log query from earlier during the data ingestion section until you see &lt;code&gt;Wrote 24 forecast rows&lt;/code&gt;, then delete the temporary trigger.&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+docker exec influxdb3-core influxdb3 delete trigger \
+  --database energy \
+  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
+  --force \
+  chronos_forecast_now
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;Later runs reuse the loaded model or reload it from the cache in the influxdb3-data volume after a restart, and the forecast itself takes under a second on CPU. If it runs before ingest has data, the log shows &lt;code&gt;Table 'grid_demand' not found&lt;/code&gt;, or &lt;code&gt;too_few_points&lt;/code&gt; with fewer than 10 points.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Actual data vs forecast in Explorer&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The query below returns the last 48 hours of actual demand, the forecast, and its 80% band. Paste it into Data Explorer and pick &lt;strong&gt;Line&lt;/strong&gt;.&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
+SELECT time,
+       demand_mwh AS actual,
+       CAST(NULL AS DOUBLE) AS forecast,
+       CAST(NULL AS DOUBLE) AS lower_80,
+       CAST(NULL AS DOUBLE) AS upper_80
+FROM grid_demand
+WHERE time &amp;amp;gt; now() - INTERVAL &amp;#039;48 hours&amp;#039;
+UNION ALL
+SELECT time, CAST(NULL AS DOUBLE), forecast, lower_80, upper_80
+FROM demand_forecast
+WHERE time &amp;amp;gt; now() - INTERVAL &amp;#039;24 hours&amp;#039;
+ORDER BY time
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/ea8b2b30-image-1024x640.png" alt="Chart showing actual demand, then the Chronos-2 forecast and its 80% prediction interval." class="wp-image-22846309" /&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Actual demand, then the Chronos-2 forecast and its 80% prediction interval.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The chart keeps itself current. New demand arrives at the top of every hour, and a new forecast arrives at 00:05, 06:05, 12:05, and 18:05 UTC.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Each run overwrites the hours it covers, so the table holds the latest forecast for every hour. Forecasts for past hours stay, so you can soon see forecasts and actual data side by side.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Extending the tutorial&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Here are a few ways you can take what you&amp;rsquo;ve built here and expand on it:&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Utilize more historical data.&lt;/strong&gt; Weeks of context let Chronos-2 learn weekday and weekend patterns. Raise &lt;code&gt;--query-file-limit&lt;/code&gt; on Core, or move to InfluxDB 3 Enterprise, which compacts files so long ranges stay fast.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Measure accuracy.&lt;/strong&gt; Keep each run&amp;#8217;s forecast with a forecast-origin tag. Compare it against live data, EIA&amp;#8217;s own day-ahead forecast (type DF in the same route), and a seasonal-naive baseline.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Plan for peaks.&lt;/strong&gt; Chronos-2 returns quantiles from 1% to 99%, and the plugin writes 50% and 80% intervals by default. Adding 95% and 99% upper bounds gives a capacity-planning view of how high demand could go.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Flag anomalies.&lt;/strong&gt; Flag anomalies when new data falls far outside the forecast range, and alert on it.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Add what you know about the future.&lt;/strong&gt; Pass holidays, maintenance windows, or a temperature forecast to Chronos-2 as covariates to sharpen forecasts around known events.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Forecast more regions.&lt;/strong&gt; Add an ingest trigger per balancing authority, such as PJM or NYIS, with its own &lt;code&gt;region&lt;/code&gt; argument. Then add &lt;code&gt;group_by=region&lt;/code&gt; to the forecast trigger so each region gets its own forecast.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Forecast on demand.&lt;/strong&gt; The same plugin supports an HTTP trigger that returns a forecast as JSON for apps and notebooks.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Wrapping up&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Real grid data now flows in every hour, Chronos-2 forecasts the next 24 hours every six hours, and Explorer shows both. No model training and no extra service to run.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The same two triggers work for any series in InfluxDB, from servers to sensors.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The same two triggers work for any series in InfluxDB, from servers to sensors.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.influxdata.com/influxdb-signup/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Download InfluxDB 3&lt;/a&gt; and point the Chronos plugin at your own data. Browse the &lt;a href="https://docs.influxdata.com/influxdb3/core/plugins/library/official/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;plugin library&lt;/a&gt; for more Processing Engine plugins to see how you can combine them to do more with your data.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/zero-shot-forecast-chronos-influxdb/"&gt;Build a zero-shot time series forecast with Chronos-2 and InfluxDB 3&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Build a zero-shot time series forecast inside InfluxDB 3 using Amazon’s Chronos-2 plugin and live API data—no model training required.</content:encoded>
+    </item>
+    <item>
       <title>“Supply will always trail demand”: 11 leaders on AI’s pressure on cloud infrastructure</title>
       <link>https://web.archive.org/web/https://thenewstack.io/ai-straining-cloud-infrastructure/</link>
       <dc:creator>TNS Staff</dc:creator>
@@ -28,10 +980,10 @@
       <category>Cloud Native Ecosystem</category>
       <category>Kubernetes</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22846202</guid>
-      <description>&lt;img width="1024" height="550" src="https://cdn.thenewstack.io/media/2026/12/29418486-yianni-mathioudakis-jyic0sfjswk-unsplash-1024x550.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract black and white geometric wireframe fracturing under pressure, illustrating AI strain on cloud infrastructure." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/29418486-yianni-mathioudakis-jyic0sfjswk-unsplash.jpg" /&gt;&lt;p&gt;Over the past month, The New Stack recorded podcast interviews at two conferences: AGNTCon + MCPCon in San Jose, California,&lt;/p&gt;
+      <description>&lt;img width="1024" height="550" src="https://cdn.thenewstack.io/media/2026/12/29418486-yianni-mathioudakis-jyic0sfjswk-unsplash-1024x550.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract black and white geometric wireframe fracturing under pressure, illustrating AI strain on cloud infrastructure." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/29418486-yianni-mathioudakis-jyic0sfjswk-unsplash.jpg" /&gt;&lt;p&gt;Over the past month, The New Stack recorded podcast interviews at two conferences: AGNTCon + MCPCon in San Jose, California,&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-straining-cloud-infrastructure/"&gt;“Supply will always trail demand”: 11 leaders on AI&amp;#8217;s pressure on cloud infrastructure&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
-      <content:encoded>&lt;img width="1024" height="550" src="https://cdn.thenewstack.io/media/2026/12/29418486-yianni-mathioudakis-jyic0sfjswk-unsplash-1024x550.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract black and white geometric wireframe fracturing under pressure, illustrating AI strain on cloud infrastructure." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/29418486-yianni-mathioudakis-jyic0sfjswk-unsplash.jpg" /&gt;
+      <content:encoded>&lt;img width="1024" height="550" src="https://cdn.thenewstack.io/media/2026/12/29418486-yianni-mathioudakis-jyic0sfjswk-unsplash-1024x550.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract black and white geometric wireframe fracturing under pressure, illustrating AI strain on cloud infrastructure." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/29418486-yianni-mathioudakis-jyic0sfjswk-unsplash.jpg" /&gt;
 &lt;p class="wp-block-paragraph"&gt;Over the past month, &lt;em&gt;The New Stack&lt;/em&gt; recorded podcast interviews at two conferences: AGNTCon + MCPCon in San Jose, California, and KubeCon + CloudNativeCon North America in Salt Lake City. A decade of cloud native work gave developers stable, mostly boring infrastructure. AI workloads are testing it in new ways: scarce GPUs, exploding telemetry, agents that need identities and data that companies suddenly want back on their own hardware.&lt;/p&gt;
 
 
@@ -199,7 +1151,7 @@
       <category>Databases</category>
       <category>Contributed</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22846240</guid>
-      <description>&lt;img width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/cec485a5-yianni-mathioudakis-fgn2hohvtsa-unsplash-1024x640.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Distorted monochrome halftone graphic with fractured vertical stripes, representing stale or deleted records lingering in AI retrieval pipelines." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/cec485a5-yianni-mathioudakis-fgn2hohvtsa-unsplash.jpg" /&gt;&lt;p&gt;When a RAG assistant gives a confident, wrong answer, the first instinct is to blame the model. Teams swap in&lt;/p&gt;
+      <description>&lt;img width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/cec485a5-yianni-mathioudakis-fgn2hohvtsa-unsplash-1024x640.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Distorted monochrome halftone graphic with fractured vertical stripes, representing stale or deleted records lingering in AI retrieval pipelines." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/cec485a5-yianni-mathioudakis-fgn2hohvtsa-unsplash.jpg" /&gt;&lt;p&gt;When a RAG assistant gives a confident, wrong answer, the first instinct is to blame the model. Teams swap in&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/rag-failures-database-problems/"&gt;You deleted the document. Why is your RAG assistant still quoting it?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/cec485a5-yianni-mathioudakis-fgn2hohvtsa-unsplash-1024x640.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Distorted monochrome halftone graphic with fractured vertical stripes, representing stale or deleted records lingering in AI retrieval pipelines." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/cec485a5-yianni-mathioudakis-fgn2hohvtsa-unsplash.jpg" /&gt;
@@ -2203,7 +3155,7 @@ kane-cli run &amp;#039;Save the first book on the home page to the reading list,
 
 
 
-&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b1da4771a5bc&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b1da4771a5bc" class="wp-block-image size-large wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="463" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/88d1a558-screenshot-2026-12-10-at-12.26.13-1024x463.png" alt="" class="wp-image-22846101"/&gt;&lt;button
+&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b1eedbd1e883&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b1eedbd1e883" class="wp-block-image size-large wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="463" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/88d1a558-screenshot-2026-12-10-at-12.26.13-1024x463.png" alt="" class="wp-image-22846101"/&gt;&lt;button
 			class="lightbox-trigger"
 			type="button"
 			aria-haspopup="dialog"
@@ -2234,7 +3186,7 @@ kane-cli run &amp;#039;Save the first book on the home page to the reading list,
 
 
 
-&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b1da4771ab0c&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b1da4771ab0c" class="wp-block-image size-large wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="469" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/7fb408ef-screenshot-2026-12-10-at-12.26.38-1024x469.png" alt="" class="wp-image-22846102"/&gt;&lt;button
+&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b1eedbd1ee38&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b1eedbd1ee38" class="wp-block-image size-large wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="469" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/7fb408ef-screenshot-2026-12-10-at-12.26.38-1024x469.png" alt="" class="wp-image-22846102"/&gt;&lt;button
 			class="lightbox-trigger"
 			type="button"
 			aria-haspopup="dialog"
@@ -2251,7 +3203,7 @@ kane-cli run &amp;#039;Save the first book on the home page to the reading list,
 
 
 
-&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b1da4771aed0&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b1da4771aed0" class="wp-block-image size-large wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="540" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/995a0449-screenshot-2026-12-10-at-12.26.54-1024x540.png" alt="" class="wp-image-22846103"/&gt;&lt;button
+&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b1eedbd1f257&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b1eedbd1f257" class="wp-block-image size-large wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="540" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/995a0449-screenshot-2026-12-10-at-12.26.54-1024x540.png" alt="" class="wp-image-22846103"/&gt;&lt;button
 			class="lightbox-trigger"
 			type="button"
 			aria-haspopup="dialog"
@@ -2300,7 +3252,7 @@ kane-cli run &amp;#039;Save the first book on the home page to the reading list,
 
 
 
-&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b1da4771b53c&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b1da4771b53c" class="wp-block-image size-large wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="467" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/bc4937c8-screenshot-2026-12-10-at-12.27.12-1024x467.png" alt="" class="wp-image-22846104"/&gt;&lt;button
+&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b1eedbd1f8c4&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b1eedbd1f8c4" class="wp-block-image size-large wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="467" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/bc4937c8-screenshot-2026-12-10-at-12.27.12-1024x467.png" alt="" class="wp-image-22846104"/&gt;&lt;button
 			class="lightbox-trigger"
 			type="button"
 			aria-haspopup="dialog"
@@ -2317,7 +3269,7 @@ kane-cli run &amp;#039;Save the first book on the home page to the reading list,
 
 
 
-&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b1da4771b8ee&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b1da4771b8ee" class="wp-block-image size-large wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="645" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/c9bd7b16-screenshot-2026-12-10-at-12.27.35-1024x645.png" alt="" class="wp-image-22846105"/&gt;&lt;button
+&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b1eedbd1fce1&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b1eedbd1fce1" class="wp-block-image size-large wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="645" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/c9bd7b16-screenshot-2026-12-10-at-12.27.35-1024x645.png" alt="" class="wp-image-22846105"/&gt;&lt;button
 			class="lightbox-trigger"
 			type="button"
 			aria-haspopup="dialog"
@@ -4312,546 +5264,6 @@ function updateProp(prop: Prop, patch: Partial&amp;amp;lt;Prop&amp;gt;): Prop {
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/own-the-code-agents-write/"&gt;You still own the code your agent writes&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>AI agents write code fast, but owning what ships to production still depends on human context, review, and engineering judgment.</content:encoded>
-    </item>
-    <item>
-      <title>Your test suite got outpaced by AI coding agents: Here is how to catch up.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/ai-agents-outpacing-testing/</link>
-      <dc:creator>Bhawana Kumari</dc:creator>
-      <pubDate>Thu, 10 Dec 2026 14:30:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>AI Engineering</category>
-      <category>Software Testing</category>
-      <category>sponsor-testmu-ai</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22845970</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/10/040396f0-rohit-choudhari-qbftawsipsq-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled black digital filaments in a high-contrast 3D abstract design illustrating unverified code paths in AI software testing." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/040396f0-rohit-choudhari-qbftawsipsq-unsplash.jpg" /&gt;&lt;p&gt;Take a team with an e-commerce app and about 200 automated tests: unit, integration, API, and a reasonable set of&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-agents-outpacing-testing/"&gt;Your test suite got outpaced by AI coding agents: Here is how to catch up.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/10/040396f0-rohit-choudhari-qbftawsipsq-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled black digital filaments in a high-contrast 3D abstract design illustrating unverified code paths in AI software testing." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/040396f0-rohit-choudhari-qbftawsipsq-unsplash.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;Take a team with an e-commerce app and about 200 automated tests: unit, integration, API, and a reasonable set of UI tests that have run for years. Management rolls out &lt;a href="https://thenewstack.io/coding-agents-try-again/" data-type="link" data-id="https://thenewstack.io/coding-agents-try-again/" class="local-link"&gt;AI coding agents&lt;/a&gt;. Within a few sprints, the agents have added new API endpoints, new request validations, new checkout features, a refactor of the payment logic, new database queries, UI changes across several screens, and error paths that didn’t exist before.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The test count grows too, from 200 to 250. That sounds reassuring until someone asks the question the number can’t answer: what are these tests actually covering?&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;“Code now arrives faster than tests do. Catching up means changing what you count, where each check lives, and how much the top of the suite costs to maintain.”&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Code now arrives faster than tests do. Catching up means changing what you count, where each check lives, and how much the top of the suite costs to maintain. Here’s how.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-count-proven-behaviors-not-tests" class="wp-block-heading"&gt;Count proven behaviors, not tests&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A test count tells you how much testing you have. It doesn’t tell you which promises the app keeps. Start by listing what the suite should prove: the critical user flows, the business rules that touch revenue, the integrations that can fail silently, and the error paths the agents keep adding.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Then compare that list against what your tests actually check. That comparison is usually done in a spreadsheet, and it goes stale the week an agent ships a new feature.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;“A test count tells you how much testing you have. It doesn’t tell you which promises the app keeps.”&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.testmuai.com/kane-cli/?utm_source=thenewstack&amp;amp;utm_medium=content_collab&amp;amp;utm_campaign=test-suite-got-outpaced" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Kane CLI&lt;/a&gt;, the terminal testing agent from TestMu AI (formerly LambdaTest), can do this bookkeeping from your requirements. You point it at a spec, it proposes use cases, designs tests for each one, and then reports which requirements a real run has proven and which are still open:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-kane-cli context ingest ./checkout-prd.md
-kane-cli context extract
-kane-cli context review
-kane-cli design tests --use-case uc-checkout
-kane-cli cover
-kane-cli cover gaps
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;extract reads the spec and proposes use cases, citing the lines it reads. design tests turns one use case into acceptance criteria and one test file per scenario, each tagged with the criteria it checks. Cover reports what’s proven versus what’s still owed for each acceptance criterion, and cover gaps ranks what to design next.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Two things matter here. Everything the agent proposes starts as “derived” and waits for a person to review it, so the requirements stay yours. And “proven” means a run produced evidence, not that a test file exists. That’s the distinction a raw test count hides. Cover runs locally and doesn’t use credits; extract and design do.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Find the gaps before adding more tests&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Every time an agent ships a change, ask what new behavior it introduced and whether a test checks that behavior.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Say an agent adds validation to the order API that rejects quantities of zero or less. The existing test sends a quantity of 2, gets a success, and stays green. Nothing checks 0, -1, or a missing value. Code coverage shows the validation line ran, so the report looks fine, but most of the new behavior has never been tested.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Review each agent change against a short list:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;New features or functionality&lt;/li&gt;
-
-
-
-&lt;li&gt;Bugs and error paths that were fixed&lt;/li&gt;
-
-
-
-&lt;li&gt;UI changes&lt;/li&gt;
-
-
-
-&lt;li&gt;API request and response changes&lt;/li&gt;
-
-
-
-&lt;li&gt;New or updated integrations&lt;/li&gt;
-
-
-
-&lt;li&gt;Changes to critical user journeys&lt;/li&gt;
-
-
-
-&lt;li&gt;Critical database changes&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Then confirm each one has a test, rather than assuming it does.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Here’s what that looks like for a new POST /orders endpoint. The happy path, a &lt;strong&gt;201 Created&lt;/strong&gt;, is one test. The behavior the endpoint promises is the whole table:&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Status code&lt;/th&gt;&lt;th&gt;Scenario&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;201&lt;/td&gt;&lt;td&gt;Order created&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;400&lt;/td&gt;&lt;td&gt;Malformed request&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;401&lt;/td&gt;&lt;td&gt;Caller isn’t authenticated&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;403&lt;/td&gt;&lt;td&gt;Caller is authenticated but not allowed to place this order&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;404&lt;/td&gt;&lt;td&gt;Referenced product doesn’t exist&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;409&lt;/td&gt;&lt;td&gt;Duplicate or conflicting order&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;422&lt;/td&gt;&lt;td&gt;Request fails validation or a business rule, such as quantity 0&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;500&lt;/td&gt;&lt;td&gt;Unexpected failure is handled without leaking internals&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Test what the endpoint promises, not just the path where everything goes right.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Put each check on the right layer&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When agents add behavior quickly, the layer you test it on decides whether your suite stays fast. Keep most checks at the bottom of the pyramid with unit and component tests, a smaller set of API and integration tests in the middle, and a few end-to-end tests at the top. The exact ratio depends on your architecture.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-full"&gt;&lt;img loading="lazy" decoding="async" width="802" height="657" src="https://cdn.thenewstack.io/media/2026/12/746a556e-image.png" alt="Diagram of the test pyramid, consisting of E2E, API tests, and unit tests." class="wp-image-22845971"&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If an agent adds 20 business rules, don’t write 20 browser tests. The table above belongs in your &lt;a href="https://www.testmuai.com/api-testing/?utm_source=thenewstack&amp;amp;utm_medium=content_collab&amp;amp;utm_campaign=test-suite-got-outpaced" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;API testing&lt;/a&gt; framework, where each case runs in milliseconds. Browser tests are for the handful of journeys where only a real browser proves the outcome: guest checkout, login with 2FA, payment.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That top layer is where Kane CLI fits. You describe the journey in one sentence, and it runs it in a real Chrome browser:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-kane-cli run 'Add the first product to the cart, check out as a guest, and verify the order confirmation shows the same total as the cart' --url https://staging.shop.example
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;It plans the steps, clicks and types like a user, checks the outcome you named, and returns pass/fail with screenshots and logs. Keep these small, and spend them on the flows that cost money when they break.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Stop paying the selector tax&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The other thing that changes when agents start shipping is how often tests fail for reasons that have nothing to do with the app.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;An agent refactors a frontend component. The button is still there and does the same thing. The test that clicks it looks like this:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-page.locator('.btn-primary').click()
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;The agent changed the CSS class, so the test failed. Someone updates the selector, the test passes, and everyone moves on. Agents refactor markup across dozens of files at once, so one cleanup can break a whole folder of tests that were never wrong about the product. They were just tied to its implementation.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;“Agents refactor markup across dozens of files at once, so one cleanup can break a whole folder of tests that were never wrong about the product. They were just tied to its implementation.”&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Kane CLI tests don’t have selectors to break. You can save any run as a Markdown test file and commit it:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-kane-cli run 'Add the first product to the cart, check out as a guest, and verify the order confirmation shows the same total as the cart' --url https://staging.shop.example --name guest-checkout
-kane-cli testmd run .testmuai/tests/guest-checkout_test.md
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;After the first run, unchanged steps replay from cache without an LLM call. When the UI moves, such as a “Checkout” button renamed to “Continue to payment,” Kane CLI re-finds that element by what it is, re-authors that one step, and records the review change. What it won’t do is heal a wrong outcome: a total that doesn’t match is reported as a failure, and a button that keeps its label but now does something else fails the step.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If you already have a Playwright suite, keep it. Any saved Kane CLI flow can export to Playwright code in Python or JavaScript with –code-export, once the run has uploaded to TestMu AI’s Test Manager, which happens by default.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Stage your tests in the pipeline&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A bigger suite shouldn’t mean a slower pull request. Split the run by stage:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;On every pull request:&lt;/strong&gt; unit, component, and contract tests, plus a small smoke set of critical journeys.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;After merge:&lt;/strong&gt; API and integration tests.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Nightly or before a release:&lt;/strong&gt; the full end-to-end suite, run in parallel on an orchestration platform like &lt;a href="https://www.testmuai.com/hyperexecute/?utm_source=thenewstack&amp;amp;utm_medium=content_collab&amp;amp;utm_campaign=test-suite-got-outpaced" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;HyperExecute&lt;/a&gt;.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;figure class="wp-block-image size-full"&gt;&lt;img loading="lazy" decoding="async" width="902" height="262" src="https://cdn.thenewstack.io/media/2026/12/152b54f1-image.png" alt="Test impact analysis flow diagram" class="wp-image-22845972"&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://thenewstack.io/ci-bottleneck-agent-verification/" data-type="link" data-id="https://thenewstack.io/ci-bottleneck-agent-verification/" class="local-link"&gt;Test impact analysis&lt;/a&gt; tightens this further by running only the tests a change can affect.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Kane CLI tests stage the same way. Tag the smoke journeys in their test files’ frontmatter and select by tag:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-# pull request: critical journeys only
-kane-cli testrun run --tags smoke --parallel 4 --headless --agent 
-
-# nightly: every *_test.md in the repo
-kane-cli testrun run --parallel 4 --headless --agent 
-
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Kane CLI exits with 0 on a pass, 1 on a failure, 2 on a setup or auth error, and 3 on a timeout, so the pipeline can gate on it without parsing anything. Fast checks give feedback on every PR, and the slow ones stop blocking it.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Classify a failure before you fix it&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A red test isn’t automatically a test to fix. Sort the failure first:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Product defect:&lt;/strong&gt; the app is wrong. Fix the code.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Test defect:&lt;/strong&gt; the test expects behavior that’s no longer valid. Update the test.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Maintenance issue:&lt;/strong&gt; the behavior is unchanged, but the test is coupled to an implementation detail. Improve the test.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Environment issue:&lt;/strong&gt; the browser, network, a service, or test data failed. Fix the environment.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The common mistake is patching every failing test until it’s green without asking which kind it was.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Kane CLI’s output maps onto these categories more directly than a stack trace. Every run seals an evidence pack with each step’s screenshot, console and network logs, and the verdict. A re-authored step is logged as a change, which flags a maintenance issue rather than hiding it. A failed outcome check, like a wrong total, points at a product defect. Exit code 2 or 3 points at setup, auth or timing rather than the app. You still make the call, but you make it from evidence instead of rerunning the job to see if it goes green.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Let the coding agent check its own work&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If an agent can write the code, it can run the browser check before it says it’s done. Kane CLI’s –agent flag switches output to structured NDJSON that an agent can parse, and one command installs a skill that teaches &lt;a href="https://thenewstack.io/ai-coding-tool-stack/" data-type="link" data-id="https://thenewstack.io/ai-coding-tool-stack/" class="local-link"&gt;Claude Code, Codex CLI&lt;/a&gt; and Gemini CLI when and how to call it:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-npx @testmuai/kane-cli-skill
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Now the agent that changed the search feature can verify one of the few journeys worth a browser test itself:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-kane-cli run 'Search for iPhone and verify the results show iPhone products. Open the first result and verify its name and price. Add it to the cart and verify the cart contains that product at that price.' --url https://staging.shop.example --agent --headless
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;If the check fails, the agent gets the failed step and its screenshot back and can fix the code before anyone reviews the pull request.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Two cautions. An agent checking its own work only helps if the objective names a real outcome. “Verify search works” will pass on a broken search. And everything AI designs, whether it’s use cases, acceptance criteria, or test files, still needs a person to confirm it matches the business requirement.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Where this has limits&lt;/h2&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;It doesn’t replace the lower layers.&lt;/strong&gt; Kane CLI belongs at the top of the pyramid. Unit and API tests remain the cheap, fast place for business rules.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;An LLM-driven run is less predictable than a coded assertion.&lt;/strong&gt; Cached replay and Playwright export narrow the gap, but the first run of an objective is authored live.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Runs cost credits&lt;/strong&gt; from a TestMu AI account, on your machine or in the cloud.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Healing has edges.&lt;/strong&gt; It’s built for elements that move. Behavior that changes is supposed to fail, so treat a stream of re-authored steps as a signal to review, not noise to ignore.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Final thoughts&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The goal isn’t to match the agents test for test. It’s a suite that knows what it proves, keeps each check on the cheapest layer that can catch the bug, and doesn’t spend its maintenance budget on CSS classes.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For every change an agent ships, ask three questions:&lt;/p&gt;
-
-
-
-&lt;ol class="wp-block-list"&gt;
-&lt;li&gt;What changed?&lt;/li&gt;
-
-
-
-&lt;li&gt;What could break?&lt;/li&gt;
-
-
-
-&lt;li&gt;Which test will catch it?&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If you can’t answer the third, that’s the gap. The faster you build with AI, the more deliberate you need to be about testing.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-agents-outpacing-testing/"&gt;Your test suite got outpaced by AI coding agents: Here is how to catch up.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>AI coding agents are outpacing your test suite. Learn how to test proven behaviors, place checks on the right layer, and stop selector tax.</content:encoded>
-    </item>
-    <item>
-      <title>From AI experiment to enterprise infrastructure: Rethinking the database</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/yugabyte-postgres-ai-agents/</link>
-      <dc:creator>Carly Page</dc:creator>
-      <pubDate>Thu, 10 Dec 2026 14:00:00 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Agents</category>
-      <category>Databases</category>
-      <category>Serverless</category>
-      <category>sponsor-yugabyte</category>
-      <category>Sponsored</category>
-      <category>sponsored-post</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846020</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/10/891fb9c6-resource-database-kpe8qijxbjc-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="pattern of empty containers" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/891fb9c6-resource-database-kpe8qijxbjc-unsplash-1-scaled.jpg" /&gt;&lt;p&gt;Nobody builds a weekend AI project expecting to spend the following year migrating its database. But if that project turns&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/yugabyte-postgres-ai-agents/"&gt;From AI experiment to enterprise infrastructure: Rethinking the database&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/10/891fb9c6-resource-database-kpe8qijxbjc-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="pattern of empty containers" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/891fb9c6-resource-database-kpe8qijxbjc-unsplash-1-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Nobody builds a weekend AI project&lt;/strong&gt; expecting to spend the following year migrating its database. But if that project turns out to be particularly useful, that&amp;#8217;s a very real possibility.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Imagine a developer building an AI agent to help their company&amp;#8217;s customer support team. It starts out as a relatively modest undertaking: a small Postgres database, a handful of integrations, and an agent that can answer some of the more repetitive customer queries.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The customer support team finds the agent useful enough to put it to work, and developers elsewhere in the company start building their own versions. Soon, the engineering team has hundreds of agents to support, some of which are now handling day-to-day business operations.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The problem is that the database that made the experiment so easy to get off the ground isn&amp;#8217;t necessarily the one the company wants underpinning its operations.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This is a familiar headache for developers. You start with something inexpensive and easy to provision, graduate to a more robust managed database when the application goes into production, and potentially move again when the business demands greater resilience or global scale.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;AI-assisted development could compress that entire journey into a much shorter timeframe.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Yugabyte is addressing this by bringing together its serverless Postgres offering, YugabyteDB AMP; its distributed SQL database, YugabyteDB; and its agentic context engine, Meko, on a common foundation.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The idea is that a project&amp;#8217;s success shouldn&amp;#8217;t be rewarded with a replatforming exercise.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-economics-of-experimentation" class="wp-block-heading"&gt;&lt;strong&gt;The economics of experimentation&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;One interesting thing about agentic workloads is how little some of them actually do.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;An agent might spend several minutes working through a task before sitting idle for hours. Others might be spun up for a particular experiment and never used again. Provisioning dedicated database capacity for every one of them could get expensive remarkably quickly.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.yugabyte.com/amp/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;YugabyteDB AMP&lt;/a&gt; was designed with those usage patterns in mind. It separates compute from storage, allowing isolated PostgreSQL databases to be provisioned in seconds and their compute resources to scale to zero when they&amp;#8217;re not needed.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;An AMP database can start with just 0.1 vCPU, and developers don&amp;#8217;t necessarily have to provision it themselves: coding agents can do so via the Model Context Protocol (MCP) or an API. Yugabyte announced a &lt;a href="https://cloud.yugabyte.com/signup" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;free tier&lt;/a&gt; at its &lt;a href="https://info.yugabyte.com/distributed-sql-summit-salt-lake-city-2026-on-demand" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Distributed SQL Summit&lt;/a&gt;, allowing developers to try AMP without pressure.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The developer might also want the agent to retain information from one testing session to the next. Yugabyte recently released an open source version of &lt;a href="https://mekodata.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Meko&lt;/a&gt; under the Apache 2.0 license for precisely this sort of use case. It can run locally on a developer&amp;#8217;s laptop, storing what the agent learns during testing so that information is available the next time the developer fires it up.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;At this stage, the developer doesn&amp;#8217;t need to know whether their agent will ever make it beyond their laptop. Nor should they have to design their database architecture around that eventuality.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-when-one-agent-becomes-hundreds" class="wp-block-heading"&gt;&lt;strong&gt;When one agent becomes hundreds&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Getting an agent up and running is one thing; rolling it out across an entire organization presents a different set of engineering challenges.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The customer support team, for instance, might need separate deployments for each market in which the company operates. Other departments could be developing agents that work with entirely different datasets, with their own security and infrastructure requirements.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The database scaling problem here isn&amp;#8217;t necessarily that any one database has become particularly large. It&amp;#8217;s that there are suddenly a lot of them.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;YugabyteDB AMP allows hundreds of isolated Postgres databases to run on shared infrastructure. Rather than provisioning capacity for each database individually, platform teams can organize them into pools with their own resource quotas and management policies.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If one of the databases is running a particularly CPU-intensive query, platform teams can cap its resource usage to protect other workloads in the pool. AMP also uses zero-copy thin cloning for database branching, saving developers from having to make a separate copy of the data whenever they want to test something.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;And, as &lt;a href="https://thenewstack.io/yugabytedb-agentic-postgres-scaling/" class="local-link"&gt;&lt;em&gt;The New Stack&lt;/em&gt; has previously explored&lt;/a&gt;, Yugabyte has built its own agents to handle much of the operational work associated with running these database fleets, from provisioning and migration to performance tuning.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As more agents are deployed across the company, keeping what they&amp;#8217;ve learned confined to individual instances becomes increasingly impractical.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;While the open source version of Meko can run on a developer&amp;#8217;s laptop, Meko Cloud allows teams to share knowledge across their agents. Yugabyte uses Meko to underpin its own database management agents, too, recording not only the actions they take but also the reasoning behind them.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That becomes particularly important when the databases they operate on are no longer feeding disposable experiments.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-when-downtime-starts-costing-money" class="wp-block-heading"&gt;&lt;strong&gt;When downtime starts costing money&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Fast-forward a few months, and the company is relying on its customer support agents to handle inquiries around the clock, interact with other business systems, and process transactions across multiple markets. Taking those agents offline would now mean disrupting day-to-day operations.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The engineering team might now have to contend with data residency laws in several countries, a much higher volume of writes, and the prospect of a cloud region going down during peak business hours. None of these were likely to have been priorities when the developer first built the agent.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Traditionally, this is where an engineering team might evaluate an entirely different database architecture.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;What&amp;#8217;s interesting about AMP is that its underlying storage layer is already distributed. Applications connect to what looks like a single Postgres database, while YugabyteDB handles replication and distribution underneath.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The point at which a single writer can no longer handle the workload would ordinarily be a headache for the engineering team. Yugabyte says that AMP users can move to the distributed, multi-writer version of YugabyteDB without touching their application code or migrating their data, since the underlying database engine is the same.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A company doesn&amp;#8217;t necessarily have to outgrow its database to find itself shopping for a new one. An acquisition might leave the engineering team managing infrastructure across two cloud providers, for example, while overseas expansion could require customer data to be stored locally.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-you-don-t-know-which-agents-will-matter" class="wp-block-heading"&gt;&lt;strong&gt;You don&amp;#8217;t know which agents will matter&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Much of the difficulty in architecting for agentic AI today is that nobody really knows which of their experiments will stick.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Most won&amp;#8217;t become mission-critical. Some will prove useful for a particular task and little else. A few might end up doing work that an organization can&amp;#8217;t afford to interrupt.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;With AMP, Meko, and YugabyteDB, Yugabyte is looking to give developers a relatively inexpensive starting point without limiting what they can do with an application later on or requiring a migration due to downstream performance or capacity constraints.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;After all, much of the appeal of AI-assisted development is how quickly developers can get an idea off the ground. It would be a shame if getting that same application into production caused months of database engineering work.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/yugabyte-postgres-ai-agents/"&gt;From AI experiment to enterprise infrastructure: Rethinking the database&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Yugabyte is rethinking the database lifecycle for agentic AI, bringing together serverless Postgres, distributed SQL, and persistent context to help developers scale from weekend experiments to mission-critical applications without replatforming</content:encoded>
     </item>
   </channel>
 </rss>
