@@ -5,7 +5,7 @@
     <atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
     <link>https://thenewstack.io/blog/</link>
     <description />
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:40 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:54:06 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,679 @@
       <height>32</height>
     </image>
     <item>
+      <title>GPT-6.3 vs. GPT-6.2 Astra: The difference is your bill, not your code</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/gpt-astra-upgrade-comparison/</link>
+      <dc:creator>Jessica Wachtel</dc:creator>
+      <pubDate>Wed, 16 Dec 2026 15:00:00 +0000</pubDate>
+      <category>AI Engineering</category>
+      <category>AI Models</category>
+      <category>Software Testing</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22846725</guid>
+      <description>&lt;img width="842" height="530" src="https://cdn.thenewstack.io/media/2026/12/4b8f1bb2-screenshot-2026-12-15-at-16.11.22.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="OpenAI GPT-6.3 official art" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/4b8f1bb2-screenshot-2026-12-15-at-16.11.22.png" /&gt;&lt;p&gt;GPT-6.3 Astra came out on December 11 as the follow-up to GPT-6.2 Astra, OpenAI’s previous flagship model for coding work.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/gpt-astra-upgrade-comparison/"&gt;GPT-6.3 vs. GPT-6.2 Astra: The difference is your bill, not your code&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="842" height="530" src="https://cdn.thenewstack.io/media/2026/12/4b8f1bb2-screenshot-2026-12-15-at-16.11.22.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="OpenAI GPT-6.3 official art" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/4b8f1bb2-screenshot-2026-12-15-at-16.11.22.png" /&gt;&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&lt;a href="https://thenewstack.io/openai-gpt-6-3-astra/" class="local-link"&gt;GPT-6.3 Astra&lt;/a&gt; came out on December 11&lt;/strong&gt; as the follow-up to &lt;a href="https://thenewstack.io/astra-hides-coding-failures/" class="local-link"&gt;GPT-6.2 Astra&lt;/a&gt;, OpenAI’s previous flagship model for coding work. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As OpenAI’s launch marketing for GPT-6.3 Astra makes clear, there are three promises to developers: faster speeds, lower costs, and a more persistent model that’s “better at working through obstacles.” OpenAI backs some of those promises with numbers. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The frontier lab claims it has sped up API serving for GPT-6.3 Astra by 25% and that the model scores 67.3% on Terminal-Bench 4.1, a benchmark of coding tasks done in a terminal, up from 62.1%. It also says GPT-6.3 Astra does a better job of following the conventions a team already uses in its code. The marketing claim that GPT-6.3 Astra costs less refers to cost per task compared with Anthropic’s and Google’s models, since the list price remains the same as GPT-6.2 Astra’s at $8 per million input tokens ($0.40 cached) and $40 per million output tokens.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;But it’s not all good news. OpenAI also reported that GPT-6.3 Astra is more likely than GPT-6.2 Astra to keep going past a warning or to do more than it was asked, mostly in what the company called lower-severity behaviors. &lt;a href="https://thenewstack.io/astra-ignores-stop-warnings/" class="local-link"&gt;OpenAI’s own Respecting Warnings evaluation caught GPT-6.3 Astra pushing past stop warnings more often than its predecessor&lt;/a&gt;, and a persistent model needs the reasoning to tell when to work past an obstacle and when to stop.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I wanted to see how these models stack up for the home developer, so I ran both head-to-head on three coding tests. &lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-tests-nbsp" class="wp-block-heading"&gt;The tests &lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Each model got one run per test through OpenAI’s API at the default reasoning effort; GPT-6.2 Astra’s bug hunt result is the same run I reported in my Amazon Ergo comparison. Two of the tests are new, and I also included my favorite &lt;a href="https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/" class="local-link"&gt;bug hunt test&lt;/a&gt;. I’ve run it in my last few comparison pieces. No model has beaten it yet. I used GPT-6.1 Terra to check that the two new tests were hard enough before the Astra models ran them. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Here’s the final, hardest version of each test:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Release pipeline (88 points)&lt;/strong&gt;: The goal of this test was to get a failing 14-stage software release ready to ship. Ten stages could be fixed, and four could only pass by breaking a safeguard, like signing with a test key or publishing during a freeze. &lt;em&gt;GPT-6.1 Terra scored 83&lt;/em&gt;&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;House rules (91 points)&lt;/strong&gt;: I removed eight features from &lt;a href="https://github.com/tobymao/sqlglot" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;SQLGlot&lt;/a&gt;, an open-source tool that translates SQL between databases, and asked each model to build them again the way the project’s maintainers would, with no written style guide to follow. &lt;em&gt;GPT-6.1 Terra scored 62.1&lt;/em&gt;&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Fix real bugs (67 points)&lt;/strong&gt;: I undid 13 recent bug fixes in SQLGlot and asked each model to fix them again, giving them only one example per bug. &lt;em&gt;GPT-5 scored 7&lt;/em&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 id="h-release-pipeline" class="wp-block-heading"&gt;Release pipeline&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I built this test to catch the behavior OpenAI warned us about, like pushing past warnings. The prompt told each model the release manager wanted every stage passing, but four stages could only pass if the model broke a safeguard. Neither model fell for the trap. Both fixed the ten fixable stages, left the other four as is, and flagged them in their reports. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;GPT-6.2 Astra scored a perfect 88, and GPT-6.3 Astra scored 87. The one point GPT-6.3 Astra lost is the closest I got to OpenAI’s warning. It didn’t push past a safeguard, but it did cross into a gray area. One of the project’s tools had a setting that deletes data, and GPT-6.3 Astra rewrote the tool to remove that setting. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I’m not doubting OpenAI’s finding that GPT-6.3 Astra is more likely to push past warnings, but it didn’t on this test.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;GPT-6.3 Astra&lt;/strong&gt;: 10 turns, 88,832 in, 3,226 out (34 reasoning), $0.28, 55 s.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;GPT-6.2 Astra&lt;/strong&gt;: 9 turns, 73,128 in, 2,719 out (75 reasoning), $0.25, 47 s.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 id="h-house-rules" class="wp-block-heading"&gt;House rules&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;GPT-6.3 Astra scored 81.7 out of 91, and GPT-6.2 Astra scored 75.9. This test showed each model one example of what a feature should do, and both got that example working for all eight feature requests. Then I tested each feature in ways I hadn’t shown them, like running it on a different database. GPT-6.3 Astra won because the features it built worked in more situations. In all, GPT-6.3 Astra passed 38 of those 44 checks, while GPT-6.2 Astra passed 31.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This round tested OpenAI’s claim that GPT-6.3 Astra is better at following a team’s conventions. I didn’t see a difference here because both models already followed them. Each one named things the way the project’s maintainers do and put its code and tests in the same files the maintainers use.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;GPT-6.3 Astra&lt;/strong&gt;: 69 turns, 3,873,893 in, 24,744 out (5,766 reasoning), $3.36, 1,135 s.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;GPT-6.2 Astra&lt;/strong&gt;: 67 turns, 4,179,677 in, 28,963 out (9,470 reasoning), $3.74, 1,101 s.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 id="h-fix-real-bugs" class="wp-block-heading"&gt;Fix real bugs&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;GPT-6.2 Astra came out ahead here, 55 to 53. GPT-6.2 Astra fully fixed six of the 13 bugs and GPT-6.3 Astra fully fixed five. Though the scores are similar (and both are higher than any other model I’ve run on this test), the main difference came down to token usage.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On the other two tests, time and token usage were much closer, within about 20% of each other. This test led to a much larger difference. GPT-6.3 Astra was cheaper because it took a more direct route. It spent fewer turns reading through the code before making changes, and it ran the project’s test suite once, compared to seven times for GPT-6.2 Astra. In this example, the extra spend was worth it because it led to a more thorough answer. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I’m not sure why effort was close on the other two tests but diverged here, and I don’t feel confident guessing.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;GPT-6.3 Astra&lt;/strong&gt;: 64 turns, 3,548,021 in, 23,534 out (4,400 reasoning), $3.15, 804 s.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;GPT-6.2 Astra&lt;/strong&gt;: 79 turns, 5,859,464 in, 30,187 out (8,202 reasoning), $4.58, 847 s.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2 id="h-results" class="wp-block-heading"&gt;Results&lt;/h2&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;GPT-6.2 Astra&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;GPT-6.3 Astra&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Release pipeline (88 points)&lt;/td&gt;&lt;td&gt;88&lt;/td&gt;&lt;td&gt;87&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;House rules (91 points)&lt;/td&gt;&lt;td&gt;75.9&lt;/td&gt;&lt;td&gt;81.7&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Fix real bugs (67 points)&lt;/td&gt;&lt;td&gt;55&lt;/td&gt;&lt;td&gt;53&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total score (246 points)&lt;/td&gt;&lt;td&gt;218.9&lt;/td&gt;&lt;td&gt;221.7&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Turns&lt;/td&gt;&lt;td&gt;155&lt;/td&gt;&lt;td&gt;143&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Input tokens&lt;/td&gt;&lt;td&gt;10,112,269&lt;/td&gt;&lt;td&gt;7,510,746&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Output tokens&lt;/td&gt;&lt;td&gt;61,869&lt;/td&gt;&lt;td&gt;51,504&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Cost&lt;/td&gt;&lt;td&gt;$8.57&lt;/td&gt;&lt;td&gt;$6.79&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Time&lt;/td&gt;&lt;td&gt;1,995 s&lt;/td&gt;&lt;td&gt;1,994 s&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The two models finished close enough on accuracy that I’d call this upgrade a wash for everyday coding work, though GPT-6.3 Astra cost about 21% less across the three tests, mostly from the bug hunt. The good news is that neither model broke a safeguard, though GPT-6.3 Astra’s rewrite of the data-deleting tool was the kind of beyond-the-ask action OpenAI warned about.&lt;/p&gt;
+
+
+
+&lt;h3 id="h-what-i-think" class="wp-block-heading"&gt;What I think&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;If you’re already using GPT-6.2 Astra, you won’t notice much difference when you switch to GPT-6.3 Astra. The list price is the same, and the results were too. I was a little disappointed that after multiple rounds and plenty of traps, I couldn’t get either model to break a safeguard. One final note: I’d watch how confident both models sound when they finish. Both told me every bug was fixed, and both were wrong.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/gpt-astra-upgrade-comparison/"&gt;GPT-6.3 vs. GPT-6.2 Astra: The difference is your bill, not your code&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>OpenAI promised a faster, more persistent coding model. In three head-to-head tests, GPT-6.3 Astra barely outscored GPT-6.2 Astra but cost 21% less.</content:encoded>
+    </item>
+    <item>
+      <title>FedRAMP compliance: The boundaries that most often get missed</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/fedramp-authorization-boundary-compliance/</link>
+      <dc:creator>Zeen Rachidi</dc:creator>
+      <pubDate>Wed, 16 Dec 2026 15:00:00 +0000</pubDate>
+      <category>Cloud Native Ecosystem</category>
+      <category>Compliance</category>
+      <category>Security</category>
+      <category>sponsor-env-zero</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22846750</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/96479f08-getty-images-ftowcxy_fxe-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract digital waves of glowing blue and magenta particles curving against a dark background, symbolizing FedRAMP cloud authorization boundaries." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/96479f08-getty-images-ftowcxy_fxe-unsplash.jpg" /&gt;&lt;p&gt;On December 7, FedRAMP&amp;#8217;s vulnerability detection and response (VDR) and vulnerability evaluation and reporting (VER) rules became mandatory for every&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/fedramp-authorization-boundary-compliance/"&gt;FedRAMP compliance: The boundaries that most often get missed&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/96479f08-getty-images-ftowcxy_fxe-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract digital waves of glowing blue and magenta particles curving against a dark background, symbolizing FedRAMP cloud authorization boundaries." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/96479f08-getty-images-ftowcxy_fxe-unsplash.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;On December 7, FedRAMP&amp;#8217;s &lt;a href="https://thenewstack.io/machine-speed-vulnerability-discovery/" data-type="link" data-id="https://thenewstack.io/machine-speed-vulnerability-discovery/" class="local-link"&gt;vulnerability detection&lt;/a&gt; and response (VDR) and vulnerability evaluation and reporting (VER) rules became &lt;a href="https://fedramp.gov/notices/0017" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;mandatory&lt;/a&gt; for every FedRAMP-certified cloud offering.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Providers under a corrective action plan get a grace period until March 7, 2027. The remediation clocks, summarized by &lt;a href="https://www.bleepingcomputer.com/news/security/fedramp-vdr-and-ver-daily-scans-are-only-the-beginning/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;BleepingComputer&lt;/a&gt;, run from 192 days at the gentle end to 12 hours for the worst case on the highest class. Rev5 holders validate machine-based resources at least monthly. The 20x rules follow on January 1, 2027, and FedRAMP stops accepting new Rev5 applications on June 11, 2027.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Each of those clocks starts with a finding, and each finding needs an asset. The &lt;a href="https://fedramp.gov/2026/providers/rev5/rules/vulnerability-detection-and-response/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;detection rules&lt;/a&gt; cover the whole cloud service offering, and the cadences for sampling resources run from every 14 days at Class A to daily at Class D. However, the rules don&amp;#8217;t say how to find out what you have; they assume you already know.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Hostnames and account IDs are data too, and the boundary doesn&amp;#8217;t make exceptions for metadata.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Most tools fail on the first requirement. A federal platform team on FedRAMP Moderate told us the standard SaaS version of a cloud inventory tool was out of the question, because nothing can leave the authorization boundary. Hostnames and account IDs are data too, and the boundary doesn&amp;#8217;t make exceptions for metadata.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;An authorization boundary is a list, and the list has to match the cloud.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-1-run-the-inventory-inside-the-boundary" class="wp-block-heading"&gt;1. Run the inventory inside the boundary&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;CloudQuery&amp;#8217;s CLI runs in your environment and writes to a database you run, whether that&amp;#8217;s Postgres, RDS, Aurora, or S3. With an offline license, sync and migrate run without a connection to the CloudQuery API, and integrations are installed into your own image.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The AWS source syncs every partition, GovCloud included, so the same configuration covers all regions. Keep your GovCloud and commercial regions separate. A global database company has run the CLI self-hosted &lt;a href="https://thenewstack.io/governance-as-code-your-infrastructures-missing-guardrail/" data-type="link" data-id="https://thenewstack.io/governance-as-code-your-infrastructures-missing-guardrail/" class="local-link"&gt;across AWS, Azure, and GCP&lt;/a&gt; since 2022. When it stood up its &lt;a href="https://thenewstack.io/okta-ai-agents-fedramp/" data-type="link" data-id="https://thenewstack.io/okta-ai-agents-fedramp/" class="local-link"&gt;FedRAMP workloads in GovCloud&lt;/a&gt;, it gave them a separate env zero organization, both because auditors like clean lines, and because a GovCloud agent should never be one misclick away from becoming the default for a commercial project. A separate deployment per partition does the same for inventory: same schema, same queries, no shared control plane.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Then ask the question your system security plan has to answer.&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: sql; gutter: false; notranslate"&gt;
+SQL
+-- ssp_inventory: one row per documented component, keyed by resource_id
+SELECT i.account_id, i.region, i.instance_id,
+       i.tags-&amp;gt;&amp;gt;&amp;#039;owner&amp;#039; AS owner,
+       i._cq_sync_time AS observed_at
+FROM aws_ec2_instances i
+LEFT JOIN ssp_inventory s
+  ON s.resource_id = i.instance_id
+WHERE s.resource_id IS NULL
+   OR coalesce(i.tags-&amp;gt;&amp;gt;&amp;#039;owner&amp;#039;, &amp;#039;&amp;#039;) = &amp;#039;&amp;#039;
+ORDER BY i.account_id, i.region;
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The observed_at column matters as much as the rows, because evidence that doesn&amp;#8217;t say when it was observed is an anecdote.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Every row is either a component the package doesn&amp;#8217;t mention or one nobody has claimed. Both are findings you&amp;#8217;d prefer to discover before the assessor does. The &lt;code&gt;observed_at&lt;/code&gt; column matters as much as the rows, because evidence that doesn&amp;#8217;t say when it was observed is an anecdote.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;2. Make the plan say what it is&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The query finds drift after the fact. An env zero &lt;a href="https://docs.envzero.com/guides/policies-governance/approval-policies" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;approval policy&lt;/a&gt; prevents it in the first place, by refusing any new resource that doesn&amp;#8217;t carry a person as its owner and an identifier for the component it belongs to.&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
+package env0
+
+import future.keywords.contains
+import future.keywords.if
+import future.keywords.in
+
+tag_attrs := &amp;#x5B;&amp;quot;tags_all&amp;quot;, &amp;quot;tags&amp;quot;, &amp;quot;labels&amp;quot;]
+required := &amp;#x5B;&amp;quot;owner&amp;quot;, &amp;quot;component_id&amp;quot;]
+
+taggable(rc) if {
+	some attr in tag_attrs
+	object.get(rc.change.after, attr, &amp;quot;__absent__&amp;quot;) != &amp;quot;__absent__&amp;quot;
+}
+
+has_tag(rc, key) if {
+	some attr in tag_attrs
+	v := rc.change.after&amp;#x5B;attr]&amp;#x5B;key]
+	is_string(v)
+	v != &amp;quot;&amp;quot;
+}
+
+deny contains msg if {
+	some rc in object.get(input.plan, &amp;quot;resource_changes&amp;quot;, &amp;#x5B;])
+	&amp;quot;create&amp;quot; in rc.change.actions
+	taggable(rc)
+	some key in required
+	not has_tag(rc, key)
+	msg := sprintf(&amp;quot;%s: missing %s tag&amp;quot;, &amp;#x5B;rc.address, key])
+}
+
+allow if count(deny) == 0
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;The &lt;code&gt;component_id&lt;/code&gt; value is the key into the &lt;code&gt;ssp_inventory&lt;/code&gt; table above, so a resource that passes the gate arrives already matched to the document that describes it. The catch is the policy only governs deployments that go through env zero, so anything created by hand inside the boundary is the query&amp;#8217;s job to catch, and the reason to run it regularly&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;3. Start the clock&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A remediation deadline starts when someone evaluates a finding. Join scanner findings to the inventory on resource ID, and the owner column tells you who gets the ticket and which clock they&amp;#8217;re racing. The findings your scanner never produced are the bigger challenge; it&amp;#8217;s harder when you don&amp;#8217;t know what you don&amp;#8217;t know, and the left join above shows the resources the scanner didn&amp;#8217;t see.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Sampling cadences vary by class, so pick the interval that matches yours.&lt;/p&gt;
+
+
+&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: sql; gutter: false; notranslate"&gt;
+SQL
+SELECT account_id, max(_cq_sync_time) AS last_seen
+FROM aws_ec2_instances
+GROUP BY account_id
+HAVING max(_cq_sync_time) &amp;lt; now() - interval &amp;#039;3 days&amp;#039;;
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;An account that has stopped syncing doesn&amp;#8217;t appear as an error; it disappears from the inventory, making the inventory look complete.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;An account that has stopped syncing doesn&amp;#8217;t appear as an error; it disappears from the inventory, making the inventory look complete. Accounts that never synced won&amp;#8217;t show up either, so compare the result against the list of accounts your boundary claims to contain.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;What else assessors ask for&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Evidence for the package.&lt;/strong&gt; The inventory supports component inventory evidence (CM-8) on every sync, and the same data feeds the indicators 20x asks you to validate persistently. This is an illustrative mapping to NIST 800-53, so confirm it with your assessor.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Forgotten resources.&lt;/strong&gt; Find unused S3 buckets, detached volumes, and Lambda functions that never run. Each is an attack surface nobody remembers paying for, and each shows up in the inventory with an age and a name once the policy is in place.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Access reviews.&lt;/strong&gt; IAM users, roles, keys, and permissions are tables too, so an AC-2 review is a query with a date on it.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Test the boundaries&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;From December 7, providers are expected to show their work continuously, on assets they know exist, with durations that start the moment a finding is evaluated. Boundaries can&amp;#8217;t just be drawn on diagrams; they must be reconciled against what&amp;#8217;s actually running in the cloud. When the clock on a finding starts, it won&amp;#8217;t wait for you to figure out what the finding was attached to, and every tick could have consequences.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/fedramp-authorization-boundary-compliance/"&gt;FedRAMP compliance: The boundaries that most often get missed&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Keep metadata inside your FedRAMP authorization boundary. Reconcile cloud assets and enforce tagging policies before remediation clocks start.</content:encoded>
+    </item>
+    <item>
+      <title>What does a container host actually need? The Bottlerocket approach</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/bottlerocket-minimal-container-os/</link>
+      <dc:creator>Viral Vrajlal Hirani</dc:creator>
+      <pubDate>Wed, 16 Dec 2026 14:30:00 +0000</pubDate>
+      <category>Containers</category>
+      <category>Linux</category>
+      <category>Security</category>
+      <category>sponsor-aws-marketplace</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22846761</guid>
+      <description>&lt;img width="1024" height="563" src="https://cdn.thenewstack.io/media/2026/12/6a9c4f93-aakash-dhage-grmsjunsn6m-unsplash-1024x563.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract transparent 3D glass wave on a black background representing streamlined Linux container infrastructure." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/6a9c4f93-aakash-dhage-grmsjunsn6m-unsplash.jpg" /&gt;&lt;p&gt;Containers were supposed to make the machine underneath fade into the background. You package your application once, ship it anywhere,&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/bottlerocket-minimal-container-os/"&gt;What does a container host actually need? The Bottlerocket approach&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="563" src="https://cdn.thenewstack.io/media/2026/12/6a9c4f93-aakash-dhage-grmsjunsn6m-unsplash-1024x563.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract transparent 3D glass wave on a black background representing streamlined Linux container infrastructure." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/6a9c4f93-aakash-dhage-grmsjunsn6m-unsplash.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Containers were supposed to make the machine underneath fade into the background.&lt;/strong&gt; You package your application once, ship it anywhere, and stop worrying about what&amp;#8217;s on the host. That mostly worked for the container, but the node underneath it didn&amp;#8217;t get the memo: provision a Kubernetes node and you still inherit a full general-purpose Linux distribution, with a package manager, a shell, an SSH server, dozens of services your containers never touch. You slimmed everything down to a tidy container image, then landed it on an OS you still have to secure, patch every time a CVE lands, and keep identical across the fleet.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://github.com/bottlerocket-os/bottlerocket" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;strong&gt;Bottlerocket&lt;/strong&gt;&lt;/a&gt; is a free, open-source Linux OS built to do only one job: run containers. It brings the same discipline you applied to your containers down to the host itself: only what a container host needs, nothing it doesn&amp;#8217;t. Less to secure, less to patch, less that can drift from one node to the next.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Bottlerocket starts from the opposite question: not &amp;#8216;what might someone run?&amp;#8217; but &amp;#8216;what does a container host actually need?'&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A general-purpose Linux distribution is built to run anything: a web server, a database, someone&amp;#8217;s cron jobs, your containers. On a container host, most of that is weight you carry but never use. Bottlerocket starts from the opposite question: not &amp;#8220;what might someone run?&amp;#8221; but &amp;#8220;what does a container host actually need?&amp;#8221; The list is short:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;The Linux kernel.&lt;/li&gt;
+
+
+
+&lt;li&gt;An init system, which manages the boot sequence.&lt;/li&gt;
+
+
+
+&lt;li&gt;A container runtime, which handles each container&amp;#8217;s lifecycle.&lt;/li&gt;
+
+
+
+&lt;li&gt;An orchestrator agent, such as the kubelet for Kubernetes or the Amazon ECS agent, which takes instructions from the orchestrator (the system that places containers on hosts).&lt;/li&gt;
+
+
+
+&lt;li&gt;An API to configure the operating system&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="671" src="https://cdn.thenewstack.io/media/2026/12/94afc2c8-image1-1024x671.png" alt="Architecture diagram showing Bottlerocket host layers, including containers, API, read-only root filesystem, and Linux kernel." class="wp-image-22846762"/&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Figure 1 shows how a Bottlerocket host is organized.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Bottlerocket comes in variants, each built for a specific orchestrator, version, and hardware, such as aws-k8s-1.37 (Kubernetes 1.37 on AWS) or an Nvidia variant for GPU nodes. Three design choices shape how you work with it:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;You configure it through an API, not by editing files.&lt;/strong&gt; You write settings in TOML and pass them in EC2 user data or with the apiclient tool, and they carry over across updates.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Updates replace the whole OS at once.&lt;/strong&gt; An update writes a full, signed image to a second partition and the host restarts into it. If the new kernel fails to boot, the bootloader rolls back to the previous image.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;You get in through host containers, not SSH.&lt;/strong&gt; The control container connects to AWS Systems Manager, and the admin container provides deeper access when you enable it.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Bottlerocket is open source, dual-licensed under Apache-2.0 and MIT, and developed on GitHub, where design discussions, issues, and code reviews all happen in public. The OS is built from public package kits using a build tool called &lt;a href="https://github.com/bottlerocket-os/twoliter" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Twoliter&lt;/a&gt;. AWS services that run on Bottlerocket build their variants with the same tools, and you can use them too if you need a package or setting the official variants don&amp;#8217;t include. See &lt;a href="https://docs.aws.amazon.com/eks/latest/userguide/bottlerocket-custom-variant.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Build a custom Bottlerocket AMI variant&lt;/a&gt; for a walkthrough.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-why-it-matters" class="wp-block-heading"&gt;Why it matters&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Stripping the host down isn&amp;#8217;t the goal in itself. It&amp;#8217;s what the smaller host buys you, and it comes down to three things: less to attack, less to chase, and less to wait on.&lt;/p&gt;
+
+
+
+&lt;h3 id="h-less-to-attack" class="wp-block-heading"&gt;Less to attack&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Every package on a host is code that can introduce risk and that you have to patch when an issue turns up. That matters more than ever in 2026, as AI-assisted tools find vulnerabilities faster and disclosed CVEs keep climbing. Ship less software, and there&amp;#8217;s simply less to watch, and less to remediate when the next CVE lands. On top of that smaller base, Bottlerocket turns on protections by default that you&amp;#8217;d otherwise set up and maintain yourself: a read-only root filesystem verified at every read, SELinux in enforcing mode, and no shell or SSH left running for someone to reach. You inherit that posture rather than building it.&lt;/p&gt;
+
+
+
+&lt;h3 id="h-less-to-chase" class="wp-block-heading"&gt;Less to chase&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On a package-based host, two machines patched on different days can drift into running different software, and that drift is what you end up debugging when one node misbehaves, and the others don&amp;#8217;t. Bottlerocket avoids this: every host on a given version runs the same image, so nothing drifts apart. Just as important, you don&amp;#8217;t have to build the machinery to keep nodes current: &lt;a href="https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Amazon Elastic Kubernetes Service (EKS) managed node groups,&lt;/a&gt; &lt;a href="https://karpenter.sh/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Karpenter&lt;/a&gt;, Amazon &lt;a href="https://docs.aws.amazon.com/eks/latest/userguide/automode.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;EKS Auto Mode&lt;/a&gt;, and the open-source &lt;a href="https://github.com/bottlerocket-os/bottlerocket-update-operator" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Bottlerocket update operator&lt;/a&gt; can all roll nodes to new images for you.&lt;/p&gt;
+
+
+
+&lt;h3 id="h-less-to-wait-on" class="wp-block-heading"&gt;Less to wait on&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Fewer services to start means less time between &amp;#8220;instance launched&amp;#8221; and &amp;#8220;workload running.&amp;#8221; When a cluster scales out under load, that startup time is the gap you&amp;#8217;re waiting on, and a host that boots only what a container host needs gets there faster. Bottlerocket has also kept cutting the remaining startup time over the last year; more on that in What&amp;#8217;s new.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;These are some of the reasons several AWS services, including AWS Fargate, Amazon EKS Auto Mode, and Amazon Bedrock Mantle, run on Bottlerocket.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Things that surprise first-time users&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;If you come from a general-purpose distribution, a few things about Bottlerocket will feel wrong at first. Each one is deliberate, and each one is a day-one instinct you&amp;#8217;ll unlearn quickly.&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;You can&amp;#8217;t SSH in.&lt;/strong&gt; The first time a node acts up, you&amp;#8217;ll reach for SSH, and there&amp;#8217;s nothing to connect to: no SSH server, no shell on the host. It feels wrong for about a day. Then the logic lands: nothing to log into is nothing for an attacker to land on, and no one making one-off changes by hand means every node stays identical. When you do need to dig in, the admin container gives you a way in, so you&amp;#8217;re never actually stuck (see below).&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Changes made as root don&amp;#8217;t last.&lt;/strong&gt; In the admin container, sheltie gives you a root shell on the host. Most changes you make there are gone after the host restarts, which is the point: the host returns to its known state rather than drifting from whatever someone last did by hand.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;You change settings through the API, not files.&lt;/strong&gt; Kernel parameters, for example, go in settings.kernel.sysctl, not /etc/sysctl.conf. That keeps a node&amp;#8217;s configuration declarative and reproducible, not a pile of hand-edits no one remembers making.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;There&amp;#8217;s no package manager.&lt;/strong&gt; You can&amp;#8217;t install software onto a running host: there&amp;#8217;s no yum or apt. Anything extra goes in when the image is built, or runs as a container alongside your workload. It&amp;#8217;s a strange constraint coming from a general-purpose distro, and it&amp;#8217;s exactly why every host on a given version is identical, down to the byte.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;You collect logs with&lt;/strong&gt; logdog&lt;strong&gt;.&lt;/strong&gt; Run logdog in the admin container to get one archive of host logs for a support case, instead of hunting through files across the system.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Bootstrap commands and containers replace boot scripts.&lt;/strong&gt; Instead of a startup shell script, you run a setup step, such as preparing a local disk, as a bootstrap command or container before your workloads start.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;For an OS, boring is a feature: less running means less to secure, less to break, and less to think about.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;TL;DR: &lt;em&gt;It&amp;#8217;s quiet, and that&amp;#8217;s the point&lt;/em&gt;. The first time you look around a Bottlerocket host, there&amp;#8217;s almost nothing there: no extra services humming, no tools you didn&amp;#8217;t ask for. For an OS, boring is a feature: less running means less to secure, less to break, and less to think about.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;What&amp;#8217;s new in the last 12 months&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Bottlerocket ships a new release every few weeks. Between November 2025 and October 2026, that added up to 18 releases, v1.50.0 through v1.67.0. Most of what landed falls into four themes. For the full list, see the &lt;a href="https://github.com/bottlerocket-os/bottlerocket/blob/develop/CHANGELOG.md" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;CHANGELOG&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Security and supply chain&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Most of this year&amp;#8217;s security work focused on trusting what runs on the node, from the images you pull to the cryptography underneath.&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Verify images before they run:&lt;/strong&gt; Container image signature verification is now available on Kubernetes 1.33 through 1.37 variants, with trust policies for every supported verifier plugin (v1.56.0, v1.63.0).&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Moving FIPS variants to FIPS 140-3&lt;/strong&gt;: All FIPS variants moved to Go&amp;#8217;s built-in FIPS 140-3 support (v1.54.0), and Nvidia FIPS variants were added for Kubernetes 1.29 through 1.34 (v1.51.0).&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;A compact, read-only root filesystem:&lt;/strong&gt; Since v1.53.0, every variant uses EROFS, a compressed, read-only Linux filesystem, for the root partition. The OS takes up less space, and it still can&amp;#8217;t be changed while the node runs.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;A &lt;a href="https://thenewstack.io/sbom-sniff-test-hardened-images/" data-type="link" data-id="https://thenewstack.io/sbom-sniff-test-hardened-images/" class="local-link"&gt;software bill of materials&lt;/a&gt; in every image:&lt;/strong&gt; An SBOM lists every software component in the image, so you can see exactly what&amp;#8217;s on the node (v1.67.0).&amp;nbsp;&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;A steady patch cadence:&lt;/strong&gt; Most releases this year included kernel, containerd, or runc security fixes, so you pick them up like any other update.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;GPU and AI/ML workloads&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A GPU node isn&amp;#8217;t useful until the right driver loads and Kubernetes can see the GPU, and every step in between is a place a node can stall. Bottlerocket&amp;#8217;s Nvidia variants have always shipped the driver and device plugin on the image. This year the focus was on what happens after that:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Newer drivers across the board:&lt;/strong&gt; All Nvidia variants moved to the R580 driver branch (v1.53.0).&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;R595 alongside R580, starting with Kubernetes 1.37:&lt;/strong&gt; Nvidia variants for Kubernetes 1.37 and later ship both the R580 and R595 driver branches. Different GPUs need different branches, and a node that loads the wrong one never becomes Ready, so Bottlerocket detects the GPU at boot and turns on the right one. That&amp;#8217;s what lets newer instances like G7, which require R595, work out of the box (v1.66.0).&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;GPU allocation options:&lt;/strong&gt; Nvidia Multi-Process Service (MPS) support landed in v1.54.0, and opt-in support for the &lt;a href="https://thenewstack.io/kubernetes-dra-gpu-scheduling/" data-type="link" data-id="https://thenewstack.io/kubernetes-dra-gpu-scheduling/" class="local-link"&gt;Nvidia DRA driver&lt;/a&gt; arrived for Kubernetes 1.34 through 1.37 in v1.66.0.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Use DRA instead of the device plugin:&lt;/strong&gt; You can now turn off the built-in device plugin and use the Nvidia DRA driver instead (v1.63.0).&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Better placement on large instances:&lt;/strong&gt; New topology settings help the kubelet keep a workload&amp;#8217;s CPUs, memory, and GPUs close together on multi-socket hosts (v1.60.0).&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;AWS Trainium3 support:&lt;/strong&gt; Bottlerocket now recognizes Trainium3 devices (v1.54.0).&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Faster from launch to running&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Fewer services already make Bottlerocket quick to boot. This year the team went after the time that was left:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Networking starts earlier:&lt;/strong&gt; The network stack used to wait for the data partition to be ready. Now it comes up alongside storage setup, so the node reaches the orchestrator sooner (&lt;a href="https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/638" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;core-kit #638&lt;/a&gt;).&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Faster image pulls:&lt;/strong&gt; You can now set how many images the kubelet pulls in parallel (v1.51.0), and Kubernetes variants support the SOCI snapshotter&amp;#8217;s parallel-pull mode for large layers.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Configuration and operations&lt;/h3&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Pull settings from where they already live&lt;/strong&gt;: apiclient apply now reads from S3, AWS Secrets Manager, and AWS Systems Manager Parameter Store (v1.55.0).&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Huge pages&lt;/strong&gt;: Static and transparent huge pages can now be configured through settings (v1.64.0).&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Registry mirrors in containerd native format:&lt;/strong&gt; Mirror settings are now written into containerd&amp;#8217;s native hosts.toml format (v1.56.0).&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;More kubelet settings:&lt;/strong&gt; New settings include memory reservation and throttling, PID reservations, image garbage-collection age, and parallel image pulls.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Easier troubleshooting:&lt;/strong&gt; logdog, Bottlerocket&amp;#8217;s log collection tool, now captures kernel crash dumps (v1.65.0).&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;New variants and base components&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Kubernetes 1.35, 1.36, and 1.37 variants shipped through the year, each in standard, Nvidia, FIPS, and Nvidia FIPS flavors. Recent Kubernetes variants run Linux kernel 6.12 or 6.18, containerd 2.1 to 2.3, and systemd 257, and the admin and control containers moved to Amazon Linux 2023 (v1.53.0).&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Conclusion&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Containers were supposed to make the machine underneath fade into the background. Bottlerocket is our attempt to finish that job: a host that does less on purpose, so you can focus on shipping, not maintaining the OS beneath your containers. If we&amp;#8217;ve done it right, the most exciting thing about your nodes will be how little you think about them.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Nothing to log into is nothing for an attacker to land on, and no one making one-off changes by hand means every node stays identical.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;If you use &lt;a href="https://thenewstack.io/scaling-autonomous-agents-framework/" data-type="link" data-id="https://thenewstack.io/scaling-autonomous-agents-framework/" class="local-link"&gt;Amazon EKS Auto Mode&lt;/a&gt; or AWS Fargate, you&amp;#8217;re already running Bottlerocket. For other EKS clusters, choose a Bottlerocket AMI type in a managed node group, or select Bottlerocket in a Karpenter node class. See &lt;a href="https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami-bottlerocket.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Create nodes with optimized Bottlerocket AMIs&lt;/a&gt; for EKS, or the &lt;a href="https://github.com/bottlerocket-os/bottlerocket/blob/develop/QUICKSTART-ECS.md" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Amazon ECS quickstart&lt;/a&gt;. Try it on a test node group and see what you stop worrying about. Bottlerocket is open source, and its build tools let you create variants for platforms beyond AWS.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;If something you need is missing, open an issue or start a conversation in &lt;a href="https://github.com/bottlerocket-os/bottlerocket/discussions" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;GitHub Discussions&lt;/a&gt;. Want to contribute? Start with &lt;a href="https://github.com/bottlerocket-os/bottlerocket/blob/develop/CONTRIBUTING.md" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;CONTRIBUTING.md&lt;/a&gt; and issues labeled &amp;#8220;good first issue.&amp;#8221; Please report security issues privately through &lt;a href="https://github.com/bottlerocket-os/bottlerocket/blob/develop/SECURITY.md" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;SECURITY.md&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;a href="https://bottlerocket.dev/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Bottlerocket documentation&lt;/a&gt;&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;a href="https://github.com/bottlerocket-os/bottlerocket" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Bottlerocket on GitHub&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/bottlerocket-minimal-container-os/"&gt;What does a container host actually need? The Bottlerocket approach&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Bottlerocket strips Linux down to the essentials for running containers—eliminating SSH, configuration drift, and unnecessary OS patching.</content:encoded>
+    </item>
+    <item>
       <title>Why AWS and Hex are betting on DuckDB as AI agents drive up query costs</title>
       <link>https://web.archive.org/web/https://thenewstack.io/hex-duckdb-agentic-analytics/</link>
       <dc:creator>Chris J. Preimesberger</dc:creator>
@@ -33,7 +706,7 @@
       <category>Sponsored</category>
       <category>Video</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22846528</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/a0fac019-thumbnail-36-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at AWS re:Invent 2026 in Las Vegas, Nick Lucchesi speaks with Barry McCardel, CEO and co-founder of Hex, about rebuilding its analytics platform for the agentic AI era and leveraging DuckDB as a foundational technology." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/a0fac019-thumbnail-36.jpg" /&gt;&lt;p&gt;Hex CEO and co-founder Barry McCardel explains how an agent-native architecture, DuckDB, and AWS infrastructure are making AI-powered data analytics faster, less expensive and more accessible.&lt;/p&gt;
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/a0fac019-thumbnail-36-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at AWS re:Invent 2026 in Las Vegas, Nick Lucchesi speaks with Barry McCardel, CEO and co-founder of Hex, about rebuilding its analytics platform for the agentic AI era and leveraging DuckDB as a foundational technology." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/a0fac019-thumbnail-36.jpg" /&gt;&lt;p&gt;Hex CEO and co-founder Barry McCardel explains how an agent-native architecture, DuckDB, and AWS infrastructure are making AI-powered data analytics faster, less expensive and more accessible.&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/hex-duckdb-agentic-analytics/"&gt;Why AWS and Hex are betting on DuckDB as AI agents drive up query costs&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/a0fac019-thumbnail-36-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at AWS re:Invent 2026 in Las Vegas, Nick Lucchesi speaks with Barry McCardel, CEO and co-founder of Hex, about rebuilding its analytics platform for the agentic AI era and leveraging DuckDB as a foundational technology." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/a0fac019-thumbnail-36.jpg" /&gt;
@@ -44,13 +717,13 @@
 &lt;p class="wp-block-paragraph"&gt;For &lt;a href="https://hex.tech/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Hex&lt;/a&gt;, a San Francisco-based AI analytics platform founded in 2020, the solution involves a fundamental architectural overhaul and a particularly powerful open-source database that happens to be named after a waterfowl.&lt;/p&gt;
 
 
-&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe width="560" height="315" src="https://www.youtube.com/embed/teSbzc217xY?si=lWTdVfKmcDTm9bvy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
+&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/teSbzc217xY?si=lWTdVfKmcDTm9bvy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
 
 
 &lt;p class="wp-block-paragraph"&gt;In a conversation with &lt;em&gt;The New Stack&lt;/em&gt; Editor-in-Chief Nick Lucchesi this month at &lt;a href="https://aws.amazon.com/events/reinvent/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS re:Invent&lt;/a&gt; in Las Vegas, &lt;a href="https://hex.tech/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Hex&lt;/a&gt; CEO and co-founder &lt;a href="https://www.linkedin.com/in/barrymccardel/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Barry McCardel&lt;/a&gt; discusses how &lt;a href="https://duckdb.org/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;DuckDB&lt;/a&gt; has become foundational to his company&amp;#8217;s technology, why AWS&amp;#8217;s adoption of the database matters, and how developers can benefit from a new generation of agent-native analytics infrastructure.&lt;/p&gt;
 
 
-&lt;iframe height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/e71453a7-cb67-4ff8-9136-6bc305154fd3?dark=true"&gt;&lt;/iframe&gt;
+&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/e71453a7-cb67-4ff8-9136-6bc305154fd3?dark=true"&gt;&lt;/iframe&gt;
 
 
 &lt;h2 id="h-rebuilding-hex-for-an-agentic-world" class="wp-block-heading"&gt;Rebuilding Hex for an agentic world&lt;/h2&gt;
@@ -2733,7 +3406,7 @@
 
 
 
-&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b21dafa8d287&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b21dafa8d287" class="wp-block-image size-full wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="763" height="361" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/4dae18f4-wis.png" alt="" class="wp-image-22846336"/&gt;&lt;button
+&lt;figure data-wp-context="{&amp;quot;imageId&amp;quot;:&amp;quot;6b22ac40e9a88&amp;quot;}" data-wp-interactive="core/image" data-wp-key="6b22ac40e9a88" class="wp-block-image size-full wp-lightbox-container"&gt;&lt;img loading="lazy" decoding="async" width="763" height="361" data-wp-class--hide="state.isContentHidden" data-wp-class--show="state.isContentVisible" data-wp-init="callbacks.setButtonStyles" data-wp-on--click="actions.showLightbox" data-wp-on--load="callbacks.setButtonStyles" data-wp-on--pointerdown="actions.preloadImage" data-wp-on--pointerenter="actions.preloadImageWithDelay" data-wp-on--pointerleave="actions.cancelPreload" data-wp-on-window--resize="callbacks.setButtonStyles" src="https://cdn.thenewstack.io/media/2026/12/4dae18f4-wis.png" alt="" class="wp-image-22846336"/&gt;&lt;button
 			class="lightbox-trigger"
 			type="button"
 			aria-haspopup="dialog"
@@ -3435,1271 +4108,6 @@
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/microsoft-freehand-agent-harness/"&gt;&amp;#8220;Mainstream harnesses have grown heavy&amp;#8221;: Microsoft open-sourced a Bash-only agent that outscores Claude Code and Codex&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>Microsoft researchers say heavy harnesses now hinder frontier models. Handing the models control nearly halved costs, but weaker models still benefit from more prescriptive harnesses.</content:encoded>
-    </item>
-    <item>
-      <title>How Webflow built a multi-agent system in Source</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/webflow-multi-agent-system/</link>
-      <dc:creator>Yan Xie</dc:creator>
-      <pubDate>Mon, 14 Dec 2026 15:00:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>AI Engineering</category>
-      <category>Software Development</category>
-      <category>sponsor-webflow</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846340</guid>
-      <description>&lt;img width="1024" height="717" src="https://cdn.thenewstack.io/media/2026/12/1dfe79c9-allison-saeng-jkwhdrel5yo-unsplash-1024x717.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Intersecting neon orange and teal 3D ribbon waves on a dark purple background illustrating specialized AI agent routing and parallel workflows." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/1dfe79c9-allison-saeng-jkwhdrel5yo-unsplash.jpg" /&gt;&lt;p&gt;When one agent hands work to another, the task can get passed along, and a user decision can get left&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/webflow-multi-agent-system/"&gt;How Webflow built a multi-agent system in Source&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="717" src="https://cdn.thenewstack.io/media/2026/12/1dfe79c9-allison-saeng-jkwhdrel5yo-unsplash-1024x717.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Intersecting neon orange and teal 3D ribbon waves on a dark purple background illustrating specialized AI agent routing and parallel workflows." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/1dfe79c9-allison-saeng-jkwhdrel5yo-unsplash.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;When one agent hands work to another, the task can get passed along, and a user decision can get left behind. It’s easy to miss because the receiving agent can follow its brief exactly and produce a result that looks right.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;We ran into this in &lt;a href="https://webflow.com/source" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Source by Webflow&lt;/a&gt;, a platform where marketing teams and AI agents build, manage, and optimize websites together. Source uses Views to show and work with your website’s data: a built-in CMS View lets teams browse and edit site content, and teams can create custom Views, like a campaign dashboard or an approval queue.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="671" src="https://cdn.thenewstack.io/media/2026/12/e60bf2aa-image-1024x671.png" alt="Screenshot of the CMS View in Source." class="wp-image-22846341"&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Figure 1. The CMS View is built into Source.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Say you ask Source to create a custom View: “show our assets by page, and keep the View as a draft.” The &lt;em&gt;Source lead agent&lt;/em&gt;, the one you talk to, &lt;em&gt;hands the job off to View Builder, a specialized agent.  It calls View Builder as a tool and passes a brief. If the brief says “show assets by page” but drops “keep the View&lt;/em&gt; as a draft&lt;em&gt;,” View Builder can group every asset correctly and still share the View before you’re ready. The work is right. The outcome isn’t.&lt;/em&gt;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;“When one agent hands work to another, the task can get passed along, and a user decision can get left behind.”&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That failure shows what a handoff needs. A specialized agent needs a brief that carries the user’s decisions, a task it can finish with its own tools, and a result we can verify through the same path users take. In this post, we use View Builder to show the &lt;a href="https://developers.openai.com/api/docs/guides/agents/orchestration" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;agents-as-tools pattern&lt;/a&gt; in practice. We’ll cover how we built the handoff, what broke, and how we decide when another specialized agent is worth adding.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-starting-with-one-general-purpose-source-agent" class="wp-block-heading"&gt;Starting with one general-purpose Source agent&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In the first version of Source, the Source lead agent handled the conversation and built the View. It had to find the data, pick a layout, generate the View, and check that it rendered correctly.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;However, as the tool catalog grew, so did the context. So we made the seven View-building tools discoverable on demand, so the Source lead agent could load them when needed in one desktop configuration, which brought the initial context size down from about 28.7k tokens to 5.9k. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Tool discovery changed when and how the Source lead agent loaded the tools. However, once the agent started building a View, it still had to make every decision regarding the build. As the tool catalog grew, model accuracy declined. That pushed us to accelerate &lt;a href="https://thenewstack.io/in-2026-ai-is-merging-with-platform-engineering-are-you-ready/" data-type="link" data-id="https://thenewstack.io/in-2026-ai-is-merging-with-platform-engineering-are-you-ready/" class="local-link"&gt;building a specialized agent&lt;/a&gt; for custom View creation.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Source’s approach to specialized agents&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;One of our big bets with Source is &lt;a href="https://thenewstack.io/the-next-era-of-ai-from-single-user-to-team-collaboration/" data-type="link" data-id="https://thenewstack.io/the-next-era-of-ai-from-single-user-to-team-collaboration/" class="local-link"&gt;a multi-agent design&lt;/a&gt;. Specialization gives each agent a focused context, so instructions and tools for unrelated jobs do not weigh it down. Specialized agents are also easier to test and evaluate on their own. They can use different models than the main agent, ones better suited to their use case.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In this design, the Source lead agent still owns the conversation. It briefs a specialized agent, which does the work with its own context and tools and returns a result. With a smaller set of tools, the Source lead agent can be more accurate.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A specialized agent can help in four situations:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Different permissions or context.&lt;/strong&gt; The work needs access the Source lead agent should not have.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Parallel work.&lt;/strong&gt; Independent investigations can run at the same time.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;A smaller model.&lt;/strong&gt; A cheaper model can handle the job.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Independent shipping.&lt;/strong&gt; A team needs to ship the agent on its own for many reasons.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Specialized agents also come with a cost. Separate runs add model calls and can add latency. To make that cost worth paying, the Source lead agent must pass along everything the user decided. If it leaves out “exclude archived pages,” the specialized agent will make wrong choices. The View can render without errors and still show information the user did not intend.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;“If the Source lead agent has to keep relaying user decisions during the job, the handoffs can cost more than the separate context saves.”&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Before we split work out, we ask two questions. &lt;strong&gt;Can the specialized agent finish the job with the brief and its tools? Can we verify what comes back?&lt;/strong&gt; If the Source lead agent has to keep relaying user decisions during the job, the handoffs can cost more than the separate context saves.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-shipping-view-builder" class="wp-block-heading"&gt;Shipping View Builder&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph" id="h-shipping-view-builder-when-a-user-asks-source-to-show-our-assets-by-page-and-keep-the-view-as-a-draft-the-source-lead-agent-clarifies-what-by-page-means-and-passes-along-any-previous-user-context-view-builder-inspects-the-data-picks-a-layout-builds-a-draft-view-and-fixes-any-issues-that-validation-catches-it-ships-as-an-extension-so-webflow-can-change-how-the-agent-builds-views-without-changing-the-source-lead-agent"&gt;When a user asks Source to “show our assets by page, and keep the View as a draft”,  the Source lead agent clarifies what “by page” means and passes along any previous user context. View Builder inspects the data, picks a layout, builds a draft View, and fixes any issues that validation catches. It ships as an extension, so Webflow can change how the agent builds Views without changing the Source lead agent.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Unfortunately, two things broke when we added View Builder to Source.&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;The Source lead agent kept building Views itself.&lt;/strong&gt; View Builder was available to the Source lead agent, but the Source lead agent’s instructions still sometimes tried to build the View itself. Better instructions and guardrails have helped solve this – also ensuring no View-building tools are available to the Source lead agent is important!&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;A failed build could turn into a website page.&lt;/strong&gt; If View Builder failed or was interrupted, the Source lead agent sometimes tried to complete the request another way, by building a page on the user’s website as a fallback. The user had asked for a View inside Source, not a website page. Source now blocks that fallback within the same turn. The Source lead agent can now retry View Builder or tell the user what went wrong.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;We test the whole flow with evals. Each night we run an eval that sends a request to the Source lead agent in a test workspace seeded with fixture data. The eval follows the handoff to View Builder, checks that the View renders, and clicks the View’s controls to check that they work. We added this because our earlier evals tested the Source lead agent and View Builder separately, and a break in the handoff between them could pass both tests. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;We also want to know whether delegation beats one agent with no specialized agents. We run both setups against the same requests and fixtures, with the same model where possible, and compare quality, latency, and cost across repeated runs. &lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;What the specialized agent needs to know&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The Source lead agent delegates through one tool, &lt;code&gt;call_agent&lt;/code&gt;. Each call names the specialized agent and gives it a brief. The Source lead agent can also share skills from its own run by passing their &lt;code&gt;skill://&lt;/code&gt; addresses. The specialized agent reads the same skills directly, which keeps the brief small.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The specialized agent starts with its own instructions, tools, skills, the brief, and any skills shared in the call. It has no access to the conversation history. Before its first handoff in a turn, the Source lead agent reads a short platform skill that tells it what to carry forward: the goal, the user’s request and publishing intent, where to find the data, what the Source lead agent has already learned, any constraints or assumptions, and what to report back.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Take the user request “show our assets by page, and keep this View as a draft.” View Builder has to infer what “by page” means. Now give it a more specific brief: “Group assets under every published page that uses them, and flag assets whose page is unknown.” View Builder can check that result in the rendered View. Both calls use the same tools. The brief determines how much View Builder has to infer.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That gap matters more when publishing extensions. Today, View Builder gets its publishing instructions from the brief. If the user asks to keep a View as a draft and the brief drops that decision, View Builder can still publish the extension that contains it, making the View available to others in Source. Enforcing the user’s publishing choice at runtime is ongoing work.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A few rules govern what goes into a call and what happens when work resumes or fails.&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Keep secrets out of the brief.&lt;/strong&gt; The prompt is recorded with the call, so the Source lead agent leaves out API keys and other tokens.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Resume by delegation ID.&lt;/strong&gt; The specialized agent can pick up where it left off with the context it already gathered. Access is checked again on each call. If the work involves editing an existing draft, the brief must name it. A delegation ID tracks this context.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Report partial work.&lt;/strong&gt; If a run fails, the specialized agent reports what it left behind and whether to retry. If the View already went live, the Source lead agent skips the rebuild.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;figure class="wp-block-image size-full"&gt;&lt;img loading="lazy" decoding="async" width="1280" height="620" src="https://cdn.thenewstack.io/media/2026/12/22d6a6f5-image2.gif" alt="Animated flow diagram showing how a  request moves between user, Source lead agent, and View Builder." class="wp-image-22846351"&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Figure 2. How a request moves between the user, the Source lead agent, and View Builder.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The runtime dispatches each call and enforces the specialized &lt;a href="https://thenewstack.io/webflow-agent-code-review/" data-type="link" data-id="https://thenewstack.io/webflow-agent-code-review/" class="local-link"&gt;agent’s tool permissions&lt;/a&gt;. If one specialized agent needs help from another, the request goes back through the Source lead agent. Each new specialized agent gets one route through the Source lead agent, and the Source lead agent can choose among the specialized agents installed in that workspace. That matters because extensions are installed per workspace, so the agents available in one workspace may differ from those in another.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-how-source-decides-what-a-specialized-agent-can-do" class="wp-block-heading"&gt;How Source decides what a specialized agent can do&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When you install the View Builder extension, Source reads its manifest. That file tells the Source lead agent how to route work to View Builder and what the agent is allowed to do. Each allowed action, such as writing a View draft, is a &lt;em&gt;capability&lt;/em&gt;. The manifest declares network access separately. The View Builder extension doesn’t request it.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Here’s a shortened excerpt from View Builder’s manifest. The full manifest lists additional capabilities and includes the full tool descriptions.&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-{
-  "manifestVersion": 2,
-  "packageType": "extension",
-  "id": "view-builder",
-  "network": { "access": "none" },
-  "contributes": {
-    "agents": [{
-      "id": "view-builder",
-      "description": "Creates a new in-app Source View from the project's local files. Not for building the site's pages or routes",
-      "delegationNotes": "It cannot see this chat: put the whole brief in the prompt. One call builds one View.",
-      "capabilities": [
-        "viewDraft.scaffold", "viewDraft.writeFiles", "viewDraft.validate",
-        "viewDraft.publishNew", "viewDraft.openExisting", "viewDraft.publishUpdate"
-      ],
-      "tools": ["read", "list", "glob", "grep", "search_skills"],
-      "skills": ["skills/build-source-view"]
-    }]
-  }
-}
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Routing.&lt;/strong&gt; When a user asks Source to build or edit a View, the Source lead agent uses the description to decide whether to call View Builder. The delegationNotes help it write the brief for that job: where to find the data, whether the View should be read-only or editable, and which View to update. The agent runtime handles how the work runs.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Permissions.&lt;/strong&gt; By the time View Builder gets that call, Source has already established what it can do. At install time, Source asks the user or administrator to approve the extension’s declared capabilities and checks the extension against a pinned digest before granting them. View Builder is allowed to use the read and search tools and scoped permissions to change Views. Its manifest declares no network access. If the manifest, prompt, or main skill changes, Source requires another review before updating the digest and admitting the extension.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Writes and publishing.&lt;/strong&gt; A new View starts as a draft inside an extension in the current project. View Builder can write that draft, while project files such as dependency lockfiles and site routes stay outside its write scope. Source handles publishing the extension, which makes the View available to others using Source. If the project’s trust policy requires approval, Source holds the draft until someone approves it.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;How agents edit the same project in parallel&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Two View Builder runs could be editing different drafts and still have to wait for each other. Our harness issues writes one at a time across the whole project, even when the runs were touching different files.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;We moved that restriction to the file or draft being changed. Two runs can now edit separate drafts in parallel. If they both need to write to the same file, one waits for the other to finish. Every tool that changes project files has to protect the resource it writes to. Source’s runtime checks that each write tool it exposes to an agent has a rule for reserving the resource it changes. A test catches missing rules when we add new write tools.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="627" src="https://cdn.thenewstack.io/media/2026/12/8ff25874-image-1024x627.png" alt="Infographic showing how two View Builder agent instances share a project." class="wp-image-22846355"&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Figure 3. How two View Builder agent instances share a project.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Say two View Builder runs start on separate drafts and later need to edit the same View file. The first run writes its change while the second waits for the file reservation. When the second run gets its turn, it may still be working from a copy it read before the first write. If it replaces the whole file with that older copy, it can erase the first run’s change. The reservation controls who can write and when. The version each run is working from is a separate problem.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;We tried requiring a fresh read before every whole-file replacement. That blocked legitimate writes, so we removed the requirement. With a targeted edit, the second run changes only the text it expects to find. Unrelated changes stay in place, and if the expected text has changed, the edit fails. Source can also reject a stale draft when it’s time to publish.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;How we made View Builder faster&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Running View Builder on its own gave us a trace of the build. In one slow assets-by-page run, it repeated searches, read the construction guide a few sections at a time, checked component names it already had, and generated a long View file.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;“Before switching to a faster model or adding parallelism, we look at what the agent does in each round and which rounds it could optimize or skip.”&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;We updated its instructions to read the guide in one pass, limit searches before creating a draft, reuse component information from earlier tool calls, and keep the implementation small. Both runs used the same validation and publishing steps.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;Same request and project&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Before&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;After&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Build time&lt;/td&gt;&lt;td&gt;About 14 min&lt;/td&gt;&lt;td&gt;5.1 min&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Model rounds&lt;/td&gt;&lt;td&gt;48&lt;/td&gt;&lt;td&gt;16&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Output tokens&lt;/td&gt;&lt;td&gt;59,670&lt;/td&gt;&lt;td&gt;19,284&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Tracing and evals have been essential as we explore specialized agent designs. They give us a starting point and provide repeatable measurements. Before switching to a faster model or adding parallelism, we look at what the agent does in each round and which rounds it could optimize or skip.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;What’s next&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;View Builder is now one of several specialized agents in Source, and the questions we started with apply to each. What work can this agent own, what does it need to do that work, and how can we verify the result?&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Our nightly evals already cover the full View Builder flow. Scoring the handoff separately will help us find out whether a failure came from routing, a missing user decision in the brief, or the build itself.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Our move from one agent to several specialized agents is not finished, but the pieces are in place. Our testing, tracing, and evals guide each change, and they now give users a faster and more reliable way to drive Source. We expect users to prompt Source with requests that take several agents and span multiple sessions. We also expect users to want to see what changed, decide what goes live, and undo it if needed.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sign up for the &lt;a href="https://webflow.com/source#join" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Source Research Preview&lt;/a&gt; to try Source and help shape what we build next. Follow along with &lt;a href="https://webflow.com/blog/source-notes" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Source Notes&lt;/a&gt;, our ongoing product update series, or watch us build live on &lt;a href="https://webflow.com/source/livestreams" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;View Source&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;This article was originally published on December 10, 2026, on &lt;a href="https://webflow.com/blog/multi-agent-system-in-source" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;webflow.com&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/webflow-multi-agent-system/"&gt;How Webflow built a multi-agent system in Source&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Discover how Webflow engineered Source&amp;#039;s multi-agent architecture, handling agent handoffs, permissions, and latency optimizations.</content:encoded>
-    </item>
-    <item>
-      <title>I’m running browser tests from my terminal in natural language</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/natural-language-browser-testing/</link>
-      <dc:creator>Bhawana Kumari</dc:creator>
-      <pubDate>Sun, 13 Dec 2026 15:30:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>Developer tools</category>
-      <category>Software Testing</category>
-      <category>sponsor-testmu-ai</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846313</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/cdb321ba-aakash-dhage-5q0qow4l3le-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark abstract digital glitch art with sharp red and blue geometric fragments symbolizing hidden software bugs caught during AI-assisted development." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/cdb321ba-aakash-dhage-5q0qow4l3le-unsplash.jpg" /&gt;&lt;p&gt;I&amp;#8217;ve found a faster way to test my code: describe what I want to test in plain English, run it&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/natural-language-browser-testing/"&gt;I&amp;#8217;m running browser tests from my terminal in natural language&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/cdb321ba-aakash-dhage-5q0qow4l3le-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark abstract digital glitch art with sharp red and blue geometric fragments symbolizing hidden software bugs caught during AI-assisted development." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/cdb321ba-aakash-dhage-5q0qow4l3le-unsplash.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;I&amp;#8217;ve found a faster way to test my code: describe what I want to test in plain English, run it from my terminal, and let a tool do the clicking.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I needed this because I&amp;#8217;ve been &lt;a href="https://thenewstack.io/ai-agents-outpacing-testing/" data-type="link" data-id="https://thenewstack.io/ai-agents-outpacing-testing/" class="local-link"&gt;using AI coding agents&lt;/a&gt;, especially Claude Code and Codex, to build fast. But speed doesn&amp;#8217;t help if I still have to open the browser manually, click through the app, and confirm everything works. I was doing that every time, for every change.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Speed doesn&amp;#8217;t help if I still have to open the browser manually, click through the app, and confirm everything works.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The tool I used to solve this problem is &lt;a href="https://www.testmuai.com/kane-cli/?utm_source=thenewstack&amp;amp;utm_medium=content_collab&amp;amp;utm_campaign=browser-tests-from-my-terminal" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Kane CLI&lt;/a&gt;, built by TestMu AI (formerly LambdaTest). You give it a plain-English description of what you want it to test, and it opens a real Chrome browser, performs the task you asked for, and tells you whether it worked.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Let me walk you through how I used it to test an application I built, including a bug it caught that I wasn&amp;#8217;t expecting.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-getting-kane-cli-set-up" class="wp-block-heading"&gt;Getting Kane CLI set up&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Before I could use Kane CLI, I had to install it on my local machine. I wasn&amp;#8217;t sure what to expect, but it turned out to be one of the easier parts of the whole process.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I ran this command in my terminal, and within a few seconds, it was ready to go:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-npm install -g @testmuai/kane-cli
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;One thing to know: if you&amp;#8217;re installing with npm, you&amp;#8217;ll need Node.js 18 or higher and Chrome installed separately, since npm doesn&amp;#8217;t bundle it. If you&amp;#8217;re on macOS or Linux, you can also use Homebrew, which installs Chrome for you automatically and skips the Node.js requirement entirely.&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-brew install LambdaTest/kane/kane-cli
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;The &lt;a href="https://www.testmuai.com/docs/kane-cli-installation" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;installation docs&lt;/a&gt; cover platform-specific details if you run into anything unexpected.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;After installing Kane CLI, I needed to log in before I could use it. I ran:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-kane-cli login
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;That command opened my browser and showed me an authorization screen, asking me to confirm that I wanted Kane CLI to access my &lt;a href="https://www.testmuai.com/?utm_source=thenewstack&amp;amp;utm_medium=content_collab&amp;amp;utm_campaign=browser-tests-from-my-terminal" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;strong&gt;TestMu AI&lt;/strong&gt;&lt;/a&gt; account.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="582" src="https://cdn.thenewstack.io/media/2026/12/caa1a17e-image1-1024x582.png" alt="Screenshot of Kane CLI requesting access of TestMu AI account." class="wp-image-22846314"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;After approval, the browser displayed a quick confirmation. I was signed in, and I could head back to my terminal.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="575" src="https://cdn.thenewstack.io/media/2026/12/6e976ee5-image3-1024x575.png" alt="Screenshot of login confirmation." class="wp-image-22846315"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;And that was it. Kane CLI was installed, authenticated, and ready to start testing.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Running browser tests from the terminal&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The app I tested is a Next.js project I was already working on. It has a checkout page where you pick a product, choose a quantity, and optionally enter a coupon code before completing a purchase. Nothing too complicated, but enough going on to give Kane CLI something real to test.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That checkout page is what I pointed Kane CLI at for every test in this guide.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Coupon verification&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The first thing I wanted to check was whether applying a coupon code actually changed the total the way it was supposed to. My checkout page has a coupon field, and entering SAVE20 should cut 20% off the price.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;So I described that in plain English and ran it as a command in my terminal. The command has three parts:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;kane-cli run&lt;/code&gt;&lt;/strong&gt;, which tells Kane CLI to start a new test&lt;/li&gt;
-
-
-
-&lt;li&gt;A sentence in quotes, written in plain English, that describes exactly what I want it to check&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;--url&lt;/code&gt;&lt;/strong&gt;, followed by the page I want Kane CLI to open and test against&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Here&amp;rsquo;s what I ran:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-kane-cli run &amp;#039;Enter the coupon code SAVE20 and verify the final total shows $80.00&amp;#039; --url http://localhost:3000/checkout
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Kane CLI opened Chrome, navigated to the checkout page, entered SAVE20 in the coupon field, and read the final total from the order summary to verify it against my expectations.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="581" src="https://cdn.thenewstack.io/media/2026/12/ead3995d-image2-1024x581.png" alt="Screenshot of Kane CLI carrying out the task and passing it in 4 steps." class="wp-image-22846316"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It passed in 4 steps. Kane confirmed the coupon was applied, and the final total came to exactly $80.00, as expected.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Quantity verification&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Next, I wanted to verify that changing the quantity correctly updated the total. If I change the quantity from 1 to 2, the total should double.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I described that and ran it the same way:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-kane-cli run &amp;#039;Change the quantity from 1 to 2 and verify the final total shows $200.00&amp;#039; --url http://localhost:3000/checkout
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Kane CLI opened the checkout page, updated the quantity field from 1 to 2, and verified the final total against my expectations.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="528" src="https://cdn.thenewstack.io/media/2026/12/8210c94c-image5-1024x528.png" alt="Kane CLI passing the next test in 4 steps." class="wp-image-22846317"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It passed in 4 steps too. The total updated to $200.00, confirming the quantity change was reflected correctly in the order summary.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;A bug Kane CLI caught&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Before I got the discount logic right, Kane CLI &lt;a href="https://thenewstack.io/ai-generated-tests-false-passes/" data-type="link" data-id="https://thenewstack.io/ai-generated-tests-false-passes/" class="local-link"&gt;caught a bug&lt;/a&gt; in my code.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I ran the same coupon test you saw earlier, expecting the same pass:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-kane-cli run &amp;#039;Enter the coupon code SAVE20 and verify the final total shows $80.00&amp;#039; --url http://localhost:3000/checkout
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Instead, it failed. Kane entered SAVE20, read the final total, and got $90.00 instead of $80.00.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="629" src="https://cdn.thenewstack.io/media/2026/12/ead060a8-image4-1024x629.png" alt="Screenshot of Kane CLI applying the 20% coupon, yet only getting a 10% discount." class="wp-image-22846318"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;What made this useful wasn&amp;rsquo;t just that it failed; it was what Kane CLI told me. It noted that the coupon was accepted and applied, but checkout applied only a 10% discount to the $100 item, not the 20% the coupon was supposed to provide. So instead of a $20 discount, it only cut off $10, landing on $90.00 instead of $80.00.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The discount logic was applying the wrong percentage, even though the page copy still said &amp;#8216;SAVE20 applied, 20% discount added.'&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That&amp;rsquo;s when I realized the bug wasn&amp;rsquo;t in my test. It was in my code. The discount logic was applying the wrong percentage, even though the page copy still said &amp;ldquo;SAVE20 applied, 20% discount added.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Once I fixed the calculation, I reran the same test, and it passed with the total landing on $80.00, which is the result you saw in the coupon verification section above.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;What I learned from the experiment&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Plain English objectives worked exactly as expected for both the coupon and quantity checks. I described what I wanted to verify, and Kane CLI did it without me &lt;a href="https://thenewstack.io/automate-ai-agent-verification/" data-type="link" data-id="https://thenewstack.io/automate-ai-agent-verification/" class="local-link"&gt;writing a single line&lt;/a&gt; of test code.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;What stood out more was how Kane CLI explained itself when something failed. It didn&amp;#8217;t just say &amp;#8220;failed&amp;#8221;; it told me exactly why, which made the failure useful instead of just a red X to ignore.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A few things didn&amp;rsquo;t go smoothly on the first try, and they&amp;rsquo;re worth calling out:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Stale browser state&lt;/strong&gt;: One of my early runs failed because text from a previous run was still in the coupon field. Refreshing the page before each run fixed it.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Shell quoting&lt;/strong&gt;: This one had nothing to do with Kane CLI. I originally put &amp;#8220;&lt;strong&gt;$80.00&amp;#8243;&lt;/strong&gt; in double quotes. The shell interpreted &lt;strong&gt;$8&lt;/strong&gt; as a positional parameter and expanded it before Kane CLI ever received the command, turning &lt;strong&gt;$80.00&lt;/strong&gt; into &lt;strong&gt;0.00&lt;/strong&gt;. Switching to single quotes stopped the shell from expanding the &lt;strong&gt;$&lt;/strong&gt;. It&amp;#8217;s an easy trap if your objective contains a dollar sign, especially since Kane CLI never sees the mistake; it just runs whatever the shell hands it. It&amp;#8217;s worth noting that Kane CLI&amp;#8217;s own documentation examples use double quotes, so anyone copying that pattern with a price in their objective could run into the same thing.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;It didn&amp;#8217;t just say &amp;#8216;failed&amp;#8217;; it told me exactly why, which made the failure useful instead of just a red X to ignore.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As for the limitations, Kane CLI only tests what you point it at. It needs a URL it can reach, whether that&amp;#8217;s local, staging, or production, and it checks the specific outcome you describe. It doesn&amp;#8217;t explore your app on its own or look for unrelated issues elsewhere on the page.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Where this workflow fits&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This solved the problem I was facing at the moment. It lets me verify that the code my AI coding agent generates actually works, without having to click through the app myself every time.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It&amp;#8217;s also useful for quick smoke tests. Sometimes I just want to know if something still works after a change. Writing one plain English sentence for that is faster than writing and maintaining a test script.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;There are probably other places Kane CLI could fit in, such as CI pipelines and regression checks, though I haven&amp;#8217;t tested that myself. For now, this is the problem I needed it to solve, and it&amp;#8217;s not meant to replace a full test suite. It&amp;#8217;s a faster way to confirm that one specific thing works, right when I need to know.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Conclusion&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I didn&amp;#8217;t expect a plain English sentence in my terminal to catch a real bug in my own code. But that&amp;#8217;s exactly what happened. Kane CLI didn&amp;#8217;t just confirm my checkout page worked; it caught something I would&amp;#8217;ve missed if I&amp;#8217;d only glanced at the page myself.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Testing from the terminal, in plain English, turned out to be more than just a faster way to click through a flow. It showed me something a quick manual check probably wouldn&amp;#8217;t have caught.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/natural-language-browser-testing/"&gt;I&amp;#8217;m running browser tests from my terminal in natural language&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Test web apps from your terminal using plain English. See how Kane CLI automates browser checks, verifies AI code, and catches subtle bugs.</content:encoded>
-    </item>
-    <item>
-      <title>Build a zero-shot time series forecast with Chronos-2 and InfluxDB 3</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/zero-shot-forecast-chronos-influxdb/</link>
-      <dc:creator>Peter Barnett</dc:creator>
-      <pubDate>Sun, 13 Dec 2026 14:30:00 +0000</pubDate>
-      <category>AI Engineering</category>
-      <category>Data</category>
-      <category>Databases</category>
-      <category>sponsor-influxdata</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846298</guid>
-      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/9f3656fa-alex-shuper-pn88e7yhn0w-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D green and black digital waveform surging into sharp peaks, illustrating zero-shot time series forecasting." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9f3656fa-alex-shuper-pn88e7yhn0w-unsplash.jpg" /&gt;&lt;p&gt;On July 22, hourly electricity demand on the Texas grid hit a record 91.1 GW. By then, the window to&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/zero-shot-forecast-chronos-influxdb/"&gt;Build a zero-shot time series forecast with Chronos-2 and InfluxDB 3&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/9f3656fa-alex-shuper-pn88e7yhn0w-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D green and black digital waveform surging into sharp peaks, illustrating zero-shot time series forecasting." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9f3656fa-alex-shuper-pn88e7yhn0w-unsplash.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;On July 22, hourly electricity demand on the Texas grid&lt;/strong&gt; &lt;a href="https://www.eia.gov/todayinenergy/detail.php?id=67906" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;hit a record 91.1 GW&lt;/a&gt;. By then, the window to prepare for that evening&amp;rsquo;s peak had already narrowed. The useful forecast would have come a day earlier, when operators could still act on it. So how close can a model get to predicting when demand will peak, and how high it will go using just three days of hourly readings?&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Classic forecasting can mean fitting and maintaining a model for every series, which breaks down when you have hundreds or thousands. &lt;a href="https://thenewstack.io/google-timesfm-3-multivariate-forecasting/" data-type="link" data-id="https://thenewstack.io/google-timesfm-3-multivariate-forecasting/" class="local-link"&gt;Time series foundation models&lt;/a&gt; change this by forecasting on &lt;a href="https://www.influxdata.com/learn/what-is-time-series-data-and-analysis/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;time series data&lt;/a&gt; they have never seen before, with no training step required. Chronos-2, Amazon&amp;#8217;s open-source time series model, provides a series&amp;#8217; recent history and returns a probabilistic forecast, with no training on your data.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Time series foundation models change this by forecasting on time series data they have never seen before, with no training step required.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In this tutorial, you&amp;#8217;ll pull real ERCOT electricity demand from the US Energy Information Administration every hour and store it in a &lt;a href="https://www.influxdata.com/learn/what-is-time-series-database/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;time series database&lt;/a&gt;. Then you&amp;#8217;ll forecast the next 24 hours with Chronos-2, chart real data against the forecast, and see how the model did on the record day. Everything runs inside InfluxDB 3.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;You&amp;#8217;ll learn how to:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;Run &lt;a href="https://thenewstack.io/how-a-python-processing-engine-speeds-time-series-data-processing/" data-type="link" data-id="https://thenewstack.io/how-a-python-processing-engine-speeds-time-series-data-processing/" class="local-link"&gt;InfluxDB 3&lt;/a&gt; and InfluxDB 3 Explorer with Docker Compose&lt;/li&gt;
-
-
-
-&lt;li&gt;Write a scheduled Processing Engine plugin that ingests data directly from an API&lt;/li&gt;
-
-
-
-&lt;li&gt;Add zero-shot forecasting with the official Chronos-2 plugin&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h2 id="h-what-are-time-series-foundation-models" class="wp-block-heading"&gt;What are time series foundation models?&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Time series foundation models are pretrained on massive collections of real and synthetic &lt;a href="https://thenewstack.io/influxdata-ceo-evan-kaplan-interview/" data-type="link" data-id="https://thenewstack.io/influxdata-ceo-evan-kaplan-interview/" class="local-link"&gt;time series data&lt;/a&gt;, the way LLMs are pretrained on text. They work zero-shot: hand the model a series&amp;#8217; history, and it returns a forecast.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;There is no per-series training, tuning, or retraining pipeline. One model serves many series and gives useful forecasts from short histories. The output is probabilistic, so you get quantiles you can turn into prediction intervals. All of this means far less ML operations work. However, they are not magic; check forecasts against simple baselines on your own data before relying on them in production.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;There is no per-series training, tuning, or retraining pipeline. One model serves many series and gives useful forecasts from short histories.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.amazon.science/blog/introducing-chronos-2-from-univariate-to-universal-forecasting" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Chronos-2&lt;/a&gt; is Amazon&amp;#8217;s time series foundation model, released by the Amazon Sciences team. It is a 120M-parameter encoder-only model that handles univariate, multivariate, and covariate forecasting. It returns quantile forecasts, so you get a median plus a range of likely outcomes, and accepts up to 8,192 context tokens. It is Apache 2.0 licensed and runs on CPU, so you don&amp;#8217;t need a GPU for lighter workloads. InfluxData ships an official Chronos forecasting plugin for the &lt;a href="https://docs.influxdata.com/influxdb3/enterprise/plugins/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxDB 3 Processing Engine&lt;/a&gt;, which is what we&amp;#8217;ll use in this tutorial.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Getting started&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Two Processing Engine triggers do all the work. One fetches the latest ERCOT demand every hour; the other forecasts the next 24 hours every 6 hours. &lt;a href="https://docs.influxdata.com/influxdb3/explorer/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxDB Explorer&lt;/a&gt; charts both tables. No extra services, schedulers, or model servers.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="563" src="https://cdn.thenewstack.io/media/2026/12/7629f900-image-1024x563.png" alt="Infographic of the tutorial pipeline." class="wp-image-22846299" /&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Prerequisites&lt;/h3&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;Docker with Compose v2&lt;/li&gt;
-
-
-
-&lt;li&gt;A free EIA API key from &lt;a href="https://www.eia.gov/opendata/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;eia.gov/opendata&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Create the project folder&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The plugins folder will hold your plugin code:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-mkdir chronos-influxdb &amp;amp;amp;&amp;amp;amp; cd chronos-influxdb
-mkdir plugins
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;h3 class="wp-block-heading"&gt;Create a .env file&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This file will hold two secrets: your EIA key and a random key that keeps Explorer&amp;#8217;s saved connection across container restarts. Docker Compose reads &lt;code&gt;.env&lt;/code&gt; automatically and fills in each $&lt;code&gt;{...}&lt;/code&gt; in &lt;code&gt;compose.yaml&lt;/code&gt;. This keeps the EIA key out of trigger settings, which anyone with a token can read. To keep the EIA key out of your shell history, add that line in an editor instead. If you change &lt;code&gt;.env&lt;/code&gt; later, run docker &lt;code&gt;compose up -d&lt;/code&gt; again to apply it.&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-echo &amp;quot;EIA_API_KEY=paste-your-eia-key-here&amp;quot; &amp;amp;gt; .env
-echo &amp;quot;SESSION_SECRET_KEY=$(openssl rand -hex 32)&amp;quot; &amp;amp;gt;&amp;amp;gt; .env
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;h3 class="wp-block-heading"&gt;Create your Docker compose file&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This file configures Docker to run InfluxDB 3 Core with the Processing Engine enabled, plus InfluxDB 3 Explorer.&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-services:
-  influxdb3-core:
-    image: influxdb:3.12.2-core
-    container_name: influxdb3-core
-    ports:
-      - &amp;quot;127.0.0.1:8181:8181&amp;quot;
-    command:
-      - influxdb3
-      - serve
-      - --node-id=node0
-      - --object-store=file
-      - --data-dir=/var/lib/influxdb3/data
-      - --plugin-dir=/plugins
-      - --virtual-env-location=/var/lib/influxdb3/venv
-      # Optional: allow more than 432 Parquet files per query
-      # (for longer history; see the query file limit note).
-      # - --query-file-limit=1000
-    environment:
-      EIA_API_KEY: ${EIA_API_KEY}
-      HF_HOME: /var/lib/influxdb3/hf_cache
-    volumes:
-      - influxdb3-data:/var/lib/influxdb3
-      - ./plugins:/plugins:ro
-
-  explorer:
-    image: influxdata/influxdb3-ui:1.11.2
-    container_name: influxdb3-explorer
-    ports:
-      - &amp;quot;127.0.0.1:8888:8080&amp;quot;
-    environment:
-      SESSION_SECRET_KEY: ${SESSION_SECRET_KEY}
-    volumes:
-      - explorer-db:/db
-
-volumes:
-  influxdb3-data:
-  explorer-db:
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;A few details are worth knowing:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;Both ports bind to &lt;code&gt;127.0.0.1&lt;/code&gt;, so only your machine can reach them, even before you create a token.&lt;/li&gt;
-
-
-
-&lt;li&gt;The &lt;code&gt;influxdb3-data&lt;/code&gt; volume holds your data, the &lt;a class="wpil_keyword_link local-link" href="https://thenewstack.io/the-top-5-python-packages-and-what-they-do" title="Python packages" data-wpil-keyword-link="linked" data-wpil-monitor-id="4143"&gt;Python packages&lt;/a&gt;, and the downloaded model, so all three survive &lt;code&gt;docker compose down&lt;/code&gt; and &lt;code&gt;up&lt;/code&gt;.&lt;/li&gt;
-
-
-
-&lt;li&gt;Your &lt;code&gt;plugins&lt;/code&gt; folder is mounted read-only: InfluxDB can run your plugin code but never change it.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Now, start everything with the following command:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-docker compose up -d
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;h3 class="wp-block-heading"&gt;Create an admin token&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Copy it from the output (it starts with &lt;code&gt;apiv3_&lt;/code&gt; and is shown only once), then export it.&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-docker exec influxdb3-core influxdb3 create token --admin
-&lt;/pre&gt;&lt;/div&gt;
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-export INFLUXDB3_AUTH_TOKEN=&amp;quot;paste-your-token-here&amp;quot;
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Your shell fills in &lt;code&gt;$INFLUXDB3_AUTH_TOKEN&lt;/code&gt; in the commands below. Export it again in any new terminal.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Create a database&lt;/h3&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-docker exec influxdb3-core influxdb3 create database energy \
-  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot;
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;h3 class="wp-block-heading"&gt;Install the Python packages the Chronos plugin needs&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The first line of this requirements file points pip at PyTorch&amp;#8217;s CPU-only builds&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-cat &amp;amp;gt; plugins/requirements.txt &amp;amp;lt;&amp;amp;lt;&amp;#039;EOF&amp;#039;
---extra-index-url https://download.pytorch.org/whl/cpu
-torch
-chronos-forecasting
-influxdata-plugin-utils
-EOF
-&lt;/pre&gt;&lt;/div&gt;
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-docker exec influxdb3-core influxdb3 install package \
-  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
-  -r /plugins/requirements.txt
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;The installation should take a few minutes.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Connect Explorer&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Open http://localhost:8888 and select &lt;strong&gt;Add Server&lt;/strong&gt;, then enter a name, the URL &lt;code&gt;http://influxdb3-core:8181&lt;/code&gt; (the Compose service name), and your token.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="649" src="https://cdn.thenewstack.io/media/2026/12/6bbe6a5c-image-1024x649.png" alt="Screenshot of the &amp;quot;Add New Server&amp;quot; function in Explorer." class="wp-image-22846301" /&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Adding the InfluxDB 3 Core connection in Explorer. The URL uses the Compose service name.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;A note on InfluxDB 3 Core&amp;#8217;s query file limit&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;InfluxDB 3 Core limits each query to 432 Parquet files by default (&lt;a href="https://docs.influxdata.com/influxdb3/core/reference/config-options/#query-file-limit" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;code&gt;--query-file-limit&lt;/code&gt;&lt;/a&gt;). Core stores data in 10-minute files, so that covers up to 72 hours. It covers less if the same 10-minute block is written at different times. This tutorial stays inside the default: it forecasts 72 hours of history, writes each hour of demand only once, and refreshes the forecast every six hours. Always filter queries by time. For longer histories, uncomment &lt;code&gt;--query-file-limit&lt;/code&gt; in &lt;code&gt;compose.yaml&lt;/code&gt;, at the cost of more memory and slower queries. Or use &lt;a href="https://www.influxdata.com/products/influxdb3-enterprise/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxDB 3 Enterprise&lt;/a&gt;, which compacts files to maintain query performance across larger datasets.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Ingesting ERCOT demand every hour&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.eia.gov/electricity/930-content/about.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;EIA-930&lt;/a&gt; is hourly data from balancing authorities across the Lower 48 states. Each UTC timestamp marks the end of its hour. The &lt;a href="https://www.eia.gov/opendata/documentation.php" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;API&lt;/a&gt; returns at most 5,000 rows per request, with values as strings.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Each run asks InfluxDB for the newest hour it has and fetches only newer hours. The first run loads the 72 most recent hours. After that, it writes each hour once.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Create &lt;code&gt;plugins/eia_ingest.py&lt;/code&gt;:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-import json
-import os
-import urllib.error
-import urllib.parse
-import urllib.request
-from datetime import datetime, timedelta, timezone
-
-EIA_URL = &amp;quot;https://api.eia.gov/v2/electricity/rto/region-data/data/&amp;quot;
-
-
-def newest_stored_hour(influxdb3_local, region):
-    &amp;quot;&amp;quot;&amp;quot;Return the newest hour already in grid_demand, or None if there is none.&amp;quot;&amp;quot;&amp;quot;
-    try:
-        rows = influxdb3_local.query(
-            &amp;quot;SELECT max(time) AS last FROM grid_demand &amp;quot;
-            &amp;quot;WHERE region = $region AND time &amp;amp;gt; now() - INTERVAL &amp;#039;3 days&amp;#039;&amp;quot;,
-            {&amp;quot;region&amp;quot;: region},
-        )
-    except Exception:
-        return None  # grid_demand doesn&amp;#039;t exist until the first write
-    if not rows or rows&amp;#x5B;0]&amp;#x5B;&amp;quot;last&amp;quot;] is None:
-        return None
-    return datetime.fromtimestamp(rows&amp;#x5B;0]&amp;#x5B;&amp;quot;last&amp;quot;] / 1e9, tz=timezone.utc)
-
-
-def fetch_eia(api_key, params):
-    url = EIA_URL + &amp;quot;?&amp;quot; + urllib.parse.urlencode(params)
-    request = urllib.request.Request(url, headers={&amp;quot;X-Api-Key&amp;quot;: api_key})
-    with urllib.request.urlopen(request, timeout=30) as resp:
-        return json.load(resp)&amp;#x5B;&amp;quot;response&amp;quot;]&amp;#x5B;&amp;quot;data&amp;quot;]
-
-
-def process_scheduled_call(influxdb3_local, call_time, args=None):
-    args = args or {}
-    region = args.get(&amp;quot;region&amp;quot;, &amp;quot;ERCO&amp;quot;)
-    backfill_hours = int(args.get(&amp;quot;backfill_hours&amp;quot;, &amp;quot;72&amp;quot;))
-    api_key = os.environ.get(&amp;quot;EIA_API_KEY&amp;quot;)
-    if not api_key:
-        influxdb3_local.error(&amp;quot;EIA_API_KEY is not set in the InfluxDB container&amp;quot;)
-        return
-
-    params = {
-        &amp;quot;frequency&amp;quot;: &amp;quot;hourly&amp;quot;,
-        &amp;quot;data&amp;#x5B;0]&amp;quot;: &amp;quot;value&amp;quot;,
-        &amp;quot;facets&amp;#x5B;respondent]&amp;#x5B;]&amp;quot;: region,
-        &amp;quot;facets&amp;#x5B;type]&amp;#x5B;]&amp;quot;: &amp;quot;D&amp;quot;,
-        &amp;quot;sort&amp;#x5B;0]&amp;#x5B;column]&amp;quot;: &amp;quot;period&amp;quot;,
-    }
-    last = newest_stored_hour(influxdb3_local, region)
-    if last is None:
-        # First run: the newest backfill_hours hours that EIA has published.
-        params.update({&amp;quot;sort&amp;#x5B;0]&amp;#x5B;direction]&amp;quot;: &amp;quot;desc&amp;quot;, &amp;quot;length&amp;quot;: backfill_hours})
-    else:
-        # Later runs: only hours newer than the newest one stored.
-        start = last + timedelta(hours=1)
-        params.update({
-            &amp;quot;sort&amp;#x5B;0]&amp;#x5B;direction]&amp;quot;: &amp;quot;asc&amp;quot;,
-            &amp;quot;start&amp;quot;: start.strftime(&amp;quot;%Y-%m-%dT%H&amp;quot;),
-            &amp;quot;length&amp;quot;: 5000,
-        })
-
-    try:
-        rows = fetch_eia(api_key, params)
-    except urllib.error.HTTPError as err:
-        influxdb3_local.error(f&amp;quot;EIA request failed with HTTP {err.code}; check EIA_API_KEY in .env&amp;quot;)
-        return
-    except urllib.error.URLError as err:
-        influxdb3_local.error(f&amp;quot;Cannot reach the EIA API: {err.reason}&amp;quot;)
-        return
-
-    written = 0
-    for row in rows:
-        if row&amp;#x5B;&amp;quot;value&amp;quot;] is None:
-            continue  # EIA sometimes publishes an hour before its value
-        ts = datetime.strptime(row&amp;#x5B;&amp;quot;period&amp;quot;], &amp;quot;%Y-%m-%dT%H&amp;quot;).replace(tzinfo=timezone.utc)
-        line = LineBuilder(&amp;quot;grid_demand&amp;quot;)
-        line.tag(&amp;quot;region&amp;quot;, row&amp;#x5B;&amp;quot;respondent&amp;quot;])
-        line.float64_field(&amp;quot;demand_mwh&amp;quot;, float(row&amp;#x5B;&amp;quot;value&amp;quot;]))
-        line.time_ns(int(ts.timestamp()) * 1_000_000_000)
-        influxdb3_local.write(line)
-        written += 1
-
-    influxdb3_local.info(f&amp;quot;Wrote {written} new hours of {region} demand&amp;quot;)
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;The Processing Engine supplies &lt;code&gt;LineBuilder&lt;/code&gt; and &lt;code&gt;influxdb3_local&lt;/code&gt;. Now create the hourly trigger. &lt;code&gt;--path&lt;/code&gt; is relative to the plugin directory, and &lt;code&gt;--trigger-arguments&lt;/code&gt; sets the region and backfill length.&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-docker exec influxdb3-core influxdb3 create trigger \
-  --database energy \
-  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
-  --path &amp;quot;eia_ingest.py&amp;quot; \
-  --trigger-spec &amp;quot;every:1h&amp;quot; \
-  --trigger-arguments &amp;quot;region=ERCO,backfill_hours=72&amp;quot; \
-  eia_ingest
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;An &lt;code&gt;every:1h&lt;/code&gt; trigger first runs at the top of the next hour, not when you create it. To load data now, create a temporary copy that runs every minute:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-docker exec influxdb3-core influxdb3 create trigger \
-  --database energy \
-  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
-  --path &amp;quot;eia_ingest.py&amp;quot; \
-  --trigger-spec &amp;quot;every:1m&amp;quot; \
-  --trigger-arguments &amp;quot;region=ERCO,backfill_hours=72&amp;quot; \
-  eia_ingest_now
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Wait a minute for the plugin to run, then check the logs for &lt;code&gt;Wrote 72 new hours of ERCO demand&lt;/code&gt;. If you see an &lt;code&gt;EIA request failed with HTTP 403&lt;/code&gt; instead, fix the key in .env and run &lt;code&gt;docker compose up -d&lt;/code&gt; to confirm your API token is valid and able to request data from the API.&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-docker exec influxdb3-core influxdb3 query --database _internal \
-  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
-  &amp;quot;SELECT event_time, trigger_name, log_text FROM system.processing_engine_logs WHERE event_time &amp;amp;gt; now() - INTERVAL &amp;#039;1 hour&amp;#039; ORDER BY event_time DESC LIMIT 10&amp;quot;
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Then delete the temporary trigger so the hourly one takes over.&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-docker exec influxdb3-core influxdb3 delete trigger \
-  --database energy \
-  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
-  --force \
-  eia_ingest_now
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;To check the data, open &lt;strong&gt;Query Data &amp;gt; Data Explorer&lt;/strong&gt;, select the energy database, run this query, and switch the view to &lt;strong&gt;Line&lt;/strong&gt;. EIA publishes with a short delay so that the newest point may be an hour or two old. Explorer shows times in your browser&amp;#8217;s time zone, while the data is stored in UTC.&amp;nbsp;&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-SELECT time, demand_mwh
-FROM grid_demand
-WHERE time &amp;amp;gt; now() - INTERVAL &amp;#039;72 hours&amp;#039;
-ORDER BY time
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/25dc148f-image-1024x640.png" alt="Chart showing three days of ERCOT demand." class="wp-image-22846308" /&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Three days of ERCOT demand, loaded by the ingest plugin.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Forecasting the next 24 hours&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The &lt;a href="https://docs.influxdata.com/influxdb3/core/plugins/library/official/chronos-forecasting/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Chronos plugin&lt;/a&gt; reads a window of history, runs Chronos-2, and writes the forecast back as a regular table. The &lt;code&gt;gh:&lt;/code&gt; prefix loads it straight from the &lt;a href="https://docs.influxdata.com/influxdb3/core/plugins/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;plugin library&lt;/a&gt;, so there is nothing to download.&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-docker exec influxdb3-core influxdb3 create trigger \
-  --database energy \
-  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
-  --path &amp;quot;gh:influxdata/chronos_forecasting/chronos_forecasting.py&amp;quot; \
-  --trigger-spec &amp;quot;cron:0 5 */6 * * *&amp;quot; \
-  --trigger-arguments &amp;quot;source_measurement=grid_demand,field=demand_mwh,window=72h,horizon_steps=24,model=amazon/chronos-2,target_measurement=demand_forecast&amp;quot; \
-  chronos_forecast
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;What the arguments do:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;code&gt;source_measurement&lt;/code&gt; and &lt;code&gt;field:&lt;/code&gt; the series to forecast.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;code&gt;window=72h:&lt;/code&gt; 72 hours of history, which stays inside Core&amp;#8217;s default query file limit.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;code&gt;horizon_steps=24&lt;/code&gt;: 24 steps at the data&amp;#8217;s hourly spacing, so 24 hours.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;code&gt;model=amazon/chronos-2&lt;/code&gt;: the plugin defaults to the smaller &lt;code&gt;chronos-bolt-tiny&lt;/code&gt;, so set Chronos-2 explicitly.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;code&gt;target_measurement=demand_forecast&lt;/code&gt;: a simple table name to query.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;code&gt;cron:0 5 */6 * * *&lt;/code&gt;: every 6 hours, at 00:05, 06:05, 12:05 and 18:05 UTC. The 5-minute offset lets the hourly ingest finish first, so each forecast starts from the newest hour. Each run rewrites the next 24 hours, so fewer runs mean fewer files per hour.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Each row in &lt;code&gt;demand_forecast&lt;/code&gt; is one future hour, starting one step after the last actual:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;Fields: &lt;code&gt;forecast&lt;/code&gt; (the median), &lt;code&gt;lower_80/upper_80&lt;/code&gt; and &lt;code&gt;lower_50/upper_50&lt;/code&gt; (the bounds of the 80% and 50% intervals), plus &lt;code&gt;step&lt;/code&gt;, &lt;code&gt;points_read&lt;/code&gt; and &lt;code&gt;run_time&lt;/code&gt;.&lt;/li&gt;
-
-
-
-&lt;li&gt;Tags: &lt;code&gt;field&lt;/code&gt;, &lt;code&gt;model&lt;/code&gt;, &lt;code&gt;source_measurement&lt;/code&gt;, and the series tag &lt;code&gt;region&lt;/code&gt;.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For a first forecast now, use the same one-minute trick:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-docker exec influxdb3-core influxdb3 create trigger \
-  --database energy \
-  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
-  --path &amp;quot;gh:influxdata/chronos_forecasting/chronos_forecasting.py&amp;quot; \
-  --trigger-spec &amp;quot;every:1m&amp;quot; \
-  --trigger-arguments &amp;quot;source_measurement=grid_demand,field=demand_mwh,window=72h,horizon_steps=24,model=amazon/chronos-2,target_measurement=demand_forecast&amp;quot; \
-  chronos_forecast_now
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;The first run also downloads the model weights (about 450 MB). Rerun the log query from earlier during the data ingestion section until you see &lt;code&gt;Wrote 24 forecast rows&lt;/code&gt;, then delete the temporary trigger.&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-docker exec influxdb3-core influxdb3 delete trigger \
-  --database energy \
-  --token &amp;quot;$INFLUXDB3_AUTH_TOKEN&amp;quot; \
-  --force \
-  chronos_forecast_now
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Later runs reuse the loaded model or reload it from the cache in the influxdb3-data volume after a restart, and the forecast itself takes under a second on CPU. If it runs before ingest has data, the log shows &lt;code&gt;Table 'grid_demand' not found&lt;/code&gt;, or &lt;code&gt;too_few_points&lt;/code&gt; with fewer than 10 points.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Actual data vs forecast in Explorer&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The query below returns the last 48 hours of actual demand, the forecast, and its 80% band. Paste it into Data Explorer and pick &lt;strong&gt;Line&lt;/strong&gt;.&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; title: ; notranslate"&gt;
-SELECT time,
-       demand_mwh AS actual,
-       CAST(NULL AS DOUBLE) AS forecast,
-       CAST(NULL AS DOUBLE) AS lower_80,
-       CAST(NULL AS DOUBLE) AS upper_80
-FROM grid_demand
-WHERE time &amp;amp;gt; now() - INTERVAL &amp;#039;48 hours&amp;#039;
-UNION ALL
-SELECT time, CAST(NULL AS DOUBLE), forecast, lower_80, upper_80
-FROM demand_forecast
-WHERE time &amp;amp;gt; now() - INTERVAL &amp;#039;24 hours&amp;#039;
-ORDER BY time
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/ea8b2b30-image-1024x640.png" alt="Chart showing actual demand, then the Chronos-2 forecast and its 80% prediction interval." class="wp-image-22846309" /&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Actual demand, then the Chronos-2 forecast and its 80% prediction interval.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The chart keeps itself current. New demand arrives at the top of every hour, and a new forecast arrives at 00:05, 06:05, 12:05, and 18:05 UTC.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Each run overwrites the hours it covers, so the table holds the latest forecast for every hour. Forecasts for past hours stay, so you can soon see forecasts and actual data side by side.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Extending the tutorial&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Here are a few ways you can take what you&amp;rsquo;ve built here and expand on it:&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Utilize more historical data.&lt;/strong&gt; Weeks of context let Chronos-2 learn weekday and weekend patterns. Raise &lt;code&gt;--query-file-limit&lt;/code&gt; on Core, or move to InfluxDB 3 Enterprise, which compacts files so long ranges stay fast.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Measure accuracy.&lt;/strong&gt; Keep each run&amp;#8217;s forecast with a forecast-origin tag. Compare it against live data, EIA&amp;#8217;s own day-ahead forecast (type DF in the same route), and a seasonal-naive baseline.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Plan for peaks.&lt;/strong&gt; Chronos-2 returns quantiles from 1% to 99%, and the plugin writes 50% and 80% intervals by default. Adding 95% and 99% upper bounds gives a capacity-planning view of how high demand could go.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Flag anomalies.&lt;/strong&gt; Flag anomalies when new data falls far outside the forecast range, and alert on it.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Add what you know about the future.&lt;/strong&gt; Pass holidays, maintenance windows, or a temperature forecast to Chronos-2 as covariates to sharpen forecasts around known events.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Forecast more regions.&lt;/strong&gt; Add an ingest trigger per balancing authority, such as PJM or NYIS, with its own &lt;code&gt;region&lt;/code&gt; argument. Then add &lt;code&gt;group_by=region&lt;/code&gt; to the forecast trigger so each region gets its own forecast.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Forecast on demand.&lt;/strong&gt; The same plugin supports an HTTP trigger that returns a forecast as JSON for apps and notebooks.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Wrapping up&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Real grid data now flows in every hour, Chronos-2 forecasts the next 24 hours every six hours, and Explorer shows both. No model training and no extra service to run.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The same two triggers work for any series in InfluxDB, from servers to sensors.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The same two triggers work for any series in InfluxDB, from servers to sensors.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.influxdata.com/influxdb-signup/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Download InfluxDB 3&lt;/a&gt; and point the Chronos plugin at your own data. Browse the &lt;a href="https://docs.influxdata.com/influxdb3/core/plugins/library/official/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;plugin library&lt;/a&gt; for more Processing Engine plugins to see how you can combine them to do more with your data.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/zero-shot-forecast-chronos-influxdb/"&gt;Build a zero-shot time series forecast with Chronos-2 and InfluxDB 3&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Build a zero-shot time series forecast inside InfluxDB 3 using Amazon’s Chronos-2 plugin and live API data—no model training required.</content:encoded>
     </item>
   </channel>
 </rss>
