@@ -5,7 +5,7 @@
     <atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
     <link>https://thenewstack.io/blog/</link>
     <description />
-    <lastBuildDate>Wed, 16 Dec 2026 23:09:47 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 21:07:17 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,753 @@
       <height>32</height>
     </image>
     <item>
+      <title>OpenCode ditches Electron for Rust and claims its desktop app is up to 100x faster</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/opencode-rust-desktop-rewrite/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Thu, 17 Dec 2026 21:07:15 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Developer tools</category>
+      <category>Rust</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22846969</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/145c865c-getty-images-qpvue7pvgzi-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Blur indicating speed and fast motion" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/145c865c-getty-images-qpvue7pvgzi-unsplash-1-scaled.jpg" /&gt;&lt;p&gt;OpenCode 2.6.0, released Thursday, replaces Electron with a native Rust desktop application built on Rune. OpenCode claims performance improvements of&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/opencode-rust-desktop-rewrite/"&gt;OpenCode ditches Electron for Rust and claims its desktop app is up to 100x faster&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/145c865c-getty-images-qpvue7pvgzi-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Blur indicating speed and fast motion" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/145c865c-getty-images-qpvue7pvgzi-unsplash-1-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;OpenCode 2.6.0, released Thursday, replaces Electron with a native Rust desktop application built on Rune. &lt;/strong&gt;OpenCode claims performance improvements of up to 100x, memory usage as low as 40 MB on the CPU side, and 90 MB on the GPU side in Windows Task Manager, and installers up to 40% smaller.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;OpenCode claims performance improvements of up to 100x&amp;#8230;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;h2 id="h-rust-replaces-electron" class="wp-block-heading"&gt;Rust replaces Electron&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The &lt;a href="https://github.com/anomalyco/opencode/pull/70567" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;rewrite&lt;/a&gt; replaces OpenCode&amp;#8217;s SolidJS web client with a Rust-based WebAssembly implementation that requires JavaScript Promise Integration (JSPI) and optionally supports WebGPU.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The desktop application incorporates Ghostty&amp;#8217;s terminal engine and &lt;a href="https://github.com/anomalyco/opencode/blob/dev/packages/desktop/README.md" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;virtualized code views&lt;/a&gt;, and the move extends a pattern OpenCode developer &lt;a href="https://thdxr.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Dax Raad &lt;/a&gt;has already pushed lower in the stack, having &lt;a href="https://thenewstack.io/opencode-browse-rust-rewrite/" class="local-link"&gt;rebuilt the Browse automation tool in Rust&lt;/a&gt; and cut its per-connector memory use by around 97%. &lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;By removing Chromium from the startup process, OpenCode avoids loading a browser engine unless the integrated browser is enabled&amp;#8230;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;By removing Chromium from the startup process, OpenCode avoids loading a browser engine unless the integrated browser is enabled, in which case a separate 134 MB to 186 MB download runs in the background.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The release notes, however, don&amp;rsquo;t specify which operations are up to 100x faster or how those performance gains were measured.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-where-the-tokens-go" class="wp-block-heading"&gt;Where the tokens go&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company had previously let Claude sessions with a 1-million-token context window reach 850,000 tokens before automatically compacting them. That threshold has been lowered to 367,200 tokens, following &lt;a href="https://thenewstack.io/claude-code-400k-autocompact/" class="local-link"&gt;Anthropic&amp;rsquo;s decision to reduce Claude Code&amp;rsquo;s working context window to 400,000 tokens&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In the &lt;a href="https://github.com/anomalyco/opencode/pull/69198" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;pull request&lt;/a&gt;, a contributor analyzed 60 days of usage from one OpenCode user who worked primarily with Claude Opus 5.5. Only 252 of the 3,962 sessions surpassed 367,000 tokens, but they accounted for 74% of spending.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;The contributor calculated that earlier compaction could cut the cost of a 320-step session from $36.90 to $20.60, saving an estimated 17% across the 60 days analyzed.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The contributor calculated that earlier compaction could cut the cost of a 320-step session from $36.90 to $20.60, saving an estimated 17% across the 60 days analyzed.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Longer sessions will compact roughly 2.6 times as often, and the cost estimates don&amp;#8217;t factor in agents having to reread files or recover lost context. Developers who want to keep the full context window can override the default using &lt;code&gt;limit.context&lt;/code&gt;.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-aligning-with-codex-limits" class="wp-block-heading"&gt;Aligning with Codex limits&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The harness now &lt;a href="https://github.com/anomalyco/opencode/pull/70839" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;matches Codex&amp;rsquo;s 500,000-token input limit&lt;/a&gt; for GPT-6.1 and newer Sol and Terra models accessed through direct OpenAI API keys. Higher long-context pricing still kicks in above 272,000 tokens.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-two-levels-of-delegation" class="wp-block-heading"&gt;Two levels of delegation&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;OpenCode has &lt;a href="https://github.com/anomalyco/opencode/pull/70264" target="_blank" rel="noreferrer noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;raised the default subagent nesting depth from one to two&lt;/a&gt;, giving the built-in &lt;code&gt;general&lt;/code&gt; agent permission to delegate work while keeping the restriction on &lt;code&gt;explore&lt;/code&gt;. &lt;a href="https://github.com/anomalyco/opencode/pull/71503" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Cross-session tools&lt;/a&gt; are now enabled by default in local environments but remain unavailable in workspace sandboxes.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The terminal now &lt;a href="https://github.com/anomalyco/opencode/pull/71264" target="_blank" rel="noreferrer noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;tracks spending by immediate child agents&lt;/a&gt;. OpenCode hasn&amp;#8217;t quantified the cost of nested delegation, but Anthropic&amp;#8217;s recent &lt;a href="https://thenewstack.io/anthropic-claude-harness-audit" target="_blank" rel="noreferrer noopener" class="local-link"&gt;harness audit&lt;/a&gt; found that mandatory delegation to a specialist subagent increased costs per ticket by roughly 55% in some enterprise deployments.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/opencode-rust-desktop-rewrite/"&gt;OpenCode ditches Electron for Rust and claims its desktop app is up to 100x faster&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+    </item>
+    <item>
+      <title>How enterprises can close the data compliance gap in the age of AI</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/data-masking-compliance-exceptions/</link>
+      <dc:creator>Brian Muskoff</dc:creator>
+      <pubDate>Thu, 17 Dec 2026 19:50:04 +0000</pubDate>
+      <category>Compliance</category>
+      <category>Data</category>
+      <category>Security</category>
+      <category>sponsor-perforce</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22846955</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/10/800c97d2-zyanya-citlalli-b0hmmckjpro-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled orange and pink chain links on purple, an image for interconnected services and the CI/CD verification bottleneck." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/800c97d2-zyanya-citlalli-b0hmmckjpro-unsplash-scaled.jpg" /&gt;&lt;p&gt;Most large enterprises aren&amp;#8217;t short on data privacy policy. They have formal mandates, established compliance programs, and leaders who understand&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/data-masking-compliance-exceptions/"&gt;How enterprises can close the data compliance gap in the age of AI&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/10/800c97d2-zyanya-citlalli-b0hmmckjpro-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled orange and pink chain links on purple, an image for interconnected services and the CI/CD verification bottleneck." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/800c97d2-zyanya-citlalli-b0hmmckjpro-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Most large enterprises aren&amp;rsquo;t short on data privacy policy.&lt;/strong&gt; They have formal mandates, established compliance programs, and leaders who understand what&amp;rsquo;s at stake. Yet while 99% of organizations have a data masking mandate for non-production environments, 84% still allow compliance exceptions, and many have experienced breaches or audit failures.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The cause doesn&amp;rsquo;t appear to be a lack of awareness or intent. It&amp;rsquo;s a gap between what policies require and what happens as data moves through real workflows, and that gap is widening as data spreads across more environments and teams. It&amp;rsquo;s only going to get worse in 2027 as more organizations expand their use of AI in software development and testing.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The good news is that the gap is fixable. Organizations that close it make protected data as fast and realistic as the real thing, and they automate enforcement, so it scales with the data.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Let&amp;rsquo;s look at where policy breaks down and four practices that help.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-having-a-policy-isn-t-the-same-as-applying-it" class="wp-block-heading"&gt;Having a policy isn&amp;rsquo;t the same as applying it&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;By &amp;ldquo;non-production,&amp;rdquo; we mean the development, testing, staging, analytics, and AI/ML environments where teams work with production-like data. In Perforce Delphix&amp;rsquo;s &lt;a href="https://www.perforce.com/resources/pdx/state-of-data-compliance-and-security-report" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;2026 State of Data Compliance and Security Report&lt;/a&gt;, from a survey of 518 enterprise leaders, every organization said it holds regulated data in these environments. PCI DSS (60%) and GDPR (41%) lead the list, followed by CCPA (26%), LGPD (21%), and the EU AI Act (14%). Many organizations answer to several at once.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The rules exist, and the obligations are understood. The harder challenge is making sure protections are applied consistently across real-world workflows, where deadlines, tooling, and data needs vary from team to team.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-leaders-see-the-risk-clearly-and-many-have-already-felt-it" class="wp-block-heading"&gt;Leaders see the risk clearly, and many have already felt it&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As organizations scale development, analytics, and AI initiatives, they create more copies of sensitive data in non-production environments. These environments often mirror production systems, but they&amp;rsquo;re typically accessed by more people and governed by fewer controls. Every additional copy widens the exposure footprint.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Leaders recognize this. In the survey, 84% said they&amp;rsquo;re concerned about the expanded exposure footprint in non-production environments. They&amp;rsquo;re also concerned about what could follow: 77% worry about data breaches and theft, and 74% about audit issues or failures.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Those worries reflect real experience. 43% of respondents have had audit failures in non-production, and 34% have had breaches or theft.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Awareness, then, isn&amp;rsquo;t the missing piece. Leaders understand the risk, have mandates in place, and are worried about the consequences, yet outcomes still don&amp;rsquo;t follow.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In 2027, that gap gets harder to live with. As data volumes and the speed of development keep climbing, inconsistencies that are manageable today will become next year&amp;rsquo;s audit findings and exposures.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-where-policy-gives-way-compliance-exceptions" class="wp-block-heading"&gt;Where policy gives way: compliance exceptions&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The sharpest tension sits between two numbers: 99% with mandates, 84% allowing exceptions.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Exceptions are rarely carelessness. They tend to be rational decisions made under delivery pressure. When a team needs data to reproduce a defect or validate a release, and protected data is slow to arrive or doesn&amp;rsquo;t behave like the real thing, the easiest path is to ask for an exception.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Exceptions are rarely carelessness. They tend to be rational decisions made under delivery pressure.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Respondents&amp;rsquo; stated barriers explain why. The top reasons organizations don&amp;rsquo;t protect all sensitive data in non-production were concerns about data quality (24%) and the effort involved (23%). Leaders worry that protecting data will make it less realistic and undermine testing and analytics, and they see it as a heavy lift across many systems. Downstream data consumers push back for the same reasons, and that pushback often turns a firm mandate into a negotiated exception.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Organizations can respond by tightening rules and adding approvals&amp;#8230; or they can ask why exceptions are so attractive and remove the barriers.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;&amp;ldquo;Organizations can respond by tightening rules and adding approvals&amp;#8230; or they can ask why exceptions are so attractive and remove the barriers.&amp;rdquo;&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-scale-is-making-the-problem-harder" class="wp-block-heading"&gt;Scale is making the problem harder&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Sensitive data in non-production is growing: 57% of respondents said volumes increased over the past year. They pointed to increased use of non-production environments (31%) and greater use of data for decision-making (30%).&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;More environments mean more copies of data, and each copy is another place a policy has to hold. More teams mean more people with access. Faster release cycles and analytics initiatives raise demand for realistic, production-like data, which makes the quality concerns above more pressing.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A manual, review-heavy approach can work with a handful of environments and a predictable cadence. It strains as copies multiply and refresh cycles accelerate. Every added environment is another opportunity for inconsistency, and inconsistency is where exceptions, audit findings, and exposure come from.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-ai-amplifies-the-gap" class="wp-block-heading"&gt;AI amplifies the gap&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;AI is an accelerant here. The numbers mirror the broader pattern almost exactly. Among respondents, 86% have a data privacy mandate for AI, ML, and analytics workflows, and 98% are confident they can protect sensitive data in AI workflows. Yet 68% are concerned about data leaks in AI/ML development, and 62% about theft or breach of model training data. More than half also worry about unauthorized access (53%) and re-identification of personal data (51%).&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;AI increases demand for data, adds new places data lives, and, with agentic development, raises the speed and autonomy of data access. Once personal data is inside a model, organizations have limited control over what happens to it, so consistent protection upstream matters more.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;AI is exposing long-standing gaps in how protections get applied, not creating them.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;But the weaknesses were there before. AI is exposing long-standing gaps in how protections get applied, not creating them.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-from-intention-to-execution" class="wp-block-heading"&gt;From intention to execution&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;If the problem were a lack of policy, the fix would be more policy. The research suggests organizations should instead ask whether protections are able to be applied consistently and whether data can be accessed by downstream teams quickly enough.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The cost of inconsistent data protection will only grow as we move into 2027, so the time to close that gap is now.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A few questions can help:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;How often are exceptions granted, where, and why?&lt;/strong&gt; Treat them as data on where the program is under strain.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Is trusted data as easy to get as original data?&lt;/strong&gt; When compliant data is slow or degraded, people route around it.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Does enforcement scale with the data?&lt;/strong&gt; Controls that depend on manual steps weaken as environments, copies, and automated consumers multiply.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2 id="h-four-practices-that-close-the-gap" class="wp-block-heading"&gt;Four practices that close the gap&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Closing the gap involves making the compliant path the easy path, so teams have no reason to go around it. These practices follow from the barriers respondents described:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Find sensitive data automatically.&lt;/strong&gt; Manual inventories miss data and add to the effort that 23% of respondents cited as a barrier. Automated discovery that profiles environments for sensitive data gives protection a complete starting point.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Mask in ways that keep data realistic.&lt;/strong&gt; Data quality was the top barrier (24%), and the fear is justified when masking breaks relationships between records. Masking that preserves referential integrity across databases keeps test and analytics results trustworthy, which takes away the main argument for compliance exceptions.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Enable self-service delivery of compliant data.&lt;/strong&gt; If compliant data takes too long to get, people will keep asking for exceptions. Automate masking and delivery so a protected copy is available on demand, on the same timeline as development and analytics.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Prove data stays protected everywhere it goes, including AI.&lt;/strong&gt; Data lives across legacy databases, cloud platforms, and analytics systems, and protected copies get cloned into new sandboxes and pipelines. Follow sensitive data downstream, flag exposure the moment it appears, and capture evidence that masking actually changed the data, not just that the job ran. Extend the same controls upstream of AI/ML and agentic workflows, where little can be undone once data enters a model.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The next phase of data privacy compliance is about closing the distance between intention and execution as data usage scales across traditional and AI-driven workflows. Most organizations already know what they need to protect. The work ahead is making sure it stays protected when it matters.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/data-masking-compliance-exceptions/"&gt;How enterprises can close the data compliance gap in the age of AI&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Nearly every enterprise mandates masking data outside production. Yet 84% still grant exceptions, and AI is about to make that gap harder to ignore.</content:encoded>
+    </item>
+    <item>
+      <title>Claude and Gemini worked better together — Letta’s agent swarm shows why</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/letta-multi-model-swarm/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Thu, 17 Dec 2026 19:27:54 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>AI Engineering</category>
+      <category>AI Infrastructure</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22846943</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/0703d08e-getty-images-itaxr436zou-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Swarm of blue, pink, and purple lights" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/0703d08e-getty-images-itaxr436zou-unsplash-scaled.jpg" /&gt;&lt;p&gt;In research published Wednesday, Letta found that an agent swarm combining Anthropic&amp;#8217;s Claude Opus 5.5 and Google&amp;#8217;s Gemini 4 Carbon&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/letta-multi-model-swarm/"&gt;Claude and Gemini worked better together — Letta&amp;#8217;s agent swarm shows why&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/0703d08e-getty-images-itaxr436zou-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Swarm of blue, pink, and purple lights" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/0703d08e-getty-images-itaxr436zou-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;In &lt;a href="https://www.letta.com/blog/swarm-harness/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;research published Wednesday&lt;/a&gt;, Letta found that an agent swarm combining Anthropic&amp;#8217;s Claude Opus 5.5 and Google&amp;#8217;s Gemini 4 Carbon improved vLLM decoding speed by 11.5% in six hours, compared with 7.7% for an all-Claude swarm, 7.9% for an all-Gemini swarm and 3.7% for a single Opus 5.5 agent.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The memory-focused AI startup is exploring whether distributing context across &lt;a href="https://thenewstack.io/cursor-google-multiplayer-swarm/" class="local-link"&gt;concurrent agents&lt;/a&gt; can improve performance on long-horizon engineering tasks.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Many people think of agent swarms as a way to brute-force scale compute. We think swarms are better understood as horizontal context scaling.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Many people think of agent swarms as a way to brute-force scale compute. We think swarms are better understood as horizontal context scaling,&amp;#8221; Letta writes &lt;a href="https://x.com/Letta_AI/status/2133302534852993458" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;in a post on X&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-beyond-a-single-context-window" class="wp-block-heading"&gt;Beyond a single context window&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Letta&amp;#8217;s experimental harness assigns four workers separate context windows and Git branches, with cross-agent messaging and a shared memory repository. &lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Workers can build on each other&amp;#8217;s discoveries without inheriting the full history of unsuccessful experiments. &lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Workers can build on each other&amp;#8217;s discoveries without inheriting the full history of unsuccessful experiments. The implementation extends Letta&amp;#8217;s &lt;a href="https://www.letta.com/blog/context-repositories/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Context Repositories&lt;/a&gt;, introduced in February.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-mixing-models-in-one-harness" class="wp-block-heading"&gt;Mixing models in one harness&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Each benchmark run used an eight-GPU Nvidia B300 node serving DeepSeek V4.1 Flash. Agents could modify vLLM&amp;#8217;s source code but not model weights or numerical precision.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The best-performing swarm consisted of an Opus 5.5 coordinator, two Opus 5.5 workers and two Gemini 4 Carbon workers. Letta replayed 170 requests from SemiAnalysis&amp;#8217; &lt;a href="https://inferencex.semianalysis.com/infx/agentx" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AgentX benchmark&lt;/a&gt; to measure decoding speed while checking for identical outputs and latency regressions.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In November, vLLM&amp;#8217;s creators reported similar benefits from combining the two models while developing &lt;a href="https://inferact.ai/news/agent-v-connecting-people-and-agents-for-autonomous-inference" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Inferact&amp;#8217;s Agent V 2.0&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;The company is also exploring whether workers running in different harnesses.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company is also exploring whether workers running in different harnesses, such as Claude Code and &lt;a href="https://thenewstack.io/google-antigravity-orchestration-terms/" class="local-link"&gt;Google Antigravity&lt;/a&gt;, could collaborate on the same task.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-scaling-memory-with-swarms" class="wp-block-heading"&gt;Scaling memory with swarms&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Letta applied the swarm architecture to memory consolidation using its Letta Dream harness, distributing the analysis of historical agent trajectories across multiple workers.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On &lt;a href="https://www.frontiermemory.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;FrontierMemory v1.2&lt;/a&gt;, Letta Dream achieved 82.2% with Claude Fable 5.2, 73.3% with Gemini 4 Neon and 66.7% with Opus 5.5. By comparison, Opus 5.5 scored 44.4% using Claude Managed Agents, with both Opus configurations recording the same downstream task cost of $0.49.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-economics-of-swarms" class="wp-block-heading"&gt;The economics of swarms&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;With only one six-hour run per configuration and no disclosed token consumption or inference costs, the research has yet to establish whether allocating the same inference budget across concurrent workers would outperform a single agent.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/letta-multi-model-swarm/"&gt;Claude and Gemini worked better together — Letta&amp;#8217;s agent swarm shows why&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Letta&amp;#039;s new swarm harness runs Claude Opus 5.5 and Gemini 4 Carbon agents in parallel, scaling context horizontally to speed up vLLM optimization.</content:encoded>
+    </item>
+    <item>
+      <title>Hydrolix wants to give AI security agents a longer, searchable memory</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/hydrolix-searchable-security-data/</link>
+      <dc:creator>Chris J. Preimesberger</dc:creator>
+      <pubDate>Thu, 17 Dec 2026 19:25:40 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>AWS re:Invent</category>
+      <category>Data</category>
+      <category>Security</category>
+      <category>Podcast</category>
+      <category>sponsor-hydrolix</category>
+      <category>Sponsored</category>
+      <category>sponsored-podcast</category>
+      <category>Video</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22846530</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/27a3d69a-thumbnail-38-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack podcast, recorded at AWS re:Invent 2026 in Las Vegas, Matteo Rebeschini, field CISO at Hydrolix, joins Editor-in-Chief Nick Lucchesi to discuss how searchable historical security data can strengthen enterprise defenses and enable more effective AI-driven security operations." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/27a3d69a-thumbnail-38.jpg" /&gt;&lt;p&gt;Hydrolix Field CISO Matteo Rebeschini explains why affordable access to historical security data is becoming essential to effective threat detection, incident investigation, and agentic security operations.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/hydrolix-searchable-security-data/"&gt;Hydrolix wants to give AI security agents a longer, searchable memory&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/27a3d69a-thumbnail-38-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack podcast, recorded at AWS re:Invent 2026 in Las Vegas, Matteo Rebeschini, field CISO at Hydrolix, joins Editor-in-Chief Nick Lucchesi to discuss how searchable historical security data can strengthen enterprise defenses and enable more effective AI-driven security operations." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/27a3d69a-thumbnail-38.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Cybersecurity adversaries have never been particularly considerate about working hours.&lt;/strong&gt; Now, armed with artificial intelligence, they&amp;#8217;re operating at unprecedented speed, while some of the security professionals charged with stopping them are still waiting for archived log files to become available.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That disparity represents a fundamental infrastructure problem for enterprise security operations, and it is one &lt;a href="https://hydrolix.io/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Hydrolix&lt;/a&gt; is working to solve.&lt;/p&gt;
+
+
+&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/gLleSMoqBRc?si=ObJi_FNaWdQjTSMF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;In a conversation with &lt;em&gt;The New Stack&lt;/em&gt; Editor-in-Chief Nick Lucchesi this month at &lt;a href="https://aws.amazon.com/events/reinvent/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS re:Invent 2026&lt;/a&gt; in Las Vegas, &lt;a href="https://www.linkedin.com/in/mrebeschini/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Matteo Rebeschini&lt;/a&gt;, field chief information security officer (CISO) at Hydrolix, discusses how making enormous volumes of historical security data readily searchable can help organizations defend themselves more effectively without overwhelming their infrastructure budgets.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Hydrolix, which helps organizations such as &lt;a href="https://www.navyfederal.org/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Navy Federal Credit Union&lt;/a&gt; store and search large volumes of logs, addresses a particularly frustrating challenge for security operations center (SOC) teams: balancing comprehensive visibility, data retention requirements, and operational costs.&lt;/p&gt;
+
+
+&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/924ced41-59ba-451e-9072-dff903eba17c?dark=true"&gt;&lt;/iframe&gt;
+
+
+&lt;h2 id="h-making-security-data-a-time-machine" class="wp-block-heading"&gt;Making security data a time machine&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;When a security analyst receives an alert about a suspicious login, the alert itself is merely the beginning of an investigation. Determining whether an account has been compromised requires context. Has this behavior occurred before? When did a suspicious process first appear? Is a container communicating with an unfamiliar endpoint?&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Answering those questions requires historical evidence, preferably without waiting hours or days for archived data to be restored. &amp;ldquo;The historical data from an organization, in a way, is the evidence layer,&amp;rdquo; Rebeschini said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Hydrolix isn&amp;#8217;t intended to replace existing &lt;a href="https://www.gartner.com/reviews/market/security-information-event-management" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;security information and event management (SIEM) platforms&lt;/a&gt;. Instead, it provides a complementary data layer that uses high compression and object storage, such as &lt;a href="https://aws.amazon.com/s3/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Amazon S3&lt;/a&gt;, to make retaining and searching large volumes of telemetry more economical.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Organizations can offload high-volume data sources, including Kubernetes and &lt;a href="https://aws.amazon.com/what-is/cdn/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;content delivery network (CDN)&lt;/a&gt; logs, or use Hydrolix as a searchable historical data tier. Through federated queries, analysts using platforms such as &lt;a href="https://www.splunk.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Splunk&lt;/a&gt; can continue working with familiar query languages while accessing data stored in Hydrolix without rehydrating archived records.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For CISOs, that means potentially expanding security coverage and satisfying retention requirements without proportionally increasing infrastructure expenditures.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-giving-ai-agents-the-evidence-they-need" class="wp-block-heading"&gt;Giving AI agents the evidence they need&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Rebeschini sees considerable opportunity for AI agents to assume many of the repetitive responsibilities traditionally assigned to tier-one security analysts, including alert enrichment, historical searches and preliminary investigations.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Rather than requiring analysts to manually assemble evidence from multiple sources, agents could present a more developed picture of a potential incident, letting security professionals focus on higher-level analysis and response decisions.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Agents don&amp;#8217;t get tired at 3 a.m.,&amp;rdquo; Rebeschini said. They do, however, need access to sufficient historical data.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Consider an organizational process that legitimately runs once every seven months. An agent with access to only six months of historical records might incorrectly identify that activity as anomalous. More comprehensive retention provides agents with a richer understanding of normal behavior, potentially improving detection accuracy and reducing unnecessary investigations.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Rebeschini also cautions that agents accessing sensitive enterprise data require appropriate monitoring, security controls, and audit trails. Giving an autonomous agent extensive privileges without oversight is hardly an improvement over giving an inexperienced employee root access and hoping for the best.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-addressing-the-economics-of-agentic-security" class="wp-block-heading"&gt;Addressing the economics of agentic security&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;AI agents can generate considerably more queries than human analysts, introducing another economic challenge for security infrastructure providers. Hydrolix is developing a capability it calls &lt;a href="https://app.opengraphy.com/glossary/query-intelligence" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;query intelligence&lt;/a&gt;, designed to optimize agent-generated queries, reduce token consumption, and minimize unnecessary exchanges between agents and underlying data systems. The objective is to make AI-powered security investigations economically sustainable as organizations move beyond experimentation and into widespread production deployments.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;How can we make that cheaper for our customers?&amp;rdquo; Rebeschini says.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Looking ahead, he anticipates security interfaces will increasingly serve decision-makers responsible for approving containment and remediation actions, rather than analysts manually performing every investigative step.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Watch the &lt;strong&gt;full interview&lt;/strong&gt; on &lt;a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt;&lt;/a&gt; &lt;a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;YouTube channel&lt;/a&gt; to hear Rebeschini discuss the economics of agentic security operations, the limitations of conventional threat detection, and why an organization&amp;#8217;s ability to defend its future may increasingly depend on how efficiently it can search its past.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/hydrolix-searchable-security-data/"&gt;Hydrolix wants to give AI security agents a longer, searchable memory&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Attackers move at AI speed while many analysts still wait on archived logs. Hydrolix&amp;#039;s field CISO says searchable history is the evidence agents need.</content:encoded>
+    </item>
+    <item>
+      <title>Meta makes the voice model that powers Muse available to developers</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/meta-muse-realtime-voice/</link>
+      <dc:creator>Frederic Lardinois</dc:creator>
+      <pubDate>Thu, 17 Dec 2026 18:00:00 +0000</pubDate>
+      <category>AI</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22846929</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/10/4dcb554b-logan-voss-1dvgprlwus8-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/4dcb554b-logan-voss-1dvgprlwus8-unsplash-scaled.jpg" /&gt;&lt;p&gt;On Thursday, Meta made Muse Realtime Voice, the speech-to-speech model behind its Muse agent, available to developers. Developers can now&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/meta-muse-realtime-voice/"&gt;Meta makes the voice model that powers Muse available to developers&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/10/4dcb554b-logan-voss-1dvgprlwus8-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/4dcb554b-logan-voss-1dvgprlwus8-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;On Thursday, Meta made &lt;a href="https://research.meta.ai/blog/muse-realtime-voice" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Muse Realtime Voice&lt;/a&gt;, the speech-to-speech model behind its &lt;a href="https://ai.meta.com/muse/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Muse agent&lt;/a&gt;, available to developers.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Developers can now access Muse Realtime Voice through the Meta Model API, as well as on &lt;a target="_blank" rel="noopener external nofollow" href="https://livekit.com/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;LiveKit&lt;/a&gt; and &lt;a target="_blank" rel="noopener external nofollow" href="https://www.pipecat.ai/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Pipecat&lt;/a&gt;. While its benchmark performance doesn&amp;rsquo;t quite match &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/gemini-live-duplex-voice/" class="local-link"&gt;Google&amp;rsquo;s Gemini Live 1&lt;/a&gt; model that launched earlier this week, it comes very close, and Meta argues it does so at a lower price.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Meta is a relatively late entrant in this market (at least when it comes to commercial voice API offerings &amp;#8212; there have been &lt;a href="https://ai.meta.com/blog/voicebox-generative-ai-model-speech/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;other projects&lt;/a&gt; in the past), but people have already talked to its voice model millions of times in the &lt;a href="https://thenewstack.io/meta-muse-specialized-models/" target="_blank" rel="noopener" class="local-link"&gt;Muse app&lt;/a&gt;, Meta says. &lt;/p&gt;
+
+
+
+&lt;h3 id="h-how-delegation-works" class="wp-block-heading"&gt;How delegation works&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Like &lt;a href="https://thenewstack.io/gpt-live-1-voice-api/" target="_blank" rel="noopener" class="local-link"&gt;OpenAI&amp;rsquo;s GPT-Live models&lt;/a&gt;, Muse Realtime Voice handles the conversation itself and hands more complex work off to a separate model in the background. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Developers can point it at one of Meta&amp;rsquo;s Muse language models or at an agent they built themselves. While that work runs, the voice model keeps talking, and Meta says the results only show up once the model takes its next turn, so it doesn&amp;rsquo;t cut off the user.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The model also does a bit of that thinking of its own, too. According to Meta, that makes it better at reasoning in general, including in other languages, and at adhering to instructions, even when the conversations get long.&lt;/p&gt;
+
+
+
+&lt;h3 id="h-benchmarks" class="wp-block-heading"&gt;Benchmarks&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On Artificial Analysis&amp;rsquo; Speech-to-Speech Index, Muse Realtime Voice sits at 87 points, behind Gemini Live Duplex 1 (at medium reasoning effort) at 91 points, as well as Phonic 1.1, Gemini Live 1 and Phonic 1 (all at high reasoning effort), which all score either 90 or 89 points.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Muse Realtime Voice ties &lt;a href="https://thenewstack.io/gemini-live-voice-coding/" target="_blank" rel="noopener" class="local-link"&gt;Gemini 4 Live&lt;/a&gt;, which Google launched about two weeks ago, on that index. On &amp;tau;-Voice 2.0, which tests how well voice agents handle customer support tasks for airlines, retailers and telecom companies, it scores 83.8 percent, just behind Duplex 1 at 84.7 percent and Gemini Live 1 at 86.9 percent. &lt;/p&gt;
+
+
+
+&lt;h3 id="h-audio-only-not-full-duplex" class="wp-block-heading"&gt;Audio only, not full duplex&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;It&amp;#8217;s worth noting that Muse Realtime Voice is not a full duplex model, making it more similar to Gemini Live 1 than to Google&amp;rsquo;s Live Duplex 1, which can listen and talk at the same time, allowing them to react very quickly. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Instead, with Muse Realtime Voice, developers can choose how long the model waits for a pause before it answers (while finding the trade-off between giving users enough time to finish a thought and making it seem like the model reacts to slowly).&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Muse Realtime Voice also only handles audio, so unlike both of Google&amp;rsquo;s new models, it can&amp;rsquo;t watch a user&amp;rsquo;s camera or screen.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As for how the model sounds, Meta says it will offer more than 200 voices (which is still a bit low compared to the more than 2,000 Google supports). The model was trained on more than 70 languages, but for now, Meta only recommends the 11 it has tested most heavily.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-pricing" class="wp-block-heading"&gt;Pricing&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On Meta&amp;rsquo;s API, the voice model will cost $0.02 per minute, with the reasoning cost charged separately (as is typical for these models). Google&amp;rsquo;s Gemini Live 1 model, which compares most directly to Muse Realtime Voice, costs up to $0.023 per minute. That&amp;rsquo;s not a huge difference, but one that will add up over time.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Google bills Gemini Live 1 separately for the audio a user sends ($0.005 per minute) and the audio the model generates ($0.018 per minute), so $0.023 is the most a minute can cost. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;OpenAI charges $0.05 per minute for its GPT-Live models.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Since the voice model&amp;rsquo;s own cost is also only part of the overall cost, it&amp;rsquo;s worth noting that Meta&amp;rsquo;s benchmarks used its smaller Ember model as the backend, which is significantly cheaper than what Google, for example, is charging for its model&amp;rsquo;s reasoning tokens ($0.10 vs. $0.75 per million input tokens).&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://thenewstack.io/meta-muse-ember-launch/" target="_blank" rel="noopener" class="local-link"&gt;Ember 1.0&lt;/a&gt;, the version Meta used for its benchmarks, costs $0.10 per million input tokens and $0.50 per million output tokens, and Meta has since &lt;a href="https://thenewstack.io/muse-ember-price-cut/" target="_blank" rel="noopener" class="local-link"&gt;cut that to $0.07 and $0.35&lt;/a&gt; with Ember 1.1. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Google charges $0.75 and $4.50 per million tokens for Live 1&amp;rsquo;s text tokens, and $1.50 and $7.50 for the thinking tokens Duplex 1 uses. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In Artificial Analysis&amp;rsquo; testing, the Ember backend added about $0.21 per hour to the $1.20 per hour the voice model itself costs. Developers who need more reasoning power can swap in &lt;a href="https://thenewstack.io/muse-spark-1-3-gemini/" target="_blank" rel="noopener" class="local-link"&gt;Muse Spark&lt;/a&gt;, Meta&amp;rsquo;s larger model, at $1.25 and $4.25 per million tokens.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/meta-muse-realtime-voice/"&gt;Meta makes the voice model that powers Muse available to developers&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Developers can now use Meta&amp;#039;s Muse Realtime Voice. It trails Google&amp;#039;s Gemini Live models on benchmarks but undercuts them on price.</content:encoded>
+    </item>
+    <item>
+      <title>Why Elastic gives its AI a self-learning map before it investigates an alert</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/elastic-ai-sre-alerts/</link>
+      <dc:creator>Alex Wilhelm</dc:creator>
+      <pubDate>Thu, 17 Dec 2026 16:30:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Observability</category>
+      <category>Operations</category>
+      <category>sponsor-elastic</category>
+      <category>Sponsored</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22846862</guid>
+      <description>&lt;img width="1024" height="571" src="https://cdn.thenewstack.io/media/2026/12/7f38d1e5-screenshot-2026-12-16-at-17.09.50-1024x571.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Halftone collage of hands typing on a white keyboard against a yellow backdrop, evoking an SRE working through a flood of alerts" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/7f38d1e5-screenshot-2026-12-16-at-17.09.50.png" /&gt;&lt;p&gt;Companies want so-called 10x employees;&amp;#160;that is to say, workers who are empowered by AI to handle multiple times the work&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/elastic-ai-sre-alerts/"&gt;Why Elastic gives its AI a self-learning map before it investigates an alert&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="571" src="https://cdn.thenewstack.io/media/2026/12/7f38d1e5-screenshot-2026-12-16-at-17.09.50-1024x571.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Halftone collage of hands typing on a white keyboard against a yellow backdrop, evoking an SRE working through a flood of alerts" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/7f38d1e5-screenshot-2026-12-16-at-17.09.50.png" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Companies want so-called &lt;em&gt;10x employees&lt;/em&gt;&lt;/strong&gt;;&amp;nbsp;that is to say, workers who are empowered by AI to handle multiple times the work they managed before LLMs became critical enterprise workhorses. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Mostly. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For SREs, employers would be content if their reliability team focused on making systems more durable instead of spending time (and corporate budget!) chasing alerts.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Many enterprises struggle with the challenges that AI-augmented software development causes.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Many enterprises struggle with the challenges that AI-augmented software development causes,&amp;rdquo; Elastic vice president of product management &lt;a href="https://www.linkedin.com/in/guidodeinhammer/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Guido Deinhammer&lt;/a&gt; tells &lt;em&gt;The New Stack&lt;/em&gt;, arguing that faster code generation is leading to operating teams &amp;ldquo;struggling to keep systems running instead of working on continuous improvement.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Call it the downside of the AI coding boom.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As &lt;a href="https://www.levels.fyi/t/software-engineer/title/site-reliability-engineer?country=254" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;SRE time isn&amp;rsquo;t exactly cheap&lt;/a&gt;, simply adding headcount likely isn&amp;rsquo;t in the cards for many companies. What companies need is a way to put AI up against the wave of alerts it&amp;#8217;s driving, so their human staff can focus on strategy instead of getting caught up in the minutiae.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Elastic built something to solve that precise problem: an agent called Elastic nightshift AI SRE that helps SREs handle the noise so they can boost the signal. Deinhammer&amp;rsquo;s pitch is simple: let the Elastic nightshift agent remove the &amp;ldquo;toil of setting up alerting rules, investigating dozens of false positive alerts, and spending hours reacting in war rooms to track down complex problems&amp;rdquo; so that human SREs can &amp;ldquo;continuously uplevel the value they create for their business.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Building an AI SRE is no small task. (Elastic didn&amp;rsquo;t start from scratch: the Elastic nightshift agent runs on the reinforcement learning engine of Deductive AI, a startup Elastic acquired in 2026.) You need to provide a knowledge graph that the agent can leverage, a map of your systems, so it doesn&amp;rsquo;t &amp;ldquo;spend time and tokens working out how things fit together before it ever gets to the actual problem,&amp;rdquo; Deinhammer argues. The Elastic nightshift agent also learns by rewarding successful paths in its decision tree so that it can zero in on the root cause of an issue more quickly in the future.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Elastic as a home for an AI SRE product therefore makes sense; its search capabilities and depth in handling observability data are well-known, precisely what you&amp;rsquo;d need to provide an agent with its needed context. (Elastic calls this its Context Engine, one of four engines in the product alongside Detection, Investigation, and Remediation.)&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Agents &amp;ldquo;tend to hallucinate and arrive at wrong conclusions for large and complex environments.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Providing cogent context is not merely a cost question. Without a firm grounding in pertinent data, LLMs and agents &amp;ldquo;tend to hallucinate and arrive at wrong conclusions for large and complex environments,&amp;rdquo; Deinhammer says. That&amp;#8217;s no good for the average consumer, and it&amp;rsquo;s doubly miserable for the SRE working late to fix an issue; you don&amp;rsquo;t want to get sent down a rabbit hole only to lose time with no progress.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;It&amp;rsquo;s still early days for the Elastic nightshift product, which Elastic released in private preview on Oct. 8, though Deinhammer said that it&amp;rsquo;s seeing strong internal adoption. But most importantly, the Elastic nightshift agent fits into the trend we&amp;rsquo;re watching: using AI agents to combat the issues AI itself creates. This is perhaps most obvious in cybersecurity, where agent swarms fend off agent swarms. But even for the venerable, overworked SRE, applying AI to opportunities created by AI (too much code no one understands, agents breaking systems, etc.) is a viable path forward.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Good news for the token sellers! And I reckon that the Elastic nightshift agent and competing products are good news for the uptime industry. Humans can&amp;rsquo;t keep up with machine-speed communication, and we shouldn&amp;rsquo;t expect them to. As systems become more probabilistic, it&amp;rsquo;s time for a new toolset.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/elastic-ai-sre-alerts/"&gt;Why Elastic gives its AI a self-learning map before it investigates an alert&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>AI is writing code faster and burying SREs in alerts. Elastic’s answer is an AI SRE that learns your systems before it starts digging.</content:encoded>
+    </item>
+    <item>
+      <title>When you can see everything, why is an outage so hard to explain?</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/elastic-metrics-cloud-outages/</link>
+      <dc:creator>Alex Wilhelm</dc:creator>
+      <pubDate>Thu, 17 Dec 2026 15:30:00 +0000</pubDate>
+      <category>Cloud Services</category>
+      <category>Observability</category>
+      <category>Operations</category>
+      <category>sponsor-elastic</category>
+      <category>Sponsored</category>
+      <category>sponsored-event-coverage</category>
+      <category>sponsored-post</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22846860</guid>
+      <description>&lt;img width="1024" height="660" src="https://cdn.thenewstack.io/media/2026/12/28c58c15-getty-images-f0awab_rn2c-unsplash-1024x660.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Glowing code fragments and warning icons on a teal and orange data grid, evoking the signals SREs sift through during an outage" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/28c58c15-getty-images-f0awab_rn2c-unsplash-scaled.jpg" /&gt;&lt;p&gt;Driven by frenetic patching or old-fashioned power and cooling failures, major software outages have become an unwelcome theme as 2026&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/elastic-metrics-cloud-outages/"&gt;When you can see everything, why is an outage so hard to explain?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="660" src="https://cdn.thenewstack.io/media/2026/12/28c58c15-getty-images-f0awab_rn2c-unsplash-1024x660.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Glowing code fragments and warning icons on a teal and orange data grid, evoking the signals SREs sift through during an outage" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/28c58c15-getty-images-f0awab_rn2c-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Driven by frenetic patching or old-fashioned power and cooling failures,&lt;/strong&gt; major software outages have become an unwelcome theme as 2026 winds down. Cloud providers reported more than twice as many major outages in 2025 as they did the year before, according to a tally by Control Plane. They beat that tally by late October.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For users, the downtime is a drag. For the providers trying to sort out what broke, why, and how to avoid similar problems in the future, downtime is downright dire. Every minute offline represents lost revenue and burned customer trust.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Getting to the root of an outage is difficult &amp;mdash; but &lt;em&gt;why&lt;/em&gt; is chasing down the origin of an issue so difficult? Partly because &amp;ldquo;observability data is the messiest data there is,&amp;rdquo; Elastic CEO &lt;a href="http://linkedin.com/in/kulkarniashutosh" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Ashutosh Kulkarni&lt;/a&gt; said during his company&amp;rsquo;s most recent earnings call, on November 19.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Good news for companies looking to untangle their observability data: Observability providers are deepening coverage of metrics, logs, and traces to better handle all three pillars of observability. A prime example? Elastic expanding its metrics offering this June.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;99% of the time, the first signal that wakes up an SRE is metrics.&amp;rdquo;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Elastic rebuilt Elasticsearch as a columnar metrics engine, which it claims can execute queries up to 30 times faster than Prometheus while storing data up to 2.5 times more efficiently.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Elastic&amp;#8217;s decision to invest more in its metrics capabilities matters for companies that want to avoid disappointing customers. Why? Because metrics matter for SREs working to prevent downtime. As an Elastic spokesperson told &lt;em&gt;The New Stack&lt;/em&gt;, &amp;ldquo;99% of the time, the first signal that wakes up an SRE is metrics.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;But what about cost? If we&amp;rsquo;ve learned anything from the AI token-cost crisis earlier in 2026, it&amp;rsquo;s that companies are watching their tech bills. The good news from Elastic is that its metrics service on Elastic Observability Serverless charges by &amp;ldquo;gigabyte volume,&amp;rdquo; &lt;a href="https://www.linkedin.com/in/guidodeinhammer" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Guido Deinhammer&lt;/a&gt;, the company&amp;rsquo;s vice president of product management, tells &lt;em&gt;The New Stack&lt;/em&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That means that customers processing metrics with high cardinality won&amp;rsquo;t &amp;ldquo;explode&amp;rdquo; their spend. (Cardinality in metrics describes the number of unique time series you track for each metric; more time series equals higher cardinality.) Elastic doesn&amp;rsquo;t bill by cardinality or per metric, and it now prices metrics stored as time series on its serverless tier at a quarter of its standard per-GB rate.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Is the market also excited that observability providers are baking first-class support for metrics, logs, and traces into unified offerings? Yep. Per Deinhammer, there&amp;rsquo;s ample market &amp;ldquo;interest in consolidating logs, metrics, and traces into a single observability platform that is both cost-effective and feature complete.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;An argument against point-solutions or not, when we consider the AI wave and its myriad impacts on the technology landscape &amp;mdash; cybersecurity, the SDLC, etc. &amp;mdash; it&amp;rsquo;s clear that companies are tooling up to prepare for, take advantage of, and defend against our new reality. And while I doubt anyone can fully excise downtime from their future, being able to spot what may be breaking faster is just the sort of tool your SRE probably needs. Yesterday.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/elastic-metrics-cloud-outages/"&gt;When you can see everything, why is an outage so hard to explain?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Major cloud outages more than doubled in 2025. Elastic is betting faster metrics, priced by the gigabyte, will help SREs find what broke sooner.</content:encoded>
+    </item>
+    <item>
       <title>Google’s Gemini Live Duplex 1 can listen, watch, and talk at the same time</title>
       <link>https://web.archive.org/web/https://thenewstack.io/gemini-live-duplex-voice/</link>
       <dc:creator>Frederic Lardinois</dc:creator>
@@ -28,7 +775,7 @@
       <category>AI Agents</category>
       <category>AI Models</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22846869</guid>
-      <description>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/10/30d2e7d0-google_logo-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/30d2e7d0-google_logo-scaled.jpg" /&gt;&lt;p&gt;Google on Wednesday launched Gemini Live 1 and Gemini Live Duplex 1, two new AI models for powering real-time voice&lt;/p&gt;
+      <description>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/10/30d2e7d0-google_logo-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/30d2e7d0-google_logo-scaled.jpg" /&gt;&lt;p&gt;Google on Wednesday launched Gemini Live 1 and Gemini Live Duplex 1, two new AI models for powering real-time voice&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/gemini-live-duplex-voice/"&gt;Google&amp;#8217;s Gemini Live Duplex 1 can listen, watch, and talk at the same time&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/10/30d2e7d0-google_logo-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/30d2e7d0-google_logo-scaled.jpg" /&gt;
@@ -56,7 +803,7 @@
 
 
 
-&lt;figure class="wp-block-image size-large"&gt;&lt;img decoding="async" width="1024" height="633" src="https://cdn.thenewstack.io/media/2026/12/5deb6530-screenshot-2026-12-16-at-1.59.25-pm-1024x633.png" alt="" class="wp-image-22846878"/&gt;&lt;figcaption class="wp-element-caption"&gt;Gemini Live 1 and Live Duplex 1 benchmarks. Credit: Google.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="633" src="https://cdn.thenewstack.io/media/2026/12/5deb6530-screenshot-2026-12-16-at-1.59.25-pm-1024x633.png" alt="" class="wp-image-22846878"/&gt;&lt;figcaption class="wp-element-caption"&gt;Gemini Live 1 and Live Duplex 1 benchmarks. Credit: Google.&lt;/figcaption&gt;&lt;/figure&gt;
 
 
 
@@ -68,7 +815,7 @@
 
 
 
-&lt;figure class="wp-block-image size-large"&gt;&lt;img decoding="async" width="1024" height="633" src="https://cdn.thenewstack.io/media/2026/12/c6500125-screenshot-2026-12-16-at-2.03.37-pm-1024x633.png" alt="" class="wp-image-22846882"/&gt;&lt;figcaption class="wp-element-caption"&gt;Gemini Live 1 and Live Duplex 1 benchmarks. Credit: Google.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="633" src="https://cdn.thenewstack.io/media/2026/12/c6500125-screenshot-2026-12-16-at-2.03.37-pm-1024x633.png" alt="" class="wp-image-22846882"/&gt;&lt;figcaption class="wp-element-caption"&gt;Gemini Live 1 and Live Duplex 1 benchmarks. Credit: Google.&lt;/figcaption&gt;&lt;/figure&gt;
 
 
 
@@ -2709,1131 +3456,6 @@ HAVING max(_cq_sync_time) &amp;lt; now() - interval &amp;#039;3 days&amp;#039;;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/why-open-ai-matters/"&gt;Why open AI matters&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>Why does tech care about open-weight AI models? Reading proposed legislation might have you thinking, &amp;#039;Hey, if we are worried about cybersecurity, maybe limiting open AI models is a good way forward?&amp;#039; Here&amp;#039;s the counter-argument.</content:encoded>
-    </item>
-    <item>
-      <title>The stitched-together AI search pilot is dead. Here’s what comes next.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/elasticsearch-hybrid-vector-search/</link>
-      <dc:creator>Dustin Coates</dc:creator>
-      <pubDate>Tue, 15 Dec 2026 16:55:39 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Engineering</category>
-      <category>AI Infrastructure</category>
-      <category>Databases</category>
-      <category>sponsor-elastic</category>
-      <category>Sponsored</category>
-      <category>sponsored-post</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846625</guid>
-      <description>&lt;img width="1024" height="762" src="https://cdn.thenewstack.io/media/2026/12/2e27423b-a-c-2jqarv2swu4-unsplash-1024x762.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="3D orange cube assembling from scattered blocks, evoking a stitched-together AI search stack consolidated into one system" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/2e27423b-a-c-2jqarv2swu4-unsplash-scaled.jpg" /&gt;&lt;p&gt;Enterprises can spend too much time and money assembling the infrastructure behind AI search. Preparing business data for retrieval is&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/elasticsearch-hybrid-vector-search/"&gt;The stitched-together AI search pilot is dead. Here’s what comes next.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="762" src="https://cdn.thenewstack.io/media/2026/12/2e27423b-a-c-2jqarv2swu4-unsplash-1024x762.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="3D orange cube assembling from scattered blocks, evoking a stitched-together AI search stack consolidated into one system" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/2e27423b-a-c-2jqarv2swu4-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Enterprises can spend too much time and money assembling&lt;/strong&gt; the infrastructure behind AI search. Preparing business data for retrieval is part of the work. But so is keeping the services that process, index, and search that data working together as the application moves from pilot to production.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A proof of concept might combine a vector database, a separate keyword search service, an embedding API, and custom code for splitting documents into passages, or chunks. That setup can carry a pilot. Once the catalog changes throughout the day or customers start searching from another region, the team has to scale two search services and keep them in sync. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;An update that reaches the keyword index first can leave the same product searchable by its new name in one system and its old description in the other.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Every network hop can add latency and another point of failure. Maintaining raw text in one search system and its vector representations in another also means coordinating updates, access controls, retention, and deletion across both. Sending content to an external model service adds another processing boundary to review for security and governance.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Every network hop can add latency and another point of failure.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Those costs become more visible at production scale. IT leaders need to consider infrastructure, inference usage, data transfer, and staff time alongside search quality and response speed. The goal is to reduce the integration work between services while keeping control over how data is processed.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-where-does-hybrid-search-help-enterprises" class="wp-block-heading"&gt;Where does hybrid search help enterprises?&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For users, that infrastructure&amp;#8217;s value comes down to finding useful information quickly.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.elastic.co/search-labs/blog/ecommerce-search-governance-improve-retrieval" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;E-commerce companies&lt;/a&gt; have to distinguish a shopper who knows exactly what to buy from one who wants ideas. Consider two shoppers looking for running shoes. One shopper types &amp;ldquo;black trail running shoes in men&amp;rsquo;s size 10.&amp;rdquo; The store can filter its catalog by color, size, and shoe type. The other shopper types &amp;ldquo;something with good grip for muddy trails.&amp;rdquo; Semantic search can surface shoes described as having deep lugs, even if the product description never mentions mud.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Inside a bank or a healthcare organization, employees may need to search across policy documents, support tickets, and email to answer one question. Some answers sit outside the text. A technician looking for a particular part might recognize it in a PDF diagram or a frame from a training video. Multimodal search makes those materials searchable alongside written instructions.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;A product identifier may require an exact match; a policy question may depend on meaning.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;These applications need different kinds of matching. A product identifier may require an exact match; a policy question may depend on meaning. Combining lexical and semantic retrieval lets teams address both in one search workflow.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-reduce-the-work-between-search-components" class="wp-block-heading"&gt;Reduce the work between search components&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For IT managers, the architectural challenge is determining how much of that workflow the platform can handle, and how much the team must build and operate itself.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A &lt;a href="https://www.elastic.co/what-is/vector-database" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;vector database&lt;/a&gt; stores, indexes, and searches embeddings. An embedding model creates &lt;a href="https://www.elastic.co/jina-search-models" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;vector embeddings&lt;/a&gt;: lists of numbers that represent aspects of a piece of content&amp;#8217;s meaning. &lt;a href="https://www.elastic.co/what-is/vector-search" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Vector search&lt;/a&gt; compares a query&amp;#8217;s embedding with stored embeddings to find similar content.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Keyword, or lexical, search works differently: it matches terms in the indexed text. &lt;a href="https://www.elastic.co/docs/solutions/search/hybrid-search" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Hybrid retrieval&lt;/a&gt; combines lexical and vector results into one ranked list. Reranking is a further step that uses a model to reorder retrieved candidates by relevance to the query.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Bringing models closer to the data can reduce integration work, but teams still need to examine where inference runs. A single API or vendor relationship can simplify operations without necessarily keeping all processing inside one database or eliminating network dependencies.&lt;/p&gt;
-
-
-
-&lt;hr class="wp-block-separator has-alpha-channel-opacity"/&gt;
-
-
-
-&lt;h4 class="wp-block-heading has-text-align-center" id="h-go-deeper"&gt;&lt;em&gt;Go deeper:&lt;/em&gt;&lt;/h4&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For a practical next step, read Elastic&amp;#8217;s ebook, &lt;a href="https://www.elastic.co/resources/search/ebook/5-best-practices-implementing-vector-database-semantic-search" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;5 best practices for implementing a vector database for semantic search&lt;/em&gt;&lt;/a&gt;, which covers model selection, data preparation, indexing, and query tuning.&lt;/p&gt;
-
-
-
-&lt;hr class="wp-block-separator has-alpha-channel-opacity"/&gt;
-
-
-
-&lt;h2 id="h-elastic-takes-a-unified-approach-to-solve-ai-data-problems" class="wp-block-heading"&gt;Elastic takes a unified approach to solve AI data problems&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Business data provides the context that makes AI useful for a particular organization. At &lt;a href="https://www.elastic.co/enterprise-search" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Elastic&lt;/a&gt;, we help teams retrieve that context without running separate systems for every search method.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That starts with combining search capabilities and data management in Elasticsearch.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.elastic.co/elasticsearch" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Elasticsearch&lt;/a&gt; is a distributed search and analytics engine and a vector database. It can store text, structured fields, and embeddings in the same documents and combine keyword and vector retrieval in one request. An agent can use that request to find a policy by meaning and filter by its effective date before acting on it. Its inference &lt;a href="https://www.elastic.co/docs/explore-analyze/elastic-inference/inference-api" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;API&lt;/a&gt; connects search and indexing workflows to embedding and reranking models.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Using Elasticsearch as a &lt;a href="https://www.elastic.co/elasticsearch/vector-database" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;unified vector database&lt;/a&gt; means teams can keep searchable content, metadata, and vector representations together. In an &lt;a href="https://www.elastic.co/docs/solutions/vector-database" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Elasticsearch Vector Database project on Elastic Cloud Serverless&lt;/a&gt;, teams supply their documents and queries. Elastic runs the infrastructure and tunes the vector index. Teams can also use managed inference to generate embeddings as they index and search their content.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-technical-deep-dive-hybrid-search-in-elasticsearch" class="wp-block-heading"&gt;Technical deep dive: Hybrid search in Elasticsearch&lt;/h2&gt;
-
-
-
-&lt;h3 id="h-chunking-and-embedding-at-ingest" class="wp-block-heading"&gt;Chunking and embedding at ingest&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A team can configure an inference endpoint for a supported Jina embedding model through &lt;a href="https://www.elastic.co/docs/explore-analyze/elastic-inference/eis" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Elastic Inference Service (EIS)&lt;/a&gt;, then reference that endpoint in a &lt;a href="https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/semantic-text" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;semantic_text&lt;/a&gt; field mapping. As documents come in, Elasticsearch automatically splits long text into chunks, sends each chunk to the model, and stores its embedding with the document.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;At query time, the configured model generates a compatible query embedding so Elasticsearch can retrieve similar passages. The semantic_text field also handles the underlying dense or sparse vector fields the model needs. Teams that want more control can manage dense embeddings explicitly in &lt;a href="https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;dense_vector&lt;/a&gt; fields.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Hybrid retrieval can then combine semantic matches with keyword results, using methods such as &lt;a href="https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;reciprocal rank fusion&lt;/a&gt; to produce a single ranked list. A reranker can refine the candidate results. This reduces the application code needed to call separate search systems and combine their responses.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Elastic acquired Jina AI in October 2025. &lt;a href="https://www.elastic.co/jina-search-models" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Jina&amp;#8217;s search models&lt;/a&gt; provide embedding and reranking capabilities, so customers don&amp;#8217;t need to train their own models. Multimodal models such as &lt;a href="https://www.elastic.co/docs/explore-analyze/machine-learning/nlp/ml-nlp-jina" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Jina v5 omni&lt;/a&gt; can represent text, images, audio, video, and documents in a shared vector space.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The model, inference task, and field support depend on the deployment and version: semantic_text accepts text, while the semantic field supports multimodal input in Elastic Stack 9.5 and later.&lt;/p&gt;
-
-
-
-&lt;h3 id="h-where-inference-runs" class="wp-block-heading"&gt;Where inference runs&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;EIS provides managed inference without requiring teams to provision model-serving infrastructure. It is separate from the Elasticsearch cluster: Jina and ELSER requests on EIS are processed within Elastic&amp;#8217;s inference infrastructure, &lt;a href="https://www.elastic.co/docs/explore-analyze/elastic-inference/eis-region-and-hosting" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;potentially in a different region&lt;/a&gt; from the deployment.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Compatible models can also run on Elasticsearch machine learning nodes, and the inference API supports external providers. Teams should choose the model and hosting arrangement that meet their latency, residency, and governance requirements.&lt;/p&gt;
-
-
-
-&lt;h3 id="h-shrinking-the-vector-memory-footprint" class="wp-block-heading"&gt;Shrinking the vector memory footprint&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The economic benefit is reducing duplicated search infrastructure, synchronization work, and application overhead. As vector collections grow, memory also matters. Elasticsearch&amp;#8217;s &lt;a href="https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/bbq" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Better Binary Quantization (BBQ)&lt;/a&gt; compresses the vector representation used for search, reducing its memory footprint.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In a Serverless Vector Database project, every new index uses the &lt;a href="https://www.elastic.co/search-labs/blog/elasticsearch-vector-search-vectordb-document-mode/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;vectordb_document mode&lt;/a&gt;. One default halves the space needed for raw vectors by storing each value in 16 bits instead of 32. Another lets Elasticsearch merge index segments in parallel as new data comes in, so searches have fewer segments to check. Those are two tuning decisions the team gets to skip.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/elasticsearch-hybrid-vector-search/"&gt;The stitched-together AI search pilot is dead. Here’s what comes next.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Stitched-together search stacks can carry a pilot, not production. Elastic makes the case for keyword and vector retrieval in one Elasticsearch request.</content:encoded>
-    </item>
-    <item>
-      <title>Why Checkmarx says the most severe vulnerability may not be the first to fix</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/checkmarx-ai-vulnerability-prioritization/</link>
-      <dc:creator>Chris J. Preimesberger</dc:creator>
-      <pubDate>Tue, 15 Dec 2026 16:38:07 +0000</pubDate>
-      <category>AI</category>
-      <category>AWS re:Invent</category>
-      <category>Developer tools</category>
-      <category>Security</category>
-      <category>Podcast</category>
-      <category>sponsor-checkmarx</category>
-      <category>Sponsored</category>
-      <category>sponsored-podcast</category>
-      <category>Video</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846525</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/a2c3e053-thumbnail-34-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="As AI reshapes application security, enterprises are shifting from experimentation to scaling and standardizing AI-driven security practices. In this episode of The New Stack Podcast, recorded at AWS re:Invent 2026 in Las Vegas, Nick Lucchesi speaks with Frank Emery, vice president of product management at Checkmarx, about how AI is transforming vulnerability detection, prioritization and remediation." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/a2c3e053-thumbnail-34.jpg" /&gt;&lt;p&gt;Checkmarx VP of Product Management Frank Emery explains how AI-powered vulnerability detection, intelligent prioritization and automated remediation are reshaping application security for developers.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/checkmarx-ai-vulnerability-prioritization/"&gt;Why Checkmarx says the most severe vulnerability may not be the first to fix&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/a2c3e053-thumbnail-34-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="As AI reshapes application security, enterprises are shifting from experimentation to scaling and standardizing AI-driven security practices. In this episode of The New Stack Podcast, recorded at AWS re:Invent 2026 in Las Vegas, Nick Lucchesi speaks with Frank Emery, vice president of product management at Checkmarx, about how AI is transforming vulnerability detection, prioritization and remediation." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/a2c3e053-thumbnail-34.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;For years, application security teams have been trying to find more vulnerabilities in software.&lt;/strong&gt; Thanks to artificial intelligence, they&amp;#8217;re getting remarkably good at it. Unfortunately, success has introduced an entirely different problem: figuring out what to do with all those findings.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When a security scanner identifies 1,000 legitimate vulnerabilities, handing developers a spreadsheet and wishing them luck isn&amp;#8217;t much of a security strategy.&lt;/p&gt;
-
-
-&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/YnspcKHVhi0?si=YrU6o9Z9g1Q7U3v2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;In a conversation with &lt;em&gt;The New Stack&lt;/em&gt; Editor-in-Chief Nick Lucchesi this month at &lt;a href="https://aws.amazon.com/events/reinvent/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS re:Invent&lt;/a&gt; in Las Vegas, &lt;a href="https://www.linkedin.com/in/frank-emery-b835523b/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Frank Emery&lt;/a&gt;, vice president of product management at &lt;a href="https://checkmarx.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Checkmarx&lt;/a&gt;, shared how AI is fundamentally changing the relationship between application security and software development.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Checkmarx, which helps enterprises such as &lt;a href="https://www.bestbuy.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Best Buy&lt;/a&gt; identify and remediate software vulnerabilities, is increasingly focused on helping developers understand not simply what&amp;#8217;s wrong with their code, but what warrants their immediate attention.&lt;/p&gt;
-
-
-&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/995e5d70-b170-401a-91cf-8882e5a298d8?dark=true"&gt;&lt;/iframe&gt;
-
-
-&lt;h2 id="h-moving-beyond-the-severity-score" class="wp-block-heading"&gt;Moving beyond the severity score&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Historically, vulnerability prioritization was a relatively straightforward numerical exercise. A vulnerability with a severity score of nine generally received attention before one rated six. AI is complicating that equation by showing how seemingly minor vulnerabilities can be chained into potentially serious exploits.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A medium-severity vulnerability already exposed in production, for example, might represent a more immediate threat than a critical vulnerability in code that hasn&amp;#8217;t shipped. &amp;ldquo;If you fix that six, you knock out a bunch of exploits all at once,&amp;rdquo; Emery said.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This exploit-based approach to prioritization could establish a more productive working relationship between application security professionals and developers. Instead of arguing over severity scores, both teams can focus on actual exposure, business consequences and the most effective remediation strategy.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-finding-what-conventional-scanners-miss" class="wp-block-heading"&gt;Finding what conventional scanners miss&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;One of Checkmarx&amp;#8217;s more interesting developments is &lt;a href="https://checkmarx.com/platform/checkmarx-fusion/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Fusion&lt;/a&gt;, which combines conventional, deterministic security scanning with AI-powered analysis. Traditional scanners rely on predefined rules to identify known patterns of insecure code. These tools are efficient, predictable, and enormously useful. However, increasingly complex applications contain vulnerabilities that don&amp;#8217;t necessarily conform to recognizable patterns.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Reality doesn&amp;#8217;t necessarily always follow the rules,&amp;rdquo; Emery says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Fusion uses large language models to complement conventional scanning, examining application logic and business workflows for security weaknesses that rules-based approaches might overlook.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Emery cited &lt;a href="https://snyk.io/evo/continuous-offensive-security/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;broken object-level authorization (BOLA)&lt;/a&gt;, a vulnerability involving improper access to application resources, as an example. Such problems have traditionally been uncovered through penetration testing involving different users and access permissions. By identifying potential authorization flaws during static code analysis, Fusion can help developers address certain vulnerabilities much earlier in the development lifecycle.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Discovering a security problem when code is committed is considerably preferable to discovering it during a penetration test shortly before a product launch. Anyone who has endured that particular experience probably doesn&amp;#8217;t need convincing.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-fixing-software-without-breaking-something-else" class="wp-block-heading"&gt;Fixing software without breaking something else&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;AI is also helping developers tackle the considerable engineering work involved in remediating vulnerabilities across large codebases. Emery distinguishes between immediately containing a security exposure and subsequently refactoring the underlying code. The latter can require weeks of engineering work, making AI-assisted remediation increasingly attractive.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Nevertheless, generating a patch and passing automated tests doesn&amp;#8217;t necessarily mean the software is production-ready. Human oversight remains essential. &amp;ldquo;The worst thing you can do is make a bad problem worse,&amp;rdquo; Emery said.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Looking ahead, Emery expects vulnerability prioritization to become a more standardized, tool-supported discipline. He&amp;#8217;s also exploring how AI can strengthen software supply chain security, an area he believes remains ripe for innovation.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-new-frontier-model-revealed-at-re-invent" class="wp-block-heading"&gt;New frontier model revealed at re:Invent&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Checkmarx &lt;a href="https://checkmarx.com/press-releases/checkmarx-brings-openais-gpt-6-astra-to-fusion-static-application-security-testing/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;announced&lt;/a&gt; at the AWS conference that OpenAI&amp;rsquo;s new frontier model, &lt;a href="https://openai.com/index/gpt-6-astra/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;GPT-6 Astra&lt;/a&gt;, is now available in &lt;a href="https://checkmarx.com/cxsast-source-code-scanning/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Checkmarx Fusion Static Application Security Testing (SAST)&lt;/a&gt;. It joins a wide range of models in Fusion SAST, so customers can match model precision to their code&amp;#8217;s sensitivity and risk.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Security and engineering teams want a say in which frontier model sits behind their scans,&amp;rdquo; CEO Sandeep Johri said. &amp;ldquo;By bringing GPT-6 Astra into Fusion SAST, we&amp;rsquo;re combining the intelligence of leading AI models with the precision and consistency of Checkmarx&amp;rsquo;s security analysis.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Customers can select GPT-6 Astra from a curated set of Checkmarx-validated models before launching a scan. They can also view the applicable &lt;a href="https://checkmarx.com/pricing/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Checkmarx Credits&lt;/a&gt; rate upfront, so teams can balance coverage and cost.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Fusion SAST runs frontier-model reasoning on top of deterministic analysis to detect a comprehensive range of critical vulnerabilities. This combination also delivers industry-leading low false-positive rates. From there, findings flow directly into Triage Assist and Remediation Assist, which assess attackability for eligible findings and provide proposed fixes for developer review, in one continuous workflow.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Checkmarx also announced it was &lt;a href="https://checkmarx.com/press-releases/checkmarx-named-leader-2026-gartner-magic-quadrant-for-application-security-testing-eighth-time/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;named a Leader in the 2026 Gartner Magic Quadrant for Application Security Testing (AST)&lt;/a&gt;. This marks the eighth time Checkmarx has been recognized as a leader in the report.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Watch the &lt;strong&gt;full interview&lt;/strong&gt; on &lt;a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt;&lt;/a&gt; &lt;a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;YouTube channel&lt;/a&gt; to hear Emery discuss the challenges of scaling AI-powered security across organizations with thousands of developers, the evolution of Checkmarx Fusion, and why the next great advancement in application security might not be finding more vulnerabilities, but knowing precisely which ones to fix first.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/checkmarx-ai-vulnerability-prioritization/"&gt;Why Checkmarx says the most severe vulnerability may not be the first to fix&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>AI scanners now find more security flaws than developers can fix. Checkmarx&amp;#039;s Frank Emery explains how exploit-based prioritization sets the order.</content:encoded>
-    </item>
-    <item>
-      <title>Nvidia’s new Nemotron decision model gives AI agents two modes to choose from</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/nvidia-nemotron-decision-model/</link>
-      <dc:creator>Frederic Lardinois</dc:creator>
-      <pubDate>Tue, 15 Dec 2026 16:20:57 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Agents</category>
-      <category>AI Models</category>
-      <category>Open Source</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846620</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2025/12/ac9a49ad-img_0477-edit-scaled-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="The crowd leaving Nvidia&amp;#039;s GTC 2025 event in San Jose, CA." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2025/12/ac9a49ad-img_0477-edit-scaled.jpg" /&gt;&lt;p&gt;Nvidia on Tuesday launched Nemotron 3.5 Decision, a new open decision model based on Mistral that aims to be small&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/nvidia-nemotron-decision-model/"&gt;Nvidia&amp;#8217;s new Nemotron decision model gives AI agents two modes to choose from&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2025/12/ac9a49ad-img_0477-edit-scaled-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="The crowd leaving Nvidia&amp;#039;s GTC 2025 event in San Jose, CA." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2025/12/ac9a49ad-img_0477-edit-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;Nvidia on Tuesday launched &lt;a href="https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Nemotron 3.5 Decision&lt;/a&gt;, a new open decision model based on Mistral that aims to be small (at 8B), fast, and accurate.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Decision models are still fairly new and skip text generation altogether. Developers give them some context (a support ticket or a proposed tool call, for example), a question, and a short list of possible answers, and the model scores every one of those answers, usually in just a token or two.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For agents, which often make dozens of these small calls on every run, that&amp;#8217;s a lot faster and cheaper than having a full LLM reason through each call. And since those scores are probabilities, an application can pass the calls the model isn&amp;#8217;t sure about to a larger model or a human.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Nvidia says decision models already accounted for 21% of all requests on &lt;a href="https://openrouter.ai/rankings/decisions" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;OpenRouter&lt;/a&gt; between mid-September and late October.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"&gt;&lt;div class="wp-block-embed__wrapper"&gt;
-&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" title="Introducing NVIDIA Nemotron 3.5 Decision" width="500" height="281" src="https://www.youtube.com/embed/fAKIghb2pXg?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;And while it feels like everybody is now &lt;a href="https://thenewstack.io/decision-models-system-one/" class="local-link"&gt;launching a decision model&lt;/a&gt;, Nvidia is doing something interesting here by giving the model two operating modes: there is a &amp;#8216;fast&amp;#8217; mode that can read the context of a question once and then provide answers to several questions in the same pass, and an &amp;#8216;accurate&amp;#8217; mode, which reads the context once per question. That takes longer, but provides better answers.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Joey Conway, Nvidia&amp;#8217;s senior director of generative AI software for enterprise, tells &lt;em&gt;The New Stack&lt;/em&gt; that the company&amp;#8217;s goal is always to &amp;#8220;try and find ways to make things as open as we can, and then also make things as secure and efficient as we can.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Conway recommends the fast mode for scenarios where latency is critical, like cybersecurity. &amp;#8220;If you&amp;#8217;re inside an agentic loop and you&amp;#8217;re thinking about tool calling, it&amp;#8217;s probably worth doing the smarter, accurate mode because taking 10, 20, 100 milliseconds longer isn&amp;#8217;t going to make a big difference inside an agentic loop,&amp;#8221; he says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Nemotron 3.5 Decision is a dense model with about 8.5 billion parameters and a 128K-token context window. A single request can include up to 512 questions with as many as 256 options each.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Conway says that in Nvidia&amp;#8217;s 4-bit &lt;a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;NVFP4&lt;/a&gt; format, it needs about 4 to 6 GB of memory (the &lt;a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;BF16 version&lt;/a&gt; needs about 17 GB). At that size, developers can run several copies side by side to allow agents to work through thousands of decisions &amp;#8212; or run it locally on a desktop machine like Nvidia&amp;#8217;s &lt;a href="https://thenewstack.io/nvidia-dgx-spark-the-new-stack-developers-guide/" class="local-link"&gt;DGX Spark&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Like with most other Nemotron models, Nvidia is not just making the model weights available but also the necessary checkpoints for others to post-train the model on their own examples with the help of open recipes in &lt;a href="https://docs.nvidia.com/nemo/automodel/recipes-e2e-examples/nemotron-3-5-decision" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;NVIDIA NeMo AutoModel&lt;/a&gt; and &lt;a href="https://github.com/NVIDIA/model-distillation-finetuning-recipes" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;PyTorch&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Companies like DocuSign, Plurai, and Writer have already used the base model to post-train it on their data and seen double-digit accuracy increases on some of their tasks.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Since decision models are small, Conway notes, it will be easier for businesses and researchers to tune these models to their needs.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Because it&amp;#8217;s a little bit smaller model, and having a lot of the open data, it enables more researchers to get involved and more iterations to happen,&amp;#8221; he says. &amp;#8220;And so I think that&amp;#8217;s like another exciting benefit to this approach. Plus it gives enterprises a lot more control and flexibility. It gives them the transparency, so they can see the data that went into it and understand how we trained it.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/39c02a9b-figure-3-post-training-results-docusign-plurai-writer-1024x576.png" alt="" class="wp-image-22846623"/&gt;&lt;figcaption class="wp-element-caption"&gt;Nemotron 3.5 Decision after post-training. Credit: Nvidia.&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;h2 id="h-routing-security-and-triage" class="wp-block-heading"&gt;Routing, security, and triage&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Conway says most of the early adoption for these models falls into three areas: screening incoming prompts, routing queries to the right open or closed model, and picking the right tool or enterprise API to work on a given task.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For routing, Nvidia is pairing the model with &lt;a href="https://github.com/NVIDIA-NeMo/Switchyard" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;NeMo Switchyard&lt;/a&gt;, its open source library for routing queries across a mix of open and closed models. Until now, Switchyard relied on algorithms, classifier models, or larger LLMs to make those calls, Conway says. A decision model, especially one post-trained on a company&amp;#8217;s most common workloads, can route a query in tens of milliseconds. ServiceNow is already using that combination in its Arc agent.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;We actually think it&amp;#8217;ll make it easier for companies to adopt that paradigm of closed and open because a decision model can be quick in routing queries, so the end user doesn&amp;#8217;t necessarily feel a delay,&amp;#8221; Conway says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;He also expects more teams to use decision models for re-ranking in RAG pipelines, where they can sometimes beat dedicated re-rankers on speed.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-built-on-mistral" class="wp-block-heading"&gt;Built on Mistral&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The base model the team built off of is a Mistral model,&amp;#8221; Conway says. &amp;#8220;And that way we&amp;#8217;re able to keep some of, we&amp;#8217;ll say, the Western safety and security standards that go into those models.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;According to the model card, Nvidia developed Nemotron 3.5 Decision from &lt;a href="https://huggingface.co/nvidia/Nemotron-Labs-Diffusion-8B" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Nemotron-Labs-Diffusion-8B&lt;/a&gt;, a research model it released in May that can switch between autoregressive, diffusion, and self-speculative decoding. The card lists the architecture as a &lt;a href="https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Ministral 3&lt;/a&gt; dense transformer with bidirectional attention.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Mistral is a member of the &lt;a href="https://thenewstack.io/nvidia-tier2-nemotron-coalition/" class="local-link"&gt;Nemotron Coalition&lt;/a&gt;, which Nvidia launched in March. But Conway notes Mistral&amp;#8217;s (and the coalition&amp;rsquo;s) contribution to the decision model was informal, though he expects more formal contributions from the coalition going forward.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Most of the training data was either synthetic or open source, he says, and the model card puts the training set at more than 19 million examples. Getting all of it ready took about three months, in part because the team checks the licenses on every dataset before it ships.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Conway says Nvidia views these open models as &amp;#8220;strategic assets for US industries and cybersecurity&amp;rdquo; (though the base for this model comes from Paris).&lt;/p&gt;
-
-
-
-&lt;h2 id="h-availability-and-license" class="wp-block-heading"&gt;Availability and license&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Nemotron 3.5 Decision is available now on Hugging Face (in &lt;a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;BF16&lt;/a&gt; and &lt;a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;NVFP4&lt;/a&gt; versions) and &lt;a href="https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;build.nvidia.com&lt;/a&gt;, as well as on OpenRouter and Blackbox AI. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Developers can also deploy it through Amazon SageMaker JumpStart, Google Cloud, and Microsoft Foundry, use GPU clouds like Crusoe, DeepInfra, and Lambda, or run it locally with vLLM, SGLang, or llama.cpp.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Nvidia is releasing the model under &lt;a href="https://openmdw.ai/license/1-1/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;OpenMDW 1.1&lt;/a&gt;, the same permissive license it uses for its other Nemotron 3.5 models. It covers the weights as well as the associated data, documentation, and code, and puts no restrictions on what developers do with the model&amp;#8217;s outputs.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-what-s-next" class="wp-block-heading"&gt;What&amp;#8217;s next&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Conway says a mixture-of-experts (MoE) version probably won&amp;#8217;t happen in the short term, since the model is already small enough. Instead, the team is looking at a different architecture.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Maybe you could have an autoregressive and a decision model merged into one,&amp;#8221; Conway says. &amp;#8220;And so you could then have two modes of reasoning, like this mode of a decision model where it&amp;#8217;s just quick and simple, like one output token. And it could maybe also decide itself that it needs to reason through something longer inside the same model.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Nvidia has already done something similar with Nemotron-Labs-Diffusion, which handles three decoding modes in a single model. The decision model also hasn&amp;#8217;t made the jump to Nvidia&amp;#8217;s &lt;a href="https://thenewstack.io/nvidia-nemotron-4-models/" class="local-link"&gt;Nemotron 4 family&lt;/a&gt; yet, which Conway says is coming next.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/nvidia-nemotron-decision-model/"&gt;Nvidia&amp;#8217;s new Nemotron decision model gives AI agents two modes to choose from&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Nvidia&amp;#039;s Nemotron 3.5 Decision is an open 8B model that makes quick routing, security, and tool calls for AI agents without having to reason through them.</content:encoded>
-    </item>
-    <item>
-      <title>Ops agents have arrived. The operating model hasn’t.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/multicloud-ai-ops-agents/</link>
-      <dc:creator>Raj Nagarajan</dc:creator>
-      <pubDate>Tue, 15 Dec 2026 16:20:18 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>AI Operations</category>
-      <category>AWS re:Invent</category>
-      <category>Platform Engineering</category>
-      <category>partner-article</category>
-      <category>sponsor-stackgen</category>
-      <category>Sponsored</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846652</guid>
-      <description>&lt;img width="1024" height="614" src="https://cdn.thenewstack.io/media/2026/12/5f9dc6a4-shubham-dhage-mjl0yidsi18-unsplash-1024x614.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Interlocking 3D pill-shaped blocks in purple, pink, and blue gradients, evoking coordinated AI ops agents across clouds" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5f9dc6a4-shubham-dhage-mjl0yidsi18-unsplash-scaled.jpg" /&gt;&lt;p&gt;During my 14 years building developer platforms and eCommerce services at eBay and Amazon, the most costly outages were rarely&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/multicloud-ai-ops-agents/"&gt;Ops agents have arrived. The operating model hasn&amp;#8217;t.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="614" src="https://cdn.thenewstack.io/media/2026/12/5f9dc6a4-shubham-dhage-mjl0yidsi18-unsplash-1024x614.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Interlocking 3D pill-shaped blocks in purple, pink, and blue gradients, evoking coordinated AI ops agents across clouds" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5f9dc6a4-shubham-dhage-mjl0yidsi18-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;During my 14 years building developer platforms&lt;/strong&gt; and eCommerce services at eBay and Amazon, the most costly outages were rarely complex to resolve &amp;mdash; they were hard to diagnose. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The network team observed packet loss, database engineers saw lock contention, and application teams faced timeouts. Ultimately, the root cause was often a configuration change made days earlier by an unrelated team. We didn&amp;#8217;t lack monitoring tools; we lacked shared visibility into system dependencies and operational changes.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I thought about those bridge calls a lot as I followed re:Invent this year.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;AWS recently &lt;a href="https://aws.amazon.com/ops-agent/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;rebranded DevOps Agent to AWS Ops Agent&lt;/a&gt; and &lt;a href="https://devops.com/aws-extends-reach-of-devops-ai-agent-to-all-of-it-operations" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;expanded its scope&lt;/a&gt; across IT operations. What began as an automated incident responder now reviews pull requests for production risk, evaluates IAM policy impacts, links multi-team investigations via &amp;#8220;Constellations,&amp;#8221; and executes human-approved mitigation plans. Specialized domain agents for networking and FinOps operate within this same unified context.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;During his &lt;a href="https://www.youtube.com/watch?v=z8R2Bu9C7y8" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;re:Invent keynote&lt;/a&gt;, Swami Sivasubramanian highlighted that proliferating isolated agents creates operational friction. AWS&amp;#8217;s solution was to unify the underlying context across domain agents, establishing shared context as a fundamental cloud building block alongside compute and storage.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Microsoft and Google are heading in the same direction. Google coordinates multiple agents behind a single &lt;a href="https://cloud.google.com/blog/products/application-development/gemini-cloud-assist-at-next26" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Gemini Cloud Assist&lt;/a&gt; experience, while &lt;a href="https://techcommunity.microsoft.com/blog/appsonazureblog/-/4573607" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Microsoft lets agents collaborate&lt;/a&gt; over the open A2A protocol.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For enterprises running several clouds and dozens of tools, the question is who coordinates those agents. That responsibility can&amp;rsquo;t sit with any one cloud provider. Platform teams will have to own it.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-from-incident-responder-to-lifecycle-participant" class="wp-block-heading"&gt;&lt;strong&gt;From incident responder to lifecycle participant&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Early operational AI focused on summarizing alerts and drafting postmortems while leaving workflows unchanged. Today&amp;#8217;s agents directly participate across the lifecycle &amp;#8211; evaluating code changes in CI/CD pipelines, executing verified remediations, and monitoring post-deployment stability.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Each cloud draws the line between building and operating in a different place. AWS Ops Agent reviews code changes for production risk before they deploy. Microsoft leaves code with GitHub Copilot and starts Azure SRE Agent&amp;rsquo;s job at runtime. Google&amp;rsquo;s Cloud Assist reaches back to design, producing deployable Terraform through Application Design Center. The development and operations sides of the DevOps loop are distinct, and the vendors disagree on where the seam sits. Wherever it sits, context has to cross it. A production risk flagged at code review is only useful if the agent investigating the incident later can see it.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I find it helpful to think about three stages:&lt;/p&gt;
-
-
-
-&lt;ol class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Automated infrastructure.&lt;/strong&gt; Pipelines, scripts, and infrastructure as code make repeatable work consistent. Engineers still make every judgment call.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;AI-assisted infrastructure.&lt;/strong&gt; Models generate code, summarize incidents, and recommend fixes. Engineers are faster, but the model of work is unchanged and still fragmented across tools.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Autonomous operations.&lt;/strong&gt; Agents hold a continuous picture of infrastructure state, dependencies, and policy. They coordinate across domains, act within defined limits, and verify outcomes. Engineers move from executing operational work to governing the systems that do it.&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Most enterprises I talk to sit firmly in stage two. The announcements at re:Invent clearly signal that the industry is building for stage three.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-incident-never-belongs-to-one-team" class="wp-block-heading"&gt;&lt;strong&gt;The incident never belongs to one team&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Production incidents rarely respect organizational boundaries; a single outage frequently spans infrastructure code, network rules, IAM policies, and application changes owned by separate teams. Research shows that over 52% of cloud outages stem from root causes outside the surface service (&lt;a href="https://arxiv.org/abs/2103.03649" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;ICSE 2021&lt;/a&gt;), and cross-team reassignments increase triage time by up to 10x (&lt;a href="https://www.microsoft.com/en-us/research/?p=575580" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;ICSE-SEIP 2019&lt;/a&gt;).&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Domain-specific agents inevitably stall at system boundaries without shared context &amp;#8211; a real-time, authoritative topology of architecture, dependencies, state changes, and ownership. Connecting operational tools is insufficient without unifying system knowledge.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Connecting the tools has not connected the knowledge.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Most organizations don&amp;#8217;t have that map today. The knowledge exists, but it&amp;#8217;s scattered across Git repositories, cloud consoles, CMDBs, runbooks, Slack threads, and the heads of a few senior engineers. Connecting the tools has not connected the knowledge.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-autonomy-is-earned-per-action" class="wp-block-heading"&gt;&lt;strong&gt;Autonomy is earned per action&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Autonomy in production is not a binary switch but a risk-adjusted spectrum. Operations should be categorized by blast radius and reversibility:&lt;/p&gt;
-
-
-
-&lt;ol class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Recommend.&lt;/strong&gt; The agent explains what it would do and why.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Prepare.&lt;/strong&gt; It stages the change, such as a pull request, a rollback plan, or a scaling action, for a human to approve.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Execute with approval.&lt;/strong&gt; It acts once a named human signs off, and logs everything.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Execute and verify.&lt;/strong&gt; For low-risk, well-understood actions, it acts within policy and proves the outcome.&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;StackGen&amp;#8217;s &lt;a href="https://stackgen.com/state-of-reliability-2026/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;State of Reliability 2026&lt;/em&gt;&lt;/a&gt; study indicates that ~10% of disclosed incidents stem from AI actions, underscoring that explicit governance controls are essential prerequisites for safe production autonomy.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-what-platform-teams-can-do-now" class="wp-block-heading"&gt;&lt;strong&gt;What platform teams can do now&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Platform teams should focus on the following core prerequisites:&lt;/p&gt;
-
-
-
-&lt;ol class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Standardize System Context.&lt;/strong&gt; Ensure resources, dependencies, and ownership are automatically mapped and accessible to agents.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Implement Agent Identities.&lt;/strong&gt; Assign scoped, auditable least-privilege identities rather than shared credentials.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Define Autonomy Boundaries.&lt;/strong&gt; Classify standard operational actions into approval tiers based on system impact.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Automate Verification.&lt;/strong&gt; Require automated verification of system health before closing remediations.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Structure Operational Memory.&lt;/strong&gt; Convert postmortems, runbooks, and architecture decisions into machine-readable assets.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Plan past one provider.&lt;/strong&gt; Keep the coordination layer under your control, spanning every cloud and tool you run.&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;h2 id="h-the-operating-model-is-the-real-product" class="wp-block-heading"&gt;&lt;strong&gt;The operating model is the real product&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Every major infrastructure shift followed the same arc. Cloud, DevOps, and platform engineering each began as tooling and ended as a new operating model. The organizations that gained most redesigned how work flowed instead of bolting new tools onto old processes.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;The winners won&amp;#8217;t be the teams with the most agents.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Agentic operations will follow that arc. The winners won&amp;#8217;t be the teams with the most agents. They&amp;#8217;ll be the teams that combine specialized intelligence, shared context, cross-platform coordination, and enforceable governance into one coherent way of running infrastructure.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;At &lt;a href="https://stackgen.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;StackGen&lt;/a&gt;, that is the bet behind what we call the Autonomous Operations Factory: an operating model in which governed AI agents build, operate, observe, and remediate infrastructure across the lifecycle, with humans setting the policy and the boundaries. AWS&amp;#8217;s announcement strongly signals that the broader industry sees the same destination.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Picture one of those old bridge calls in that model. An agent finds the configuration change in minutes, shows who owns it and what depends on it, proposes the rollback, and waits for human approval. Ten years ago that was a research project. Today it&amp;#8217;s an architecture decision.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The agents have arrived. Now the work is building the operating model they deserve.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/multicloud-ai-ops-agents/"&gt;Ops agents have arrived. The operating model hasn&amp;#8217;t.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>AWS, Microsoft, and Google are each connecting their ops agents. For enterprises running several clouds, coordinating them falls to platform teams.</content:encoded>
-    </item>
-    <item>
-      <title>“The age of outcome engineering”: Cognition gives Devin Bots KPIs and budgets</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/cognition-devin-outcomes-budgets/</link>
-      <dc:creator>Paul Sawers</dc:creator>
-      <pubDate>Tue, 15 Dec 2026 16:13:54 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Agents</category>
-      <category>AI Engineering</category>
-      <category>FinOps</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846610</guid>
-      <description>&lt;img width="1024" height="614" src="https://cdn.thenewstack.io/media/2026/12/51c1be9f-erone-stuff-fa3ilaetkic-unsplash-1024x614.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Robotic arms on a factory assembly line." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/51c1be9f-erone-stuff-fa3ilaetkic-unsplash-scaled.png" /&gt;&lt;p&gt;How do you let an AI agent work autonomously for weeks without it losing sight of its goal or running&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/cognition-devin-outcomes-budgets/"&gt;&amp;#8220;The age of outcome engineering&amp;#8221;: Cognition gives Devin Bots KPIs and budgets&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="614" src="https://cdn.thenewstack.io/media/2026/12/51c1be9f-erone-stuff-fa3ilaetkic-unsplash-1024x614.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Robotic arms on a factory assembly line." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/51c1be9f-erone-stuff-fa3ilaetkic-unsplash-scaled.png" /&gt;
-&lt;p class="wp-block-paragraph"&gt;How do you let an AI agent work autonomously for weeks without it losing sight of its goal or running up a huge bill?&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That&amp;#8217;s a problem AI coding company &lt;a href="https://cognition.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Cognition&lt;/a&gt; is looking to solve with &lt;a href="https://docs.devin.ai/work-with-devin/bots/outcomes" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Devin Outcomes&lt;/a&gt;, a new feature that gives its &lt;a href="https://devin.ai/bots" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Devin Bots&lt;/a&gt; measurable goals to work toward and budgets within which to operate.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-rise-of-the-bots" class="wp-block-heading"&gt;Rise of the bots&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;By way of a brief recap, Cognition started in late 2023 as an applied AI research lab focused on reasoning,  &lt;a href="https://cognition.com/blog/introducing-devin" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;emerging from stealth in March 2024&lt;/a&gt; with &lt;a href="https://devin.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Devin&lt;/a&gt;, an autonomous coding agent capable of planning, writing, testing and debugging code. Earlier this month, the company &lt;a href="https://cognition.com/blog/cognition-at-78b" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;announced it had raised&lt;/a&gt; north of $3 billion in fresh funding, at a hefty $78 billion valuation.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In November, the &lt;a href="https://devin.ai/blog/introducing-devin-bots" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;company introduced Devin Bots&lt;/a&gt;, persistent agents with their own memory that can oversee multiple Devin coding sessions in parallel, identifying tasks, delegating work and evaluating the results. Engineers could assign Bots ongoing responsibilities, &lt;a href="https://thenewstack.io/cognition-devin-bots-management/" class="local-link"&gt;such as keeping an Android app in sync&lt;/a&gt; with its iOS counterpart.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Elsewhere, Cognition has also been extending Devin&amp;#8217;s remit into more specialized areas, &lt;a href="https://thenewstack.io/cognition-devin-red-teaming/" class="local-link"&gt;last week launching Devin Red Teaming&lt;/a&gt;, a managed penetration testing service that uses teams of agents to identify and fix security vulnerabilities in live applications.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Alongside these developments, though, Cognition has been building out the financial controls needed to manage autonomous agents, recently &lt;a href="https://thenewstack.io/22842541cognition-devin-hierarchical-budgets/" class="local-link"&gt;introducing hierarchical budgets&lt;/a&gt; that allow enterprises to allocate and monitor Devin spending across departments, projects and individual engineers.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;With Devin Outcomes now in the mix, Cognition is bringing measurable engineering objectives and spending controls to individual Bots.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-learning-outcomes" class="wp-block-heading"&gt;Learning outcomes&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/waldenyan/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Walden Yan&lt;/a&gt;, co-founder and chief product officer (CPO) at Cognition, took to X on Monday to explain the rationale behind Devin Outcomes, drawing parallels with how companies use key performance indicators (KPIs) to manage their human workforce.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;In many organizations, it is already standard practice to track metrics to measure success,&amp;#8221; Yan &lt;a href="https://x.com/walden_yan/status/2132544255285723591" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;writes&lt;/a&gt;. &amp;#8220;With Devin Outcomes, this really opens up a whole new level.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The overarching idea behind what Yan calls &amp;#8220;the age of outcome engineering&amp;#8221; is that engineers increasingly concern themselves with defining and quantifying what they want to achieve, leaving agents to figure out how to get there.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;In many organizations, it is already standard practice to track metrics to measure success.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;With Devin, this starts with describing an objective in natural language, either through a Bot&amp;#8217;s chat interface or via a dedicated Outcomes page. This could mean halving the incidence of flaky tests or keeping server latency below a certain threshold. The Bot proposes a metric, establishes a baseline where possible, and scopes the work before suggesting a target and a budget.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Each Bot can have one open Outcome at a time, with administrators able to approve either a fixed budget or a recurring allowance that resets each billing cycle. While a Bot can monitor a metric and plan its work without an approved budget, it needs authorization before undertaking work to improve that metric.&lt;/p&gt;
-
-
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="769" src="https://cdn.thenewstack.io/media/2026/12/74b2ee4c-outcomes-overview-1024x769.png" alt="Devin Outcomes: Metrics, targets and remaining budgets." class="wp-image-22846642"/&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Devin Outcomes: Metrics, targets and remaining budgets.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Cognition, in fact, says it has already been putting Outcomes to work internally. Yan assigned a Bot the goal of reducing the company&amp;#8217;s cloud expenditure, giving it a budget of 450 Agent Compute Units (ACUs), the consumption-based units used to measure Devin&amp;#8217;s work. Within a day, it had identified $7.8 million in potential annual savings on Cognition&amp;#8217;s Datadog bill, uncovering unused metrics and redundant logging.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The idea, basically, is that Bots can make their own case for investment, estimating the cost of pursuing an improvement against the likely returns before asking for funding.&lt;/p&gt;
-
-
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-full"&gt;&lt;img loading="lazy" decoding="async" width="800" height="500" src="https://cdn.thenewstack.io/media/2026/12/3dd71960-gif1.gif" alt="Approving a budget for cloud cost optimization." class="wp-image-22846614"/&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Allocating a budget to reduce cloud spending.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Once approved, the Bot and every Devin session it initiates draw from the same budget. The Bot can use cheaper models for routine checks, reserving Devin&amp;#8217;s Ultra mode for more demanding investigations. As funds run low, it prioritizes getting existing pull requests merged over starting new experiments. If it exhausts its budget, it pauses until an administrator approves additional spending or its recurring allowance resets at the start of the next billing cycle.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Teams running multiple Bots can view them collectively on an organizational chart, alongside their respective objectives, spending and progress against targets. This allows engineers to assess which objectives warrant further investment. They can also adjust objectives or request periodic progress reports through the Bot&amp;#8217;s chat interface.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Beyond the Datadog example, Cognition says its own Bots have reduced median continuous integration (CI) build times from 13 minutes to four, increased the CI pass rate on its main branch from 80% to 96%, and cut Devin&amp;#8217;s compute consumption per task by 28%.&lt;/p&gt;
-
-
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-full"&gt;&lt;img loading="lazy" decoding="async" width="800" height="450" src="https://cdn.thenewstack.io/media/2026/12/e251dae2-gif2.gif" alt="Tracking engineering metrics against assigned targets." class="wp-image-22846615"/&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;Tracking engineering metrics against assigned targets.&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Devin Outcomes is available on the &lt;a href="https://devin.ai/pricing" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Max and Teams plans&lt;/a&gt;, with the feature currently in private beta for enterprise customers.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-towards-autonomous-codebases" class="wp-block-heading"&gt;Towards autonomous codebases&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Yan expects AI agents to begin assuming responsibility for entire codebases in 2027, starting with internal tools and other less sensitive software. For engineers, Yan argues, this will entail breaking down even seemingly subjective aspects of their jobs, such as improving the user experience, into measurable components such as page load times, layout shifts, and the number of clicks required to complete an action.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The key for those who will want to automate large amounts of work in the future will be to compile their qualitative goals into a system of quantifiable metrics,&amp;#8221; Yan writes. &amp;#8220;If you can do this, the ceiling becomes limitless.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Those metrics could also inform how Cognition develops its future AI models. Yan acknowledges that today&amp;#8217;s models struggle with higher-level planning and decision-making, attributing this in part to their training on relatively short tasks with readily verifiable results. Cognition is exploring how longer-term production metrics, such as uptime or profitability, could serve as reward signals during training.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The metrics people set for their Devin Bots will inspire the metrics that future models will be trained to achieve,&amp;#8221; Yan notes.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The key for those who will want to automate large amounts of work in the future will be to compile their qualitative goals into a system of quantifiable metrics.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Other obstacles include giving agents access to organizational knowledge beyond the codebase, such as customer feedback and internal product discussions, without compromising enterprise access controls. And then there&amp;#8217;s the thorny question of who reviews all the code these agents produce.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Ultimately an autonomous agent is not very useful if a human still needs to review every line of code,&amp;#8221; Yan writes.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Yan envisages agents demonstrating the correctness of their work through automated performance regression tests, video recordings and architecture diagrams, eventually developing their own verification mechanisms and earning permission to merge code independently.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For now, Cognition&amp;#8217;s engineers still review the pull requests generated by Bots working on Outcomes. And as engineers delegate more responsibility to agents, they&amp;#8217;ll need to consider whether improvements in individual metrics translate into meaningful improvements for the business as a whole.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Not every metric is of the same importance &amp;#8212; user retention is ultimately more important than any one latency metric &amp;#8212; but that is fine because bots can track the &amp;lsquo;micro&amp;rsquo; metrics for us,&amp;rdquo; Yan writes.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/cognition-devin-outcomes-budgets/"&gt;&amp;#8220;The age of outcome engineering&amp;#8221;: Cognition gives Devin Bots KPIs and budgets&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>The agents can now autonomously pursue measurable engineering goals. In one internal test, a Bot identified $7.8 million in potential annual Datadog savings within a day.</content:encoded>
-    </item>
-    <item>
-      <title>How much are you paying your agents to relearn your logs?</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/agent-log-template-mining/</link>
-      <dc:creator>Franz Knupfer</dc:creator>
-      <pubDate>Tue, 15 Dec 2026 15:30:00 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Agents</category>
-      <category>AI Operations</category>
-      <category>Observability</category>
-      <category>sponsor-hydrolix</category>
-      <category>Sponsored</category>
-      <category>sponsored-post</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846466</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/a1271119-nemo-lqn2cdnzmb0-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D ribbon of repeating ridges in green, purple, and orange on black, evoking patterns in log data" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/a1271119-nemo-lqn2cdnzmb0-unsplash-scaled.jpg" /&gt;&lt;p&gt;Better skills and runbooks won&amp;#8217;t stop an agent from spending the opening turns of an investigation relearning what&amp;#8217;s in your&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/agent-log-template-mining/"&gt;How much are you paying your agents to relearn your logs?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/a1271119-nemo-lqn2cdnzmb0-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract 3D ribbon of repeating ridges in green, purple, and orange on black, evoking patterns in log data" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/a1271119-nemo-lqn2cdnzmb0-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Better skills and runbooks won&amp;#8217;t stop an agent&lt;/strong&gt; from spending the opening turns of an investigation relearning what&amp;#8217;s in your logs, at your expense, and each additional turn costs more than the last.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The larger and more varied the dataset, the more there is to relearn. Authored context like skills and runbooks can explain what the data means, but your teams have to write and maintain it, and it quickly falls behind current patterns in your data.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Agent memory doesn&amp;#8217;t solve this on its own: what an agent remembers about the data will become stale as the data evolves.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;These orientation turns (turns spent working out what&amp;#8217;s in the data rather than answering the question) repeat on every investigation, because what an agent learns usually ends with the session. Agent memory doesn&amp;#8217;t solve this on its own: what an agent remembers about the data will become stale as the data evolves.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;The cost climbs with each turn because most agent loops resend the whole conversation, so you pay for every early query again on every turn.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The cost climbs with each turn because most agent loops resend the whole conversation, so you pay for every early query again on every turn. Prompt caching makes turns more cost-effective, but the context still grows, and so do latency and crowding.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Derived context can help orient agents to your data faster, resulting in fewer orientation turns and less token burn. It does this by automatically surfacing patterns in your data and presenting them directly to the agent. Because it&amp;#8217;s derived at ingest, it requires less maintenance and stays current as data evolves. An agent can see what&amp;#8217;s common as soon as an investigation begins, and if the history is kept, it can also see what&amp;#8217;s rare and what just changed.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-derive-context-at-ingest-time-from-your-data" class="wp-block-heading"&gt;Derive context at ingest time from your data&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;An unstructured log message is usually a fixed message with variables filled in. Template mining strips out the variables, such as IDs, timestamps, and IP addresses, and keeps the fixed text as a template, collapsing millions of log lines into a much shorter list you can count. For example, a week of our own platform logs resolves more than &lt;a href="https://hydrolix.io/blog/reducing-agent-token-bill-for-investigations/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;37 million rows to 87 patterns in a single column&lt;/a&gt;.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The technique is more than two decades old: &lt;a href="https://ristov.github.io/publications/slct-ipom03-web.pdf" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;an early clustering tool for log files&lt;/a&gt; mined templates this way in 2003, and the &lt;a href="https://pinjiahe.github.io/files/pdf/research/ICWS17.pdf" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Drain algorithm&lt;/a&gt; refined the approach in 2017. The approach was designed to make sense of large volumes of log data and spot anomalies. Today, it gives agents valuable context and saves tokens that would otherwise be wasted on orientation turns.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If you run agentic workflows on a platform that already mines patterns, watch for three shortcuts. Patterns built from a sample miss rare templates. Patterns computed only at query time have to be rebuilt for every investigation. And patterns kept for only a few hours can&amp;#8217;t show what changed over weeks or months. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Ideally, patterns should be built on full-fidelity data over time, with persistence in the data store. That&amp;#8217;s the approach Hydrolix takes with its &lt;a href="https://hydrolix.io/solutions/agent-data-layer/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Agent Data Layer&lt;/a&gt;: the platform keeps every row queryable long term, and mines templates as data is written.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If your platform doesn&amp;#8217;t mine patterns, or you&amp;#8217;re taking a DIY approach, you can run a template miner such as &lt;a href="https://github.com/logpai/Drain3" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Drain3&lt;/a&gt;, an open-source streaming implementation of Drain, in your pipeline. Give it masking rules (regular expressions for IDs, IP addresses, and other values that vary) so those values aren&amp;#8217;t mistaken for new templates.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Write each template&amp;#8217;s count per time window, along with when it first and last appeared, to a separate table (the inventory) stored alongside your logs. Template mining only applies to free-text fields like the message field, so for already-structured logs, add a simple field profiler. It writes a second set of rows describing each field, including its type, distinct count, null rate, and when it was first and last seen.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As your log volume grows, the inventory stays small compared to the underlying raw data as long as variables are masked well, making it much more efficient for both agents and humans to query. It acts as a guidepost for quickly identifying patterns, and an agent can use it to determine which slice of raw data it needs to investigate further without needing many orientation turns just to detect a pattern in the first place.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In a &lt;a href="https://hydrolix.io/blog/reducing-agent-token-bill-for-investigations/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Hydrolix test&lt;/a&gt; that isolated exactly that difference, the agent with the pattern already surfaced named it in its first reply and finished on its second turn. In contrast, the agent without it didn&amp;#8217;t reach that pattern until turn six. Both answered correctly in every run, and the agent with the pattern used 41 percent fewer tokens at the median, with the same savings on two vendors&amp;#8217; models.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;In the raw logs, a template that fires a dozen times a month is buried under millions of log lines&amp;hellip;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Those 87 templates from our own logs are few enough for an agent to read in a single pass, and as a history of templates builds over time, an agent can also see which templates are rare or new. In the raw logs, a template that fires a dozen times a month is buried under millions of log lines, and against a window of only a few hours, it may not appear at all.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-check-how-much-your-agents-spend-on-orientation" class="wp-block-heading"&gt;Check how much your agents spend on orientation&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If you&amp;rsquo;re wondering whether your agents are burning too many turns relearning your data with each investigation, you can start with a quick check: count the turns across several recent investigations. One long investigation might just be a hard question, but if routine questions regularly take many turns, orientation is a likely cause, especially if you&amp;rsquo;re not already deriving context.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If you have a chance to dig deeper into your investigations, you can read the transcripts and mark the orientation turns. This takes a bit more work, and you&amp;rsquo;ll need to determine which turns were spent working out the data (orientation) versus actually advancing the question closer to an answer. If you&amp;rsquo;re spending too many turns on orientation, derived context can help. And if you&amp;rsquo;re using a platform that already includes pattern mining, watch for common shortcuts: patterns that come from a sample, are computed only at query time, or are kept for too short a period to surface interesting patterns and anomalies.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://hydrolix.io/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;strong&gt;&lt;em&gt;Hydrolix&lt;/em&gt;&lt;/strong&gt;&lt;/a&gt; &lt;strong&gt;&lt;em&gt;is the data layer for operational intelligence at internet scale, powering CDN, security, and AI workloads.&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/agent-log-template-mining/"&gt;How much are you paying your agents to relearn your logs?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Agents burn their opening turns relearning your logs on every investigation. Surfacing log patterns up front cut tokens 41% in one Hydrolix test.</content:encoded>
-    </item>
-    <item>
-      <title>Fewer bugs per change, more incidents: the math of agentic development</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/agentic-development-incident-math/</link>
-      <dc:creator>Arjun Iyer</dc:creator>
-      <pubDate>Tue, 15 Dec 2026 15:30:00 +0000</pubDate>
-      <category>AI Engineering</category>
-      <category>Platform Engineering</category>
-      <category>Software Testing</category>
-      <category>sponsor-signadot</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846513</guid>
-      <description>&lt;img width="1024" height="563" src="https://cdn.thenewstack.io/media/2026/12/f894cbcd-aakash-dhage-dfkqic6js7u-unsplash-1024x563.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract diagonal blue light rays and dark shadows representing hidden blind spots in AI agent software testing" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f894cbcd-aakash-dhage-dfkqic6js7u-unsplash.jpg" /&gt;&lt;p&gt;Incident.io shared a number this fall that every engineering leader running coding agents should look at closely. In September, the&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/agentic-development-incident-math/"&gt;Fewer bugs per change, more incidents: the math of agentic development&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="563" src="https://cdn.thenewstack.io/media/2026/12/f894cbcd-aakash-dhage-dfkqic6js7u-unsplash-1024x563.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract diagonal blue light rays and dark shadows representing hidden blind spots in AI agent software testing" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f894cbcd-aakash-dhage-dfkqic6js7u-unsplash.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;Incident.io shared a number this fall that every engineering leader running coding agents should look at closely. In September, the company &lt;a href="https://newsletter.pragmaticengineer.com/p/the-pulse-details-of-incidentios" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;shipped 3.4 times as many pull requests to production&lt;/a&gt; as in the same month a year earlier. Incidents per 1,000 pull requests fell 60%. Total incidents still went up.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;They got better at shipping safe changes, but they still had more incidents. This isn&amp;#8217;t a story about bad AI code. It&amp;#8217;s arithmetic. Incremental improvements in code verification are not enough to keep up with the growing rate of output.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Coding agents are the reason the arithmetic matters now. Teams are giving agents more autonomy, from picking up a ticket to opening a pull request, and every agent they add raises the number of changes headed for production. Most teams test those changes the way they did in a slower world, when people wrote the code and could explain it.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;They got better at shipping safe changes, but they still had more incidents. This isn&amp;#8217;t a story about bad AI code. It&amp;#8217;s arithmetic.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I talk with platform teams every week, and I pulled together &lt;a href="https://www.signadot.com/blog/ai-generated-code-production-incidents/?utm_source=tns&amp;amp;utm_medium=sponsorship&amp;amp;utm_campaign=q4_26_sponsored_content" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;the 2026 data on AI-written code and production incidents&lt;/a&gt; because the same pattern keeps showing up at companies with little else in common. Here&amp;#8217;s what I think is new.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-post-merge-testing-rested-on-two-assumptions" class="wp-block-heading"&gt;Post-merge testing rested on two assumptions&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For about 20 years, catching integration bugs after merge, in a &lt;a href="https://thenewstack.io/agent-code-validation-bottleneck/" data-type="link" data-id="https://thenewstack.io/agent-code-validation-bottleneck/" class="local-link"&gt;shared staging environment&lt;/a&gt;, was good enough. It worked because of two assumptions.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;First, the number of changes was capped by how fast people could write code. A team could only open so many pull requests a week, so staging could only get so crowded, and on-call could only see so many new failures.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Second, when a change broke, the person who wrote it understood it. They knew what they meant the change to do, and debugging started from that knowledge.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Coding agents removed both assumptions.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-incidents-scale-with-changes-not-with-headcount" class="wp-block-heading"&gt;Incidents scale with changes, not with headcount&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Production incidents per week come down to two numbers: changes per week, and the share of those changes that fail. Most of the debate about AI code quality is about the second number. The first one is moving much faster.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;By September 2026, &lt;a href="https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;more than 40% of pull requests on GitHub started with an agent&amp;#8217;s first draft&lt;/a&gt;, up from 17% in March. Merged pull requests on GitHub reached 1.3 billion, against 538 million the year before. Across more than 500 companies, DX found &lt;a href="https://getdx.com/uploads/state-of-ai-impact-in-engineering-q3-report.pdf" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;pull requests per developer up 75% in four quarters, while change failure rate barely moved&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Put those together. If the failure rate stays flat and volume doubles, incidents double. If you are as good as incident.io and cut the failure rate by 60%, a 3.4 times jump in volume still leaves you with about 40% more incidents than before.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="512" src="https://cdn.thenewstack.io/media/2026/12/923619ef-image-1024x512.png" alt="Infographic comparing on-call capacity a year earlier against with coding agents." class="wp-image-22846515"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Nobody on call wrote this code&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The second assumption fails with less warning, and I think it matters more.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When an agent writes a change, the author is a session that no longer exists. The engineer who approved it read a diff (or a report from an agent that did). The engineer paged at 2 a.m. may never have seen it.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;When an agent writes a change, the author is a session that no longer exists. The engineer paged at 2 a.m. may never have seen it.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic &lt;a href="https://www.anthropic.com/research/AI-assistance-coding-skills" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;ran a randomized trial on this&lt;/a&gt; early in 2026. Engineers who used AI to write code scored 50% on a comprehension quiz afterward, against 67% for engineers who wrote it by hand. Debugging showed the widest gap. It was a small study of mostly junior engineers using a chat assistant rather than agents, but the direction is hard to ignore.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;So each bug that escapes now costs more to find. And when the fix is also agent-written, proving it works becomes the slow part of the incident.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;A green build says less than it used to&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Agents write plenty of tests. The trouble is that the same agent usually writes the code, the unit tests, and the mocks, so all three share the same assumptions. If the agent misreads a contract with another service, the mock encodes the misreading and the test passes.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Researchers see this pattern in benchmarks. In one 2026 cross-repository benchmark, an agent&amp;#8217;s change to two services failed because &lt;a href="https://arxiv.org/pdf/2609.33382" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;both implementations and the added tests shared the same incorrect assumption&lt;/a&gt;, so the local tests passed without delivering the required behavior. Missing tests aren&amp;#8217;t the issue. In a study of Java repositories, &lt;a href="https://arxiv.org/pdf/2610.35297" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;agent-supported pull requests were more likely to add tests than human-authored ones in the same repository&lt;/a&gt;. The issue is that nothing in the loop checks the agent&amp;#8217;s assumptions against anything the agent didn&amp;#8217;t write.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The trouble is that the same agent usually writes the code, the unit tests, and the mocks, so all three share the same assumptions.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That gap matters because many production incidents start between components, not inside them. In a Microsoft Research study of 152 high-severity incidents in Microsoft Teams, &lt;a href="https://dl.acm.org/doi/10.1145/3542929.3563482" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;code bugs caused only 27%&lt;/a&gt;. Dependency failures, infrastructure, deployment errors, and configuration bugs caused most of the rest.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;None of that shows up in a unit test with mocks. It shows up when the change meets the rest of the system.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;After merge is too late&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Code review still matters, and so do unit tests. They catch a lot, and they&amp;#8217;re cheap. But they check text and isolated pieces, and many failures happen between services.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The check that doesn&amp;#8217;t share the agent&amp;#8217;s blind spots is running the change in a production-like environment, against the services, contracts, and data shapes it will meet in production. That check has to happen before merge, because volume breaks the post-merge model. A shared staging environment that sees 10 agent changes land together has to work out which one broke it, and that backlog grows with every agent a team adds.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;CircleCI&amp;#8217;s 2026 data already shows the strain. For the median team, &lt;a href="https://circleci.com/blog/five-takeaways-2026-software-delivery-report" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;feature-branch throughput rose 15% while main-branch throughput fell 7%&lt;/a&gt;, and main-branch success hit its lowest level in over five years. Agents are &lt;a href="https://thenewstack.io/ci-bottleneck-agent-verification/" data-type="link" data-id="https://thenewstack.io/ci-bottleneck-agent-verification/" class="local-link"&gt;writing more code&lt;/a&gt; than teams can safely merge.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Every change needs its own production-like environment&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Three requirements follow from that. The first is isolation per change: every pull request, whether a person or an agent opened it, gets its own environment, so a failure points to one change.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The second is production-like dependencies, so the change runs against the services it calls instead of mocks the agent wrote for itself.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The third is agent speed. Verification has to finish in minutes, not wait in a queue, and it has to be cheap enough to run on every change.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Copying the whole stack for every pull request meets the first two requirements and fails the third, because it gets expensive fast. The pattern that holds up shares most of the system. One environment runs stable versions of every service. For each change, only the services it modifies are deployed, test traffic for that change reaches those versions, and every other call falls through to the shared stable services.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In practice, an agent opens a pull request, gets its own environment in seconds, and runs its checks against the rest of the system before anyone reviews the change. A failure lands on that pull request alone, and the agent can fix it while the context is still in its session.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This also changes where engineers spend their time. The scarce hour is now the one spent judging whether a change is right. Spent reading a diff, that hour doesn&amp;#8217;t scale with agent output.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Spent watching the change run in a production-like environment, the same hour lets one engineer approve far more changes with confidence. This is the pattern Signadot packages as lightweight ephemeral environments for distributed applications.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="725" src="https://cdn.thenewstack.io/media/2026/12/c237e034-image-1024x725.png" alt="Infographic comparing verify after merge against verifying each change before merge." class="wp-image-22846518"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Ready to merge needs a new definition&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Agents made code cheap, but they didn&amp;#8217;t make being wrong cheap. The teams handling this well changed what ready to merge means: reviewed, tested, and seen running in a production-like environment. Run the numbers for your own team by multiplying changes per week by your &lt;a href="https://thenewstack.io/ai-development-speed-resilience/" data-type="link" data-id="https://thenewstack.io/ai-development-speed-resilience/" class="local-link"&gt;change failure rate&lt;/a&gt;, then ask what your on-call rotation looks like at three times the volume. We built Signadot to make that last check fast enough to run on every change, and our list of requirements &lt;a href="https://www.signadot.com/blog/checks-for-ai-generated-prs/?utm_source=tns&amp;amp;utm_medium=sponsorship&amp;amp;utm_campaign=q4_26_sponsored_content" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;before an AI-generated pull request merges&lt;/a&gt; is a practical place to start.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/agentic-development-incident-math/"&gt;Fewer bugs per change, more incidents: the math of agentic development&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>AI coding agents multiply pull request volume, breaking post-merge staging. Learn why pre-merge production-like testing is essential.</content:encoded>
     </item>
   </channel>
 </rss>
