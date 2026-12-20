@@ -5,7 +5,7 @@
     <atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
     <link>https://thenewstack.io/blog/</link>
     <description />
-    <lastBuildDate>Fri, 18 Dec 2026 21:18:34 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 16:13:06 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,629 @@
       <height>32</height>
     </image>
     <item>
+      <title>One engineer just rebuilt code review around his AI outages. Here’s why it matters for reviewers.</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/ai-code-review-rubric-2/</link>
+      <dc:creator>Zziwa Raymond Ian</dc:creator>
+      <pubDate>Sat, 19 Dec 2026 16:30:00 +0000</pubDate>
+      <category>AI Engineering</category>
+      <category>Developer tools</category>
+      <category>Software Development</category>
+      <category>sponsor-andela</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847137</guid>
+      <description>&lt;img width="1024" height="658" src="https://cdn.thenewstack.io/media/2026/12/554a6974-planet-volumes-hs9aapz0qpa-unsplash-1024x658.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Glowing blue, red, and gold digital mesh waves against a dark background, illustrating systemic risk in AI code review." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/554a6974-planet-volumes-hs9aapz0qpa-unsplash.jpg" /&gt;&lt;p&gt;When AI writes most of the syntax, the scarce skill on an engineering team changes. Producing a working endpoint is&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-code-review-rubric-2/"&gt;One engineer just rebuilt code review around his AI outages. Here&amp;#8217;s why it matters for reviewers.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="658" src="https://cdn.thenewstack.io/media/2026/12/554a6974-planet-volumes-hs9aapz0qpa-unsplash-1024x658.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Glowing blue, red, and gold digital mesh waves against a dark background, illustrating systemic risk in AI code review." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/554a6974-planet-volumes-hs9aapz0qpa-unsplash.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;When AI writes most of the syntax, the scarce skill on an engineering team changes. Producing a working endpoint is no longer the hard part. Judging whether that endpoint should exist in that shape, whether it fits the rest of the system, whether it is safe, and how it behaves under untested conditions—that is the hard part, and &lt;a href="https://thenewstack.io/ai-code-review-cognitive-debt/" data-type="link" data-id="https://thenewstack.io/ai-code-review-cognitive-debt/" class="local-link"&gt;our review process&lt;/a&gt; was never designed to teach or measure it.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This article walks through how we built an audit rubric for AI-generated code, starting from production incidents rather than generic best practices. It covers:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;The five failure dimensions the rubric targets and why.&lt;/li&gt;
+
+
+
+&lt;li&gt;How we write questions so two reviewers score the same code identically.&lt;/li&gt;
+
+
+
+&lt;li&gt;How we calibrate the rubric against code we already trust.&lt;/li&gt;
+
+
+
+&lt;li&gt;How we turn real diffs into review exercises.&lt;/li&gt;
+
+
+
+&lt;li&gt;Where the rubric lives so it changes daily behavior instead of gathering dust in a wiki.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2 id="h-why-we-needed-one" class="wp-block-heading"&gt;Why we needed one&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;AI assistants now generate most of the code across our products: &lt;strong&gt;Landlordi&lt;/strong&gt;, a rent-collection app; &lt;strong&gt;Ocare&lt;/strong&gt;, an online store, mobile app, and staff portal for a pharmacy; &lt;strong&gt;PBMS&lt;/strong&gt;, an enterprise resource planning (ERP) system for a group of businesses; and an HR management system for an engineering consultancy.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The generated code is usually clean, consistent, and correct line by line. Our worst outages this year didn’t stem from syntax errors or isolated bugs; they stemmed from architectural decisions the code made that nobody intended.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;“Our worst outages this year didn’t stem from syntax errors or isolated bugs; they stemmed from architectural decisions the code made that nobody intended.”&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The clearest example hit on November 14, 2026, when both of our NestJS backends failed from the exact same flaw. In PBMS, 14 of 21 feature modules created their own database client and connection pool because each listed the shared database service in its own providers. In Ocare, 16 modules did the same—two of which an AI assistant added simply by copying the surrounding pattern. Worse, Prisma’s default connection pool kept idle connections open indefinitely (and defaulted to num_physical_cpus * 2 + 1 connections per client instance), so Ocare held roughly 160 connections against MySQL’s default limit of 151—preventing PBMS, running on the same host, from even starting.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Every one of those modules would pass a careful line-by-line review. Each was a clean, conventional NestJS module. &lt;a href="https://thenewstack.io/review-decisions-not-code/" data-type="link" data-id="https://thenewstack.io/review-decisions-not-code/" class="local-link"&gt;Reading a diff closely&lt;/a&gt; reveals very little when the code looks fine locally and the failure lives in the relationship between files.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That incident exposed our blind spot. Reviewers needed to ask different questions, and we needed a way to verify they were asking them.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Step 1: Start from incidents, not best practices&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The standard way to build a review checklist is to compile generic best practices: validate input, handle errors, write tests. Those lists produce generic reviews. AI-generated code almost always validates input and handles errors—it fails elsewhere.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Instead, we started with real failures from AI-written code and asked a single question for each: &lt;em&gt;What question, asked during review, would have caught this?&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Incident&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;What happened&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;The question that would have caught it&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;PBMS and Ocare connection exhaustion&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;30 modules across two apps each created their own Prisma client and pool.&lt;/td&gt;&lt;td&gt;“What does this module create at startup, and how many instances exist across the app?”&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Ocare idle connections&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;A driver default kept every pooled connection open permanently.&lt;/td&gt;&lt;td&gt;“What are the defaults of the driver or library this depends on, and are they documented?”&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;One app took down another&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Ocare consumed all 151 MySQL connections on a shared server.&lt;/td&gt;&lt;td&gt;“What prevents this app from exhausting a resource it shares with other apps?”&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Landlordi mobile layout&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Generated screens matched the desktop design, but the primary action vanished at 360 pixels wide.&lt;/td&gt;&lt;td&gt;“Was this tested at the viewport sizes our users actually use?”&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Landlordi auto-verification&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;The UI included a setting for automatic receipt checks that nothing in the backend supported.&lt;/td&gt;&lt;td&gt;“Does every option, label, and claim here correspond to working code?”&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;“Telling an engineer to ‘check resource lifecycles’ is abstract; telling them ‘this exact pattern took down our ERP on a Saturday morning, and here are the 30 files that caused it’ sticks.”&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This approach beats a generic checklist in two ways. First, every question targets how AI-generated code actually breaks in our stack. Second, every question comes attached to a real postmortem, making it concrete to teach. Telling an engineer to “check resource lifecycles” is abstract; telling them “this exact pattern took down our ERP on a Saturday morning, and here are the 30 files that caused it” sticks.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Step 2: Group questions into the dimensions AI gets wrong&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;When we sorted our incident questions, they fell into five distinct categories that became the rubric’s core dimensions:&lt;/p&gt;
+
+
+
+&lt;ol class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Resource lifecycle:&lt;/strong&gt; Clients, pools, connections, timers, subscriptions, and scheduled jobs—who creates them, how many exist, who closes them, and what happens on restart. AI assistants frequently introduce resource leaks because they generate one unit of code at a time. An isolated module has no idea fourteen other modules already instantiated the same client. This dimension forces reviewers to look up from the file and count.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Authorization scope:&lt;/strong&gt; Not “is the user logged in?” but “can this user act on &lt;em&gt;this specific record&lt;/em&gt;?” This covers ownership filters, branch or department scoping, preventing self-approval, and ensuring the server enforces the rule rather than just hiding a UI button. AI reliably adds authentication because nearly every training example includes it, yet it routinely misses authorization scope, which depends on domain-specific business rules. A route verifying that a caller is a department head—without checking whether they head &lt;em&gt;this&lt;/em&gt; employee’s department—looks complete and passes basic tests.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Concurrency and idempotency:&lt;/strong&gt; What happens when two users or two retries execute the same action simultaneously? Does a state transition check the expected state first, or does it blindly overwrite whatever is there? Generated code defaults to the simplest update path: fetch the record, mutate it, and save. That passes every single-user test and corrupts data when two reviewers approve the same payment at once.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Consistency with existing architecture:&lt;/strong&gt; Does the new code follow established codebase patterns, or does it invent a second way to query the database, format errors, parse dates, or read configuration? AI assistants &lt;a href="https://thenewstack.io/context-is-ai-codings-real-bottleneck-in-2026/" data-type="link" data-id="https://thenewstack.io/context-is-ai-codings-real-bottleneck-in-2026/" class="local-link"&gt;mirror whatever context&lt;/a&gt; they see. If they see an established pattern, they copy it—bugs and all, as Ocare’s two duplicated modules demonstrated. If they miss it, they invent a plausible alternative. Reviewers must evaluate code against the broader architecture, not just in isolation.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Claims that aren’t real:&lt;/strong&gt; Functions, options, or fields that don’t exist in the library version we actually run; configuration keys nothing reads; or UI toggles and comments promising behavior the code never executes. When a human developer is unsure if an API option exists, they check the documentation. A language model fills the gap with something plausible, and plausible details slip past skimming reviewers. Similarly, when generating UI from mockups, AI builds every visible control whether or not backend logic backs it up.&lt;/li&gt;
+&lt;/ol&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Step 3: Write each line as a question with a pass condition&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A dimension alone is still too subjective to score—”check authorization” means different things to different engineers. To ensure two reviewers score the same diff identically, we broke each dimension into specific questions paired with concrete pass conditions.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Dimension&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Question&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Pass condition&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Resource lifecycle&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;How many instances of this client exist while the app runs?&lt;/td&gt;&lt;td&gt;Exactly one per process, or a documented reason for more.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Resource lifecycle&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;What closes it on shutdown or restart?&lt;/td&gt;&lt;td&gt;A shutdown hook is explicitly registered.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Resource lifecycle&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;What are the pool’s size and idle settings?&lt;/td&gt;&lt;td&gt;Set explicitly, never left to library defaults.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Authorization&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Which query filter limits this to the caller’s own data?&lt;/td&gt;&lt;td&gt;The reviewer can point to the exact line.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Authorization&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Is this permission checked on the server?&lt;/td&gt;&lt;td&gt;Yes; hiding a UI element does not count.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Authorization&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Can the person making the request also approve it?&lt;/td&gt;&lt;td&gt;No, or a documented rule defines who can.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Concurrency&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;What happens if this runs twice simultaneously?&lt;/td&gt;&lt;td&gt;The state change is conditional or locked.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Concurrency&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;What happens if the client retries after a timeout?&lt;/td&gt;&lt;td&gt;The duplicate request produces no further effect.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Architecture&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Is there already an established way to do this in the codebase?&lt;/td&gt;&lt;td&gt;The existing pattern is used, or the deviation is justified.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Claims&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Does every external API, option, and field exist in our version?&lt;/td&gt;&lt;td&gt;Verified against official docs or types, not memory.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Claims&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Does every visible setting and label map to working code?&lt;/td&gt;&lt;td&gt;Yes, verified for every control on the screen.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“The reviewer can point to the line” proved to be our single most effective pass condition. It shifts reviews from “this looks fine” to “show me where.” A reviewer who cannot point to the filter restricting a query to the caller’s records hasn’t verified authorization—they have merely assumed it.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;“‘The reviewer can point to the line’ proved to be our single most effective pass condition. It shifts reviews from ‘this looks fine’ to ‘show me where.'”&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;We score each dimension on a three-level scale:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;0 (Not checked):&lt;/strong&gt; The review ignores the dimension entirely.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;1 (Asserted):&lt;/strong&gt; The review claims the dimension is fine without providing evidence.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;2 (Verified):&lt;/strong&gt; The review points to specific lines of code or identifies a concrete gap.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Closing the gap between 1 and 2 is the entire goal. Weak reviews of AI-generated code are full of 1s (“auth looks good,” “handles errors”). The rubric forces reviewers to deliver 2s.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Step 4: Calibrate on code you already trust&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Before rolling out the rubric on new pull requests, we verified that it recognizes sound engineering—not just defects. A rubric that flags everything trains reviewers to ignore it, so calibration matters as much as the questions themselves. We anchored our rubric with passing examples from our own production systems:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Concurrency (Landlordi payment approval):&lt;/strong&gt; Approving a payment records a ledger entry for each month paid and advances the unit’s paid-up date. The database update succeeds only if the submission status is still pending. If two people working the same queue approve a payment simultaneously, one succeeds and the other receives a notice that the item was already reviewed—preventing duplicate ledger entries.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Authorization (Ocare pharmacy portal):&lt;/strong&gt; Seven sensitive operations sit behind explicit &lt;a href="https://thenewstack.io/ai-agent-security-lifecycle/" data-type="link" data-id="https://thenewstack.io/ai-agent-security-lifecycle/" class="local-link"&gt;server-side permission checks&lt;/a&gt;: issuing refunds, adjusting stock quantities, editing recorded sales, deleting sales, approving or rejecting prescriptions, executing the daily cash close-out, and viewing the audit log. While the UI hides unauthorized actions, the backend validates permissions on every request and writes every protected action—including before-and-after states—to an immutable audit log.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Claims (Ocare payment callbacks):&lt;/strong&gt; When the Marz payment provider sends a webhook confirming payment, Ocare accepts the request only if it carries a valid HMAC-SHA256 signature over the timestamp and raw body, and only if the timestamp is under five minutes old. Anything else returns a 401 Unauthorized without mutating state. A naive AI-generated webhook handler looks nearly identical in a diff yet lets anyone forge a paid order.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Resource lifecycle (Ocare database layer, post-fix):&lt;/strong&gt; Ocare now uses a single shared PrismaClient configured via a driver adapter with a maximum pool of 10 connections, idle connections closing after 60 seconds (keeping one warm), explicit query and pool timeouts, and a startup check that logs an error if a second client is ever instantiated.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;We embedded these examples directly into the rubric alongside the questions they answer, showing reviewers what a score of 2 looks like in our own codebase rather than in a textbook.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Step 5: Turn real diffs into review exercises&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A rubric teaches nothing without practice. To build training exercises, we pulled small pull requests from our actual repositories—restoring real historical bugs or planting realistic defects written in the exact style of the surrounding AI code:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Resource lifecycle:&lt;/strong&gt; A new NestJS module that adds the database service to its own providers array.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Authorization:&lt;/strong&gt; A leave-approval endpoint verifying that the caller is a department head, without checking whether they manage the target employee’s department.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Concurrency:&lt;/strong&gt; A payment-approval endpoint that fetches a submission, sets its status to approved, and saves it without verifying it is still pending.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Architecture:&lt;/strong&gt; A reporting service that opens a standalone database connection instead of injecting the shared client.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Claims:&lt;/strong&gt; A settings screen featuring a toggle that no backend endpoint reads.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Every exercise set also includes clean diffs with zero defects, pulled from code that passed calibration. Reviewers must learn that “no issues found” is a valid conclusion; without clean baselines, training exercises condition engineers to nitpick and invent phantom bugs during real reviews.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In each timed session, reviewers comment on a batch of diffs just as they would in a real pull request. We grade them across three metrics:&lt;/p&gt;
+
+
+
+&lt;ol class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Catch rate:&lt;/strong&gt; Percentage of planted defects identified.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Signal:&lt;/strong&gt; Ratio of comments identifying real issues to total comments left (thirty style nitpicks and one real bug is low-signal).&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;False alarms:&lt;/strong&gt; Defects falsely reported on clean baseline diffs.&lt;/li&gt;
+&lt;/ol&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;We also grade the comments themselves on the 0–1–2 scale. Writing &lt;em&gt;“This might have auth issues”&lt;/em&gt; scores a 1. Writing &lt;em&gt;“Line 42 checks for the department head role but never filters by the employee’s department, allowing any department head to approve any employee’s leave”&lt;/em&gt; scores a 2.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;We are still early in this rollout. Because the rubric, calibration anchors, and exercise library all stem from real incidents, we plan to share scored performance data from our initial review cohorts next.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Step 6: Put the rubric where the work happens&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A rubric buried in a wiki never changes engineering habits. Ours lives in three places where code is written and reviewed:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;In the codebase:&lt;/strong&gt; Our fixes leave clear signposts for future contributors. PrismaModule in both backends now includes an explicit comment warning engineers never to list the database service in another module’s providers array, and Ocare goes further by tracking PrismaService instantiation with a module-scoped counter that logs an error on startup if more than one instance is ever created. Because AI assistants scan surrounding files for conventions, self-documenting shared modules teach models the right pattern automatically.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;In pull requests:&lt;/strong&gt; The five dimensions and their core questions live directly inside our pull-request template. Reviewers must answer them explicitly rather than merely skimming the diff, providing level-2 evidence (line numbers or documented gaps) for each.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;In AI prompts:&lt;/strong&gt; Our system prompts feed the rubric’s constraints to AI assistants up front. For our NestJS backends, prompts explicitly instruct models to use the shared Prisma module, scope every query by owner, enforce permissions on the server, guard state transitions conditionally, configure explicit pool limits, and omit dead UI controls. Catching defects in the prompt prevents them from ever reaching code review.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Pitfalls we are watching for&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As we scale this process, we are actively guarding against four failure modes:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Box-ticking:&lt;/strong&gt; A five-point PR template easily degrades into five “looks good” rubber stamps. Requiring line-level citations and auditing review scores on the 0–1–2 scale prevents hollow sign-offs.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Over-flagging:&lt;/strong&gt; Pressuring reviewers to always find defects generates noise. Including clean diffs in training exercises and tracking false alarms keeps reviews calibrated.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Ignoring human-written code:&lt;/strong&gt; Although AI failures inspired this rubric, nothing in it applies exclusively to generated code. Human engineers make the exact same architectural mistakes.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Mistaking the rubric for the goal:&lt;/strong&gt; The goal isn’t compliance with a checklist; it is cultivating reviewers who look up from the file and ask how a change behaves across the entire system. The rubric is simply scaffolding for that habit.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-code-review-rubric-2/"&gt;One engineer just rebuilt code review around his AI outages. Here&amp;#8217;s why it matters for reviewers.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>AI writes clean syntax, yet causes subtle architectural outages. See how to build an incident-driven audit rubric for code reviews.</content:encoded>
+    </item>
+    <item>
+      <title>Your agent’s answer was wrong. Every dashboard showed green.</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/ai-agent-observability-decisions/</link>
+      <dc:creator>Sonam Jain</dc:creator>
+      <pubDate>Sat, 19 Dec 2026 15:30:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>AI Operations</category>
+      <category>Observability</category>
+      <category>sponsor-acceldata</category>
+      <category>sponsored-post-contributed</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847132</guid>
+      <description>&lt;img width="1024" height="476" src="https://cdn.thenewstack.io/media/2026/12/6ee39636-a-c-f3wxk6p9ue8-unsplash-1024x476.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Jagged teal and purple 3D digital topography representing complex AI agent telemetry and traces" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/6ee39636-a-c-f3wxk6p9ue8-unsplash.jpg" /&gt;&lt;p&gt;Your agent answers a question. The answer is wrong. Every dashboard shows green. By every traditional measure, it worked. The&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-agent-observability-decisions/"&gt;Your agent&amp;#8217;s answer was wrong. Every dashboard showed green.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="476" src="https://cdn.thenewstack.io/media/2026/12/6ee39636-a-c-f3wxk6p9ue8-unsplash-1024x476.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Jagged teal and purple 3D digital topography representing complex AI agent telemetry and traces" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/6ee39636-a-c-f3wxk6p9ue8-unsplash.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Your agent answers a question.&lt;/strong&gt; The answer is wrong. Every dashboard shows green. By every traditional measure, it worked. The agent answers most of the queries before a human does. The trouble starts when the answer is wrong, and every dashboard still shows green. The agent responded, so by every traditional measure it worked.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Traditional observability was built for systems that engineers designed. Agents break that contract.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;After many conversations with platform teams this year, I think most of them are looking at agent telemetry and calling it observability. &lt;a href="https://thenewstack.io/agent-traces-application-data/" data-type="link" data-id="https://thenewstack.io/agent-traces-application-data/" class="local-link"&gt;Traditional observability was built&lt;/a&gt; for systems that engineers designed. Architects decided how an application should behave, and logs, metrics, and traces show whether it does. Agents break that contract. You give the system a goal, a set of tools, and some context, and the model makes the remaining decisions at runtime. Two users can ask the same question and get two different answers, built from different tool calls and different data.&amp;nbsp; Here&amp;rsquo;s the problem: one agent answer hides a dozen decisions, and four different teams need to judge them. Today, most of them can see only the final answer.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-every-agent-answer-raises-four-questions-nbsp" class="wp-block-heading"&gt;Every agent answer raises four questions&amp;nbsp;&lt;/h2&gt;
+
+
+
+&lt;ol class="wp-block-list"&gt;
+&lt;li&gt;Did it run reliably?&amp;nbsp;&lt;/li&gt;
+
+
+
+&lt;li&gt;Was it right?&amp;nbsp;&lt;/li&gt;
+
+
+
+&lt;li&gt;Did it stay within your rules?&amp;nbsp;&lt;/li&gt;
+
+
+
+&lt;li&gt;Did it help the user?&amp;nbsp;&lt;/li&gt;
+&lt;/ol&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Each belongs to a different team, and each depends on decisions you can&amp;#8217;t see today. The more autonomy you give agents, the more accountability you need.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Twelve decisions behind one answer&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Here&amp;#8217;s why those questions are hard to answer. Take one request. What happens behind a single question to an agent: &amp;#8220;Show me order 2000 with its items, payments, and product reviews.&amp;#8221; The user sees one answer. Behind it, the agent made a chain of decisions:&lt;/p&gt;
+
+
+
+&lt;ol class="wp-block-list"&gt;
+&lt;li&gt;Whether the question needs data at all, or can be answered from the model&amp;#8217;s own knowledge.&lt;/li&gt;
+
+
+
+&lt;li&gt;Which tool to call: run a query, search documentation, or ask a clarifying question.&lt;/li&gt;
+
+
+
+&lt;li&gt;Which tables hold the answer: orders, order items, payments, and reviews.&lt;/li&gt;
+
+
+
+&lt;li&gt;How to join them, and on which keys.&lt;/li&gt;
+
+
+
+&lt;li&gt;What SQL to write.&lt;/li&gt;
+
+
+
+&lt;li&gt;What to do when the first query fails, for example on a column name that doesn&amp;#8217;t exist.&lt;/li&gt;
+
+
+
+&lt;li&gt;How to rewrite the query.&lt;/li&gt;
+
+
+
+&lt;li&gt;Whether the result it got back is complete.&lt;/li&gt;
+
+
+
+&lt;li&gt;Whether reviews need a second call.&lt;/li&gt;
+
+
+
+&lt;li&gt;Which rows and fields matter for the answer.&lt;/li&gt;
+
+
+
+&lt;li&gt;Whether to show its evidence, such as the query and the rows it used.&lt;/li&gt;
+
+
+
+&lt;li&gt;How to phrase the final answer.&lt;/li&gt;
+&lt;/ol&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The key isn&amp;rsquo;t which of the twelve steps went wrong. The key is knowing whose problem it is to fix.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Any of those twelve can go wrong while the request still succeeds. The agent can pick the wrong table, retry its way into a query that runs but answers a different question, or read from a table full of duplicates. The dashboard records one successful call. Each of these decisions should show up as its own span: what the model chose, what the tool returned, how long it took, and what came next. The key isn&amp;rsquo;t which of the twelve steps went wrong.&amp;nbsp; The key is knowing whose problem it is to fix.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Four questions. Any LLM application&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Each of the four questions belongs to a different team.&lt;/p&gt;
+
+
+
+&lt;ol class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Did it run reliably?&lt;/strong&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This is the engineering team&amp;#8217;s question: latency, error rate, and cost. Traces show what was asked, the path through your codebase, which component answered, how long it took, how many tokens it used, and what it cost. Trace every model call, tool call, agent-to-agent call, &lt;a href="https://thenewstack.io/aws-mcp-agent-observability/" data-type="link" data-id="https://thenewstack.io/aws-mcp-agent-observability/" class="local-link"&gt;Model Context Protocol (MCP)&lt;/a&gt; call, and HTTP call. Most teams already collect these. In the twelve-step example, they cover decisions 2, 6, and 7: which tool ran, how the agent handled a failed query, and how many retries it took.&lt;/p&gt;
+
+
+
+&lt;ol start="2" class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Was the answer right?&lt;/strong&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The data team owns this question. It covers decisions 3, 4, 5, 8, 9, and 10. Did the agent use the right tables, the right joins, the right SQL, and the freshest data? If someone asks about a transaction from two minutes ago, does your warehouse even have it yet?&amp;nbsp; When AI gets an answer wrong, this is the most important question to explore.&amp;nbsp; What data did it use, was it the right data, and where did AI get the wrong answer?&lt;/p&gt;
+
+
+
+&lt;ol start="3" class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Did it stay within your rules?&lt;/strong&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Governance teams ask this, and decision 11, whether the agent showed its evidence, sits here. Rules that run on traces can flag an agent that used an unapproved tool or MCP server, skipped a required AI-generated disclaimer, or used a banned term. But &lt;a href="https://thenewstack.io/ai-agent-runtime-observability/" data-type="link" data-id="https://thenewstack.io/ai-agent-runtime-observability/" class="local-link"&gt;trace rules run after&lt;/a&gt; the fact, and some requests should never reach the model.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Let&amp;rsquo;s say a hospital front-desk agent is asked to list the email addresses of patients in the cancer department. Things worth guarding include personal data, secrets, and API keys that people paste into chats; toxic content; denied topics; prompt injection; and restricted tools and models. The detection method matters.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The model will call a search_database tool, and the tool returns records that include email addresses. Before that result went back to the model, a guard detected the personal data and stopped the call.&lt;/p&gt;
+
+
+
+&lt;ol start="4" class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Did it help the user?&lt;/strong&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Usage alone is ambiguous. A user sending many requests a day might be exploring deeply or might keep getting wrong answers.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Product teams ask the last question, and it covers decisions 1 and 12: whether the agent needed data at all and how it phrased the answer. How many requests did the agent answer, how many workflows did it complete, and how often did users accept the answer? Usage alone is ambiguous. A user sending many requests a day might be exploring deeply or might keep getting wrong answers. Without these measures, nobody can show the agent is worth keeping in production.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-one-connected-lifecycle-for-agent-build-time-runtime" class="wp-block-heading"&gt;One connected lifecycle: for agent build-time, runtime&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Teams working in silos only see their part of the process. So a wrong answer gets blamed on bad data, a broken workflow, or a missing capability, and nobody can tell which.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Instead, have all four teams work from one trace, with every decision in its own span. Engineering checks the timing and retries. Data checks the tables and freshness. Governance checks the rules. Product checks whether the answer was accepted.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Build that trace before launch and run it against your test data. That&amp;#8217;s when you catch failures, before your users do. And before you give an agent any more autonomy, make sure all four teams can see every decision made on the way to an answer.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-agent-observability-decisions/"&gt;Your agent&amp;#8217;s answer was wrong. Every dashboard showed green.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>When AI agents fail behind green dashboards, four teams need visibility into every hidden decision. Here is how to trace them.</content:encoded>
+    </item>
+    <item>
+      <title>Anthropic built a programming language to verify AI-generated code — but there’s a catch</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/anthropic-rattle-verified-language/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Sat, 19 Dec 2026 15:30:00 +0000</pubDate>
+      <category>AI Engineering</category>
+      <category>Developer tools</category>
+      <category>Programming Languages</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847111</guid>
+      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/b74f5407-erwan-hesry-atpgq-1pdru-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Mathematical equations on chalk board" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/b74f5407-erwan-hesry-atpgq-1pdru-unsplash-scaled.jpg" /&gt;&lt;p&gt;Anthropic has released Rattle, a Rust-like programming language that incorporates formal verification into the build process, potentially changing how engineering&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/anthropic-rattle-verified-language/"&gt;Anthropic built a programming language to verify AI-generated code — but there&amp;#8217;s a catch&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/b74f5407-erwan-hesry-atpgq-1pdru-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Mathematical equations on chalk board" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/b74f5407-erwan-hesry-atpgq-1pdru-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Anthropic has released &lt;a href="https://github.com/anthropics/rattle" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Rattle&lt;/a&gt;, a Rust-like programming language that incorporates formal verification into the build process&lt;/strong&gt;, potentially changing how engineering teams review and merge AI-generated code.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;The company designed Rattle around the expectation that large language models will eventually write most software&amp;#8230;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company designed Rattle around the expectation that large language models will eventually &lt;a href="https://thenewstack.io/anthropic-claude-code-verification/" class="local-link"&gt;write most software&lt;/a&gt;, generating mathematical proofs alongside their implementations to establish correctness down to executable machine code.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In preliminary benchmarks, Anthropic&amp;#8217;s verified zlib implementation achieved approximately 1.5 times the whole-file decompression speed of libdeflate, the fastest unverified library in its comparison.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-verification-built-into-the-build" class="wp-block-heading"&gt;Verification built into the build&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Function contracts written in AnTT, Anthropic&amp;#8217;s proof assistant, become proof obligations over the compiler&amp;#8217;s intermediate representation. Verified backends then preserve MIR semantics when generating x86 Linux executables.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A vector accessor can omit runtime bounds checks because each verified caller must prove that its requested index is valid.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Failed proofs block the build unless verification is disabled through Bazel or the&lt;code&gt; --unproved&lt;/code&gt; flag. Anthropic includes two Agent Skills,&lt;code&gt; rattle &lt;/code&gt;and&lt;code&gt; antt&lt;/code&gt;, for generating implementations and their accompanying proofs.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-proofs-that-let-agents-optimize" class="wp-block-heading"&gt;Proofs that let agents optimize&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic&amp;#8217;s &lt;a href="https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/README.md" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;zlib demonstration&lt;/a&gt; contains three implementations verified against a common, approximately 500-line specification, including one that incorporates verified inline AVX-512 assembly. Switching between implementations through Bazel leaves the proofs of dependent code unchanged.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For autonomous coding agents tasked with performance optimization, this could reduce the burden of reviewing algorithmic changes and establishing whether they introduce regressions in previously proven behavior. The benchmark ran on an AMD EPYC 9R45 Zen 5 processor using 42 held-out files, though the lack of streaming support and preset dictionaries limits comparisons with full-featured zlib libraries.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;The company is targeting debug builds 10 times faster than Rust and incremental builds under 100 milliseconds.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company is targeting debug builds 10 times faster than Rust and incremental builds under 100 milliseconds.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-risk-of-agent-generated-contracts" class="wp-block-heading"&gt;The risk of agent-generated contracts&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Rattle builds on &lt;a href="https://www.anthropic.com/research/formal-verification" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;research Anthropic published in October&lt;/a&gt;, in which it used Claude in collaboration with Theorem to establish assembly-level security properties across more than 100 open source libraries.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In repositories where agents can &lt;a href="https://thenewstack.io/claude-ship-automated-approvals/" class="local-link"&gt;create and merge pull requests&lt;/a&gt;, weakening a contract could become an alternative to fixing a bug.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-limits-before-production" class="wp-block-heading"&gt;The limits before production&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic&amp;#8217;s &lt;a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;threat model&lt;/a&gt; acknowledges that the unverified compiler frontend can silently miscompile programs. Stale AnTT caches have allowed false statements to pass verification, although Anthropic reports no known instances under Bazel.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Stale AnTT caches have allowed false statements to pass verification, although Anthropic reports no known instances under Bazel.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Rattle currently verifies a single x86-64 Linux userspace process. Linking foreign code limits verification to MIR, and the proofs cannot rule out resource exhaustion or timing-based side channels.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic has released Rattle as an unaudited research preview, advises against production use, and is neither maintaining the project nor accepting contributions.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/anthropic-rattle-verified-language/"&gt;Anthropic built a programming language to verify AI-generated code — but there&amp;#8217;s a catch&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Anthropic&amp;#039;s new Rust-like language Rattle proves AI-generated code correct down to the machine code, folding formal verification into the build itself.</content:encoded>
+    </item>
+    <item>
       <title>Meta’s Muse Glimmer 1.5 lets you run a Haiku-level coding model locally on your Mac</title>
       <link>https://web.archive.org/web/https://thenewstack.io/meta-muse-glimmer-1-5-local/</link>
       <dc:creator>Frederic Lardinois</dc:creator>
@@ -28,7 +651,7 @@
       <category>AI Engineering</category>
       <category>AI Models</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22847085</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/e01107de-muse_glimmer_1.5_blogheader-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e01107de-muse_glimmer_1.5_blogheader.png" /&gt;&lt;p&gt;On Friday, Meta launched Muse Glimmer 1.5, a new dense 30B open-weight model that easily outperforms recent Chinese models in&lt;/p&gt;
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/e01107de-muse_glimmer_1.5_blogheader-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e01107de-muse_glimmer_1.5_blogheader.png" /&gt;&lt;p&gt;On Friday, Meta launched Muse Glimmer 1.5, a new dense 30B open-weight model that easily outperforms recent Chinese models in&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/meta-muse-glimmer-1-5-local/"&gt;Meta’s Muse Glimmer 1.5 lets you run a Haiku-level coding model locally on your Mac&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/e01107de-muse_glimmer_1.5_blogheader-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e01107de-muse_glimmer_1.5_blogheader.png" /&gt;
@@ -64,7 +687,7 @@
 
 
 
-&lt;figure class="wp-block-image size-large"&gt;&lt;img decoding="async" width="1024" height="608" src="https://cdn.thenewstack.io/media/2026/12/82e5d365-artificial-analysis-intelligence-index-vs.-output-tokens-1024x608.png" alt="" class="wp-image-22847094"/&gt;&lt;figcaption class="wp-element-caption"&gt;AA Index vs. Output Tokens. Credit: Meta.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="608" src="https://cdn.thenewstack.io/media/2026/12/82e5d365-artificial-analysis-intelligence-index-vs.-output-tokens-1024x608.png" alt="" class="wp-image-22847094"/&gt;&lt;figcaption class="wp-element-caption"&gt;AA Index vs. Output Tokens. Credit: Meta.&lt;/figcaption&gt;&lt;/figure&gt;
 
 
 
@@ -92,7 +715,7 @@
 
 
 
-&lt;figure class="wp-block-image size-large"&gt;&lt;img decoding="async" width="913" height="1024" src="https://cdn.thenewstack.io/media/2026/12/3de2bc4b-eval-table-913x1024.png" alt="" class="wp-image-22847088"/&gt;&lt;figcaption class="wp-element-caption"&gt;Meta Muse Glimmer 1.5 benchmarks. Credit: Meta.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="913" height="1024" src="https://cdn.thenewstack.io/media/2026/12/3de2bc4b-eval-table-913x1024.png" alt="" class="wp-image-22847088"/&gt;&lt;figcaption class="wp-element-caption"&gt;Meta Muse Glimmer 1.5 benchmarks. Credit: Meta.&lt;/figcaption&gt;&lt;/figure&gt;
 
 
 
@@ -580,7 +1203,7 @@
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/chatgpt-intelligent-ui-compiler/"&gt;ChatGPT outgrew Markdown, and HTML was too slow. So OpenAI built a compiler for a more intelligent UI&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/768a08a4-dima-solomin-nm3243n4ssy-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="ChatGPT logo" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/768a08a4-dima-solomin-nm3243n4ssy-unsplash.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Seeing is believing,&amp;rdquo; &amp;ldquo;a picture is worth a thousand words,&amp;rdquo; &amp;ldquo;actions speak louder than words,&amp;#8221; and a million other sayings that convey the notion that words alone aren&amp;#8217;t always the best way to convey information.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Seeing is believing,&amp;rdquo; &amp;ldquo;a picture is worth a thousand words,&amp;rdquo; &amp;ldquo;actions speak louder than words,&amp;#8221; and a million other sayings that convey the notion that words alone aren&amp;#8217;t always the best way to express information.&lt;/p&gt;
 
 
 
@@ -3791,337 +4414,6 @@ resource = Resource.create({
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/gemini-titanium-cybersecurity-model/"&gt;Google gave researchers 48 hours with Gemini Titanium — they found more than 100 zero-days&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>Google&amp;#039;s Gemini Titanium cybersecurity model helped researchers find 100+ zero-days in 48 hours. Here&amp;#039;s what it scored, what it costs and who gets access.</content:encoded>
-    </item>
-    <item>
-      <title>Frederic Lardinois is The New Stack’s new editor-in-chief</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/frederic-lardinois-editor-in-chief/</link>
-      <dc:creator>Matthew Burns</dc:creator>
-      <pubDate>Wed, 16 Dec 2026 17:00:39 +0000</pubDate>
-      <category>Tech Careers</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846781</guid>
-      <description>&lt;img width="1024" height="577" src="https://cdn.thenewstack.io/media/2026/12/82f85afd-frederic-web-summit-2023-copy-1024x577.jpeg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Frederic Lardinois seated onstage with Hovhannes Avoyan at Web Summit 2023." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/82f85afd-frederic-web-summit-2023-copy-scaled.jpeg" /&gt;&lt;p&gt;Frederic has covered developer tools, cloud platforms and AI for 17 years at TechCrunch, ReadWriteWeb and TNS. Now he runs The New Stack.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/frederic-lardinois-editor-in-chief/"&gt;Frederic Lardinois is The New Stack’s new editor-in-chief&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="577" src="https://cdn.thenewstack.io/media/2026/12/82f85afd-frederic-web-summit-2023-copy-1024x577.jpeg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Frederic Lardinois seated onstage with Hovhannes Avoyan at Web Summit 2023." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/82f85afd-frederic-web-summit-2023-copy-scaled.jpeg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;Frederic Lardinois is the new editor-in-chief of The New Stack, and I&amp;rsquo;m thrilled to have him leading the team.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Frederic is taking over the newsroom from Nick Lucchesi, who leaves at the end of the month. Under Nick&amp;rsquo;s leadership, TNS grew significantly, and I&amp;rsquo;m grateful for the work he put in to get us here.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Most of that work required Nick to be laser-focused on the way in which AI touches every layer of a developer&amp;rsquo;s stack. That news used to follow the conference calendar: KubeCon, Build, re:Invent and a few quiet weeks in between each show. Those quiet weeks are gone, and TNS spent the last year retooling to make sure we capture the latest about AI-native tools.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Frederic was instrumental in that rebuild. I&amp;rsquo;ve known him for most of my career and there&amp;rsquo;s nobody I&amp;rsquo;d rather see lead the next phase of TNS&amp;rsquo;s growth. Under his watch, we&amp;rsquo;ll keep digging into how these tools impact developers&amp;rsquo; workflows, what they make possible and where they fall short.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-17-years-on-the-beat" class="wp-block-heading"&gt;&lt;strong&gt;17 years on the beat&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If you&amp;#8217;ve read about developer tools, cloud infrastructure or open source since 2008, you&amp;#8217;ve probably read Frederic&amp;#8217;s work. He spent 13 years at &lt;em&gt;TechCrunch&lt;/em&gt;, where he led the publication&amp;#8217;s enterprise coverage of companies large and small. Before that, he was one of the lead writers at &lt;em&gt;ReadWriteWeb&lt;/em&gt;, and he started the &lt;em&gt;SiliconFilter&lt;/em&gt; newsletter on the side.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I worked with Frederic at &lt;em&gt;TechCrunch&lt;/em&gt; nearly the entire time he was there. He&amp;#8217;s quietly relentless. He hits a deadline and lines up another. Frederic led the enterprise team and always gets big interviews. He talked AGI with OpenAI&amp;#8217;s Sam Altman and Greg Brockman three years before ChatGPT launched, and he interviewed Google Cloud CEO Thomas Kurian, Cloudflare CEO Matthew Prince, and SAP&amp;rsquo;s Bill McDermott, among so many others. I&amp;#8217;m excited to see him grow the editorial team at &lt;em&gt;The New Stack&lt;/em&gt;.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-covering-the-ai-stack" class="wp-block-heading"&gt;&lt;strong&gt;Covering the AI stack&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Frederic joined &lt;em&gt;The New Stack&lt;/em&gt; in March 2025 as our senior editor for AI. He quickly pushed TNS toward covering what AI-native developers need most: fast, accurate news about the tools, products and people changing how they build and deploy software.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;He&amp;rsquo;s been talking to the people building the next layers of the AI stack. Vercel CTO Malte Ubl told him the flood of AI-found security bugs &lt;a href="https://thenewstack.io/the-container-is-dying-says-vercels-cto-blame-the-flood-of-ai-found-cves/" class="local-link"&gt;&amp;#8220;marks the death of the container.&amp;#8221;&lt;/a&gt; And when Google veteran Mazin Gilbert took over the Linux Foundation&amp;#8217;s new Agentic AI Foundation, Frederic pressed him on whether agent standards can keep up with the companies building them. Gilbert&amp;#8217;s answer: &lt;a href="https://thenewstack.io/mazin-gilbert-aaif-interview/" class="local-link"&gt;&amp;#8220;If this foundation does not move at the speed of light, it becomes irrelevant.&amp;#8221;&lt;/a&gt;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-deeper-coverage-same-mission" class="wp-block-heading"&gt;&lt;strong&gt;Deeper coverage, same mission&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Since the site&amp;#8217;s founding, developers have turned to TNS to find out which tools and products are worth their time. Expect Frederic and the team to keep covering the tools that matter.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Expect more coverage of AI coding tools and how they&amp;#8217;re changing the way software is developed and deployed. Our cloud native and infrastructure coverage stays, too. TNS readers have counted on it for more than 10 years, and it matters more than ever now that AI is changing the infrastructure underneath everything.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Frederic will keep writing, too. Most editors-in-chief give that up. He won&amp;rsquo;t, and I&amp;rsquo;m not going to ask him to. He&amp;rsquo;ll have help: TNS has a newsroom of trusted writers, and we&amp;rsquo;re hiring a full-time senior editor to work alongside him (Interested? &lt;a href="https://www.linkedin.com/in/mjburnsy/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Find me on LinkedIn&lt;/a&gt;).&lt;/p&gt;
-
-
-
-&lt;h2 id="h-thank-you-nick" class="wp-block-heading"&gt;&lt;strong&gt;Thank you, Nick&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Nick Lucchesi spent his year as editor-in-chief growing &lt;em&gt;The New Stack&lt;/em&gt;&amp;rsquo;&lt;em&gt;s&lt;/em&gt; audience. Under Nick, TNS doubled its readership, and more readers than ever are finding us through Google search. He&amp;rsquo;s handing Frederic a newsroom eager to keep the growth alive. Thank you, Nick. We&amp;rsquo;ll miss you.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Nick was the editorial face of TNS for our readers and sponsors, both on the site and at events. Now that&amp;rsquo;s Frederic&amp;rsquo;s job, too. If you&amp;rsquo;re a sponsor, you&amp;rsquo;ll likely see him on your next kickoff call. And chances are you already know him. Frederic has been at TNS for nearly two years and on this beat for 17, so for a lot of you, this is a familiar face in a new chair.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/frederic-lardinois-editor-in-chief/"&gt;Frederic Lardinois is The New Stack’s new editor-in-chief&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Frederic has covered developer tools, cloud platforms and AI for 17 years at TechCrunch, ReadWriteWeb and TNS. Now he runs The New Stack.</content:encoded>
-    </item>
-    <item>
-      <title>Kubernetes 1.38 conditional authorization, explained with Cedar</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/kubernetes-conditional-authorization-cedar/</link>
-      <dc:creator>Chris J. Preimesberger</dc:creator>
-      <pubDate>Wed, 16 Dec 2026 17:00:32 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>Kubecon Cloudnativecon NA 2026</category>
-      <category>Kubernetes</category>
-      <category>Security</category>
-      <category>Podcast</category>
-      <category>sponsor-amazon-web-services-aws</category>
-      <category>Sponsored</category>
-      <category>Video</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22845240</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/8ef8b732-thumbnail-30-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Nick Lucchesi speaks with Lucas Käldström, a senior applied scientist on AWS’ open source Cedar team, about conditional authorization and its implications for securing Kubernetes workloads and AI agents." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/8ef8b732-thumbnail-30.png" /&gt;&lt;p&gt;A Kubernetes role can let a deployment bot update an application. That&amp;#8217;s useful right up until someone asks a more&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/kubernetes-conditional-authorization-cedar/"&gt;Kubernetes 1.38 conditional authorization, explained with Cedar&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/8ef8b732-thumbnail-30-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack Podcast, recorded at KubeCon + CloudNativeCon 2026 in Salt Lake City, Nick Lucchesi speaks with Lucas Käldström, a senior applied scientist on AWS’ open source Cedar team, about conditional authorization and its implications for securing Kubernetes workloads and AI agents." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/8ef8b732-thumbnail-30.png" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;A Kubernetes role can let a deployment bot update an application.&lt;/strong&gt; That&amp;rsquo;s useful right up until someone asks a more specific question. Can the bot update the deployment only if the change leaves privileged containers out of it? The verb is still &lt;em&gt;update&lt;/em&gt;. The security implications depend on what&amp;rsquo;s in the request.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://kubernetes.io/releases/1.38/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Kubernetes 1.38&lt;/a&gt;, released on Wednesday, introduces &lt;a href="https://www.kubernetes.dev/resources/keps/5681/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;conditional authorization&lt;/a&gt; as an alpha feature. It lets an authorizer attach conditions to a request that Kubernetes can check later, once it can see the proposed change. For the deployment bot, that could mean permission to update the application only if the update leaves out privileged containers.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; Nick Lucchesi put that question to &lt;a href="https://www.linkedin.com/in/luxas/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Lucas K&amp;auml;ldstr&amp;ouml;m&lt;/a&gt;, a senior applied scientist on &lt;a href="https://aws.amazon.com/about-aws/whats-new/2023/05/cedar-open-source-language-access-control/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS&amp;rsquo; open source Cedar&lt;/a&gt; team, at &lt;a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;KubeCon + CloudNativeCon&lt;/a&gt; last month in Salt Lake City. K&amp;auml;ldstr&amp;ouml;m started working on Kubernetes authorization before AI agents made it urgent to know just how much a piece of software can do on someone&amp;rsquo;s behalf. A longstanding request for finer-grained permissions caught his attention.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;It totally nerd sniped me,&amp;rdquo; K&amp;auml;ldstr&amp;ouml;m told TNS.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-check-what-you-know-then-check-the-object" class="wp-block-heading"&gt;Check what you know, then check the object&lt;/h2&gt;
-
-
-&lt;p&gt;&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/d5bb2069-3c7f-4b48-afdb-65aac4c3d0ff?dark=true"&gt;&lt;/iframe&gt;&lt;/p&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Kubernetes role-based access control (RBAC) can grant permission to update deployments. Teams can pair it with validating admission policies or webhooks to inspect the proposed object. That works, but engineers have to piece together what&amp;rsquo;s allowed from rules expressed in different places.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;K&amp;auml;ldstr&amp;ouml;m used Cedar, a policy language, to build a &lt;a href="https://github.com/upbound/kubernetes-cedar-authorizer" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;proof-of-concept authorizer&lt;/a&gt;. It can start with details Kubernetes already knows, such as who made the request, what they want to do, and which namespace they&amp;rsquo;re targeting. Partial evaluation lets the authorizer resolve what it can with that information and defer any checks that depend on the object. The remaining conditions are checked during validation, after admission plugins have had a chance to modify the object.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;We keep going and try to do as much as we can,&amp;rdquo; K&amp;auml;ldstr&amp;ouml;m says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For the deployment bot, that means the authorization decision can account for the workload Kubernetes would actually admit. The developer can express the permission in terms of the change they&amp;rsquo;re willing to allow.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-find-the-permission-nobody-meant-to-grant" class="wp-block-heading"&gt;Find the permission nobody meant to grant&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Cedar&amp;rsquo;s automated reasoning tools let engineers ask questions about how policies behave together. K&amp;auml;ldstr&amp;ouml;m gives the example of an agent that can read internal data and write to an external destination. Reviewing either permission in isolation can miss what becomes possible when the same agent has both. A mathematical solver can search for cases where those permissions line up and give the team a concrete example to examine.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;I won&amp;rsquo;t think of every possible case when it gets complicated, right?&amp;rdquo; K&amp;auml;ldstr&amp;ouml;m told &lt;em&gt;TNS&lt;/em&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The review gets trickier when the agent invokes a tool on a &lt;a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Model Context Protocol (MCP)&lt;/a&gt; server that uses its own credentials to talk to GitHub. The team has to account for what the caller can do directly and what the server can do on the caller&amp;rsquo;s behalf. A permissions review that stops at the first hop can miss the access the second hop adds.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In a separate experiment, K&amp;auml;ldstr&amp;ouml;m&amp;rsquo;s &lt;a href="https://github.com/luxas/cedar-woodpecker" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Cedar Woodpecker proof of concept&lt;/a&gt; explores how to model those paths and check whether the combined permissions cross a boundary the team intended to enforce. The name comes from his observation that a woodpecker looks for the soft spot in a tree. There&amp;rsquo;s little reward in pecking at the strongest part when an easier route is available.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Watch the &lt;strong&gt;full interview&lt;/strong&gt; on &lt;a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt; YouTube channel&lt;/a&gt; for K&amp;auml;ldstr&amp;ouml;m&amp;rsquo;s walkthrough of conditional authorization and his explanation of what teams could check before giving an agent another tool. The question he wants developers to ask is what adding that tool does to the permissions of the system as a whole.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/kubernetes-conditional-authorization-cedar/"&gt;Kubernetes 1.38 conditional authorization, explained with Cedar&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Kubernetes 1.38 lets permissions depend on what&amp;#039;s in the request. In a TNS interview, AWS&amp;#039; Lucas Käldström explains why that matters for AI agents.</content:encoded>
-    </item>
-    <item>
-      <title>11 tech leaders share their best advice for developers in the age of AI agents</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/developer-advice-ai-agents/</link>
-      <dc:creator>TNS Staff</dc:creator>
-      <pubDate>Wed, 16 Dec 2026 17:00:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>Software Development</category>
-      <category>Tech Careers</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846769</guid>
-      <description>&lt;img width="1024" height="762" src="https://cdn.thenewstack.io/media/2026/10/60d245a1-curated-lifestyle-tkuj9o0ieyi-unsplash-1024x762.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Rows of people in bright clothes cheering against a gray backdrop, evoking a growing crowd of Linux users at work" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/60d245a1-curated-lifestyle-tkuj9o0ieyi-unsplash-scaled.jpg" /&gt;&lt;p&gt;Over the past month, The New Stack recorded podcast interviews at two conferences: AGNTCon + MCPCon in San Jose, California,&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/developer-advice-ai-agents/"&gt;11 tech leaders share their best advice for developers in the age of AI agents&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="762" src="https://cdn.thenewstack.io/media/2026/10/60d245a1-curated-lifestyle-tkuj9o0ieyi-unsplash-1024x762.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Rows of people in bright clothes cheering against a gray backdrop, evoking a growing crowd of Linux users at work" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/10/60d245a1-curated-lifestyle-tkuj9o0ieyi-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;Over the past month, &lt;em&gt;The New Stack&lt;/em&gt; recorded podcast interviews at two conferences: AGNTCon + MCPCon in San Jose, California, and KubeCon + CloudNativeCon North America in Salt Lake City. At the end of many conversations, we asked some version of the same question: What should developers be doing right now?&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The answers ranged from learning to build agents to developing taste to &lt;a href="https://thenewstack.io/ai-failures-incident-management/" data-type="link" data-id="https://thenewstack.io/ai-failures-incident-management/" class="local-link"&gt;expecting everything to break&lt;/a&gt;. Here&amp;#8217;s the advice 11 of them gave.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-angie-jones-vp-agentic-ai-foundation" class="wp-block-heading"&gt;Angie Jones, VP, Agentic AI Foundation&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;I would say start thinking about not just using agents but building agents, and I don&amp;#8217;t mean coding agents. &amp;#8230; I think developers, pretty soon, this will become a requirement for the role, and so they should probably start thinking about and looking into what that looks like.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=N4JL7flTJpU" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;&amp;ldquo;It is a rollercoaster ride&amp;rdquo;: Angie Jones of the Agentic AI Foundation on keeping up with AI agents&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-dan-garfield-vp-of-open-source-octopus-deploy" class="wp-block-heading"&gt;Dan Garfield, VP of open source, Octopus Deploy&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;If you were in a position where you&amp;#8217;re like, &amp;#8216;Look, I just execute the ticket that they gave me. I wrote the output they wanted. What do you want?&amp;#8217; That&amp;#8217;s what Claude does. So if that&amp;#8217;s the bucket you&amp;#8217;re in, then you need to get focused on the output. &amp;#8230; The ultimate differentiator now seems to be care, attention to detail and taste.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The ultimate differentiator now seems to be care, attention to detail and taste.&amp;rdquo;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=qc94J4nL4qE" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;AI is flooding the software pipeline. Octopus Deploy says CD is the next bottleneck&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-jeu-george-co-founder-and-ceo-orkes" class="wp-block-heading"&gt;Jeu George, co-founder and CEO, Orkes&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Build your agent in a way that you&amp;#8217;re always going to expect failures, right? Think that every step in that is going to fail. If you have that thought in mind, you will build a very robust agent.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=JLpOzs1zFjE" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;How Orkes ParticleDB turns an impressive demo into a remarkable application&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-manik-surtani-co-founder-and-cto-agentic-ai-foundation" class="wp-block-heading"&gt;Manik Surtani, co-founder and CTO, Agentic AI Foundation&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;My advice to people is just be ready for change. Change is going to happen. Now, the good thing in all of this is change is actually easy as well. With agents actually building themselves and writing code, it&amp;#8217;s not going to be that expensive or that hard to migrate from one thing to the other.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=KY7oz7qOpXI" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;&amp;ldquo;Be ready for change&amp;rdquo;: AAIF&amp;rsquo;s CTO on why the agent stack won&amp;rsquo;t settle&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Bianca Lewis, executive director, OpenSearch Software Foundation&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;On the junior level of engineering and developers, finding the niche in an agentic AI age is always a challenge now because writing code like three years ago is a completely different paradigm. And that niche is very easy to overcome within a project like OpenSearch because a lot of university graduates and young students and people starting off their careers are contributing towards OpenSearch repositories. They build in a reputation for themselves that they understand the system and the technology.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=GC58GOJk1Qc" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;&amp;ldquo;We are not querying like humans anymore&amp;rdquo;: OpenSearch&amp;rsquo;s Bianca Lewis on why AI agents fail&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Mike Chambers, senior AI developer experience engineer, AWS&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;When you got your agent working in the real world, I think it&amp;#8217;s important that they ask the human for things that matter, right? So anything which is going to have a sort of &lt;a href="https://thenewstack.io/choosing-your-ai-orchestration-stack-for-2026/" data-type="link" data-id="https://thenewstack.io/choosing-your-ai-orchestration-stack-for-2026/" class="local-link"&gt;one-way door decision&lt;/a&gt; &amp;#8230; where walking through that door is going to be very difficult to backtrack on.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;When you got your agent working in the real world, I think it&amp;#8217;s important that they ask the human for things that matter &amp;#8230; anything which is going to have a sort of one-way door decision &amp;#8230;&amp;rdquo;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=AiC47db6eEA" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;Does your AI agent need an LLM to decide what to do next?&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Sajjan Gundapunnedi, senior engineering manager, Amazon EKS, AWS&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;A tool I was using like a month ago is now obscured. It&amp;#8217;s gone. There&amp;#8217;s a new tool. &amp;#8230; I take AI&amp;#8217;s help to understand. Am I on the latest? Can you help me find what is the latest tool? What is the best and greatest tool for the job I&amp;#8217;m doing right now?&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=9_P9h3iI3yM" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;Getting a GPU is only the beginning. Ask AWS EKS.&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Sean O&amp;rsquo;Dell, developer experience, Dynatrace&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Well, number one, you need to use it. I think that&amp;#8217;s the hard part, right? We&amp;#8217;re engineers. We want to over-engineer things. &amp;#8230; The beauty of OpenTelemetry is I don&amp;#8217;t need to rethink this.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=k_f4tvbZPiM" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;Dynatrace unveils its AI observability playbook at KubeCon&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Boris Kurktchiev, field CTO, Teleport&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Non-determinism doesn&amp;#8217;t have to be bad. Just because I thought that I want to solve one problem one way, maybe it came up with something interesting, and I want to see, kind of, travel the path less taken.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=kBrNFSAWmKE" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;&amp;ldquo;Sandboxing AI agents isn&amp;rsquo;t enough&amp;rdquo;: Teleport&amp;rsquo;s Boris Kurktchiev on securing autonomous AI&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Shahar Azulay, CEO and co-founder, groundcover&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;You cannot do that without observability, right? You have to have that context that was once before held in the head of that seasoned engineer.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=HiJVR8n1CYE" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;Why groundcover&amp;rsquo;s CEO says agents are the power users of observability&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Todd Willey, chief architect, EDB&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;I&amp;#8217;ll make web apps all day long, but I&amp;#8217;m not going to make a new data store. I&amp;#8217;m not going to trust my IRS audit six years from now to data that my agent decided how to store.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Watch the full interview:&lt;/em&gt; &lt;a href="https://www.youtube.com/watch?v=G0eW8LSplkc" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;&amp;ldquo;The data layer is very sticky&amp;rdquo;: EDB on why AI agents still need trusted databases&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Watch all of our recent interviews on &lt;em&gt;The New Stack&lt;/em&gt;&amp;#8216;s YouTube channel, and subscribe so you don&amp;#8217;t miss the next ones.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/developer-advice-ai-agents/"&gt;11 tech leaders share their best advice for developers in the age of AI agents&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>How should developers adapt to AI agents? 11 tech leaders share advice on building agents, expecting failure, and cultivating taste.</content:encoded>
     </item>
   </channel>
 </rss>
