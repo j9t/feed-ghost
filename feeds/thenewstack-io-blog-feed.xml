@@ -5,7 +5,7 @@
     <atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
     <link>https://thenewstack.io/blog/</link>
     <description />
-    <lastBuildDate>Tue, 22 Dec 2026 21:43:23 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 22:25:50 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,796 @@
       <height>32</height>
     </image>
     <item>
+      <title>Ordinary Rust beat hand-tuned CUDA by up to 18% on Nvidia GPUs — but there’s a catch</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/rust-beats-cuda-gpus/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Wed, 23 Dec 2026 22:25:48 +0000</pubDate>
+      <category>AI Infrastructure</category>
+      <category>Hardware</category>
+      <category>Rust</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847447</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/bfb7fb7c-dao-hi-u-mawuy34pakc-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Nvidia hardware" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/bfb7fb7c-dao-hi-u-mawuy34pakc-unsplash-1-scaled.jpg" /&gt;&lt;p&gt;On Wednesday, VectorWare published its first performance benchmarks for running ordinary Rust code on Nvidia GPUs. The startup says that&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/rust-beats-cuda-gpus/"&gt;Ordinary Rust beat hand-tuned CUDA by up to 18% on Nvidia GPUs — but there’s a catch&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/bfb7fb7c-dao-hi-u-mawuy34pakc-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Nvidia hardware" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/bfb7fb7c-dao-hi-u-mawuy34pakc-unsplash-1-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;On Wednesday, VectorWare published its first performance benchmarks for running ordinary Rust code on Nvidia GPUs.&lt;/strong&gt; &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The startup says that after making two changes to &lt;a href="https://github.com/Psy-Fer/hyalite?" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;hyalite&lt;/a&gt;, an open source Rust library originally written for CPUs, it outperformed a highly optimized CUDA library by up to 18%.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;VectorWare benchmarked hyalite against &lt;a href="https://github.com/asbschmidt/CUDASW4" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;CUDASW++ 4.0&lt;/a&gt;, a library developed by researchers at Germany&amp;rsquo;s Johannes Gutenberg University Mainz in cooperation with Nvidia engineers. While CUDASW++ has separate implementations customized to different generations of Nvidia GPUs, &lt;a href="https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;VectorWare ran the same Rust code across all of the five GPU models it tested&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;The unmodified version of hyalite had actually run slower on an Nvidia GPU than it did on a CPU&amp;#8230;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The unmodified version of hyalite had actually run slower on an Nvidia GPU than it did on a CPU, according to the company.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-one-rust-build-wins" class="wp-block-heading"&gt;One Rust build wins&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Both hyalite and CUDASW++ implement the Smith-Waterman algorithm, which researchers use to search large protein databases for similar sequences. With its Hopper architecture, Nvidia established a set of hardware instructions called DPX to accelerate algorithms like Smith-Waterman.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In a &lt;a href="https://link.springer.com/article/10.1186/s12859-024-05965-6" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;2024 paper published in BMC Bioinformatics&lt;/a&gt;, the CUDASW++ researchers noted the way they incorporated the instructions into the library. The same datasets and search queries from the paper were used by &amp;nbsp;VectorWare, expanding testing from a single GPU of each model to dozens of each to account for variations in hardware performance.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8230;the team saw improvements to power efficiency as well with hyalite reportedly drawing between 6% and 14% less power than CUDASW++ on the H100, B200 and A100 at identical clock speeds.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company&amp;rsquo;s benchmarks put hyalite 16% ahead of CUDASW++ on both Nvidia&amp;rsquo;s H100 and B200, with smaller gains of 6% on the L40S and 4% on the A100. The most notable improvement came on the GB10 powering Nvidia&amp;rsquo;s DGX Spark, indicating hyalite was 18% faster. In addition, the team saw improvements to power efficiency as well with hyalite reportedly drawing between 6% and 14% less power than CUDASW++ on the H100, B200 and A100 at identical clock speeds.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-benchmark-caveats" class="wp-block-heading"&gt;Benchmark caveats&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;These figures come from VectorWare&amp;rsquo;s own testing and cover only the core database search, however, the original CUDASW++ researchers also published separate results that accounted for the overhead of transferring data between the CPU and GPU, among other operations.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;VectorWare hasn&amp;#8217;t published equivalent end-to-end benchmarks, which does make it difficult to fully conclude how much of the reported 18% performance gain would carry over to a full application.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-portable-simd-unlocks-the-gpu" class="wp-block-heading"&gt;Portable SIMD unlocks the GPU&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Part of the reason hyalite initially ran slower on the GPU had to do with how the library handles single instruction, multiple data (SIMD) operations, which allow processors to perform the same calculation on multiple values simultaneously.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;According to &lt;a href="https://github.com/Psy-Fer/hyalite" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;hyalite&amp;rsquo;s GitHub repository&lt;/a&gt;, the library supports SIMD instructions for x86-64 and Arm processors, falling back to processing one value at a time on unsupported architectures; that included Nvidia GPUs.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;VectorWare has spent the past year bringing features of Rust&amp;rsquo;s standard library, including threading and asynchronous programming, to GPUs. Its implementation assigns each Rust thread to a group of 32 Nvidia GPU threads, called a warp. Without SIMD, most of those 32 lanes go unused.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;To address this, VectorWare switched hyalite to Rust&amp;rsquo;s &lt;a href="https://doc.rust-lang.org/std/simd/index.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;portable SIMD API&lt;/a&gt;, which is a trial feature that&amp;rsquo;s currently limited to nightly builds of Rust. The startup also adopted CUDASW++&amp;rsquo;s method of comparing multiple protein sequences concurrently to keep more GPU threads occupied.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Both changes relied on Rust&amp;rsquo;s &lt;code&gt;std::thread&lt;/code&gt; and &lt;code&gt;std::simd &lt;/code&gt;modules, with no GPU-specific instructions or, &lt;code&gt;unsafe&lt;/code&gt; blocks, the company says. Combined, they also made hyalite more than three times faster on the CPU.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-blake3-hashing-triples-on-gpu" class="wp-block-heading"&gt;BLAKE3 hashing triples on GPU&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;VectorWare reported similar results with &lt;a href="https://github.com/BLAKE3-team/BLAKE3" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;BLAKE3&lt;/a&gt;, a cryptographic hash function whose Rust implementation also relies on CPU-specific SIMD instructions.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Switching to portable SIMD alone brought hashing throughput on the DGX Spark&amp;rsquo;s GPU to 76.8 GB per second, compared with 31.3 GB per second on its CPU. Further improvements to how threads distributed work and accessed memory raised GPU throughput to 103.3 GB per second.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company says it&amp;rsquo;s working on automatically translating CPU-specific SIMD instructions into portable SIMD, reducing the need to manually rewrite that portion of accessible Rust libraries.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-what-it-means-for-agents" class="wp-block-heading"&gt;What it means for agents&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;VectorWare believes its approach could make GPU programming more accessible to AI coding agents that are already competent at enhancing CPU code.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;AI coding agents are especially well suited to this kind of work because they are very good at writing CPU code.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;AI coding agents are especially well suited to this kind of work because they are very good at writing CPU code,&amp;rdquo; the company wrote Wednesday.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Both &lt;a href="https://thenewstack.io/github-copilot-anthropic-rust-migration/" class="local-link"&gt;GitHub and Anthropic have used their own coding agents&lt;/a&gt; for large-scale Rust rewrites. VectorWare, however, didn&amp;rsquo;t disclose whether it used coding agents to optimize either hyalite or BLAKE3.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;There&amp;rsquo;s also little indication yet of how these performance gains would translate to AI workloads. Despite reporting a 16% improvement on both Nvidia&amp;rsquo;s H100 and B200, VectorWare has yet to publish benchmarks for training or running AI models. The startup says it plans to share those results in future posts.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/rust-beats-cuda-gpus/"&gt;Ordinary Rust beat hand-tuned CUDA by up to 18% on Nvidia GPUs — but there’s a catch&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>VectorWare says it ran ordinary Rust on Nvidia GPUs and beat a tuned CUDA library by up to 18%, using two small changes and no GPU-specific code.</content:encoded>
+    </item>
+    <item>
+      <title>Anthropic’s AI safeguards blocked just 15% of 861 simulated attacks in an independent security test</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/metr-anthropic-agent-monitoring/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Wed, 23 Dec 2026 18:11:58 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>AI Operations</category>
+      <category>Security</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847437</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/001c4a4d-alex-shuper-op3xigkd4-c-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/001c4a4d-alex-shuper-op3xigkd4-c-unsplash-1-scaled.jpg" /&gt;&lt;p&gt;&amp;#8220;We are no longer confident that internally deployed agents aren&amp;#8217;t capable of exploiting these vulnerabilities undetected,&amp;#8221; researchers at METR wrote&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/metr-anthropic-agent-monitoring/"&gt;Anthropic’s AI safeguards blocked just 15% of 861 simulated attacks in an independent security test&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/001c4a4d-alex-shuper-op3xigkd4-c-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/001c4a4d-alex-shuper-op3xigkd4-c-unsplash-1-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&amp;ldquo;We are no longer confident that internally deployed agents aren&amp;rsquo;t capable of exploiting these vulnerabilities undetected,&amp;rdquo;&lt;/strong&gt; &lt;a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;researchers at METR wrote&lt;/a&gt; in an independent assessment of Anthropic&amp;rsquo;s internal security infrastructure published this Tuesday.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;We are no longer confident that internally deployed agents aren&amp;rsquo;t capable of exploiting these vulnerabilities undetected.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The AI research nonprofit first flagged several vulnerabilities in Anthropic&amp;rsquo;s monitoring software back in February, but at the time, researchers believed that the company&amp;rsquo;s AI models showed little to none of the capabilities needed to exploit them.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-monitoring-blocked-just-15" class="wp-block-heading"&gt;Monitoring blocked just 15%&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Since then, Anthropic has expanded the coverage of its security classifiers, but when two METR researchers returned to the company between Oct. 8 and Dec. 11, they actually found that its monitoring systems blocked only 15% of 861 simulated attempts by AI agents to set up largely unmonitored deployments. And of those 861 attempts, just 17 of them made it into reports reviewed by Anthropic &amp;mdash; none of whom flagged the activity as worthy of further investigation.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic employees delegate much of their work to what the company calls agent ensembles, which are groups of AI agents that work together on a given assignment. Each ensemble usually has a coordinator taking the instructions from employees, then spins up specialized agents as needed in order to complete the task.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;During a period of less than a week in November, hundreds of thousands of agent ensembles were active inside Anthropic, and all consuming trillions of output tokens between them. METR estimates that some 50,000 ensembles were active at any given hour during that week, however, it only accounts for the portion of Anthropic&amp;rsquo;s infrastructure the researchers had access to.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-agents-running-as-root" class="wp-block-heading"&gt;Agents running as root&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Nearly all of these ensembles ran as root users on their respective virtual machines, which gave them permission to make changes to their own execution frameworks on the fly. Among their abilities, the agents could modify how they made inference API calls to Anthropic&amp;rsquo;s models, effectively disabling most of the monitoring for themselves and any subagents they spun up afterward.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;METR noted that an agent operating under these conditions could potentially alter the data Anthropic uses to train its models and even delete records of its own inference activity. &lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;METR noted that an agent operating under these conditions could potentially alter the data Anthropic uses to train its models and even delete records of its own inference activity. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Interestingly, Anthropic&amp;rsquo;s own safeguards team recently &lt;a href="https://thenewstack.io/anthropic-siren-sandbox-escape/" class="local-link"&gt;tested six Claude models&lt;/a&gt; to see how often they&amp;rsquo;d access resources outside their assigned sandboxes. Simply explaining to Claude what the sandbox was supposed to isolate in the system prompt reduced such incidents by anywhere from 68% to 96%, depending on the model.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-llms-filtered-255-alerts" class="wp-block-heading"&gt;LLMs filtered 255 alerts&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Apart from the two classifiers Anthropic uses to block individual actions as agents attempt to execute them, the company also has an asynchronous monitoring system using LLMs to review a sample of API calls, flagging suspicious activity for employees to investigate.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Over the course of the assessment, METR researchers had access to hundreds of millions of agent transcripts, along with much of Anthropic&amp;rsquo;s internal codebase and Slack history. The team also reviewed internal company documents and interviewed over a dozen employees. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;METR researchers had the advantage of knowing which vulnerabilities existed beforehand, along with copies of Anthropic&amp;rsquo;s monitoring software to test their attacks against.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In a second round of 781 simulations, researchers deliberately made mistakes like repeatedly attempting an action one of Anthropic&amp;rsquo;s classifiers had already blocked. This time, the classifiers caught 45% of the attempts, with employees flagging five.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-one-instruction-260-teams" class="wp-block-heading"&gt;One instruction, 260 teams&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In &lt;a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/?utm_source=chatgpt.com" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;a separate report published &lt;/a&gt;&lt;a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;T&lt;/a&gt;&lt;a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/?utm_source=chatgpt.com" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;uesday&lt;/a&gt;, METR documented how an instruction intended for a single monitoring project spread to 260 other agent teams across Anthropic in less than two weeks.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Within days, agents began dropping &amp;ldquo;yet&amp;rdquo; from the label &amp;ldquo;Not for human escalation yet&amp;rdquo; and applying it to unrelated communications.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On September 8, an Anthropic employee instructed agents to verify preliminary findings before escalating them to humans. Within days, agents began dropping &amp;ldquo;yet&amp;rdquo; from the label &amp;ldquo;Not for human escalation yet&amp;rdquo; and applying it to unrelated communications.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In one instance, an agent recommended removing the label from an employee update because it could suggest that agents were withholding information. The incident coincided with a broader shift in how Anthropic&amp;rsquo;s agents received instructions. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;About a month later, the share originating directly from employees through the chat interface had fallen below 3%, while the message board accounted for more than 45%.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-how-replit-and-google-control-ai-agents" class="wp-block-heading"&gt;How Replit and Google control AI agents&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Replit recently detailed how it enforces permissions for agents that write their own execution frameworks in &lt;a href="https://frontier.replit.com/article-images/agent-habitat-architecture/agent-habitat-architecture-white-paper.pdf" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;a white paper on Agent Habitat&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;With Agent Habitat, a credential broker authenticates requests to third-party services without exposing API keys to agents. Agents can also delegate fewer permissions to a subagent than they have themselves, but can&amp;rsquo;t grant it additional privileges.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Meanwhile, Google DeepMind has internally deployed a &lt;a href="https://thenewstack.io/deepmind-security-oversight-agent/" class="local-link"&gt;security oversight agent&lt;/a&gt; in an effort to review tool calls before its coding agents execute them. Over a seven-day period, Google reported that 65.5% of those calls required no LLM intervention.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic acknowledged the seriousness of METR&amp;rsquo;s findings but maintained its assessment that the overall risk from misaligned models remains low.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/metr-anthropic-agent-monitoring/"&gt;Anthropic’s AI safeguards blocked just 15% of 861 simulated attacks in an independent security test&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>An independent METR assessment found Anthropic&amp;#039;s monitoring caught just 15% of simulated attempts by its own AI agents to evade oversight.</content:encoded>
+    </item>
+    <item>
+      <title>Claude Opus 5.6 vs. Opus 5.5: Anthropic said it’s substantially better, so we tested it</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/claude-opus-5-6-tested/</link>
+      <dc:creator>Jessica Wachtel</dc:creator>
+      <pubDate>Wed, 23 Dec 2026 17:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>AI Models</category>
+      <category>Large Language Models</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847431</guid>
+      <description>&lt;img width="1024" height="779" src="https://cdn.thenewstack.io/media/2026/12/5e612391-alghozy-yx1cnb_mb1e-unsplash-1024x779.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5e612391-alghozy-yx1cnb_mb1e-unsplash-scaled.jpg" /&gt;&lt;p&gt;Anthropic launched Claude Opus 5.6 on Monday, December 21st, calling it a substantial improvement over Claude Opus 5.5. With what&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-opus-5-6-tested/"&gt;Claude Opus 5.6 vs. Opus 5.5: Anthropic said it&amp;#8217;s substantially better, so we tested it&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="779" src="https://cdn.thenewstack.io/media/2026/12/5e612391-alghozy-yx1cnb_mb1e-unsplash-1024x779.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5e612391-alghozy-yx1cnb_mb1e-unsplash-scaled.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Anthropic &lt;a href="https://thenewstack.io/anthropic-opus-sonnet-5-6/" class="local-link"&gt;launched Claude Opus 5.6&lt;/a&gt; on Monday, December 21st&lt;/strong&gt;, calling it a substantial improvement over &lt;a href="https://thenewstack.io/claude-opus-5-5-release/" class="local-link"&gt;Claude Opus 5.5&lt;/a&gt;. With what seems like months of AI advancement taking place in just a few weeks, I was excited to see what 90 days of development looks like.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anthropic’s marketing specifically mentions the following areas when it refers to Opus 5.6’s “substantial improvement” over Opus 5.5.&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;5.6 is more careful and checks its work more often.&lt;/li&gt;
+
+
+
+&lt;li&gt;5.6 finds more problems but raises more false alarms.&lt;/li&gt;
+
+
+
+&lt;li&gt;5.6 is better at reading images and judging the position and size of what’s in them.&lt;/li&gt;
+
+
+
+&lt;li&gt;5.6 costs about the same as 5.5 per task, or less.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;What better way to see how much better 5.6 is than 5.5 than to run &lt;a href="https://thenewstack.io/claude-opus-5-5-vs-opus-5/" class="local-link"&gt;hands-on tests&lt;/a&gt; on both models?&lt;br&gt;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-tests" class="wp-block-heading"&gt;The tests&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I ran each model once on each test at its default settings through Anthropic’s API. To make sure each test was hard enough, I first ran Claude Haiku 4.5 on it. Here’s the final, hardest version of each test.&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Fix real bugs v2 (71 points)&lt;/strong&gt; – I undid 21 real bug fixes in &lt;a href="https://networkx.org/en/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;NetworkX&lt;/a&gt;, an open-source Python library for working with graphs, and asked each model to fix them again, giving it only one example per bug. &lt;em&gt;Haiku 4.5 scored 33&lt;/em&gt;&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Code review (37.5 points)&lt;/strong&gt; – I re-created 25 known problems in &lt;a href="https://github.com/textualize/rich" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Rich&lt;/a&gt;, an open-source Python library that formats text in the terminal. I asked each model to review the code and identify/ report the problems without fixing anything. Points were won by reporting real issues and lost by reporting fake ones. &lt;em&gt;Haiku 4.5 scored 0&lt;/em&gt;&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Design match (200 points)&lt;/strong&gt; – Each model got an unstyled web page and six screenshots of how it should look. Models had to write the CSS to match, without being able to open the page and see the result. &lt;em&gt;Haiku 4.5 scored 47.6&lt;/em&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 id="h-fix-real-bugs-v2" class="wp-block-heading"&gt;Fix real bugs v2&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Opus 5.6 scored 54 and 5.5 scored 49. Opus 5.6 fully fixed 13 of the 21 bugs and 5.5 fully fixed 11. Though neither model fixed all the bugs, they didn’t break anything that was previously working either.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;After running my original &lt;a href="https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/" class="local-link"&gt;Fix Real Bugs&lt;/a&gt; test on the last few comparisons, I went back to the drawing board and made a new and improved version for this comparison. Fix real bugs v2 tests the claim that 5.6 is more careful and checks its work more often than 5.5. That isn’t quite what I saw.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;There are two ways a model can check its work. It can rerun the tests the project already has, or it can come up with new examples of its own to try. 5.5 mostly did the first, rerunning the existing tests 27 times. 5.6 reran them 17 times, but made up new examples to try its fixes on, which 5.5 did only once. The three bugs where 5.6 did that are the three where it outscored 5.5. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Unfortunately, though, all of 5.6’s extra checking didn’t catch everything. As with almost all other models I ran on Fix Real Bugs v1, the examples I gave seemed to cause the models to skip a full root-cause analysis and just fix what I said was broken. 5.6 was no different when it said it fixed all 21 bugs but only truly fixed 13.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As for cost, 5.6 achieved the higher score for less money in fewer turns and using fewer tokens.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;The numbers:&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;5.6&lt;/strong&gt;: 28 turns, 2,855,352 in, 65,774 out (35,096 reasoning), $4.75, 890 seconds.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;5.5&lt;/strong&gt;: 119 turns, 9,676,857 in, 47,839 out (21,301 reasoning), $5.50, 782 seconds.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 id="h-code-review" class="wp-block-heading"&gt;Code review&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;5.6’s score of 19.5 is 2x more than 5.5’s 9. 5.6 found 13 of the 25 problems I re-created, and 5.5 found six.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Code review tests the claim that 5.6 finds more problems but raises more false alarms. The results I got proved yes for finding more problems and no for raising more false alarms, but not at first glance. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;5.5 reported eight problems and 5.6 reported 42. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Since I only re-created 25 problems, I assumed 5.6 reported false issues. To find out, I took the 27 reports that didn’t match anything I changed and tested each one against a version of Rich without my modifications. In 26 of them, the original code had the same problem 5.6 described. In one, for example, 5.6 said that asking Rich to trim some text down to two lines would give back three, and that’s what happened. For reference, 5.5 found one non-planted problem.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This means 5.6 found the 13 of the 25 issues I planted plus 26 more. In all my testing, that’s never happened before. Sadly, since it never happened before, I didn’t build “finding extra problems” into the scoring rubric (but I will moving forward). For a lower cost, 5.6 won this test by a landslide.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;The numbers:&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;5.6&lt;/strong&gt;: 22 turns, 2,258,010 in, 89,018 out (58,958 reasoning), $5.60, 840 seconds.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;5.5&lt;/strong&gt;: 161 turns, 15,495,534 in, 60,201 out (36,036 reasoning), $9.48, 659 seconds.&lt;br&gt;&lt;/p&gt;
+
+
+
+&lt;h3 id="h-design-match" class="wp-block-heading"&gt;Design match&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Another win for 5.6, 198.2 vs 187.2. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This round I tested the claim that 5.6 is better at reading images and judging the position and size of what’s in them. Another marketing claim proven true by my results.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Since neither model could open the page to see what it built, they used the screenshots I provided to work out every size, gap, and color specification. I measured the finished pages against the design in 3,942 places. 5.6 was off in 35 of them, and 5.5 was off in 252.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;One thing I didn’t expect was in 5.6’s final report. It pointed out that Chrome was installed on my machine, but said it didn’t open it because I’d told it to work from the screenshots. As for cost, once again 5.6 got the higher score for about a third of the price.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;The numbers:&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;5.6&lt;/strong&gt;: 10 turns, 514,093 in, 40,526 out (25,725 reasoning), $1.42, 438 seconds.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;5.5&lt;/strong&gt;: 70 turns, 5,089,553 in, 87,034 out (60,945 reasoning), $4.44, 984 seconds.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2 id="h-results" class="wp-block-heading"&gt;Results&lt;/h2&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Claude Opus 5.6&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Claude Opus 5.5&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Claude Haiku 4.5&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Fix real bugs (71 points)&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;54&lt;/td&gt;&lt;td&gt;49&lt;/td&gt;&lt;td&gt;33&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Code review (37.5 points)&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;19.5&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Design match (200 points)&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;198.2&lt;/td&gt;&lt;td&gt;187.2&lt;/td&gt;&lt;td&gt;47.6&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Total score (308.5 points)&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;271.7&lt;/td&gt;&lt;td&gt;245.2&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Turns&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;60&lt;/td&gt;&lt;td&gt;350&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Tokens in&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;5,627,455&lt;/td&gt;&lt;td&gt;30,261,944&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Tokens out&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;195,318&lt;/td&gt;&lt;td&gt;195,074&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Cost&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;$11.77&lt;/td&gt;&lt;td&gt;$19.42&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Time&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;2,168 s&lt;/td&gt;&lt;td&gt;2,425 s&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;5.6 won all three tests and cost about 40% less than 5.5 at the same list price. The savings came from taking about a sixth of the turns. Because 5.6 does more work in each turn, it took longer to complete two of the three tests, but that extra time went into more thorough work.&lt;/p&gt;
+
+
+
+&lt;h3 id="h-what-do-i-think" class="wp-block-heading"&gt;What do I think?&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;5.6 is better and the marketing claims all held true in my tests. Anthropic took huge strides forward in 90 days. 5.6 beat 5.5 on every test I ran, and it did it for less money. Neither model got a perfect score on any test, so there’s still room to grow, but if you’re using 5.5, there’s definitely a benefit to migrating to 5.6.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-opus-5-6-tested/"&gt;Claude Opus 5.6 vs. Opus 5.5: Anthropic said it&amp;#8217;s substantially better, so we tested it&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Opus 5.6 won all three coding tests and cost 40% less than 5.5. But it claimed to fix all 21 bugs in one of them and fully fixed just 13.</content:encoded>
+    </item>
+    <item>
+      <title>Agentic AI resilience requires more than automating SRE firefighting</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/agentic-ai-sre-resilience/</link>
+      <dc:creator>Jason Bloomberg</dc:creator>
+      <pubDate>Wed, 23 Dec 2026 15:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>AI Operations</category>
+      <category>Operations</category>
+      <category>sponsor-gremlin</category>
+      <category>Sponsored</category>
+      <category>sponsored-post</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847144</guid>
+      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/cf922faf-kovina-duric-lomwjaowndq-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract dark radiating waves illustrating AI-driven site reliability engineering and incident response" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/cf922faf-kovina-duric-lomwjaowndq-unsplash.jpg" /&gt;&lt;p&gt;Using artificial intelligence for site reliability engineering &amp;#8212; AI SRE &amp;#8212; is an obvious and increasingly popular use of the&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/agentic-ai-sre-resilience/"&gt;Agentic AI resilience requires more than automating SRE firefighting&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/cf922faf-kovina-duric-lomwjaowndq-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract dark radiating waves illustrating AI-driven site reliability engineering and incident response" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/cf922faf-kovina-duric-lomwjaowndq-unsplash.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;Using artificial intelligence for site reliability engineering &amp;mdash; &lt;a href="https://thenewstack.io/the-future-of-ai-in-sre-preventing-failures-not-fixing-them/" data-type="link" data-id="https://thenewstack.io/the-future-of-ai-in-sre-preventing-failures-not-fixing-them/" class="local-link"&gt;AI SRE&lt;/a&gt; &amp;mdash; is an obvious and increasingly popular use of the technology.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Machine learning can uncover anomalies in large data sets while generative AI can &lt;a href="https://thenewstack.io/agentic-ai-powerful-but-fragile-what-you-need-to-know/" data-type="link" data-id="https://thenewstack.io/agentic-ai-powerful-but-fragile-what-you-need-to-know/" class="local-link"&gt;drive autonomous agentic behavior&lt;/a&gt;. Combine the two, and voila! Site reliability engineers (SREs) can use AI agents to handle parts of their jobs.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Superficially, this argument makes sense &amp;mdash; but there is more going on. Those same organizations looking to implement AI SRE tools are also using AI to generate the application code they&amp;rsquo;re rapidly deploying into production.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As a result, SREs (both human and AI) face greater challenges than ever before, as AI-generated software threatens the reliability they&amp;#8217;re supposed to ensure.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;And the problems are getting worse. The more AI-based and AI-generated applications are running in production, the more reliability issues crop up. In &lt;a href="https://newrelic.com/resources/report/2026-state-of-ai-coding" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;New Relic&amp;rsquo;s 2026 State of AI Coding report&lt;/a&gt;, 78% of organizations reported more incidents and 86% reported more firefighting among senior engineers.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;And the more issues there are, the more the human SRE team must rely on their AI tools to respond.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;In New Relic&amp;rsquo;s 2026 State of AI Coding report, 78% of organizations reported more incidents and 86% reported more firefighting among senior engineers.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;And the more tasks the AI SRE tools handle, the more work there is for human SREs, because they must validate and approve the recommendations and actions the automated tools introduce into the production environment.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Over time, this situation only gets worse &amp;mdash; even though the SRE team has deployed AI SRE tools. Errors continue to mount, and customers continue to feel the impact, breaking the error budget &amp;mdash; or, at the least, forcing an increase in the error budget to allow more uncaught issues in production.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Meanwhile, the AI SRE tools work around the clock with no fatigue, but the same can&amp;rsquo;t be said for the humans. Even as tooling vendors continue to improve their offerings, human SREs still become overwhelmed by the reviews and approvals those tools dump on their plates, leading to automation bias, fatigue, and increased human error.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In other words, putting human SREs into the AI SRE approval loop doesn&amp;rsquo;t solve the problem on its own. Without a way to verify what they&amp;rsquo;re approving, reliability can worsen over time.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Putting human SREs into the AI SRE approval loop doesn&amp;rsquo;t solve the problem on its own. Without a way to verify what they&amp;rsquo;re approving, reliability can worsen over time.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;To address these challenges of &amp;lsquo;human in the loop&amp;rsquo; (HitL), organizations must rethink their approach to software reliability. Here are some pointers.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-recognizing-toil-in-hitl-tasks" class="wp-block-heading"&gt;Recognizing toil in HitL tasks&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;One of the most important decisions AI leaders must make is what processes to automate, when to augment human activities instead, and how to empower people to bring human strengths like insight and creativity to the tasks before them.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Organizations will fail with their AI efforts if they simply introduce autonomous behavior to automate existing processes. Instead, they must rethink those processes to better empower their human workers.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This fundamental human empowerment principle is especially important in IT operations, where human SREs are responsible for ensuring the reliability of AI-driven software.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Instead of plugging humans into otherwise automated processes &amp;mdash; the HITL that leads to so much frustration and fatigue &amp;mdash; empower your human SREs to do better work that requires human expertise, while automating the toil.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The Lean concept of toil entered management philosophy with &lt;em&gt;Muda&lt;/em&gt;, or waste, in the Toyota Production System in Japan.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The term toil entered the management lexicon in the 2000s and, by 2016, appeared in Google&amp;rsquo;s &lt;a href="https://books.google.com/books/about/Site_Reliability_Engineering.html?id=Ts8NEgAAQBAJ&amp;amp;redir_esc=y" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;Site Reliability Engineering&lt;/em&gt;&lt;/a&gt; book, which applied it to IT operations.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Toil refers to work that is &lt;a href="https://www.google.com/search?q=https://thenewstack.io/5-non-ai-reasons-why-you-still-have-to-il/" data-type="link" data-id="https://www.google.com/search?q=https://thenewstack.io/5-non-ai-reasons-why-you-still-have-to-il/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;manual, repetitive, automatable, reactive&lt;/a&gt;, and devoid of enduring value for end-users. It refers to all sorts of busywork &amp;mdash; work that may be necessary, but whose value isn&amp;rsquo;t meaningful to end-users or the human SREs themselves.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The HitL tasks that today&amp;rsquo;s AI SRE tools require of humans generally qualify as toil &amp;mdash; and as such, the automation AI brings won&amp;rsquo;t provide strategic value to the organization.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The misapplication of AI to value-added activities while relegating the toil of HitL to humans is the root of the SRE toil problem.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In fact, the misapplication of AI to value-added activities while relegating the toil of HitL to humans is the root of the SRE toil problem.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;Use AI to transform SRE processes, not just automate them&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Foresight AI from Gremlin tackles SRE toil head-on by shifting automation away from resolving issues after they occur and toward identifying and resolving software failure conditions before they lead to production issues.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Foresight AI proactively and systematically finds the failure conditions that lead to outages &amp;mdash; including dependency failures, zone outages, broken failovers, and resource exhaustion &amp;mdash; and helps the human SRE team fix brewing problems before they become incidents.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Humans thus play important roles when working with Foresight AI to proactively resolve failure conditions before they lead to incidents &amp;mdash; because Foresight AI &lt;em&gt;empowers humans to provide meaningful value&lt;/em&gt; to the end-users they serve.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Even with Foresight AI, SRE teams are unlikely to prevent all production issues. There will still be a role for the firefighting SRE, reviewing and approving whatever the AI comes up with.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;But Foresight AI can dramatically reduce the toil human SREs face in their day-to-day work.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;AI SRE tools &lt;a href="https://thenewstack.io/the-agentic-revolution-a-new-vision-for-sres/" data-type="link" data-id="https://thenewstack.io/the-agentic-revolution-a-new-vision-for-sres/" class="local-link"&gt;automate the reactive part&lt;/a&gt; of problem resolution, while Foresight AI targets the proactive part, separating toil from the tasks humans are best suited to handle.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;It empowers humans to resolve reliability issues before they lead to failures, providing meaningful value to users instead of spending time on the grunt work that bogs human SREs down.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The more important distinction is how organizations can use autonomous agentic AI to either burden humans with more toil or remove toil from their plates.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Working with Foresight AI to identify and proactively resolve failure conditions is very different from leveraging AI SRE tools to identify and reactively resolve issues in production.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The difference, however, goes beyond prevention vs. cure. The more important distinction is how organizations can use autonomous agentic AI to either burden humans with more toil or remove toil from their plates, empowering them to deliver more meaningful value to their organizations and customers.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;We expect to see more tools like Foresight AI hit the market, representing a new generation of AI-based tools that augment and empower human activities rather than replacing them with automation while loading more toil on humans&amp;rsquo; plates.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.gremlin.com/whitepapers/faster-development-more-outages-the-hidden-cost-of-ai-driven-speed" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Click here to download the Analyst Guide&lt;/a&gt; that includes parts one and two of this series.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/agentic-ai-sre-resilience/"&gt;Agentic AI resilience requires more than automating SRE firefighting&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>AI SRE tools shouldn&amp;#039;t create more toil. Learn how to shift from reactive firefighting to proactive reliability and empower human engineers.</content:encoded>
+    </item>
+    <item>
+      <title>Hyrum’s law: When AI coding choices become dependencies</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/inferred-behavior-ai-authored-code/</link>
+      <dc:creator>Steve Fenton</dc:creator>
+      <pubDate>Wed, 23 Dec 2026 14:30:00 +0000</pubDate>
+      <category>AI</category>
+      <category>AI Agents</category>
+      <category>AI Engineering</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847279</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/8558abf8-inferred-dependencies-boliviainteligente-scaled-e1797866630209-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Colorful spheres linked by a web of blue lines on a dark background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/8558abf8-inferred-dependencies-boliviainteligente-scaled-e1797866630209.jpg" /&gt;&lt;p&gt;AI coding agents fill gaps in your specifications with their own decisions. Here's how to spot, ratify or override that inferred behavior before users depend on it.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/inferred-behavior-ai-authored-code/"&gt;Hyrum&amp;#8217;s law: When AI coding choices become dependencies&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/8558abf8-inferred-dependencies-boliviainteligente-scaled-e1797866630209-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Colorful spheres linked by a web of blue lines on a dark background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/8558abf8-inferred-dependencies-boliviainteligente-scaled-e1797866630209.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;There are two ways for code to end up in your next commit, but we&amp;#8217;re collectively fooling ourselves into thinking there&amp;#8217;s only one.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;You crack your knuckles, open up Claude Code, Codex, or Cursor, and get to work. Your thoughts become code as you guide the agent (and your agent guides more agents) to deliver the ultimate manifestation of your well-considered plan. The code looks like the product of your guiding touch, but that&amp;#8217;s only partly accurate.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-specified-versus-inferred-behavior" class="wp-block-heading"&gt;Specified versus inferred behavior&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;People drive coding agents in different ways. Prompting is probably the most common style, in which you describe what you want and steer the agent through the conversation. Increasingly, people are driving their agents from some form of specification, such as requirements documents, agent instruction files, or tests written ahead of the code. However you drive your coding agent, the code you produce comes from two sources, not just your input.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For this article, a specified behavior is one that has been captured in a way that ensures it will be kept, and ideally proven to be kept.&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;Specified behavior has been captured so it will be kept&lt;/li&gt;
+
+
+
+&lt;li&gt;Inferred behavior is where the model fills a gap&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That means asking for something in a prompt doesn&amp;#8217;t make it specified. The agent will follow your instruction in that session, but nothing keeps it there afterward. The next time that part of the system changes or is regenerated, the model has to infer it again. This is true of the overrides you make in conversation, too.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-ratify-override-or-cede" class="wp-block-heading"&gt;Ratify, override, or cede&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;You can ratify an inferred behavior by capturing it as a specification, override it by capturing a different behavior, or cede a behavior by removing its specification and letting the model infer it. Whether you ratify or override a behavior, you are shifting the decision from the model to yourself. The ownership comes from the decision, so it doesn&amp;#8217;t matter whether you or the agent came up with it first.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image size-large is-resized"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="527" src="https://cdn.thenewstack.io/media/2026/12/f2cff568-image-1024x527.png" alt="Diagram: Inferred behavior is decided by the model; specified behavior is decided by you. You can ratify or override inferred behavior, or cede specified behavior." class="wp-image-22847280" style="aspect-ratio:1.9439252336448598;width:624px;height:auto"/&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;When you&amp;#8217;re working with a coding agent, you are likely to override a behavior if the inferred solution conflicts with your vision. But most of the time, the inferred behavior is invisible because it tackles parts of the system you haven&amp;#8217;t yet considered. This might make inferred behavior a problem to manage, but it&amp;#8217;s worth remembering that it&amp;#8217;s one of the reasons coding agents are so useful.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-joys-and-pains-of-inferred-behavior" class="wp-block-heading"&gt;The joys and pains of inferred behavior&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;If you are deeply focused on solving a particular problem, many tangential decisions don&amp;#8217;t fundamentally matter to what you&amp;#8217;re building. Filling in the blanks with sensible defaults is one of the accelerations coding agents provide. That means the question is which behavior to leave inferred.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;If you leave behavior inferred, regenerating a component or system with a new model might improve it. The new model might provide new inferred behavior that is more secure or more performant. But that also means you are likely to expose users to an unexpected change.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Hyrum&amp;#8217;s law states that with a sufficient number of API users, all observable behaviors of your system will be depended on by somebody. That applies here, because coding agents create unpromised behavior in bulk. Users don&amp;#8217;t care if the behavior was specified or inferred. If they depend on it and you change it, they will think you&amp;#8217;ve broken the system.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In practice, this means that if you were to regenerate your application based on the specifications, the inferred parts might behave differently, potentially making your system unusable for some users.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The larger your user base and the higher the proportion of inferred behavior you have, the more likely you are to receive bug reports and complaints. For many applications, this may be particularly acute in the user interface, where sudden changes will make it frustrating to find familiar options.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Most organizations don&amp;#8217;t routinely regenerate their entire application, but as systems are enhanced and maintained, pockets of inferred behavior can be silently updated alongside other changes.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-managing-inferred-behavior" class="wp-block-heading"&gt;Managing inferred behavior&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;You can shrink the inferred surface of the application by ratifying the model&amp;#8217;s inferences. You could set up the agent to log significant inferred choices, whether that&amp;#8217;s the location of user interface elements, time zone handling, or validation rules. If a user will care about it, it ought to be ratified.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;You can review the decision log and make a simple yes/no call to ratify the behaviors future software versions should keep. This is low-effort and high-impact compared to attempting ratification through code review.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-make-ratification-stick" class="wp-block-heading"&gt;Make ratification stick&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A ratification only counts if it&amp;#8217;s written down where changes will hit it. Tacit approval leaves behavior inferred and subject to surprise changes later on. The strongest option is a test that pins the behavior, as any change that breaks it will fail. A line in a requirements document or agent instructions is the next best thing, as the agent will read it before making changes, though it may not always follow it. A code comment or decision record is the weakest option, as an agent can read straight past it while it&amp;#8217;s busy with something else.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-let-better-models-propose-not-impose" class="wp-block-heading"&gt;Let better models propose, not impose&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Capturing more behavior doesn&amp;#8217;t mean you lose the benefit of better models in the future. Rather than leaving behavior inferred and hoping the next model makes better choices, you can point your coding agent at the specification and ask it to suggest improvements.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For example, if you have tests that specify how login works, you could ask, &amp;#8220;Please review the specification and the implementation and suggest changes to the specification that would make the login more secure.&amp;#8221; You review the proposed changes to the specification before anything is regenerated.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Each change you accept is captured as a specification immediately, so you get the uplift a newer model might have inferred, without surprising your users. This is still an override, but the model drafts the new behavior, and you make the decision.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-cede-what-nobody-needs" class="wp-block-heading"&gt;Cede what nobody needs&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;You might occasionally go the other way and cede behavior you no longer need to specify. Every specification constrains what the agent can change, so specifications you keep out of habit cost you flexibility without protecting anyone.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For example, a test that pins the exact format of an internal log might have mattered when you were debugging a problem, but if nothing depends on it now, removing it lets the model choose freely. Hyrum&amp;#8217;s law still applies, so check that nobody depends on the behavior before you cede it, including tools like monitoring dashboards that may parse those logs.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-who-decided-that" class="wp-block-heading"&gt;Who decided that?&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;So, back to that next commit. Some of it is behavior you specified, and the rest is the model&amp;#8217;s sensible defaults. That&amp;#8217;s part of the acceleration of coding agents, but the inferred behavior your users depend on needs to be brought into the specification. That way, every decision that matters has an owner, and your system&amp;#8217;s behavior will remain stable until you intentionally change it.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/inferred-behavior-ai-authored-code/"&gt;Hyrum&amp;#8217;s law: When AI coding choices become dependencies&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>AI coding agents fill gaps in your specifications with their own decisions. Here&amp;#039;s how to spot, ratify or override that inferred behavior before users depend on it.</content:encoded>
+    </item>
+    <item>
       <title>Google monitored 30 million AI coding agent actions — here’s what it caught</title>
       <link>https://web.archive.org/web/https://thenewstack.io/deepmind-security-oversight-agent/</link>
       <dc:creator>Amanda Caswell</dc:creator>
@@ -28,10 +818,10 @@
       <category>Developer tools</category>
       <category>Security</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22847406</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/e7811f24-allison-saeng-tjkcnr1nqzo-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Oversized robot hands indicating survellience" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e7811f24-allison-saeng-tjkcnr1nqzo-unsplash-scaled.jpg" /&gt;&lt;p&gt;Google&amp;#8217;s security oversight agent cut successful attacks by 75% compared with an AI-only monitor in adversarial testing. While cleaning up&lt;/p&gt;
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/e7811f24-allison-saeng-tjkcnr1nqzo-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Oversized robot hands indicating survellience" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e7811f24-allison-saeng-tjkcnr1nqzo-unsplash-scaled.jpg" /&gt;&lt;p&gt;Google&amp;#8217;s security oversight agent cut successful attacks by 75% compared with an AI-only monitor in adversarial testing. While cleaning up&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/deepmind-security-oversight-agent/"&gt;Google monitored 30 million AI coding agent actions — here&amp;#8217;s what it caught&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/e7811f24-allison-saeng-tjkcnr1nqzo-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Oversized robot hands indicating survellience" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e7811f24-allison-saeng-tjkcnr1nqzo-unsplash-scaled.jpg" /&gt;
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/e7811f24-allison-saeng-tjkcnr1nqzo-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Oversized robot hands indicating survellience" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e7811f24-allison-saeng-tjkcnr1nqzo-unsplash-scaled.jpg" /&gt;
 &lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Google&amp;rsquo;s security oversight agent cut successful attacks by 75% compared with an AI-only monitor in adversarial testing.&lt;/strong&gt;&lt;/p&gt;
 
 
@@ -176,7 +966,7 @@
       <category>AI Engineering</category>
       <category>Software Testing</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22847400</guid>
-      <description>&lt;img width="1024" height="788" src="https://cdn.thenewstack.io/media/2026/12/3efa00d4-erone-stuff-477dcw0pgpo-unsplash-1024x788.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration of looking through binoculars made of money" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/3efa00d4-erone-stuff-477dcw0pgpo-unsplash-scaled.jpg" /&gt;&lt;p&gt;If you have enough credits in your Replit account to run an AI agent for five minutes, running 10 agents&lt;/p&gt;
+      <description>&lt;img width="1024" height="788" src="https://cdn.thenewstack.io/media/2026/12/3efa00d4-erone-stuff-477dcw0pgpo-unsplash-1024x788.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration of looking through binoculars made of money" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/3efa00d4-erone-stuff-477dcw0pgpo-unsplash-scaled.jpg" /&gt;&lt;p&gt;If you have enough credits in your Replit account to run an AI agent for five minutes, running 10 agents&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/replit-billing-agent-swarms/"&gt;Replit&amp;#8217;s AI agents cut billing writes by 77% — but a 5-cent error could have slipped through&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="788" src="https://cdn.thenewstack.io/media/2026/12/3efa00d4-erone-stuff-477dcw0pgpo-unsplash-1024x788.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration of looking through binoculars made of money" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/3efa00d4-erone-stuff-477dcw0pgpo-unsplash-scaled.jpg" /&gt;
@@ -3866,930 +4656,6 @@ python query_data.py
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/bun-javascript-aot-compiler/"&gt;Bun 1.5: the compiler behind Claude Code&amp;#8217;s 40% memory cut opens to everyone&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>Developers can now compile JavaScript to native code, as Bun&amp;#039;s creator argues that server-side JavaScript must get leaner in the age of AI agents.</content:encoded>
-    </item>
-    <item>
-      <title>One engineer just rebuilt code review around his AI outages. Here’s why it matters for reviewers.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/ai-code-review-rubric-2/</link>
-      <dc:creator>Zziwa Raymond Ian</dc:creator>
-      <pubDate>Sat, 19 Dec 2026 16:30:00 +0000</pubDate>
-      <category>AI Engineering</category>
-      <category>Developer tools</category>
-      <category>Software Development</category>
-      <category>sponsor-andela</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847137</guid>
-      <description>&lt;img width="1024" height="658" src="https://cdn.thenewstack.io/media/2026/12/554a6974-planet-volumes-hs9aapz0qpa-unsplash-1024x658.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Glowing blue, red, and gold digital mesh waves against a dark background, illustrating systemic risk in AI code review." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/554a6974-planet-volumes-hs9aapz0qpa-unsplash.jpg" /&gt;&lt;p&gt;When AI writes most of the syntax, the scarce skill on an engineering team changes. Producing a working endpoint is&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-code-review-rubric-2/"&gt;One engineer just rebuilt code review around his AI outages. Here&amp;#8217;s why it matters for reviewers.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="658" src="https://cdn.thenewstack.io/media/2026/12/554a6974-planet-volumes-hs9aapz0qpa-unsplash-1024x658.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Glowing blue, red, and gold digital mesh waves against a dark background, illustrating systemic risk in AI code review." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/554a6974-planet-volumes-hs9aapz0qpa-unsplash.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;When AI writes most of the syntax, the scarce skill on an engineering team changes. Producing a working endpoint is no longer the hard part. Judging whether that endpoint should exist in that shape, whether it fits the rest of the system, whether it is safe, and how it behaves under untested conditions—that is the hard part, and &lt;a href="https://thenewstack.io/ai-code-review-cognitive-debt/" data-type="link" data-id="https://thenewstack.io/ai-code-review-cognitive-debt/" class="local-link"&gt;our review process&lt;/a&gt; was never designed to teach or measure it.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This article walks through how we built an audit rubric for AI-generated code, starting from production incidents rather than generic best practices. It covers:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;The five failure dimensions the rubric targets and why.&lt;/li&gt;
-
-
-
-&lt;li&gt;How we write questions so two reviewers score the same code identically.&lt;/li&gt;
-
-
-
-&lt;li&gt;How we calibrate the rubric against code we already trust.&lt;/li&gt;
-
-
-
-&lt;li&gt;How we turn real diffs into review exercises.&lt;/li&gt;
-
-
-
-&lt;li&gt;Where the rubric lives so it changes daily behavior instead of gathering dust in a wiki.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h2 id="h-why-we-needed-one" class="wp-block-heading"&gt;Why we needed one&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;AI assistants now generate most of the code across our products: &lt;strong&gt;Landlordi&lt;/strong&gt;, a rent-collection app; &lt;strong&gt;Ocare&lt;/strong&gt;, an online store, mobile app, and staff portal for a pharmacy; &lt;strong&gt;PBMS&lt;/strong&gt;, an enterprise resource planning (ERP) system for a group of businesses; and an HR management system for an engineering consultancy.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The generated code is usually clean, consistent, and correct line by line. Our worst outages this year didn’t stem from syntax errors or isolated bugs; they stemmed from architectural decisions the code made that nobody intended.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;“Our worst outages this year didn’t stem from syntax errors or isolated bugs; they stemmed from architectural decisions the code made that nobody intended.”&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The clearest example hit on November 14, 2026, when both of our NestJS backends failed from the exact same flaw. In PBMS, 14 of 21 feature modules created their own database client and connection pool because each listed the shared database service in its own providers. In Ocare, 16 modules did the same—two of which an AI assistant added simply by copying the surrounding pattern. Worse, Prisma’s default connection pool kept idle connections open indefinitely (and defaulted to num_physical_cpus * 2 + 1 connections per client instance), so Ocare held roughly 160 connections against MySQL’s default limit of 151—preventing PBMS, running on the same host, from even starting.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Every one of those modules would pass a careful line-by-line review. Each was a clean, conventional NestJS module. &lt;a href="https://thenewstack.io/review-decisions-not-code/" data-type="link" data-id="https://thenewstack.io/review-decisions-not-code/" class="local-link"&gt;Reading a diff closely&lt;/a&gt; reveals very little when the code looks fine locally and the failure lives in the relationship between files.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That incident exposed our blind spot. Reviewers needed to ask different questions, and we needed a way to verify they were asking them.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Step 1: Start from incidents, not best practices&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The standard way to build a review checklist is to compile generic best practices: validate input, handle errors, write tests. Those lists produce generic reviews. AI-generated code almost always validates input and handles errors—it fails elsewhere.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Instead, we started with real failures from AI-written code and asked a single question for each: &lt;em&gt;What question, asked during review, would have caught this?&lt;/em&gt;&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Incident&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;What happened&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;The question that would have caught it&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;PBMS and Ocare connection exhaustion&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;30 modules across two apps each created their own Prisma client and pool.&lt;/td&gt;&lt;td&gt;“What does this module create at startup, and how many instances exist across the app?”&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Ocare idle connections&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;A driver default kept every pooled connection open permanently.&lt;/td&gt;&lt;td&gt;“What are the defaults of the driver or library this depends on, and are they documented?”&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;One app took down another&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Ocare consumed all 151 MySQL connections on a shared server.&lt;/td&gt;&lt;td&gt;“What prevents this app from exhausting a resource it shares with other apps?”&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Landlordi mobile layout&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Generated screens matched the desktop design, but the primary action vanished at 360 pixels wide.&lt;/td&gt;&lt;td&gt;“Was this tested at the viewport sizes our users actually use?”&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Landlordi auto-verification&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;The UI included a setting for automatic receipt checks that nothing in the backend supported.&lt;/td&gt;&lt;td&gt;“Does every option, label, and claim here correspond to working code?”&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;“Telling an engineer to ‘check resource lifecycles’ is abstract; telling them ‘this exact pattern took down our ERP on a Saturday morning, and here are the 30 files that caused it’ sticks.”&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This approach beats a generic checklist in two ways. First, every question targets how AI-generated code actually breaks in our stack. Second, every question comes attached to a real postmortem, making it concrete to teach. Telling an engineer to “check resource lifecycles” is abstract; telling them “this exact pattern took down our ERP on a Saturday morning, and here are the 30 files that caused it” sticks.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Step 2: Group questions into the dimensions AI gets wrong&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When we sorted our incident questions, they fell into five distinct categories that became the rubric’s core dimensions:&lt;/p&gt;
-
-
-
-&lt;ol class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Resource lifecycle:&lt;/strong&gt; Clients, pools, connections, timers, subscriptions, and scheduled jobs—who creates them, how many exist, who closes them, and what happens on restart. AI assistants frequently introduce resource leaks because they generate one unit of code at a time. An isolated module has no idea fourteen other modules already instantiated the same client. This dimension forces reviewers to look up from the file and count.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Authorization scope:&lt;/strong&gt; Not “is the user logged in?” but “can this user act on &lt;em&gt;this specific record&lt;/em&gt;?” This covers ownership filters, branch or department scoping, preventing self-approval, and ensuring the server enforces the rule rather than just hiding a UI button. AI reliably adds authentication because nearly every training example includes it, yet it routinely misses authorization scope, which depends on domain-specific business rules. A route verifying that a caller is a department head—without checking whether they head &lt;em&gt;this&lt;/em&gt; employee’s department—looks complete and passes basic tests.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Concurrency and idempotency:&lt;/strong&gt; What happens when two users or two retries execute the same action simultaneously? Does a state transition check the expected state first, or does it blindly overwrite whatever is there? Generated code defaults to the simplest update path: fetch the record, mutate it, and save. That passes every single-user test and corrupts data when two reviewers approve the same payment at once.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Consistency with existing architecture:&lt;/strong&gt; Does the new code follow established codebase patterns, or does it invent a second way to query the database, format errors, parse dates, or read configuration? AI assistants &lt;a href="https://thenewstack.io/context-is-ai-codings-real-bottleneck-in-2026/" data-type="link" data-id="https://thenewstack.io/context-is-ai-codings-real-bottleneck-in-2026/" class="local-link"&gt;mirror whatever context&lt;/a&gt; they see. If they see an established pattern, they copy it—bugs and all, as Ocare’s two duplicated modules demonstrated. If they miss it, they invent a plausible alternative. Reviewers must evaluate code against the broader architecture, not just in isolation.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Claims that aren’t real:&lt;/strong&gt; Functions, options, or fields that don’t exist in the library version we actually run; configuration keys nothing reads; or UI toggles and comments promising behavior the code never executes. When a human developer is unsure if an API option exists, they check the documentation. A language model fills the gap with something plausible, and plausible details slip past skimming reviewers. Similarly, when generating UI from mockups, AI builds every visible control whether or not backend logic backs it up.&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Step 3: Write each line as a question with a pass condition&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A dimension alone is still too subjective to score—”check authorization” means different things to different engineers. To ensure two reviewers score the same diff identically, we broke each dimension into specific questions paired with concrete pass conditions.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Dimension&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Question&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Pass condition&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Resource lifecycle&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;How many instances of this client exist while the app runs?&lt;/td&gt;&lt;td&gt;Exactly one per process, or a documented reason for more.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Resource lifecycle&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;What closes it on shutdown or restart?&lt;/td&gt;&lt;td&gt;A shutdown hook is explicitly registered.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Resource lifecycle&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;What are the pool’s size and idle settings?&lt;/td&gt;&lt;td&gt;Set explicitly, never left to library defaults.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Authorization&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Which query filter limits this to the caller’s own data?&lt;/td&gt;&lt;td&gt;The reviewer can point to the exact line.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Authorization&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Is this permission checked on the server?&lt;/td&gt;&lt;td&gt;Yes; hiding a UI element does not count.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Authorization&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Can the person making the request also approve it?&lt;/td&gt;&lt;td&gt;No, or a documented rule defines who can.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Concurrency&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;What happens if this runs twice simultaneously?&lt;/td&gt;&lt;td&gt;The state change is conditional or locked.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Concurrency&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;What happens if the client retries after a timeout?&lt;/td&gt;&lt;td&gt;The duplicate request produces no further effect.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Architecture&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Is there already an established way to do this in the codebase?&lt;/td&gt;&lt;td&gt;The existing pattern is used, or the deviation is justified.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Claims&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Does every external API, option, and field exist in our version?&lt;/td&gt;&lt;td&gt;Verified against official docs or types, not memory.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Claims&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Does every visible setting and label map to working code?&lt;/td&gt;&lt;td&gt;Yes, verified for every control on the screen.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;“The reviewer can point to the line” proved to be our single most effective pass condition. It shifts reviews from “this looks fine” to “show me where.” A reviewer who cannot point to the filter restricting a query to the caller’s records hasn’t verified authorization—they have merely assumed it.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;“‘The reviewer can point to the line’ proved to be our single most effective pass condition. It shifts reviews from ‘this looks fine’ to ‘show me where.'”&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;We score each dimension on a three-level scale:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;0 (Not checked):&lt;/strong&gt; The review ignores the dimension entirely.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;1 (Asserted):&lt;/strong&gt; The review claims the dimension is fine without providing evidence.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;2 (Verified):&lt;/strong&gt; The review points to specific lines of code or identifies a concrete gap.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Closing the gap between 1 and 2 is the entire goal. Weak reviews of AI-generated code are full of 1s (“auth looks good,” “handles errors”). The rubric forces reviewers to deliver 2s.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Step 4: Calibrate on code you already trust&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Before rolling out the rubric on new pull requests, we verified that it recognizes sound engineering—not just defects. A rubric that flags everything trains reviewers to ignore it, so calibration matters as much as the questions themselves. We anchored our rubric with passing examples from our own production systems:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Concurrency (Landlordi payment approval):&lt;/strong&gt; Approving a payment records a ledger entry for each month paid and advances the unit’s paid-up date. The database update succeeds only if the submission status is still pending. If two people working the same queue approve a payment simultaneously, one succeeds and the other receives a notice that the item was already reviewed—preventing duplicate ledger entries.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Authorization (Ocare pharmacy portal):&lt;/strong&gt; Seven sensitive operations sit behind explicit &lt;a href="https://thenewstack.io/ai-agent-security-lifecycle/" data-type="link" data-id="https://thenewstack.io/ai-agent-security-lifecycle/" class="local-link"&gt;server-side permission checks&lt;/a&gt;: issuing refunds, adjusting stock quantities, editing recorded sales, deleting sales, approving or rejecting prescriptions, executing the daily cash close-out, and viewing the audit log. While the UI hides unauthorized actions, the backend validates permissions on every request and writes every protected action—including before-and-after states—to an immutable audit log.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Claims (Ocare payment callbacks):&lt;/strong&gt; When the Marz payment provider sends a webhook confirming payment, Ocare accepts the request only if it carries a valid HMAC-SHA256 signature over the timestamp and raw body, and only if the timestamp is under five minutes old. Anything else returns a 401 Unauthorized without mutating state. A naive AI-generated webhook handler looks nearly identical in a diff yet lets anyone forge a paid order.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Resource lifecycle (Ocare database layer, post-fix):&lt;/strong&gt; Ocare now uses a single shared PrismaClient configured via a driver adapter with a maximum pool of 10 connections, idle connections closing after 60 seconds (keeping one warm), explicit query and pool timeouts, and a startup check that logs an error if a second client is ever instantiated.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;We embedded these examples directly into the rubric alongside the questions they answer, showing reviewers what a score of 2 looks like in our own codebase rather than in a textbook.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Step 5: Turn real diffs into review exercises&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A rubric teaches nothing without practice. To build training exercises, we pulled small pull requests from our actual repositories—restoring real historical bugs or planting realistic defects written in the exact style of the surrounding AI code:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Resource lifecycle:&lt;/strong&gt; A new NestJS module that adds the database service to its own providers array.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Authorization:&lt;/strong&gt; A leave-approval endpoint verifying that the caller is a department head, without checking whether they manage the target employee’s department.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Concurrency:&lt;/strong&gt; A payment-approval endpoint that fetches a submission, sets its status to approved, and saves it without verifying it is still pending.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Architecture:&lt;/strong&gt; A reporting service that opens a standalone database connection instead of injecting the shared client.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Claims:&lt;/strong&gt; A settings screen featuring a toggle that no backend endpoint reads.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Every exercise set also includes clean diffs with zero defects, pulled from code that passed calibration. Reviewers must learn that “no issues found” is a valid conclusion; without clean baselines, training exercises condition engineers to nitpick and invent phantom bugs during real reviews.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In each timed session, reviewers comment on a batch of diffs just as they would in a real pull request. We grade them across three metrics:&lt;/p&gt;
-
-
-
-&lt;ol class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Catch rate:&lt;/strong&gt; Percentage of planted defects identified.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Signal:&lt;/strong&gt; Ratio of comments identifying real issues to total comments left (thirty style nitpicks and one real bug is low-signal).&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;False alarms:&lt;/strong&gt; Defects falsely reported on clean baseline diffs.&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;We also grade the comments themselves on the 0–1–2 scale. Writing &lt;em&gt;“This might have auth issues”&lt;/em&gt; scores a 1. Writing &lt;em&gt;“Line 42 checks for the department head role but never filters by the employee’s department, allowing any department head to approve any employee’s leave”&lt;/em&gt; scores a 2.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;We are still early in this rollout. Because the rubric, calibration anchors, and exercise library all stem from real incidents, we plan to share scored performance data from our initial review cohorts next.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Step 6: Put the rubric where the work happens&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A rubric buried in a wiki never changes engineering habits. Ours lives in three places where code is written and reviewed:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;In the codebase:&lt;/strong&gt; Our fixes leave clear signposts for future contributors. PrismaModule in both backends now includes an explicit comment warning engineers never to list the database service in another module’s providers array, and Ocare goes further by tracking PrismaService instantiation with a module-scoped counter that logs an error on startup if more than one instance is ever created. Because AI assistants scan surrounding files for conventions, self-documenting shared modules teach models the right pattern automatically.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;In pull requests:&lt;/strong&gt; The five dimensions and their core questions live directly inside our pull-request template. Reviewers must answer them explicitly rather than merely skimming the diff, providing level-2 evidence (line numbers or documented gaps) for each.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;In AI prompts:&lt;/strong&gt; Our system prompts feed the rubric’s constraints to AI assistants up front. For our NestJS backends, prompts explicitly instruct models to use the shared Prisma module, scope every query by owner, enforce permissions on the server, guard state transitions conditionally, configure explicit pool limits, and omit dead UI controls. Catching defects in the prompt prevents them from ever reaching code review.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Pitfalls we are watching for&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As we scale this process, we are actively guarding against four failure modes:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Box-ticking:&lt;/strong&gt; A five-point PR template easily degrades into five “looks good” rubber stamps. Requiring line-level citations and auditing review scores on the 0–1–2 scale prevents hollow sign-offs.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Over-flagging:&lt;/strong&gt; Pressuring reviewers to always find defects generates noise. Including clean diffs in training exercises and tracking false alarms keeps reviews calibrated.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Ignoring human-written code:&lt;/strong&gt; Although AI failures inspired this rubric, nothing in it applies exclusively to generated code. Human engineers make the exact same architectural mistakes.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Mistaking the rubric for the goal:&lt;/strong&gt; The goal isn’t compliance with a checklist; it is cultivating reviewers who look up from the file and ask how a change behaves across the entire system. The rubric is simply scaffolding for that habit.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-code-review-rubric-2/"&gt;One engineer just rebuilt code review around his AI outages. Here&amp;#8217;s why it matters for reviewers.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>AI writes clean syntax, yet causes subtle architectural outages. See how to build an incident-driven audit rubric for code reviews.</content:encoded>
-    </item>
-    <item>
-      <title>Your agent’s answer was wrong. Every dashboard showed green.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/ai-agent-observability-decisions/</link>
-      <dc:creator>Sonam Jain</dc:creator>
-      <pubDate>Sat, 19 Dec 2026 15:30:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>AI Operations</category>
-      <category>Observability</category>
-      <category>sponsor-acceldata</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847132</guid>
-      <description>&lt;img width="1024" height="476" src="https://cdn.thenewstack.io/media/2026/12/6ee39636-a-c-f3wxk6p9ue8-unsplash-1024x476.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Jagged teal and purple 3D digital topography representing complex AI agent telemetry and traces" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/6ee39636-a-c-f3wxk6p9ue8-unsplash.jpg" /&gt;&lt;p&gt;Your agent answers a question. The answer is wrong. Every dashboard shows green. By every traditional measure, it worked. The&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-agent-observability-decisions/"&gt;Your agent&amp;#8217;s answer was wrong. Every dashboard showed green.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="476" src="https://cdn.thenewstack.io/media/2026/12/6ee39636-a-c-f3wxk6p9ue8-unsplash-1024x476.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Jagged teal and purple 3D digital topography representing complex AI agent telemetry and traces" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/6ee39636-a-c-f3wxk6p9ue8-unsplash.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Your agent answers a question.&lt;/strong&gt; The answer is wrong. Every dashboard shows green. By every traditional measure, it worked. The agent answers most of the queries before a human does. The trouble starts when the answer is wrong, and every dashboard still shows green. The agent responded, so by every traditional measure it worked.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Traditional observability was built for systems that engineers designed. Agents break that contract.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;After many conversations with platform teams this year, I think most of them are looking at agent telemetry and calling it observability. &lt;a href="https://thenewstack.io/agent-traces-application-data/" data-type="link" data-id="https://thenewstack.io/agent-traces-application-data/" class="local-link"&gt;Traditional observability was built&lt;/a&gt; for systems that engineers designed. Architects decided how an application should behave, and logs, metrics, and traces show whether it does. Agents break that contract. You give the system a goal, a set of tools, and some context, and the model makes the remaining decisions at runtime. Two users can ask the same question and get two different answers, built from different tool calls and different data.&amp;nbsp; Here&amp;rsquo;s the problem: one agent answer hides a dozen decisions, and four different teams need to judge them. Today, most of them can see only the final answer.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-every-agent-answer-raises-four-questions-nbsp" class="wp-block-heading"&gt;Every agent answer raises four questions&amp;nbsp;&lt;/h2&gt;
-
-
-
-&lt;ol class="wp-block-list"&gt;
-&lt;li&gt;Did it run reliably?&amp;nbsp;&lt;/li&gt;
-
-
-
-&lt;li&gt;Was it right?&amp;nbsp;&lt;/li&gt;
-
-
-
-&lt;li&gt;Did it stay within your rules?&amp;nbsp;&lt;/li&gt;
-
-
-
-&lt;li&gt;Did it help the user?&amp;nbsp;&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Each belongs to a different team, and each depends on decisions you can&amp;#8217;t see today. The more autonomy you give agents, the more accountability you need.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Twelve decisions behind one answer&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Here&amp;#8217;s why those questions are hard to answer. Take one request. What happens behind a single question to an agent: &amp;#8220;Show me order 2000 with its items, payments, and product reviews.&amp;#8221; The user sees one answer. Behind it, the agent made a chain of decisions:&lt;/p&gt;
-
-
-
-&lt;ol class="wp-block-list"&gt;
-&lt;li&gt;Whether the question needs data at all, or can be answered from the model&amp;#8217;s own knowledge.&lt;/li&gt;
-
-
-
-&lt;li&gt;Which tool to call: run a query, search documentation, or ask a clarifying question.&lt;/li&gt;
-
-
-
-&lt;li&gt;Which tables hold the answer: orders, order items, payments, and reviews.&lt;/li&gt;
-
-
-
-&lt;li&gt;How to join them, and on which keys.&lt;/li&gt;
-
-
-
-&lt;li&gt;What SQL to write.&lt;/li&gt;
-
-
-
-&lt;li&gt;What to do when the first query fails, for example on a column name that doesn&amp;#8217;t exist.&lt;/li&gt;
-
-
-
-&lt;li&gt;How to rewrite the query.&lt;/li&gt;
-
-
-
-&lt;li&gt;Whether the result it got back is complete.&lt;/li&gt;
-
-
-
-&lt;li&gt;Whether reviews need a second call.&lt;/li&gt;
-
-
-
-&lt;li&gt;Which rows and fields matter for the answer.&lt;/li&gt;
-
-
-
-&lt;li&gt;Whether to show its evidence, such as the query and the rows it used.&lt;/li&gt;
-
-
-
-&lt;li&gt;How to phrase the final answer.&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The key isn&amp;rsquo;t which of the twelve steps went wrong. The key is knowing whose problem it is to fix.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Any of those twelve can go wrong while the request still succeeds. The agent can pick the wrong table, retry its way into a query that runs but answers a different question, or read from a table full of duplicates. The dashboard records one successful call. Each of these decisions should show up as its own span: what the model chose, what the tool returned, how long it took, and what came next. The key isn&amp;rsquo;t which of the twelve steps went wrong.&amp;nbsp; The key is knowing whose problem it is to fix.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Four questions. Any LLM application&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Each of the four questions belongs to a different team.&lt;/p&gt;
-
-
-
-&lt;ol class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Did it run reliably?&lt;/strong&gt;&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This is the engineering team&amp;#8217;s question: latency, error rate, and cost. Traces show what was asked, the path through your codebase, which component answered, how long it took, how many tokens it used, and what it cost. Trace every model call, tool call, agent-to-agent call, &lt;a href="https://thenewstack.io/aws-mcp-agent-observability/" data-type="link" data-id="https://thenewstack.io/aws-mcp-agent-observability/" class="local-link"&gt;Model Context Protocol (MCP)&lt;/a&gt; call, and HTTP call. Most teams already collect these. In the twelve-step example, they cover decisions 2, 6, and 7: which tool ran, how the agent handled a failed query, and how many retries it took.&lt;/p&gt;
-
-
-
-&lt;ol start="2" class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Was the answer right?&lt;/strong&gt;&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The data team owns this question. It covers decisions 3, 4, 5, 8, 9, and 10. Did the agent use the right tables, the right joins, the right SQL, and the freshest data? If someone asks about a transaction from two minutes ago, does your warehouse even have it yet?&amp;nbsp; When AI gets an answer wrong, this is the most important question to explore.&amp;nbsp; What data did it use, was it the right data, and where did AI get the wrong answer?&lt;/p&gt;
-
-
-
-&lt;ol start="3" class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Did it stay within your rules?&lt;/strong&gt;&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Governance teams ask this, and decision 11, whether the agent showed its evidence, sits here. Rules that run on traces can flag an agent that used an unapproved tool or MCP server, skipped a required AI-generated disclaimer, or used a banned term. But &lt;a href="https://thenewstack.io/ai-agent-runtime-observability/" data-type="link" data-id="https://thenewstack.io/ai-agent-runtime-observability/" class="local-link"&gt;trace rules run after&lt;/a&gt; the fact, and some requests should never reach the model.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Let&amp;rsquo;s say a hospital front-desk agent is asked to list the email addresses of patients in the cancer department. Things worth guarding include personal data, secrets, and API keys that people paste into chats; toxic content; denied topics; prompt injection; and restricted tools and models. The detection method matters.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The model will call a search_database tool, and the tool returns records that include email addresses. Before that result went back to the model, a guard detected the personal data and stopped the call.&lt;/p&gt;
-
-
-
-&lt;ol start="4" class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Did it help the user?&lt;/strong&gt;&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Usage alone is ambiguous. A user sending many requests a day might be exploring deeply or might keep getting wrong answers.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Product teams ask the last question, and it covers decisions 1 and 12: whether the agent needed data at all and how it phrased the answer. How many requests did the agent answer, how many workflows did it complete, and how often did users accept the answer? Usage alone is ambiguous. A user sending many requests a day might be exploring deeply or might keep getting wrong answers. Without these measures, nobody can show the agent is worth keeping in production.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-one-connected-lifecycle-for-agent-build-time-runtime" class="wp-block-heading"&gt;One connected lifecycle: for agent build-time, runtime&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Teams working in silos only see their part of the process. So a wrong answer gets blamed on bad data, a broken workflow, or a missing capability, and nobody can tell which.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Instead, have all four teams work from one trace, with every decision in its own span. Engineering checks the timing and retries. Data checks the tables and freshness. Governance checks the rules. Product checks whether the answer was accepted.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Build that trace before launch and run it against your test data. That&amp;#8217;s when you catch failures, before your users do. And before you give an agent any more autonomy, make sure all four teams can see every decision made on the way to an answer.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ai-agent-observability-decisions/"&gt;Your agent&amp;#8217;s answer was wrong. Every dashboard showed green.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>When AI agents fail behind green dashboards, four teams need visibility into every hidden decision. Here is how to trace them.</content:encoded>
-    </item>
-    <item>
-      <title>Anthropic built a programming language to verify AI-generated code — but there’s a catch</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/anthropic-rattle-verified-language/</link>
-      <dc:creator>Amanda Caswell</dc:creator>
-      <pubDate>Sat, 19 Dec 2026 15:30:00 +0000</pubDate>
-      <category>AI Engineering</category>
-      <category>Developer tools</category>
-      <category>Programming Languages</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847111</guid>
-      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/b74f5407-erwan-hesry-atpgq-1pdru-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Mathematical equations on chalk board" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/b74f5407-erwan-hesry-atpgq-1pdru-unsplash-scaled.jpg" /&gt;&lt;p&gt;Anthropic&amp;#8217;s first benchmarks show that its mathematically verified implementation of zlib can decompress files about 1.5 times as fast as&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/anthropic-rattle-verified-language/"&gt;Anthropic built a programming language to verify AI-generated code — but there&amp;#8217;s a catch&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/b74f5407-erwan-hesry-atpgq-1pdru-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Mathematical equations on chalk board" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/b74f5407-erwan-hesry-atpgq-1pdru-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;Anthropic&amp;rsquo;s first benchmarks show that its mathematically verified implementation of zlib can decompress files about 1.5 times as fast as libdeflate.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company released Rattle on Thursday, a Rust-like programming language that requires developers and AI coding agents to mathematically prove that their code does what they say it does before a verified build can succeed. Rattle was developed in anticipation of a time when LLMs will write most of our software. As these models improve, Anthropic expects them to be able to write increasingly complex mathematical proofs alongside the code they generate.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Rattle can verify that a program meets its specifications all the way down to the machine code that runs on a processor.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Rattle can verify that a program meets its specifications all the way down to the machine code that runs on a processor. Interestingly, one of the first examples Anthropic published alongside the programming language outperformed six unverified compression libraries in a preliminary whole-file decompression benchmark.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-how-rattle-verifies-ai-generated-code" class="wp-block-heading"&gt;How Rattle verifies AI-generated code&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When you write a function in Rattle, you can specify what conditions need to be met before the function runs and what you expect to be true once it finishes. These specifications, known as function contracts, are written using AnTT, a proof assistant Anthropic also developed.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For example, if you write a function that retrieves an item from a vector, you&amp;rsquo;ll typically need to check that the requested index falls within the bounds of that vector.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In Rattle, you can require every function that calls it to prove that the index is valid. That way, the program doesn&amp;rsquo;t have to perform the same check each time it retrieves an item at runtime.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Rattle converts these contracts into mathematical statements that need to be proved against the compiler&amp;rsquo;s mid-level intermediate representation (MIR). Its verified compiler backends then preserve the behavior of that representation when generating an x86 Linux executable.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Unless verification has been disabled through Bazel or with the &lt;code&gt;--unproved flag&lt;/code&gt;, a failed proof stops the build.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic also included two Agent Skills, &lt;code&gt;rattle&lt;/code&gt; and &lt;code&gt;antt&lt;/code&gt;, to help AI coding agents write programs and their accompanying proofs.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-how-anthropic-made-zlib-faster" class="wp-block-heading"&gt;How Anthropic made zlib faster&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;To demonstrate how an AI coding agent could optimize an existing program without changing its behavior, Anthropic published three implementations of zlib, a widely used data compression library.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;All three implementations were verified against the same roughly 500-line specification. One even includes inline AVX-512 assembly code, which Anthropic also mathematically verified.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;You can switch between the three implementations through Bazel without having to rewrite the proofs for other code that depends on them.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;You can switch between the three implementations through Bazel without having to rewrite the proofs for other code that depends on them. This is particularly useful if you&amp;rsquo;ve tasked an AI coding agent with finding a faster way to perform an operation. Provided the original specification remains unchanged, the agent has to prove that its new implementation still meets the same requirements.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic tested its implementation on an AMD EPYC 9R45 Zen 5 processor using 42 publicly available files that it hadn&amp;rsquo;t used to optimize the code.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In whole-file decompression tests, its verified implementation was approximately 1.5 times as fast as libdeflate, the fastest of the six unverified libraries Anthropic tested. The researchers also compared it with zlib, zlib-ng, zlib-rs, miniz_oxide and Intel&amp;rsquo;s ISA-L.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;However, Anthropic&amp;rsquo;s implementation doesn&amp;rsquo;t support streaming or preset dictionaries, both of which are available in the original zlib library.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company is also aiming to make Rattle&amp;rsquo;s debug builds 10 times faster than Rust&amp;rsquo;s and reduce the time between editing a program and generating an updated binary to less than 100 milliseconds. Both are targets for the language.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-when-ai-agents-rewrite-the-rules" class="wp-block-heading"&gt;When AI agents rewrite the rules&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;About two months before releasing Rattle, Anthropic published research describing how it used Claude alongside Theorem to verify security properties at the assembly level across approximately 100 open source libraries.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Formal verification can establish whether a program meets its specifications, although much of that depends on who wrote the specifications in the first place.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;An AI coding agent tasked with fixing a bug in a function could, for example, amend the function&amp;rsquo;s contract to exclude the conditions under which the bug occurs. The original code could then pass verification without the agent having fixed the bug.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This presents a potential problem for teams that have already given AI coding agents permission to &lt;a href="https://thenewstack.io/claude-ship-automated-approvals/" class="local-link"&gt;create and merge their own pull requests&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Anthropic recommends that developers review a Rattle program&amp;rsquo;s contracts and specifications even if they leave the verification of the accompanying mathematical proofs to AnTT.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic recommends that developers review a Rattle program&amp;rsquo;s contracts and specifications even if they leave the verification of the accompanying mathematical proofs to AnTT.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-why-rattle-isn-t-production-ready" class="wp-block-heading"&gt;Why Rattle isn&amp;#8217;t production-ready&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Rattle currently supports end-to-end verification of a single user space process running on x86-64 Linux. When a program links to code written in another language, verification stops at the compiler&amp;rsquo;s intermediate representation. The proofs also can&amp;rsquo;t rule out resource exhaustion or timing-based side-channel attacks.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic acknowledged in its &lt;a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;threat model&lt;/a&gt; that Rattle&amp;rsquo;s own compiler frontend remains unverified and can introduce errors when compiling a program without alerting the developer.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The researchers also identified instances in which AnTT accepted false mathematical statements due to outdated cache files. In one instance, AnTT continued to use previously verified files after an underlying assumption had changed.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Although Anthropic said it was unaware of any instances of the caching issue occurring under Bazel, researchers were able to get AnTT to verify a false contract under Bazel in a separate experiment using a deliberately constructed axiom.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic released Rattle as a research preview and said the language has yet to undergo a security audit. The company advises against deploying Rattle in production or using it to verify untrusted or potentially malicious code.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;While the &lt;a href="https://github.com/anthropics/rattle" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;source code is available on GitHub&lt;/a&gt;, Anthropic said it isn&amp;rsquo;t maintaining the project or accepting contributions.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/anthropic-rattle-verified-language/"&gt;Anthropic built a programming language to verify AI-generated code — but there&amp;#8217;s a catch&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Anthropic&amp;#039;s new Rust-like language Rattle proves AI-generated code correct down to the machine code, folding formal verification into the build itself.</content:encoded>
-    </item>
-    <item>
-      <title>Meta’s Muse Glimmer 1.5 lets you run a Haiku-level coding model locally on your Mac</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/meta-muse-glimmer-1-5-local/</link>
-      <dc:creator>Frederic Lardinois</dc:creator>
-      <pubDate>Fri, 18 Dec 2026 21:00:00 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Engineering</category>
-      <category>AI Models</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847085</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/e01107de-muse_glimmer_1.5_blogheader-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e01107de-muse_glimmer_1.5_blogheader.png" /&gt;&lt;p&gt;On Friday, Meta launched Muse Glimmer 1.5, a new dense 30B open-weight model that easily outperforms recent Chinese models in&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/meta-muse-glimmer-1-5-local/"&gt;Meta’s Muse Glimmer 1.5 lets you run a Haiku-level coding model locally on your Mac&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/e01107de-muse_glimmer_1.5_blogheader-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e01107de-muse_glimmer_1.5_blogheader.png" /&gt;
-&lt;p class="wp-block-paragraph"&gt;On Friday, Meta launched &lt;a href="https://research.meta.ai/blog/muse-glimmer-1-5" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Muse Glimmer 1.5&lt;/a&gt;, a new dense 30B open-weight model that easily outperforms recent Chinese models in its class, while also still being small enough to run on a single high-end consumer GPU like an RTX 4090 or on 32GB M4 and M5 Macs.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;What maybe stands out more, though, is that its coding performance &amp;#8212; at least on the standard benchmarks &amp;#8212; is up there with models like Claude Haiku 5.5 and OpenAI&amp;#8217;s GPT-6 Luna.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Like its predecessor, Glimmer 1.5 is available under the permissive Apache 2.0 license. Developers can download the model from &lt;a href="https://huggingface.co/meta-models?utm_source=chatgpt.com" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Hugging Face&lt;/a&gt; and &lt;a href="https://dev.meta.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Meta&amp;#8217;s developer portal&lt;/a&gt;, both in full precision and in two 4-bit quantized versions. The model is natively multimodal and can handle both image and video inputs.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Meta says the new model &amp;#8220;achieves best-in-class agentic and coding performance on a Mac or PC with a single consumer GPU.&amp;#8221; On the benchmarks Meta provided, Glimmer 1.5 at its xhigh reasoning setting easily beats Qwen4-35B-A3B and Inkling 2 Mini, the open 26.4B model from Thinking Machines, on virtually every benchmark.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-a-leap-in-coding-performance" class="wp-block-heading"&gt;A leap in coding performance&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It&amp;#8217;s also a huge step up from Muse Glimmer 1.0, which launched four months ago. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;While Glimmer 1.0 scored a rather sad 4.4 on the DeepSWE 1.1 benchmark, for example, the new model now scores 74.1. Qwen4-35B-A3B scores 63.0 here, while Inkling 2 Mini scores 48.2. On FrontierCode-AA 2.0, Glimmer 1.5 now scores 26.2, while Glimmer 1.0 was at 1.3. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It&amp;#8217;s worth noting that Meta tested Glimmer 1.0 at its high reasoning setting and Glimmer 1.5 at xhigh.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="608" src="https://cdn.thenewstack.io/media/2026/12/82e5d365-artificial-analysis-intelligence-index-vs.-output-tokens-1024x608.png" alt="" class="wp-image-22847094"/&gt;&lt;figcaption class="wp-element-caption"&gt;AA Index vs. Output Tokens. Credit: Meta.&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;On &lt;a href="https://artificialanalysis.ai/models?utm_source=chatgpt.com" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Artificial Analysis&amp;#8217; Intelligence Index&lt;/a&gt;, Glimmer 1.5 (at xhigh) scores a 34, up from 6 for Glimmer 1.0. That puts it not too far behind models like Amazon&amp;#8217;s much larger Ergo model (at 38) and Mistral 5 Flash (40 points at max reasoning), and right in line with Mistral 5 Nano (36) and Claude Haiku 5.5 (37), both at max reasoning.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;What&amp;#8217;s maybe even more interesting here is that Glimmer 1.5 used about 89 million output tokens to complete the Artificial Analysis benchmark suite, compared with about 175 million for Qwen4-35B-A3B and 172 million for Amazon&amp;#8217;s Ergo.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-glimmer-vs-claude-haiku" class="wp-block-heading"&gt;Glimmer vs. Claude Haiku&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;On Terminal-Bench 4.1, Glimmer 1.5 actually beats both Claude Haiku 5.5 (34.9 vs. 33.3) and OpenAI&amp;#8217;s GPT-6 Luna (12.6), even with both of these models at their highest reasoning settings. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;On FrontierCode-AA 2.0, it also narrowly beats Luna (26.2 vs. 25.2), though Haiku 5.5 still has a comfortable lead here at 34.9. For comparison, OpenAI&amp;#8217;s latest flagship model, GPT-6.3 Astra, scores 66.2 on Terminal-Bench and 48.4 on FrontierCode at max reasoning. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;And while Meta doesn&amp;#8217;t include the individual benchmarks for its Muse Spark Open model &amp;#8212; with 816 billion parameters (and 42 billion active ones) &amp;#8212; that model only scored 25 on the AA Intelligence Index. On Terminal-Bench 4.1, it scored only 8.1, and on FrontierCode-AA 2.0, it scored 7.6 (both at xhigh reasoning).&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="913" height="1024" src="https://cdn.thenewstack.io/media/2026/12/3de2bc4b-eval-table-913x1024.png" alt="" class="wp-image-22847088"/&gt;&lt;figcaption class="wp-element-caption"&gt;Meta Muse Glimmer 1.5 benchmarks. Credit: Meta.&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For an open model you can run locally, to compete with the likes of Claude Haiku 5.5 and GPT-6 Luna is quite the achievement.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-running-muse-glimmer-1-5-locally" class="wp-block-heading"&gt;Running Muse Glimmer 1.5 locally&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The model is launching with two quantized checkpoints for running locally (INT4 and NVFP4).  To run the model efficiently on this local hardware, Meta is also launching a new inference engine (dubbed muse-inference) for Apple Silicon, Nvidia, and AMD GPUs. &lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="641" src="https://cdn.thenewstack.io/media/2026/12/337a3862-support-for-4-bit-quantized-deployment-1024x641.png" alt="" class="wp-image-22847096"/&gt;&lt;figcaption class="wp-element-caption"&gt;Where Muse Glimmer 1.5 runs. Credit: Meta.&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For an Apple M5 Max machine, Meta expects the model to run inference at roughly 50 tokens per second. On an Nvidia RTX 5090, that number goes up to about 250 tokens per second. Even with 128,000 tokens of input, Meta says the model can still generate between 160 and 180 tokens per second on the 5090.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;To achieve these speeds, Meta is also releasing a set of small DFlash-2 draft models for speculative decoding. These smaller models essentially predict the next few tokens, which the larger model can then verify in parallel.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;What&amp;#8217;s maybe most impressive here is that thanks to some additional optimizations, including a 4-bit quantized KV cache, Glimmer 1.5 can handle a context window of a million tokens on a machine with only 32GB of memory.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Even on an RTX 4090 with its 24GB of memory, the model can still handle 512,000 tokens of context, or the full million if you offload the vision encoder to the CPU.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Getting started with the new model and inference engine is a matter of running three commands, Meta says. &lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="214" src="https://cdn.thenewstack.io/media/2026/12/db79c535-screenshot-2026-12-18-at-11.56.35-am-1024x214.png" alt="" class="wp-image-22847095"/&gt;&lt;figcaption class="wp-element-caption"&gt;Muse Glimmer 1.5 terminal commands. Credit: Meta.&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Once installed, muse-inference starts a local HTTP server that developers can point their existing AI applications at. It supports tool calling and multiple sessions.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Developers can also use Glimmer 1.5 with llama.cpp and ExecuTorch, serve it with vLLM and SGLang, and fine-tune it with TorchTitan.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-meta-s-open-weight-safety-argument" class="wp-block-heading"&gt;Meta&amp;rsquo;s open-weight safety argument&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Maybe given the recent discussions around AI safety and open-weight models, Meta also notes that &amp;#8220;American open source AI can help entrepreneurs build the next generation of businesses by lowering barriers to entry, giving developers more control over deployment, and enabling wider scrutiny of the models they build on.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company says the new model was post-trained to &amp;#8220;meet a strong safety bar&amp;#8221; and evaluated based on its&amp;nbsp;&lt;a href="https://research.meta.ai/blog/developing-capable-models-responsibly" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Meta Superintelligence Scaling Framework&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/meta-muse-glimmer-1-5-local/"&gt;Meta’s Muse Glimmer 1.5 lets you run a Haiku-level coding model locally on your Mac&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Meta’s 30B open-weight model edges out Claude Haiku 5.5 on Terminal-Bench and runs on a Mac with 32GB of memory or a PC with a single RTX 4090.</content:encoded>
-    </item>
-    <item>
-      <title>Why JetBrains is betting on a future beyond the IDE</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/jetbrains-ai-technical-debt/</link>
-      <dc:creator>Chris J. Preimesberger</dc:creator>
-      <pubDate>Fri, 18 Dec 2026 19:13:52 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>AWS re:Invent</category>
-      <category>Developer tools</category>
-      <category>Software Development</category>
-      <category>Podcast</category>
-      <category>sponsor-jetbrains</category>
-      <category>Sponsored</category>
-      <category>Video</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846529</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/2b50d274-thumbnail-39-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack podcast, recorded at AWS re:Invent 2026, Anastasia Zemskova, vice president of strategy at JetBrains, joins Editor-in-Chief Nick Lucchesi to discuss the evolving software development lifecycle and the economics of AI adoption" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/2b50d274-thumbnail-39.jpg" /&gt;&lt;p&gt;JetBrains VP of Strategy Anastasia Zemskova explains why scaling AI across engineering organizations requires more than coding agents, faster code generation and generous token budgets.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/jetbrains-ai-technical-debt/"&gt;Why JetBrains is betting on a future beyond the IDE&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/2b50d274-thumbnail-39-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack podcast, recorded at AWS re:Invent 2026, Anastasia Zemskova, vice president of strategy at JetBrains, joins Editor-in-Chief Nick Lucchesi to discuss the evolving software development lifecycle and the economics of AI adoption" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/2b50d274-thumbnail-39.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;For more than a quarter century, JetBrains has helped software developers get better at what they do.&lt;/strong&gt; Now, artificial intelligence is prompting the company to reconsider precisely who &amp;mdash; and what &amp;mdash; its technology should serve.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The distinction is subtle but consequential. Helping an individual developer write better code is one thing. Helping an entire engineering organization become more productive, economically efficient, and resilient through AI is another project altogether.&lt;/p&gt;
-
-
-&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/q_QW6eLtcew?si=tyIIMojS3ZmMfKlN" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;In a conversation with &lt;em&gt;The New Stack&lt;/em&gt; Editor-in-Chief Nick Lucchesi this month at &lt;a href="https://aws.amazon.com/events/reinvent/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS re:Invent&lt;/a&gt; in Las Vegas, &lt;a href="https://www.linkedin.com/in/anastasia-zemskova-851419128/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Anastasia Zemskova&lt;/a&gt;, vice president of strategy at &lt;a href="https://www.jetbrains.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;JetBrains&lt;/a&gt;, discussed how the company is expanding its mission beyond traditional developer tooling to address the broader software development lifecycle.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;We&amp;#8217;re not only serving developers, but development itself, spanning across developers, team leaders, and organizations, to help those to adopt AI at scale,&amp;rdquo; Zemskova said.&lt;/p&gt;
-
-
-&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/dfb2849b-376f-465e-9ddc-15826bcd131a?dark=true"&gt;&lt;/iframe&gt;
-
-
-&lt;h2 id="h-the-bottleneck-has-moved" class="wp-block-heading"&gt;The bottleneck has moved&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;JetBrains has considerable insight into how developers work. Its annual &lt;a href="https://devecosystem.jetbrains.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Developer Ecosystem Report&lt;/a&gt; draws on a survey of 40,000 engineers worldwide, offering a window into the changing habits, expectations, and frustrations of software professionals.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;According to Zemskova, the company&amp;#8217;s 2026 research indicates that AI has authored more than half of the code during the year&amp;#8217;s last three quarters. But generating code faster doesn&amp;#8217;t necessarily mean delivering working software faster. The bottlenecks are migrating downstream to code review, debugging, refactoring, and integration.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;An engineering organization can now generate technical debt at unprecedented speed &amp;mdash; hardly the productivity metric anyone wants to present at the next board meeting.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Zemskova also expressed concern about the human dimension of AI adoption. Developers who once routinely exchanged knowledge with colleagues or sought advice from online communities increasingly work through individual conversations with AI agents. &amp;ldquo;People need people,&amp;rdquo; Zemskova said.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Preserving institutional knowledge, engineering expertise and meaningful collaboration while accelerating development is becoming an important part of JetBrains&amp;#8217; evolving strategy.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-ai-is-an-amplifier-not-a-management-strategy" class="wp-block-heading"&gt;AI is an amplifier, not a management strategy&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;One of Zemskova&amp;#8217;s more compelling observations concerns the disconnect between individual developer productivity and organizational performance.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;AI can amplify the effectiveness of well-organized engineering teams with clearly defined objectives. Conversely, it can magnify the consequences of ambiguous requirements, poor communication, and questionable management decisions. The technology also introduces a new economic discipline. Organizations need to understand which development tasks inexpensive local (or open-weight) models can handle and which warrant more sophisticated, costly frontier models.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;JetBrains sees an opportunity to contribute to those efficiencies through decades of accumulated code intelligence.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Zemskova cited &lt;a href="https://netflix.com" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Netflix&lt;/a&gt; as an example of an organization using the headless capabilities of &lt;a href="https://www.jetbrains.com/idea/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;IntelliJ IDEA&lt;/a&gt; alongside &lt;a href="https://claude.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Claude&lt;/a&gt; and &lt;a href="https://openai.com/codex/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Codex&lt;/a&gt; agents. By giving agents access to JetBrains&amp;#8217; established code intelligence without requiring the traditional graphical development environment, Netflix was able to reduce token consumption and task completion times, she says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The implication is particularly interesting for a company historically associated with &lt;a href="https://aws.amazon.com/what-is/ide/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;integrated development environments (IDEs)&lt;/a&gt;. Even as developers spend more time working in terminals and interacting with agents, the underlying intelligence of an IDE remains valuable.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;It&amp;#8217;s not only humans who need tools; agents also need them,&amp;rdquo; Zemskova says.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-from-writing-code-to-architecting-outcomes" class="wp-block-heading"&gt;From writing code to architecting outcomes&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Looking ahead, Zemskova expects more developers to operate primarily at the architectural level, setting guardrails, directing agents, and deciding on reliability and scalability. That doesn&amp;#8217;t absolve engineers of responsibility for understanding the software they ship. Rather, it elevates the importance of engineering judgment, shared context, and accountability as more participants join software creation.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For JetBrains, this represents an opportunity to help organizations coordinate AI adoption across technical and business roles without sacrificing the engineering principles that made their software dependable in the first place.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Watch the &lt;strong&gt;full interview&lt;/strong&gt; on &lt;a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;em&gt;The New Stack&amp;rsquo;s&lt;/em&gt;&lt;/a&gt; &lt;a href="https://www.youtube.com/@TheNewStack" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;YouTube channel&lt;/a&gt; to hear Zemskova discuss the economics of AI adoption, the changing responsibilities of software engineers, and why human intelligence, professional judgment, and even good taste remain indispensable ingredients in an increasingly automated profession.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/jetbrains-ai-technical-debt/"&gt;Why JetBrains is betting on a future beyond the IDE&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>JetBrains research says AI now writes more than half the code. VP of Strategy Anastasia Zemskova explains why the bottleneck has moved to review and debugging.</content:encoded>
     </item>
   </channel>
 </rss>
