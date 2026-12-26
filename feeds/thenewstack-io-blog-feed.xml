@@ -5,7 +5,7 @@
     <atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
     <link>https://thenewstack.io/blog/</link>
     <description />
-    <lastBuildDate>Thu, 24 Dec 2026 20:17:10 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 20:09:28 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,233 @@
       <height>32</height>
     </image>
     <item>
+      <title>An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/ruby-ai-agent-debugger/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Fri, 25 Dec 2026 20:09:27 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Developer tools</category>
+      <category>Programming Languages</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847465</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled wires with a purple background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-scaled.jpg" /&gt;&lt;p&gt;AI coding agents can run into a peculiar problem when debugging Ruby applications. If the agent&amp;#8217;s shell tool waits for&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ruby-ai-agent-debugger/"&gt;An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled wires with a purple background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;AI coding agents can run into a peculiar problem when debugging Ruby applications. &lt;/strong&gt;If the agent&amp;rsquo;s shell tool waits for a command to finish before returning control, hitting a breakpoint can leave both the agent and the debugger waiting indefinitely.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;A program started by an agent or a script has no one to type at a stop.&amp;rdquo;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;A program started by an agent or a script has no one to type at a stop,&amp;rdquo; &lt;a href="https://www.linkedin.com/in/koichi-sasada-96399a9/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Koichi Sasada&lt;/a&gt;, the author of Ruby&amp;rsquo;s debugger, &lt;a href="https://github.com/ruby/debug/pull/1230" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;writes on GitHub&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-batch-mode-for-ai-agents" class="wp-block-heading"&gt;Batch mode for AI agents&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On Friday, the Ruby team &lt;a href="https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;released Ruby 4.1&lt;/a&gt;, which ships with a new batch mode for its command-line debugger, rdbg, designed specifically with &lt;a href="https://thenewstack.io/beyond-the-stack-trace/" class="local-link"&gt;AI coding agents&lt;/a&gt; in mind. Agents can now set breakpoints at startup and specify which commands to run at each stop in a single shell invocation.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;An agent tracing a calculation through a loop, for instance, can &lt;a href="https://github.com/ruby/debug#batch-mode-especially-for-ai-agents" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;set a logpoint&lt;/a&gt; using&lt;code&gt; --break 'lib/cart.rb:32 log: total={total}'.&lt;/code&gt; Each time Ruby executes line 32, rdbg prints the running total alongside the filename and line number, without the agent having to interrupt execution or make any changes to the source code.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-debugging-rake-by-accident" class="wp-block-heading"&gt;Debugging Rake by accident&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Sasada writes on GitHub that in one of his tests, a coding agent accomplished finding a bug on its first run with only six tool calls. Interestingly, all Sasada had told the agent to do was use &lt;code&gt;rdbg&lt;/code&gt; and &lt;code&gt;check rdbg&lt;/code&gt; &lt;code&gt;--help&lt;/code&gt;, which is where it had learned how to set a logpoint.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That said, things got even more complex when Sasada further requested a different agent to debug a failing rake test. Because Rake runs tests in a child process, the agent ended up actually debugging Rake itself and all of its breakpoints persisted in a pending state.&lt;br&gt;&lt;br&gt;It took the agent three failed attempts and 14 tool calls in total to discover the the bug. It did so by running the test file directly under &lt;code&gt;rdbg&lt;/code&gt;. Sasada has since included instructions for how to do this&amp;nbsp;within the help text of the debugger.&lt;br&gt;&lt;br&gt;And yet, there&amp;rsquo;s also a potential issue with how coding agents &lt;a href="https://thenewstack.io/runtime-verification-coding-agents/" class="local-link"&gt;verify their fixes&lt;/a&gt;. Once&lt;code&gt; rdbg --&lt;/code&gt;batch runs out of commands at a breakpoint, it stops the program, meaning a plain Ruby script can then return an exit code of zero, and can do that even if it never got around to executing the code in question.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Incidentally, you don&amp;rsquo;t need to upgrade to Ruby 4.1 to use &lt;a href="https://github.com/ruby/debug/tree/v1.12.0#batch-mode-especially-for-ai-agents" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;batch mode&lt;/a&gt;. The feature shipped separately on December 16 with &lt;a href="https://rubygems.org/gems/debug/versions/1.12.0" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;version 1.12.0 of the debug gem&lt;/a&gt;. It supports Ruby 2.7 and up.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-ractor-local-garbage-collection" class="wp-block-heading"&gt;Ractor-local garbage collection&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Ruby 4.1 also addresses a performance bottleneck with Ractors, which previously had to pause execution across an entire process each time Ruby&amp;rsquo;s garbage collector ran.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;By introducing the &lt;a href="https://bugs.ruby-lang.org/issues/22227?" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Ractor-local garbage collection&lt;/a&gt;, each Ractor can now recover memory from its own heap independently of the others.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In a &lt;a href="https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;benchmark published alongside the release&lt;/a&gt;, the team saw &amp;nbsp;that parsing 320,000 JSON documents across 16 workers took just 0.96 seconds on Ruby 4.1. That number is down from 8.27 seconds on Ruby 4.0 &amp;ndash; a calculation that is based on the median of five runs.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;While a single Ractor ran marginally slower on Ruby 4.1, Ractors outperformed forked processes at both eight and 16 workers. &lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;While a single Ractor ran marginally slower on Ruby 4.1, Ractors outperformed forked processes at both eight and 16 workers. They remain experimental, although, the most recent &amp;nbsp;release drops the warning which was previously displayed when calling Ractor.new&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Memory usage on &lt;a href="https://railsatscale.com/2026-12-19-ruby-4-1-is-the-most-memory-efficient-version-of-ruby/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Railsbench&lt;/a&gt; fell 16% from Ruby 4.0 to 96 MB, the lowest recorded since Ruby 3.2, largely due to a more compact representation of Ruby&amp;rsquo;s instruction sequences.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-zjit-reaches-production-parity" class="wp-block-heading"&gt;ZJIT reaches production parity&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;ZJIT still trailed YJIT by about 3% on average across the 16 benchmarks that most closely resemble real-world applications. Shopify is where ZJIT already manages storefront traffic in all but one region, engineers discovered the performance gap between the two compilers was noticeably finer. &lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;To get a better understanding of how the two compared, the engineers at Shopify ran them together, side by side on the same machine&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;To get a better understanding of how the two compared, the engineers at Shopify ran them together, side by side on the same machine. Each one had its own pod and the engineers fed both about 1.71 million live storefront requests over &lt;a href="https://railsatscale.com/2026-12-22-is-zjit-as-fast-as-yjit-yet/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;12 hours in staging&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On average, ZJIT took 0.49% longer to process a single &amp;nbsp;request. But even when engineers put both pods on the exact same build of ZJIT for three and a half hours, the same pod was still 0.36% slower.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Shopify&amp;rsquo;s Takashi Kokubun says he&amp;rsquo;d consider the two compilers &amp;ldquo;roughly at parity&amp;rdquo; once they&amp;rsquo;d warmed up.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/ruby-ai-agent-debugger/"&gt;An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Ruby 4.1 ships a batch mode for its rdbg debugger built for AI coding agents, plus faster parallel JSON parsing with Ractors and production-ready ZJIT.</content:encoded>
+    </item>
+    <item>
+      <title>Earendil, the team behind Pi, thinks coding agents are too lonely</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/pi-roam-agent-multiplayer/</link>
+      <dc:creator>Ritoban Mukherjee</dc:creator>
+      <pubDate>Fri, 25 Dec 2026 16:16:42 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Developer tools</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847459</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/25f183b8-screenshot-tool-20261225112757-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Earendil logo" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/25f183b8-screenshot-tool-20261225112757.png" /&gt;&lt;p&gt;Earendil’s Pi Roam moves the Pi coding agent into a shared workspace with roles for each person. But the public alpha ships without sandboxing.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/pi-roam-agent-multiplayer/"&gt;Earendil, the team behind Pi, thinks coding agents are too lonely&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/25f183b8-screenshot-tool-20261225112757-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Earendil logo" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/25f183b8-screenshot-tool-20261225112757.png" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;AI coding agents like Claude Code, Cursor, GitHub Copilot, and Codex are designed for individual developers working from a single app or terminal.&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Over time, they have added collaboration features like async handoffs, version control, and shared projects &amp;mdash; but these platforms aren&amp;rsquo;t really designed for teams of people working together on the same codebase.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Earendil, the company behind the open-source AI coding harness Pi, says that developers need to &amp;ldquo;think outside the single player coding agent box.&amp;rdquo; &lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Earendil, the company behind the open-source AI coding harness Pi, says that developers need to &amp;ldquo;think outside the single player coding agent box.&amp;rdquo; On Monday, Dec. 21, &lt;a href="https://earendil.com/posts/pi-roam/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;it announced&lt;/a&gt; a new tool called Pi Roam, a multiplayer coding agent that lets developers collaborate on projects and files in real time. Pi already has about 129,000 stars on GitHub and parent company Earendil just wrapped up a &lt;a href="https://earendil.com/posts/announcing-roam-and-seed/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;seed funding round of $25M&lt;/a&gt;.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-pi-roam-moves-coding-agents-out-of-the-terminal" class="wp-block-heading"&gt;Pi Roam moves coding agents out of the terminal&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Pi Roam attempts to be not just a &lt;a href="https://thenewstack.io/pi-agent-mcp-codemode/" class="local-link"&gt;coding agent&lt;/a&gt; but an agentic operating system for teams of developers, Earendil said in the announcement.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Almost every component, including the coding app itself, is a separate plugin. You can also instruct Pi Roam&amp;rsquo;s coding agents to code new plugins for you on demand, such as a Kanban board for coordinating work between all your Roam session participants.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Bringing a colleague into your Pi Roam sessions is as easy as sharing an invite link. All work gets synchronized to everyone&amp;rsquo;s screen in real time.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Bringing a colleague into your Pi Roam sessions is as easy as sharing an invite link. All work gets synchronized to everyone&amp;rsquo;s screen in real time. As for permissions, Roam lets you pick from four designations when inviting new collaborators to a session: Viewer, Participant, Editor, and Admin. Earendil also clarified that these designations can apply to an entire project or individual files and documents.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That said, the creators cautioned that Roam is not a full replacement for Pi CLI as it does not come with a good terminal interface at the moment. Earendil plans to add a terminal interface somewhere down the line, however.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Pi Roam is currently in public alpha with a Mac app, an experimental Windows build, and a web app that can be accessed from Linux. Armin Ronacher, one of the co-founders of Earendil, &lt;a href="https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;told an interviewer&lt;/a&gt; that the company has already deployed the tool internally, using it for things like triaging reported issues and co-developing features with team members.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/f255f82a-screenshot-tool-20261225112542-1024x576.png" alt="" class="wp-image-22847461"/&gt;&lt;figcaption class="wp-element-caption"&gt;Image credit: Earendil&lt;/figcaption&gt;&lt;/figure&gt;
+
+
+
+&lt;h2 id="h-user-roles-don-t-restrict-what-agents-do-in-a-shell" class="wp-block-heading"&gt;User roles don&amp;rsquo;t restrict what agents do in a shell&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;If the goal is to collaborate with other people, I don&amp;#8217;t see any point in access control that can be sidestepped by asking agent to use shell tool,&amp;rdquo; a user pointed out on &lt;a href="https://news.ycombinator.com/item?id=50999152" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Hacker News&lt;/a&gt;.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;If the goal is to collaborate with other people, I don&amp;#8217;t see any point in access control that can be sidestepped by asking agent to use shell tool.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Mario Zechner, co-creator of Pi and one of the founders of Earendil, confirmed that Roam ships without sandboxing for now unlike the regular Pi harness. While user roles can restrict what agents are able to do inside Roam, that does not stop them from executing shell commands to bypass those restrictions.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Zechner acknowledged the issue and said that Earendil plans to add sandboxing to Roam soon through its open-source micro-VM project, Gondolin. For now, Zechner has published a quick-fix &lt;a href="https://github.com/badlogic/pi-roam-gondolin" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Gondolin plugin&lt;/a&gt; that lets users run a Roam session&amp;rsquo;s agents inside a Linux micro-VM. That way, agents can only see the folders and hosts that they&amp;rsquo;re given access to.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-you-can-enable-remote-access-with-pi-radius" class="wp-block-heading"&gt;You can enable remote access with Pi Radius&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Pi Roam operates under an open-source license and runs locally on your hardware.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;If you plan to use Roam with an open-weight model on your local hardware, you can pick an inference server like Ollama or vLLM to expose a compatible API endpoint. You can also insert your own API keys for frontier models into Roam&amp;rsquo;s model picker, in which case model costs will be determined by that frontier lab&amp;rsquo;s usage pricing.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Apart from this, you&amp;rsquo;ll also need to set up your own proxy or reverse tunnel so Roam can be accessed from other devices, to enable sharing. Then you can create a shareable invite link to let other developers join an active session.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For those who want to skip all this hassle, Pi offers a separate service called &lt;a href="https://radius.earendil.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Radius&lt;/a&gt; with individual memberships running $15 to $195 per month. It lets you enable secure remote access to your Roam sessions and includes free credit for access to a bunch of paid AI models.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Radius&amp;rsquo; remote access feature is free for Roam users throughout the latter&amp;rsquo;s public alpha period, though there&amp;rsquo;s no official word on pricing once it&amp;rsquo;s out of alpha. Of course, you don&amp;rsquo;t actually need to use Radius to collaborate on Roam sessions. You can enable remote access through your own private tunnel and swap between models with your own API keys.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;If you want to try Pi Roam over the holidays, I&amp;rsquo;d suggest running it on a spare machine or a dedicated VM without production credentials. Until sandboxing is up and running, don&amp;rsquo;t invite collaborators to your project unless you trust them implicitly.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/pi-roam-agent-multiplayer/"&gt;Earendil, the team behind Pi, thinks coding agents are too lonely&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Earendil’s Pi Roam moves the Pi coding agent into a shared workspace with roles for each person. But the public alpha ships without sandboxing.</content:encoded>
+    </item>
+    <item>
       <title>Claude boosted an open-weight AI agent’s success rate from 6.7% to 77.8% — without retraining it</title>
       <link>https://web.archive.org/web/https://thenewstack.io/letta-frontiermemory-kimi-benchmark/</link>
       <dc:creator>Amanda Caswell</dc:creator>
@@ -28,10 +255,10 @@
       <category>AI Engineering</category>
       <category>AI Models</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22847453</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/c826d2a4-bhautik-patel-cfsjuub_q-y-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An illustration of a brain connected to black cables." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/c826d2a4-bhautik-patel-cfsjuub_q-y-unsplash-scaled.jpg" /&gt;&lt;p&gt;Moonshot AI&amp;#8217;s Kimi K3.1 Pro passed only three out of 45 trials on Letta&amp;#8217;s FrontierMemory benchmark, with or without access&lt;/p&gt;
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/c826d2a4-bhautik-patel-cfsjuub_q-y-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An illustration of a brain connected to black cables." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/c826d2a4-bhautik-patel-cfsjuub_q-y-unsplash-scaled.jpg" /&gt;&lt;p&gt;Moonshot AI&amp;#8217;s Kimi K3.1 Pro passed only three out of 45 trials on Letta&amp;#8217;s FrontierMemory benchmark, with or without access&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/letta-frontiermemory-kimi-benchmark/"&gt;Claude boosted an open-weight AI agent’s success rate from 6.7% to 77.8% — without retraining it&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/c826d2a4-bhautik-patel-cfsjuub_q-y-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An illustration of a brain connected to black cables." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/c826d2a4-bhautik-patel-cfsjuub_q-y-unsplash-scaled.jpg" /&gt;
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/c826d2a4-bhautik-patel-cfsjuub_q-y-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An illustration of a brain connected to black cables." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/c826d2a4-bhautik-patel-cfsjuub_q-y-unsplash-scaled.jpg" /&gt;
 &lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Moonshot AI&amp;rsquo;s &lt;a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Kimi K3.1 Pro&lt;/a&gt; passed only three out of 45 trials on &lt;a href="https://frontiermemory.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Letta&amp;rsquo;s FrontierMemory benchmark&lt;/a&gt;, with or without access to transcripts from 800 earlier agent sessions.&lt;/strong&gt;&lt;/p&gt;
 
 
@@ -124,7 +351,7 @@
       <category>AI Models</category>
       <category>Hardware</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22847451</guid>
-      <description>&lt;img width="1024" height="685" src="https://cdn.thenewstack.io/media/2026/08/fbe505a6-joshua-woroniecki-lzh3hptjz9c-unsplash-1024x685.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Open Macbook glowing with vivid blue, pink, purple and orange light against a dark background." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/08/fbe505a6-joshua-woroniecki-lzh3hptjz9c-unsplash-scaled.jpg" /&gt;&lt;p&gt;On Wednesday, Fermion Research released Neutrino-2. This compressed version of Thinking Machines Lab&amp;#8217;s 26.4-billion-parameter reasoning model, Inkling-2-Mini, lowers the model&amp;#8217;s&lt;/p&gt;
+      <description>&lt;img width="1024" height="685" src="https://cdn.thenewstack.io/media/2026/08/fbe505a6-joshua-woroniecki-lzh3hptjz9c-unsplash-1024x685.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Open Macbook glowing with vivid blue, pink, purple and orange light against a dark background." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/08/fbe505a6-joshua-woroniecki-lzh3hptjz9c-unsplash-scaled.jpg" /&gt;&lt;p&gt;On Wednesday, Fermion Research released Neutrino-2. This compressed version of Thinking Machines Lab&amp;#8217;s 26.4-billion-parameter reasoning model, Inkling-2-Mini, lowers the model&amp;#8217;s&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/fermion-neutrino-2-local/"&gt;A startup shrank a 26B reasoning model to 4.8GB — it now runs on a MacBook Air&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="685" src="https://cdn.thenewstack.io/media/2026/08/fbe505a6-joshua-woroniecki-lzh3hptjz9c-unsplash-1024x685.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Open Macbook glowing with vivid blue, pink, purple and orange light against a dark background." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/08/fbe505a6-joshua-woroniecki-lzh3hptjz9c-unsplash-scaled.jpg" /&gt;
@@ -4191,304 +4418,6 @@ python query_data.py
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/python-sensor-data-influxdb/"&gt;Store and query sensor data in Python without running a database&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>Store and query Python sensor data without managing a database server. Follow this quick guide to InfluxDB 3 Cloud, CLI, and SQL.</content:encoded>
-    </item>
-    <item>
-      <title>AI agents can write the query. They still don’t know what “revenue” means.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/agentic-analytics-business-ontology/</link>
-      <dc:creator>Carl Perry</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 14:00:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>AI Strategy</category>
-      <category>Data</category>
-      <category>sponsor-snowflake</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847155</guid>
-      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/5c6fba26-kovina-duric-otag6mk1ngi-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark abstract liquid wave distortion symbolizing missing business context and conflicting data definitions in AI analytics." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5c6fba26-kovina-duric-otag6mk1ngi-unsplash.jpg" /&gt;&lt;p&gt;Ask an analytics agent for last quarter&amp;#8217;s net revenue in EMEA, and watch what happens before it answers. It finds&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/agentic-analytics-business-ontology/"&gt;AI agents can write the query. They still don&amp;#8217;t know what &amp;#8220;revenue&amp;#8221; means.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/5c6fba26-kovina-duric-otag6mk1ngi-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark abstract liquid wave distortion symbolizing missing business context and conflicting data definitions in AI analytics." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5c6fba26-kovina-duric-otag6mk1ngi-unsplash.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Ask an analytics agent for last quarter&amp;#8217;s net revenue in EMEA&lt;/strong&gt;, and watch what happens before it answers. It finds three candidates: a revenue column in the orders table, a net_rev_usd column in a finance mart, and a recognized_revenue field synced from billing years ago. One region column counts the UK as EMEA; another doesn&amp;#8217;t. The agent picks one, writes valid SQL, and returns a number. Ask a second agent the same question, and it may pick a different column and return a different number.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Neither agent had a way to know which definition the business uses, because nothing in the schema says so. For a decade, the analytics industry worked to shorten the path from question to query. Agents have largely finished that job and made it faster than ever to ask questions about their data, but in doing so they exposed the critical element that was never in the database.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Agentic analytics is the practice of letting AI agents do analytics work on enterprise data, wherever those agents are built. Instead of a person reading a dashboard, an agent finds trusted context, retrieves metrics, runs iterative analysis, and takes action on the result in an auditable workflow.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That definition gap gets bigger with agentic analytics. You don&amp;#8217;t just ask an agent a question. You hand it the investigation. It finds the data, tests explanations, and picks each next step based on what it learns, until it can give an answer or take an approved action.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Context is where agents most often fall short, and a bigger model can&amp;#8217;t fix it.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Ask an agent why EMEA net revenue fell last quarter, and it might compare segments, check pricing changes and dig into refunds, pulling from sales, finance and billing data along the way. If it picks the wrong revenue column at the start, the whole investigation builds on that mistake, and the agent responds confidently with the wrong answer.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That changes what the data underneath has to provide. Agents need trusted context, execution that can follow an investigation nobody planned, and limits on access, spend, and actions that hold through the end. Most companies are using multiple agent platforms, so context needs to live with the data, not inside each agent. Context is where agents most often fall short, and a bigger model can&amp;#8217;t fix it.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-analytics-was-built-for-people" class="wp-block-heading"&gt;Analytics was built for people&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;To do traditional analytics work, you need a person with organizational context who asks one question at a time and interprets the result. Agents work differently. They discover data, retrieve metrics, run iterative query loops, call tools, and try to complete a task from start to finish. When you ask an agent one question, it can turn into dozens of queries in seconds.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Without machine-readable context, this increased query volume turns small inconsistencies into big ones. Definitions drift between teams. Costs spike with unpredictable query loops. Agents run under a borrowed user&amp;#8217;s identity, so nobody can say afterward which agent touched what.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Where agents actually get stuck&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A recent &lt;a href="https://www.snowflake.com/en/lp/raising-the-quality-of-insights-in-agentic-analytics/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;&lt;strong&gt;MIT Technology Review Insights&lt;/strong&gt;&lt;/a&gt; report surveyed 400 senior data and technology executives on why analytics agents produce low-quality insights. The top answer was a lack of business context and definitions (55%). Only 48% of agent-generated insights lead to actions that improve the business, up from 37% a year ago. That still means most agent output doesn&amp;#8217;t help at all.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The results suggest that teams are looking in the wrong place for a solution. When agent output is poor, the instinct is often to try a larger model, a longer prompt, or another retrieval step to increase its reasoning power. However, none of those tactics help when the problem is missing context or a definition that was never written down. A model can guess that net_rev_usd means net revenue, but it cannot understand more nuanced organizational policies like knowing that finance excludes refunds issued within 30 days.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Why semantic layers only get you partway&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;To address missing context, most teams start with a semantic layer, which is a real step forward. In the MIT survey, 45% of organizations named &lt;a href="https://thenewstack.io/semantic-layers-enterprise-ai/" data-type="link" data-id="https://thenewstack.io/semantic-layers-enterprise-ai/" class="local-link"&gt;adding a semantic layer&lt;/a&gt; as a top priority for improving agent insights.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;A semantic layer tells agents how to compute key company metrics. However, it often lacks more nuanced concepts such as which definition is official when two teams each maintain their own.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A semantic layer tells agents how to &lt;a href="https://thenewstack.io/anjan-kundavaram-fivetran-interview/" data-type="link" data-id="https://thenewstack.io/anjan-kundavaram-fivetran-interview/" class="local-link"&gt;compute key company metrics&lt;/a&gt; like net revenue. However, it often lacks more nuanced concepts such as:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;Which definition is official when two teams each maintain their own&lt;/li&gt;
-
-
-
-&lt;li&gt;Who owns each definition and who approves changes to them&lt;/li&gt;
-
-
-
-&lt;li&gt;How business concepts relate, such as customers having many accounts and accounts having subscriptions that can churn&lt;/li&gt;
-
-
-
-&lt;li&gt;Historical logs of what a term meant last quarter, before someone changed it&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Those gaps were tolerable when a person reviewed the agent&amp;#8217;s output and used their business knowledge to catch discrepancies. Each tool an agent uses also tends to keep its own copy of the business logic. When one team builds net revenue in one tool and another team builds it again in a second tool, the two versions drift apart over time. A faster model can&amp;#8217;t fix that, because the agents are still working from two different definitions of &amp;#8220;revenue.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;What a business ontology adds&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A business ontology is a governed model of what a business&amp;#8217;s terms mean, and it can help companies close gaps their semantic layer alone can&amp;rsquo;t solve. In the EMEA example from earlier, the ontology is what tells the agent which of the three revenue columns finance considers official and whether the UK counts as EMEA. Each definition has a named owner, a change history, and links to the tables, views, and metrics that implement it.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Knowledge graphs and master data management have been around for decades, and many companies still rely on them. But they usually sit alongside or outside the systems now answering questions, so those systems rarely consult them.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Agents are different. Before answering a question, they look up what each term means&amp;mdash;for example, which column holds net revenue or whether the UK counts as EMEA&amp;mdash;and their answers get worse when that definition is missing.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;With a business ontology, a net revenue entry states the official definition in plain language, names finance as the owner, marks the definition as approved, and points to the metric and column that implement it. Every agent asking about net revenue then works from &lt;a href="https://thenewstack.io/what-it-takes-to-scale-ai-agents-in-production/" data-type="link" data-id="https://thenewstack.io/what-it-takes-to-scale-ai-agents-in-production/" class="local-link"&gt;the same source of&lt;/a&gt; truth, ensuring it gets the same answer consistently instead of choosing among three similar columns.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For teams deploying agents across the business, they should be thinking about their context solution in three parts. The ontology records what a term officially means, the semantic layer records how to calculate it, and everything else is unwritten operational knowledge that can be inferred from query logs, usage patterns, and dashboard definitions. When they conflict, the approved definition should win.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In agentic analytics workflows, context is paramount. An agent first gathers trusted context, analyzes it, and then acts by writing a result back to the system that owns the process. If agents aren&amp;rsquo;t working from the same trusted information, their answers will be inconsistent and can lead to ill-informed business decisions. Governance wraps all three steps, and if the first one goes wrong, every later step inherits the error.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Where to start&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Though it might seem overwhelming at first, you don&amp;#8217;t need a multi-year modeling project to start getting your context in order. A few steps go a long way:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Start with the terms people argue about the most.&lt;/strong&gt; Your query logs already show where the same word maps to different columns or filters. Revenue, active customer, churn, and region are usually near the top.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Give every definition an owner and a status.&lt;/strong&gt; Agents should consume only approved definitions.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Keep context with the data, not inside each tool.&lt;/strong&gt; If each agent carries its own copy of your definitions, you&amp;#8217;ll spend your time reconciling them. Open standards like Apache Ossie (incubating) make it easier to share one version across systems.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Treat definition changes like schema changes.&lt;/strong&gt; When an auditor asks what net revenue meant in Q2 and who approved it, the answer should be easy to find.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Test against known answers.&lt;/strong&gt; Run agents against questions with exactly one right answer whenever a definition changes.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;The next question in AI governance will be simple: Who owns the meaning?&lt;/h2&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The companies that cannot answer it will not have autonomous analytics. They will have automated ambiguity, producing faster answers to questions the business never agreed on.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The companies that get real value from analytics agents will be the ones that govern meaning before they automate action. Within two years, &amp;ldquo;who owns this definition?&amp;rdquo; will be a standard question in AI procurement reviews and audits, alongside &amp;ldquo;who owns this data?&amp;rdquo; The companies that cannot answer it will not have autonomous analytics. They will have automated ambiguity, producing faster answers to questions the business never agreed on.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/agentic-analytics-business-ontology/"&gt;AI agents can write the query. They still don&amp;#8217;t know what &amp;#8220;revenue&amp;#8221; means.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Without a business ontology, AI agents automate ambiguity. Learn how governed definitions turn agentic analytics into trusted insights.</content:encoded>
-    </item>
-    <item>
-      <title>Developers hand agents a human’s credentials. Then the logs say the human did it. </title>
-      <link>https://web.archive.org/web/https://thenewstack.io/ory-ai-agent-permissions/</link>
-      <dc:creator>Adrian Bridgwater</dc:creator>
-      <pubDate>Sun, 20 Dec 2026 19:30:00 +0000</pubDate>
-      <category>AI</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847008</guid>
-      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/d4a543d8-pawel-czerwinski-_vktnbqirou-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d4a543d8-pawel-czerwinski-_vktnbqirou-unsplash-scaled.jpg" /&gt;&lt;p&gt;Nearly half of the technology and security executives surveyed for a new study commissioned by identity management company Ory said&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ory-ai-agent-permissions/"&gt;Developers hand agents a human&amp;#8217;s credentials. Then the logs say the human did it. &lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/d4a543d8-pawel-czerwinski-_vktnbqirou-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d4a543d8-pawel-czerwinski-_vktnbqirou-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;Nearly half of the technology and security executives surveyed for a &lt;a href="https://www.ory.com/learn/the-ai-agent-axis-of-excessive-permissions" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;new study commissioned by identity management company Ory&lt;/a&gt; said their organizations give AI agents the same permissions as the employees they assist &amp;#8212; or even broader ones. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;But at the same time, more than half of those respondents said they lacked at least one of the basic security controls needed to track, audit, and stop those agents when necessary.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This new &amp;#8220;AI agent axis of excessive permissions,&amp;#8221; as Ory calls it, has come about as a result of what its research has identified as the intersection of broad agent authority and incomplete security controls.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-five-core-identity-and-security-capabilities-nbsp" class="wp-block-heading"&gt;Five core identity and security capabilities&amp;nbsp;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Drawing on best practice recommendations established by the National Institute of Standards and Technology (&lt;a href="https://www.nist.gov/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;NIST&lt;/a&gt;) and the Open Worldwide Application Security Project (&lt;a href="https://owasp.org/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;OWASP&lt;/a&gt;), Ory distilled five core identity and security capabilities essential to overseeing AI agents.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company has specified that software engineering teams need to be able to identify which agent is acting; trace whose authority (which human user) it employs; understand why an agent action has been authorized; reconstruct what an agent does when needed; and have the ability to immediately stop an action or revoke an agent&amp;rsquo;s access.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="439" src="https://cdn.thenewstack.io/media/2026/12/ca272d60-ory-graph-axis-of-agents-1024x439.avif" alt="" class="wp-image-22847241"/&gt;&lt;figcaption class="wp-element-caption"&gt;Share of respondents answering yes when asked what they could do after an unexpected agent action. Credit: Ory.&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For balance, let&amp;rsquo;s remember that Ory sells agent security products, which sit squarely in the gaps described here.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Chief customer and security officer at Ory, &lt;a href="https://www.linkedin.com/in/justindolly/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Justin Dolly&lt;/a&gt;, tells &lt;em&gt;The New Stack&lt;/em&gt; that &amp;ldquo;nobody wants to stand in the way of AI and slow the pace of progress&amp;rdquo; right now.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;But, despite people&amp;#8217;s reluctance to intervene, we have to realize that we&amp;#8217;re now traveling at bullet-train speeds with security controls designed for commuter rail,&amp;#8221; he says. &amp;#8220;Engineering teams are giving agents far more latitude than they ordinarily would, often by handing over a human&amp;#8217;s credentials. Then, whatever the agent does, the human did, according to the logs.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Whatever the agent does, the human did, according to the logs.&amp;rdquo;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Dolly has likened agent security to the doors on a house, each with a deadbolt, but with one left wide open. &amp;ldquo;At machine speed, an agent can go through that open door a thousand times before you know it&amp;#8217;s unlocked,&amp;rdquo; he said.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In Ory&amp;rsquo;s survey of 101 decision-makers, among respondents whose agents have human-level &lt;a href="https://thenewstack.io/enterprise-rag-permission-assembly/" class="local-link"&gt;permissions&lt;/a&gt; or greater, 51% self-reported lacking at least one of the above-noted five capabilities, compared with 24% among those granting agents narrower permissions. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company noted that while the research does not show that broader permissions cause these gaps, it does (in Ory&amp;rsquo;s view) &amp;ldquo;reveal a strong association&amp;rdquo; between the two.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-stop-right-there" class="wp-block-heading"&gt;Stop right there!&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Chief product officer at Ory, &lt;a href="https://www.linkedin.com/in/gregvesper/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Greg Vesper&lt;/a&gt;, tells &lt;em&gt;The New Stack &lt;/em&gt;that more than half of organizations giving agents human-level access are &amp;ldquo;missing at least one core security control&amp;rdquo;, and the control he gravitates towards is being able to stop an agent immediately.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;If you block an agent at a gateway, the LLM never gets the message, so it keeps going until it figures out another way,&amp;rdquo; Vesper says. &amp;ldquo;But if you deny the action inside the agent runtime, we can close the loop with the LLM by telling it the action has been denied by policy. Then it literally stops trying. Instead of agent permissioning, think of it as regulating agent behavior.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Ory&amp;rsquo;s numbers also suggest that feeling in control and being able to prove it are two very different things. Of the respondents who said they were confident their agents were under control, 52% couldn&amp;rsquo;t confirm that their organization actually had all five foundational capabilities in place&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Other measures in this study tell us that over the past 12 months, 81% of respondents reported delaying or withholding at least one AI agent from production due to security or compliance concerns. Nearly one-third held back six or more, underscoring the extent to which security concerns are shaping the pace of agentic AI adoption.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;While 72% of respondents report actively implementing a well-defined agent security strategy, 84% indicate that agent security is either a funded priority today or will become one within the next 12 months.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.gatherhq.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Gather&lt;/a&gt; conducted the research for Ory from November 2&amp;ndash;11, 2026, surveying 101 technology and security decision-makers at organizations with at least 201 employees. A total of 95% represented organizations headquartered in the U.S. or Canada.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Organizations that can confidently grant agents meaningful authority while maintaining demonstrable control over how that authority is exercised will be better positioned to innovate faster.&amp;rdquo;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;h2 id="h-automation-loss-has-an-opportunity-cost-nbsp" class="wp-block-heading"&gt;Automation loss has an opportunity cost&amp;nbsp;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The cost of insufficient agent security isn&amp;#8217;t determined solely by the damage an agent might inflict. It&amp;#8217;s also measured by the business value and opportunity cost of the agents that never make it into production,&amp;rdquo; said &lt;a href="https://www.linkedin.com/in/jeff-kukowski-00025/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Jeff Kukowski&lt;/a&gt;, chief executive officer at Ory. &amp;ldquo;The organizations that can confidently grant agents meaningful authority while maintaining demonstrable control over how that authority is exercised will be better positioned to innovate faster, compete more effectively, and realize the full potential of agentic AI.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The takeaway for software developers here must surely be to treat agent identity, delegated authority, and runtime-level intervention as core architectural requirements, not security features to retrofit after autonomous code execution reaches production. Or, in simpler terms, treat agents like you would treat some people, with distinct identities and narrowed, scoped authority until trusted.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/ory-ai-agent-permissions/"&gt;Developers hand agents a human&amp;#8217;s credentials. Then the logs say the human did it. &lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Organizations giving AI agents human-level access are far likelier to lack key security controls, Ory finds. And 81% have already held agents back.</content:encoded>
     </item>
   </channel>
 </rss>
