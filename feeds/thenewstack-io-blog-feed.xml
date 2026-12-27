@@ -5,7 +5,7 @@
     <atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
     <link>https://thenewstack.io/blog/</link>
     <description />
-    <lastBuildDate>Fri, 25 Dec 2026 20:09:28 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 01:28:03 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,106 @@
       <height>32</height>
     </image>
     <item>
+      <title>Perplexity’s AI agents audit its code every morning — session switching is now 37% faster</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/perplexity-agents-faster-sessions/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Sat, 26 Dec 2026 15:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>AI Engineering</category>
+      <category>Frontend Development</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847471</guid>
+      <description>&lt;img width="1024" height="559" src="https://cdn.thenewstack.io/media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-1024x559.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Artistic drawing of cheetah" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-scaled.jpg" /&gt;&lt;p&gt;While investigating the reason why Perplexity&amp;#8217;s web app was running slower in Safari, one of the company&amp;#8217;s coding agents exposed&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/perplexity-agents-faster-sessions/"&gt;Perplexity’s AI agents audit its code every morning — session switching is now 37% faster&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="559" src="https://cdn.thenewstack.io/media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-1024x559.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Artistic drawing of cheetah" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;While investigating the reason why Perplexity&amp;#8217;s web app was running slower in Safari&lt;/strong&gt;, one of the company&amp;#8217;s coding agents exposed an open source scrolling component was causing the browser to recalculate styles across the entire page. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This happened every time a new chunk of an answer came in. The component, passing a new JavaScript object to React&amp;#8217;s &lt;code&gt;dangerouslySetInnerHTML&lt;/code&gt; on every render, caused React to rewrite an inline stylesheet even when the underlying CSS had not changed.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;hellip;a fix that condensed the median time between frames in WebKit by 89%, from 119 milliseconds to 13 milliseconds, in a test involving a 30-turn conversation.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Perplexity patched the component to reuse the same object, which, along with several other changes to its React code, was a fix that condensed the median time between frames in WebKit by 89%, from 119 milliseconds to 13 milliseconds, in a test involving a 30-turn conversation.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The investigation was part of a quarter-long attempt by the company to improve the performance of its web and mobile apps with the help of &lt;a href="https://thenewstack.io/perplexity-teammates-agent-orchestration/" class="local-link"&gt;Teammates, its persistent coding agents&lt;/a&gt;. The company disclosed the information on Wednesday in &lt;a href="https://www.perplexity.ai/hub/blog/how-perplexity-made-sessions-faster" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;a blog post&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-shipping-more-reverting-less" class="wp-block-heading"&gt;Shipping more, reverting less&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company has been shipping substantially more code since adopting coding agents internally. Last week, co-founder and chief strategy officer &lt;a href="https://www.linkedin.com/in/hjohnny/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Johnny Ho&lt;/a&gt; said the number of pull requests merged at Perplexity had grown 3.7-fold over the past six months, as &lt;a href="https://thenewstack.io/perplexity-engineering-coding-agent/" class="local-link"&gt;&lt;em&gt;The New Stack&lt;/em&gt; reports&lt;/a&gt;. Meanwhile, the company&amp;rsquo;s code revert rate fell by more than 55% over the past three months.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-agents-that-keep-their-notes" class="wp-block-heading"&gt;Agents that keep their notes&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Among the &lt;a href="https://www.perplexity.ai/hub/blog/engineering-teammates-take-on-everyday-work" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;agents Perplexity detailed in a post on Teammates taking on everyday work&lt;/a&gt;, Perplexity uncovered an agent committed to investigating latency and memory consumption, with access to an organization&amp;#8217;s existing observability tools and source code repositories.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Within the company, each coding agent has its own workspace where it retains the code and testing environment it used to investigate previous performance issues.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Within the company, each coding agent has its own workspace where it retains the code and testing environment it used to investigate previous performance issues.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Once an engineer selects a performance metric, the agent builds a test harness to reproduce the slowdown and individually test fixes. It retains the harness and baseline measurements for weeks, allowing it to revisit earlier experiments as new code ships.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-a-daily-pull-request-audit" class="wp-block-heading"&gt;A daily pull-request audit&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Every weekday morning, Perplexity has one of its coding agents audit the previous day&amp;#8217;s pull requests against production metrics to determine whether any recent merges have slowed down its web app.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Every weekday morning, Perplexity has one of its coding agents audit the previous day&amp;#8217;s pull requests against production metrics&amp;hellip;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The agent compares session load times and browser responsiveness with figures from the same day a week earlier, using timestamps in Datadog to isolate delays on the client side.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Once it identifies a suspect pull request, the agent attempts to reproduce the regression in its test harness before submitting a patch along with benchmarks showing how much time the proposed fix saves. An engineer still reviews and merges each patch.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-numbers-so-far" class="wp-block-heading"&gt;The numbers, so far&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Since early September, Perplexity says the median time it takes signed-in users to switch between sessions in its web app has fallen 37%, from 860 milliseconds to 545 milliseconds. Across all web sessions for signed-in users, median load times fell 15%, from 1.34 seconds to 1.14 seconds.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/perplexity-agents-faster-sessions/"&gt;Perplexity’s AI agents audit its code every morning — session switching is now 37% faster&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Perplexity turned its coding agents loose on its own web app, cutting session-switch times 37% and fixing a Safari bug that slowed rendering.</content:encoded>
+    </item>
+    <item>
       <title>An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead</title>
       <link>https://web.archive.org/web/https://thenewstack.io/ruby-ai-agent-debugger/</link>
       <dc:creator>Amanda Caswell</dc:creator>
@@ -28,10 +128,10 @@
       <category>Developer tools</category>
       <category>Programming Languages</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22847465</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled wires with a purple background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-scaled.jpg" /&gt;&lt;p&gt;AI coding agents can run into a peculiar problem when debugging Ruby applications. If the agent&amp;#8217;s shell tool waits for&lt;/p&gt;
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled wires with a purple background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-scaled.jpg" /&gt;&lt;p&gt;AI coding agents can run into a peculiar problem when debugging Ruby applications. If the agent&amp;#8217;s shell tool waits for&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/ruby-ai-agent-debugger/"&gt;An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled wires with a purple background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-scaled.jpg" /&gt;
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled wires with a purple background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-scaled.jpg" /&gt;
 &lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;AI coding agents can run into a peculiar problem when debugging Ruby applications. &lt;/strong&gt;If the agent&amp;rsquo;s shell tool waits for a command to finish before returning control, hitting a breakpoint can leave both the agent and the debugger waiting indefinitely.&lt;/p&gt;
 
 
@@ -139,7 +239,7 @@
       <category>AI Agents</category>
       <category>Developer tools</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22847459</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/25f183b8-screenshot-tool-20261225112757-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Earendil logo" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/25f183b8-screenshot-tool-20261225112757.png" /&gt;&lt;p&gt;Earendil’s Pi Roam moves the Pi coding agent into a shared workspace with roles for each person. But the public alpha ships without sandboxing.&lt;/p&gt;
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/25f183b8-screenshot-tool-20261225112757-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Earendil logo" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/25f183b8-screenshot-tool-20261225112757.png" /&gt;&lt;p&gt;Earendil’s Pi Roam moves the Pi coding agent into a shared workspace with roles for each person. But the public alpha ships without sandboxing.&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/pi-roam-agent-multiplayer/"&gt;Earendil, the team behind Pi, thinks coding agents are too lonely&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/25f183b8-screenshot-tool-20261225112757-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Earendil logo" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/25f183b8-screenshot-tool-20261225112757.png" /&gt;
@@ -3950,474 +4050,6 @@ python -m unittest -v test_agent_kill_switch.py
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/beyond-scanning-ai-vulnerabilities/"&gt;Scanning more won&amp;#8217;t save security teams from the AI vulnerability surge&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>AI accelerates both code and exploits. Learn why security teams need risk-based prioritization and continuous understanding, not more scans.</content:encoded>
-    </item>
-    <item>
-      <title>Store and query sensor data in Python without running a database</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/python-sensor-data-influxdb/</link>
-      <dc:creator>Charles Mahler</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 14:30:00 +0000</pubDate>
-      <category>Data</category>
-      <category>Databases</category>
-      <category>Python</category>
-      <category>sponsor-influxdata</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847260</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/ea418e1f-getty-images-kknwenggw6k-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Glowing blue abstract data streams on a dark background, illustrating managed time series data" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/ea418e1f-getty-images-kknwenggw6k-unsplash.jpg" /&gt;&lt;p&gt;Reading a sensor from Python takes a few lines of code, but figuring out where to keep the readings is&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/python-sensor-data-influxdb/"&gt;Store and query sensor data in Python without running a database&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/ea418e1f-getty-images-kknwenggw6k-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Glowing blue abstract data streams on a dark background, illustrating managed time series data" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/ea418e1f-getty-images-kknwenggw6k-unsplash.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Reading a sensor from Python takes a few lines of code&lt;/strong&gt;, but figuring out where to keep the readings is the harder part. A CSV file works until you want the average for each room over the last hour, or until a second device starts writing to it. A database solves that, but now you have a server to run, storage to plan, and upgrades to schedule.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Reading a sensor from Python takes a few lines of code, but figuring out where to keep the readings is the harder part.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A &lt;a href="https://thenewstack.io/influxdb-3-cloud-azure/" data-type="link" data-id="https://thenewstack.io/influxdb-3-cloud-azure/" class="local-link"&gt;managed time series database&lt;/a&gt; takes that work off your hands. In this tutorial, you&amp;#8217;ll write an hour of simulated sensor readings from Python and query them with SQL. The examples use &lt;a href="https://www.influxdata.com/products/influxdb3-cloud/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxDB 3 Cloud&lt;/a&gt;, which has a free trial. You will:&lt;/p&gt;
-
-
-
-&lt;ol class="wp-block-list"&gt;
-&lt;li&gt;Sign up for an InfluxDB 3 Cloud trial and find your instance.&lt;/li&gt;
-
-
-
-&lt;li&gt;Install the &lt;code&gt;influxdb3&lt;/code&gt; CLI and log in.&lt;/li&gt;
-
-
-
-&lt;li&gt;Create a database and a token for your application.&lt;/li&gt;
-
-
-
-&lt;li&gt;Write and query sensor data with the InfluxDB 3 Python client library.&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;h2 id="h-before-you-start" class="wp-block-heading"&gt;Before you start&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;You need three things for this tutorial:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;An email address for your InfluxData account. You&amp;rsquo;ll use the account to sign in to the Admin UI and the CLI.&lt;/li&gt;
-
-
-
-&lt;li&gt;A terminal on macOS or Linux for the CLI steps. Most setup steps also have an Admin UI path.&lt;/li&gt;
-
-
-
-&lt;li&gt;Python 3.10 or later for the client library. Python 3.11 or later gives the best performance.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Create your InfluxDB 3 Cloud trial&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Go to the &lt;a href="https://www.influxdata.com/influxdb3-cloud-signup/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxDB 3 Cloud signup page&lt;/a&gt; and fill in the form. InfluxData sends a confirmation email. Click the link in it to confirm your account. The trial runs for up to 30 days from your first login or until you use its 2,500 credits, whichever comes first.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Sign in and find your instance URL&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The Admin UI, at &lt;a href="http://console.influxdata.com" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;console.influxdata.com&lt;/a&gt;, is where you manage your instance. To connect the CLI and your applications to your InfluxDB 3 Cloud Instance, you need its instance URL. Here&amp;rsquo;s how to find it:&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;ol class="wp-block-list"&gt;
-&lt;li&gt;Go to &lt;a href="https://console.influxdata.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;console.influxdata.com&lt;/a&gt; and sign in with your InfluxData account.&lt;/li&gt;
-
-
-
-&lt;li&gt;Select your instance, then select &lt;strong&gt;Overview&lt;/strong&gt; in the navigation.&lt;/li&gt;
-
-
-
-&lt;li&gt;In the &lt;strong&gt;Instance Details&lt;/strong&gt; card, copy the &lt;strong&gt;Instance URL&lt;/strong&gt;. It looks like &lt;code&gt;https://&amp;lt;instance-id&gt;.&lt;a href="http://enterprise.influxdb.io" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;enterprise.influxdb.io&lt;/a&gt;.&lt;/code&gt;&lt;/li&gt;
-&lt;/ol&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If your instance doesn&amp;#8217;t appear yet, it&amp;#8217;s still provisioning. Check the signup email for next steps.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="489" src="https://cdn.thenewstack.io/media/2026/12/b539e0ec-image1-1024x489.png" alt="InfluxDB Cloud overview page displaying trial instance status, region, and deployment details." class="wp-image-22847264"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Install the influxdb3 CLI&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The CLI ships inside the InfluxDB 3 Enterprise download. You use it only as a client, since InfluxData runs the server. On macOS or Linux, run:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
-curl -O https://www.influxdata.com/d/install_influxdb3.sh \
-  &amp;amp;&amp;amp; sh install_influxdb3.sh enterprise --version 3.12.3
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;When the installer asks for an installation type, choose Simple Download. Skip the prompts that offer to start a server.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Connect and log in&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Point the CLI at the instance URL&amp;nbsp; you copied earlier:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
-export INFLUXDB3_HOST_URL=https://&amp;lt;instance-id&amp;gt;.enterprise.influxdb.io
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Then log in with your InfluxData account:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
-influxdb3 auth login --oauth
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;The CLI prints a URL and a one-time code. Open the URL, enter the code, and approve the request. The CLI saves your session for later commands.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Check that it worked:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
-influxdb3 show databases
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;You should see a table of databases that includes &lt;code&gt;_internal&lt;/code&gt;. If login fails with a JSON parsing error, you&amp;#8217;ve probably set the console address instead of the instance URL.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Create a database&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A database holds tables of &lt;a href="https://www.influxdata.com/learn/what-is-time-series-data-and-analysis/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;time series data&lt;/a&gt;. Each database has a retention period that controls how long data is kept before being deleted; if no retention policy is set, the data is stored indefinitely. For the trial account, data will be stored for 15 days after the trial ends.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Create a database that keeps data for 30 days:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
-influxdb3 create database --retention-period 30d get-started
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;In the Admin UI, the same thing is under &lt;strong&gt;Databases.&lt;/strong&gt;&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="559" src="https://cdn.thenewstack.io/media/2026/12/447f5aa3-image4-1024x559.png" alt="InfluxDB Create Database modal setting a 30-day automatic data retention period." class="wp-image-22847266"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Create a database token&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Your login is for you. Applications should use a database token, which can read or write only the databases you choose and can&amp;#8217;t change the instance. The Admin UI calls these &lt;em&gt;&amp;ldquo;Resource Tokens.&amp;rdquo;&lt;/em&gt;&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
-influxdb3 create token \
-  --permission &amp;quot;db:get-started:read,write&amp;quot; \
-  --name &amp;quot;get-started-python&amp;quot;
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;The command prints a token that starts with &lt;code&gt;apiv3_&lt;/code&gt;. &lt;strong&gt;It&amp;#8217;s shown only once.&lt;/strong&gt; If you lose it, delete it and create a new one.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In the Admin UI, go to &lt;strong&gt;Tokens&lt;/strong&gt; and click the &amp;ldquo;Create New&amp;rdquo; button and select &amp;ldquo;Resource Token&amp;rdquo; Pick your database and select &lt;strong&gt;Read&lt;/strong&gt; and &lt;strong&gt;Write&lt;/strong&gt;.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="526" src="https://cdn.thenewstack.io/media/2026/12/9ead569c-image3-1024x526.png" alt="InfluxDB Create Resource Token dialog configuring read-write permissions and expiration date." class="wp-image-22847267"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Write and query data with Python&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;With a database and your token ready, you can connect from code. The &lt;a href="https://github.com/InfluxCommunity/influxdb3-python" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxDB 3 Python client library&lt;/a&gt; handles both directions with writes over HTTP or gRPC and queries over Apache Arrow Flight, which returns results as Arrow tables that convert straight to pandas or Polars dataframes.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Set up the Python project&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Create a virtual environment and install the client library and pandas:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
-python3 -m venv .venv
-source .venv/bin/activate
-pip install influxdb3-python pandas
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Store the connection details in environment variables, so the token stays out of your code:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
-export INFLUX_HOST=https://&amp;lt;instance-id&amp;gt;.enterprise.influxdb.io
-export INFLUX_DATABASE=get-started
-read -s INFLUX_TOKEN &amp;amp;&amp;amp; export INFLUX_TOKEN   # paste the token from Create a database token, then press Enter
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;These names are deliberately different from the CLI&amp;#8217;s. If you set INFLUXDB3_AUTH_TOKEN, the CLI uses that token instead of your login, and admin commands start failing with 403 errors.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;These names are deliberately different from the CLI&amp;#8217;s. If you set &lt;code&gt;INFLUXDB3_AUTH_TOKEN&lt;/code&gt;, the CLI uses that token instead of your login, and admin commands start failing with 403 errors.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Write data&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This script simulates an hour of readings from three rooms, one per room per minute. Each reading is a &lt;code&gt;Point&lt;/code&gt;: a table name (&lt;code&gt;home&lt;/code&gt;), a tag that identifies the source (&lt;code&gt;room&lt;/code&gt;), fields that hold the values (&lt;code&gt;temp&lt;/code&gt; and &lt;code&gt;hum&lt;/code&gt;), and a timestamp.&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
-# write_data.py
-import os
-import random
-from datetime import datetime, timedelta, timezone
-
-from influxdb_client_3 import InfluxDBClient3, Point
-
-client = InfluxDBClient3(
-    host=os.environ&amp;#x5B;&amp;quot;INFLUX_HOST&amp;quot;],
-    token=os.environ&amp;#x5B;&amp;quot;INFLUX_TOKEN&amp;quot;],
-    database=os.environ&amp;#x5B;&amp;quot;INFLUX_DATABASE&amp;quot;],
-)
-
-rooms = &amp;#x5B;&amp;quot;Kitchen&amp;quot;, &amp;quot;Living Room&amp;quot;, &amp;quot;Office&amp;quot;]
-now = datetime.now(timezone.utc)
-points = &amp;#x5B;]
-
-# One reading per room per minute for the last hour
-for minutes_ago in range(60):
-    ts = now - timedelta(minutes=minutes_ago)
-    for room in rooms:
-        points.append(
-            Point(&amp;quot;home&amp;quot;)
-            .tag(&amp;quot;room&amp;quot;, room)
-            .field(&amp;quot;temp&amp;quot;, round(random.uniform(19.5, 23.5), 1))
-            .field(&amp;quot;hum&amp;quot;, round(random.uniform(30.0, 45.0), 1))
-            .time(ts)
-        )
-
-client.write(points)
-print(f&amp;quot;Wrote {len(points)} points&amp;quot;)
-client.close()
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Run it:&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
-python write_data.py
-&lt;/pre&gt;&lt;/div&gt;
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
-Wrote 180 points
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;The client converts each &lt;code&gt;Point&lt;/code&gt; to line protocol, the text format InfluxDB ingests, and sends all 180 in one request. You don&amp;#8217;t create the &lt;code&gt;home&lt;/code&gt; table first. InfluxDB creates it, with its tag and field columns, on the first write.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Query data&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;InfluxDB 3 speaks SQL. &lt;code&gt;query_dataframe()&lt;/code&gt; runs a query and returns a pandas DataFrame. Pass &lt;code&gt;frame_type="polars"&lt;/code&gt; if you prefer Polars.&lt;/p&gt;
-
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
-# query_data.py
-import os
-
-from influxdb_client_3 import InfluxDBClient3
-
-client = InfluxDBClient3(
-    host=os.environ&amp;#x5B;&amp;quot;INFLUX_HOST&amp;quot;],
-    token=os.environ&amp;#x5B;&amp;quot;INFLUX_TOKEN&amp;quot;],
-    database=os.environ&amp;#x5B;&amp;quot;INFLUX_DATABASE&amp;quot;],
-)
-
-# Average temperature and humidity per room over the last hour
-summary = client.query_dataframe(&amp;quot;&amp;quot;&amp;quot;
-    SELECT room,
-           ROUND(AVG(temp), 2) AS avg_temp,
-           ROUND(AVG(hum), 2)  AS avg_hum,
-           COUNT(*)            AS readings
-    FROM home
-    WHERE time &amp;gt;= now() - INTERVAL &amp;#039;1 hour&amp;#039;
-    GROUP BY room
-    ORDER BY room
-&amp;quot;&amp;quot;&amp;quot;)
-print(summary)
-
-# 15-minute averages for one room, ready to chart
-trend = client.query_dataframe(&amp;quot;&amp;quot;&amp;quot;
-    SELECT date_bin(INTERVAL &amp;#039;15 minutes&amp;#039;, time) AS window,
-           ROUND(AVG(temp), 2) AS avg_temp
-    FROM home
-    WHERE room = &amp;#039;Kitchen&amp;#039; AND time &amp;gt;= now() - INTERVAL &amp;#039;1 hour&amp;#039;
-    GROUP BY window
-    ORDER BY window
-&amp;quot;&amp;quot;&amp;quot;)
-print(trend)
-client.close()
-&lt;/pre&gt;&lt;/div&gt;
-
-&lt;div class="wp-block-syntaxhighlighter-code "&gt;&lt;pre class="brush: plain; gutter: false; notranslate"&gt;
-python query_data.py
-&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;The first query summarizes each room. The second uses &lt;code&gt;date_bin()&lt;/code&gt; to group readings into 15-minute windows, the standard way to downsample a time series in SQL. Windows line up with the clock (:00, :15, :30, :45), so a one-hour range usually spans five windows, with a partial one at each end. Both filter on &lt;code&gt;time&lt;/code&gt;, which InfluxDB uses to skip data it doesn&amp;#8217;t need to read. Keep a time filter in your queries as your data grows.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If a query comes back empty right after a write, wait a few seconds and run it again. New writes can take a moment to become queryable.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;You can also see the data in the Admin UI&amp;#8217;s query view, or run the same SQL from the CLI with &lt;code&gt;influxdb3 query --database get-started "SELECT * FROM home LIMIT 5"&lt;/code&gt;.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="521" src="https://cdn.thenewstack.io/media/2026/12/e93a04d9-image2-1024x521.png" alt="InfluxDB SQL query editor showing five rows of temperature and humidity results." class="wp-image-22847269"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;What to try next&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;You now have a working instance and a pattern for getting data in and out. Here are six projects that build on it.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Collect real metrics with Telegraf&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.influxdata.com/time-series-platform/telegraf/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Telegraf&lt;/a&gt; is InfluxData&amp;#8217;s &lt;a href="https://thenewstack.io/the-power-of-tig-stack-mastering-time-series-data-management/" data-type="link" data-id="https://thenewstack.io/the-power-of-tig-stack-mastering-time-series-data-management/" class="local-link"&gt;open source collection agent&lt;/a&gt;, with input plugins for system metrics, MQTT, Kafka, databases, and hundreds of other sources. Point its InfluxDB output at your instance URL with your database token, and you have live data flowing in minutes.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Load historical data from files&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The Python client&amp;#8217;s &lt;code&gt;write_file()&lt;/code&gt; imports CSV, JSON, Parquet, Feather, and ORC files, and &lt;code&gt;write_dataframe()&lt;/code&gt; creates a pandas or Polars DataFrame directly. For large imports, turn on batching with &lt;code&gt;WriteOptions&lt;/code&gt;. It groups writes, retries failures with exponential backoff, and calls your success and error callbacks so you can track progress.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Analyze and write the results back&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Query a window of data into Polars or pandas, run a rolling average or &lt;a href="https://thenewstack.io/how-to-tame-alert-fatigue-with-time-series-databases/" data-type="link" data-id="https://thenewstack.io/how-to-tame-alert-fatigue-with-time-series-databases/" class="local-link"&gt;an anomaly check&lt;/a&gt;, and write the flagged points to a new table such as &lt;code&gt;anomalies&lt;/code&gt;. The same pattern handles downsampling, a scheduled script that rolls raw data up into hourly averages and writes them to another database with a longer retention policy.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Send data from the edge to the cloud&amp;nbsp;&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Run &lt;a href="https://www.influxdata.com/products/influxdb/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxDB 3 Core&lt;/a&gt; next to your devices. Keep a short retention period locally and forward data to Cloud with the official &lt;a href="https://docs.influxdata.com/influxdb3/enterprise/plugins/library/official/simple-data-replicator/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Simple data replicator plugin&lt;/a&gt; from Core&amp;#8217;s Processing Engine. The plugin queues data on disk while the network is down and sends the backlog when it returns.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Connect existing InfluxDB applications&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;InfluxDB 3 Cloud accepts writes on the v1 &lt;code&gt;/write&lt;/code&gt; and v2 &lt;code&gt;/api/v2/write&lt;/code&gt; endpoints, and queries in InfluxQL as well as SQL. Many existing Telegraf configs, scripts, and client apps can move over by changing the URL and token.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;Lock down access&amp;nbsp;&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Create a separate token for each application, scoped to the databases it needs, with an expiry date. Run &lt;code&gt;influxdb3 show tokens&lt;/code&gt; to audit what exists, and delete tokens you no longer use.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Get started with InfluxDB 3 Cloud&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In a short amount of time, you created an InfluxDB 3 Cloud instance, logged in from the CLI, set up a database with a retention period and a scoped token, and wrote and queried &lt;a href="https://thenewstack.io/zero-shot-forecast-chronos-influxdb/" data-type="link" data-id="https://thenewstack.io/zero-shot-forecast-chronos-influxdb/" class="local-link"&gt;time series data&lt;/a&gt; from Python. That covers the loop most applications need, which is collecting data, storing it, and asking questions of it over time. Dashboards, edge deployments, and everything else you build from here sit on top of it.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Because InfluxData manages the database, your time goes into your data instead of capacity planning, storage, and upgrades.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Because InfluxData manages the database, your time goes into your data instead of capacity planning, storage, and upgrades. &lt;a href="https://www.influxdata.com/influxdb3-cloud-signup/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Start your InfluxDB 3 Cloud trial&lt;/a&gt; and start writing data in minutes. When you&amp;#8217;re ready to go further, the &lt;a href="https://docs.influxdata.com/influxdb3/cloud/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;InfluxDB 3 Cloud documentation&lt;/a&gt; covers writing, querying, and administration in depth.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/python-sensor-data-influxdb/"&gt;Store and query sensor data in Python without running a database&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Store and query Python sensor data without managing a database server. Follow this quick guide to InfluxDB 3 Cloud, CLI, and SQL.</content:encoded>
     </item>
   </channel>
 </rss>
