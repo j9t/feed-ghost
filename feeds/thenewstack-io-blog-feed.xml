@@ -5,7 +5,7 @@
     <atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
     <link>https://thenewstack.io/blog/</link>
     <description />
-    <lastBuildDate>Sat, 26 Dec 2026 01:28:03 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 22:18:31 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,478 @@
       <height>32</height>
     </image>
     <item>
+      <title>Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight.</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/claude-generated-ci-checks/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Mon, 28 Dec 2026 22:18:29 +0000</pubDate>
+      <category>AI</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847515</guid>
+      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/dda1616d-imkara-visual-euloim1zo1s-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark desk overnight with glow of computer" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/dda1616d-imkara-visual-euloim1zo1s-unsplash-scaled.jpg" /&gt;&lt;p&gt;Claude Code creator Boris Cherny prompted Claude to review a project&amp;#8217;s entire bug history and to write CI checks that&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-generated-ci-checks/"&gt;Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/dda1616d-imkara-visual-euloim1zo1s-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark desk overnight with glow of computer" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/dda1616d-imkara-visual-euloim1zo1s-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Claude Code creator &lt;a href="https://www.linkedin.com/in/bcherny/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Boris Cherny&lt;/a&gt; prompted Claude to review a project&amp;rsquo;s entire bug history and to write &lt;/strong&gt;CI checks that would have prevented 90% of past bugs and regressions. The prompt, which Cherny &lt;a href="https://x.com/bcherny/status/2136639215517786301" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;shared on X&lt;/a&gt; Friday, shows how he told the agent to favor simple solutions like type checks and lint rules to remain effective even &amp;nbsp;as the codebase evolved.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Claude struggles to hit 90%, but on the Claude Code codebase it hit like 30-40% pretty easily after working overnight.&amp;#8221;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Claude struggles to hit 90%, but on the Claude Code codebase it hit like 30-40% pretty easily after working overnight,&amp;rdquo; Cherny writes.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Cherny did not specify how many bugs Claude reviewed, nor did he share &amp;nbsp;how the results were measured, or if Anthropic has adopted any of the checks in its current CI pipeline.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-ai-writes-ci-enforces" class="wp-block-heading"&gt;AI writes, CI enforces&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Earlier this year, Anthropic launched a &lt;a href="https://thenewstack.io/anthropic-launches-a-multi-agent-code-review-tool-for-claude-code/" class="local-link"&gt;multi-agent code review tool for Claude Code&lt;/a&gt; that dispatches multiple agents to hunt &amp;nbsp;for bugs in pull requests before a human reviewer stepped in.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Cherny&amp;rsquo;s approach could decrease the cost of checking for recurring errors&amp;#8230;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Cherny&amp;rsquo;s approach could decrease the cost of checking for recurring errors, since a lint rule written by Claude can run against every subsequent pull request through an existing CI pipeline &amp;ndash; and without incurring additional inference costs.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Engineering teams have been writing custom rules for years to prevent previously reported bugs from resurfacing. Back in 2020, for instance, &amp;nbsp;engineers at r2c, the company behind the open source static analysis tool Semgrep, found that enabling more detailed logging in SQLAlchemy, exposed sensitive data in application logs.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-a-fix-from-2020" class="wp-block-heading"&gt;A fix from 2020&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;An r2c engineer &lt;a href="https://semgrep.dev/blog/2020/fixing-leaky-logs-how-to-find-a-bug-and-ensure-it-never-returns/" target="_blank" rel="noreferrer noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;wrote a Semgrep rule&lt;/a&gt; that flagged database columns with names containing terms such as token, key or secret if they used SQLAlchemy&amp;rsquo;s standard string type. The warning directed developers to use a custom type that masked sensitive values in logs.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company incorporated the rule into its existing CI pipeline, which ran Semgrep on every merge request via GitHub Actions.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Claude was responsible for identifying which past regressions could have been prevented through similar checks and writing the rules to catch them.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In Cherny&amp;rsquo;s case, Claude was responsible for identifying which past regressions could have been prevented through similar checks and writing the rules to catch them.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-openai-goes-a-step-further" class="wp-block-heading"&gt;OpenAI goes a step further&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Engineers at OpenAI &amp;nbsp;have gone a step further by embedding instructions for coding agents directly into lint error messages.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In a February &lt;a href="https://openai.com/index/harness-engineering/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;engineering blog post&lt;/a&gt;, OpenAI described how a team building an internal application with Codex used custom linters and structural tests to control dependencies between architectural layers, enforce structured logging and standardize naming conventions for schemas and types.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The team embedded instructions for correcting violations directly into the linters&amp;rsquo; error messages, allowing Codex to address them before submitting a pull request.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;By codifying those requirements in the repository, the team could enforce the same architectural constraints across coding sessions without having to specify them in each agent&amp;rsquo;s prompt.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-holding-up-against-new-code" class="wp-block-heading"&gt;Holding up against new code&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;However, Cherny&amp;rsquo;s estimate is based on bugs Claude already had access to, so it does remain unclear exactly how often the generated checks would catch similar regressions in new code or even how frequently they would flag legitimate changes.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-generated-ci-checks/"&gt;Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Claude Code creator Boris Cherny had an AI agent study a project&amp;#039;s bug history and write CI checks and lint rules to stop past regressions returning.</content:encoded>
+    </item>
+    <item>
+      <title>OpenSSH packed more than a year’s worth of changes into 10 weeks — with help from AI</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/openssh-ai-vulnerability-scanner/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Mon, 28 Dec 2026 18:44:24 +0000</pubDate>
+      <category>AI</category>
+      <category>Open Source</category>
+      <category>Security</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847481</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/9e53026f-allison-saeng-p41rhm6ivjo-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Multiple eyes surrounding the laptop illustrating vulnerabilities." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9e53026f-allison-saeng-p41rhm6ivjo-unsplash-1-scaled.jpg" /&gt;&lt;p&gt;In the nearly three months since OpenSSH 10.6 came out, the project&amp;#8217;s maintainers say they&amp;#8217;ve committed more changes to the&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/openssh-ai-vulnerability-scanner/"&gt;OpenSSH packed more than a year’s worth of changes into 10 weeks — with help from AI&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/9e53026f-allison-saeng-p41rhm6ivjo-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Multiple eyes surrounding the laptop illustrating vulnerabilities." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9e53026f-allison-saeng-p41rhm6ivjo-unsplash-1-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;In the nearly three months since OpenSSH 10.6 came out,&lt;/strong&gt; the project&amp;rsquo;s maintainers say they&amp;rsquo;ve committed more changes to the codebase than they did in all of 2025. That activity, the team says, can be traced back to significant contributions from the open source community, but also Anthropic&amp;rsquo;s AI-powered vulnerability scanner. The maintainers released &lt;a href="https://www.openssh.com/releasenotes.html" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;OpenSSH 10.7&lt;/a&gt; on Monday with what they described as an &amp;ldquo;unprecedented number of bug fixes.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The team had already moved to shorten its release cycle in October amid the growing concerns that attackers would be able to uncover the same vulnerabilities as AI tools before patches reached users.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-inside-the-ai-scanner-s-numbers" class="wp-block-heading"&gt;Inside the AI scanner&amp;#8217;s numbers&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://thenewstack.io/anthropic-oss-scanner-vulnerabilities/" class="local-link"&gt;Anthropic&amp;rsquo;s OSS Scanner&lt;/a&gt;, which grew out of Project Glasswing, uses Claude to scan open source code for vulnerabilities and submit reports with suggested patches to maintainers. The service is free for projects that opt in.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Maintainers had patched 21,337 reported issues, including 36% of those Anthropic rated high or critical.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Since its October launch, 594 projects have enrolled in the service, according to a &lt;a href="https://www.anthropic.com/research/oss-scanner-dec-2026" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;research update Anthropic published last Tuesday&lt;/a&gt;. As of Dec. 15, the scanner had submitted 85,077 vulnerability reports, 12,253 of which Anthropic classified as high or critical. Maintainers had patched 21,337 reported issues, including 36% of those Anthropic rated high or critical.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Maintainers took a median of 6.6 days to patch reported vulnerabilities, a figure that fell to 4.7 days for those rated high or critical, according to Anthropic.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Each of the figures held fairly steady as reports were generated by the scanner; however there were reports of varying turnaround times differing widely across projects. Some maintainers routinely shipped fixes within hours, while others took weeks.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;OpenSSH&amp;rsquo;s release notes do credit Anthropic alongside several independent researchers for identifying security flaws in the SSH client. For example, in one instance, Anthropic and five other parties reported the same remotely exploitable use-after-free vulnerability. This occurs when a client uses session multiplexing in the non-default -O proxy mode to connect to a trusted but hostile server.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;OpenSSH did not disclose how many of the changes in 10.7 resulted from findings by Anthropic&amp;rsquo;s scanner.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-researchers-rediscover-ai-found-bugs" class="wp-block-heading"&gt;Researchers rediscover AI-found bugs&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;OpenSSH announced plans to ship fixes more frequently with the release of version 10.6 in October, after maintainers observed several instances of security researchers independently discovering vulnerabilities that AI tools had already identified.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;The findings raised concerns among maintainers that attackers could uncover the same vulnerabilities while completed fixes were awaiting the next scheduled release.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The findings raised concerns among maintainers that attackers could uncover the same vulnerabilities while completed fixes were awaiting the next scheduled release.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Other open source projects have had their share of problems with AI-assisted vulnerability discovery. &lt;a href="https://thenewstack.io/curls-daniel-stenberg-ai-is-ddosing-open-source-and-fixing-its-bugs/" class="local-link"&gt;Daniel Stenberg, who maintains curl&lt;/a&gt;, has described spending considerable time investigating a flood of AI &amp;ldquo;slop&amp;rdquo; involving security flaws that don&amp;rsquo;t exist.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In OpenSSH&amp;rsquo;s case, much of the discussion around the latest batch of bugs comes down to how easily someone could exploit them. Apart from the first three vulnerabilities listed in the security section of the 10.7 release notes, the maintainers said the bugs had limited impact, were unlikely to surface in practice or required an unusual combination of circumstances and configuration options.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-severity-rating-dispute" class="wp-block-heading"&gt;The severity-rating dispute&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As it turns out, the severity of the bugs Claude flags has also been a point of contention among projects using Anthropic&amp;rsquo;s OSS Scanner. One of the most common complaints Anthropic received from maintainers was that the scanner routinely rated vulnerabilities more severely than their projects&amp;rsquo; own threat models warranted.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt; One of the most common complaints Anthropic received from maintainers was that the scanner routinely rated vulnerabilities more severely than their projects&amp;rsquo; own threat models warranted.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;h2 id="h-openssh-s-post-quantum-push" class="wp-block-heading"&gt;OpenSSH&amp;#8217;s post-quantum push&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The release also changes the default key type generated by ssh-keygen from Ed25519 to ECDSA on the NIST P-384 curve and adds ES384 support for FIDO and U2F security keys and certificates. The project considers P-384 an interim option while it moves toward post-quantum cryptography. Version 10.7 also adds support for composite signatures and certificates that combine ML-DSA-87 with ECDSA P-384.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Existing Ed25519 keys still work, and users can explicitly generate new ones, although scripts that invoke ssh-keygen without specifying a key type will now produce a different kind of key.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/openssh-ai-vulnerability-scanner/"&gt;OpenSSH packed more than a year’s worth of changes into 10 weeks — with help from AI&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>OpenSSH 10.7 ships an unprecedented wave of bug fixes as Anthropic&amp;#039;s AI scanner reshapes how open source projects find and patch security flaws.</content:encoded>
+    </item>
+    <item>
+      <title>Human code review may not survive 2027</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/human-code-review-2027/</link>
+      <dc:creator>Frederic Lardinois</dc:creator>
+      <pubDate>Mon, 28 Dec 2026 16:01:00 +0000</pubDate>
+      <category>AI</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847475</guid>
+      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/d5021721-tai-bui-grcmd1fvucy-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d5021721-tai-bui-grcmd1fvucy-unsplash-scaled.jpg" /&gt;&lt;p&gt;AI agents now write code faster than people can read it. Engineering leaders expect automated checks to take over, leaving humans to decide what's worth building.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/human-code-review-2027/"&gt;Human code review may not survive 2027&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/d5021721-tai-bui-grcmd1fvucy-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d5021721-tai-bui-grcmd1fvucy-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;Coding agents became mainstream in 2026, but all this new code still needed a human to review it, and that became the new bottleneck. Unsurprisingly, that meant vendors then started to look at how they could automate the code review process, too.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In March, for example, Anthropic launched a &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/anthropic-launches-a-multi-agent-code-review-tool-for-claude-code/" class="local-link"&gt;multi-agent code review tool&lt;/a&gt; that checked for bugs before a human reviewer ever saw the code. In November, the company launched Claude Ship, which allows agents to &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/anthropic-claude-ship-approvals/" class="local-link"&gt;approve some routine changes&lt;/a&gt; based on a policy each team writes.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Other companies are going even further. Entire, the startup launched by former GitHub CEO Thomas Dohmke, focused on &lt;a href="https://thenewstack.io/entire-trails-agentic-code-review/" target="_blank" rel="noopener" class="local-link"&gt;replacing the pull request&lt;/a&gt; with evals that agents automatically score on every push.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Not everybody agrees that code review is even the real holdup, though. Octopus&amp;#8217; Steve Fenton &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/ai-code-bottleneck-myth/" class="local-link"&gt;argued on &lt;em&gt;The New Stack&lt;/em&gt; in July&lt;/a&gt; that the problem sits further downstream: in how teams batch their deployments.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;To get a sense of what&amp;rsquo;s coming, we asked engineering leaders about how they expect coding &amp;#8212; and especially code reviews &amp;#8212; will change in 2027.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Some of them expect humans to stop reading every diff, and some think watching deploys is on its way out, too. But in the end, deciding what to build, and making sure you&amp;rsquo;re solving the right problem, will still take people, they say.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Thanks to David Eastman, Nick Lucchesi, and Jennifer Riggins for collecting these predictions.&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-rachel-laycock-cto-thoughtworks" class="wp-block-heading"&gt;&lt;a target="_blank" rel="noopener external nofollow" href="https://www.linkedin.com/in/rachellaycock/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Rachel Laycock&lt;/a&gt;, CTO, Thoughtworks&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;By the end of 2027, the most advanced software engineering teams will no longer rely on human code review as their primary mechanism for assuring software quality.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Today, we&amp;#8217;re generating code at machine speed but reviewing it at human speed. That simply doesn&amp;#8217;t scale. We&amp;#8217;ll increasingly see engineering rigor move upstream into specifying intent, defining constraints and establishing architectural boundaries, and downstream into automated, deterministic verification.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;This doesn&amp;#8217;t mean we need less engineering expertise. Quite the opposite. We&amp;#8217;ll need engineers who can exercise good judgment about what to build, how to constrain agents and what constitutes sufficient evidence that something works.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The interesting question is no longer whether AI can write good code, but whether we can design engineering systems in which we can trust the software produced without having to read every line of it.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-wei-wei-wu-ceo-and-co-founder-momentic" class="wp-block-heading"&gt;&lt;a target="_blank" rel="noopener external nofollow" href="https://www.linkedin.com/in/hungweiwu" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Wei-Wei Wu&lt;/a&gt;, CEO and co-founder, Momentic&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;A year from now, we&amp;#8217;ll see coding agents testing their own changes and fixing what they break before a human ever looks at the diff, because they already write code faster than people can QA it.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt; The human&amp;#8217;s job will shift from reading code to deciding how the product should work, then trusting an independent verifier that comes back with the evidence (screenshots, videos, logs) to confirm it in seconds.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-liz-fong-jones-technical-fellow-honeycomb" class="wp-block-heading"&gt;&lt;a target="_blank" rel="noopener external nofollow" href="https://www.linkedin.com/in/efong/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Liz Fong-Jones&lt;/a&gt;, technical fellow, Honeycomb&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;I don&amp;#8217;t make predictions a year out. I do up to 6 months now. I think my prediction then is, humans looking at deploys after they ship, like Charity [Majors] and I have advocated for a decade, it&amp;#8217;s dead. The robots will do it for us, and do a far better job. Write your observability plan and rollback/rollforward gates, have the robots follow it through for you. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;It sucks to kill off a best practice recommendation you yourself advocated for a decade, but it&amp;#8217;s no longer going to be best practice for &lt;em&gt;humans&lt;/em&gt; to watch observability in production after deploys.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-steve-fenton-director-of-developer-relations-octopus" class="wp-block-heading"&gt;&lt;a href="https://uk.linkedin.com/in/stevefenton" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Steve Fenton&lt;/a&gt;, director of developer relations, Octopus&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;2027 will be the year to professionalize agentic software delivery. In the experimentation phase, we dropped many established practices in the rush to work out how to use new tools. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As we make AI a serious part of software, we will need to rediscover a good number of these, like working in small batches, trunk-based development, and working behind feature flags. These old ideas will make us more impactful with AI.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-margaret-anne-storey-professor-of-computer-science-university-of-victoria" class="wp-block-heading"&gt;&lt;a target="_blank" rel="noopener external nofollow" href="https://www.linkedin.com/in/margaret-anne-storey/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Margaret-Anne Storey&lt;/a&gt;, professor of computer science, University of Victoria&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;As AI makes software cheaper and faster to produce and deploy, I think we&amp;#8217;ll see AI coding tools evolve into richer habitats for teams. They&amp;#8217;ll help people build a shared understanding of their software, change it safely and mindfully, and both capture and test its intent. I&amp;#8217;d like our tools to help us map what we build to the problems people are trying to solve and keep that map up to date as users&amp;#8217; needs change.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Even when all the tests pass, we&amp;#8217;ll still have to ask, &amp;#8216;Are we still solving the problem people actually have? And how well are we solving it for them?&amp;#8217; &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A year from now, I think we&amp;#8217;ll start judging our tools by how well they help us answer those questions together.&amp;#8221;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/human-code-review-2027/"&gt;Human code review may not survive 2027&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>AI agents now write code faster than people can read it. Engineering leaders expect automated checks to take over, leaving humans to decide what&amp;#039;s worth building.</content:encoded>
+    </item>
+    <item>
+      <title>The biggest barrier to agentic AI will be security data, not intelligence</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/agentic-ai-security-data/</link>
+      <dc:creator>Adrian Bridgwater</dc:creator>
+      <pubDate>Mon, 28 Dec 2026 14:32:00 +0000</pubDate>
+      <category>AI</category>
+      <category>AI Agents</category>
+      <category>Security</category>
+      <category>sponsor-hydrolix</category>
+      <category>sponsored-post</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847424</guid>
+      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/17c378f9-getty-images-pamzgvziyje-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Blue fiber-optic cables connected to a switch panel in a server rack" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/17c378f9-getty-images-pamzgvziyje-unsplash-scaled.jpg" /&gt;&lt;p&gt;For cybersecurity teams building an agentic SOC, Hydrolix Field CISO Matteo Rebeschini says success in 2027 depends on what AI agents can access, not how sophisticated their models are.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/agentic-ai-security-data/"&gt;The biggest barrier to agentic AI will be security data, not intelligence&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/17c378f9-getty-images-pamzgvziyje-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Blue fiber-optic cables connected to a switch panel in a server rack" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/17c378f9-getty-images-pamzgvziyje-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;The arrival of agentic AI has shaken up every tier of the enterprise software industry. The impact is visible in developer tools, through our infrastructure and connectivity layers, and upwards to cloud hyperscalers and the way they now deliver their services. But whether it&amp;#8217;s agentic copilots, CRM functions or security, the conversation keeps coming back to one single word: data.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In his role as Field CISO at &lt;a href="https://hydrolix.io/solutions/security-data-layer/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Hydrolix&lt;/a&gt;, &lt;a href="https://www.linkedin.com/in/mrebeschini/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Matteo Rebeschini&lt;/a&gt; tells &lt;em&gt;The New Stack&lt;/em&gt; that in 2027, whether agentic AI works in security operations will come down to the data agents can reach, more than the sophistication of the models behind them.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This is the birth of what he calls the security data layer.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Agents are now the primary consumers of the security data layer, so they need to be able to access all repositories without humans having to &amp;lsquo;manually rehydrate&amp;rsquo; any given source of data before the agent can get to it,&amp;rdquo; Rebeschini says. &amp;ldquo;We need to enable agents with the right access to the security data layer in terms of priority, efficiency and optimization, because agents are naturally more curious and more knowledge-greedy than human operatives, so we must champion those aspects and unshackle them,&amp;rdquo; he underlines.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&lt;em&gt;&amp;ldquo;We need to enable agents with the right access to the security data layer in terms of priority, efficiency and optimization, because agents are naturally more curious and more knowledge-greedy than human operatives, so we must champion those aspects and unshackle them.&amp;rdquo;&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;h2 id="h-overcoming-traditional-infrastructure-limitations" class="wp-block-heading"&gt;&lt;strong&gt;Overcoming traditional infrastructure limitations&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As the modern security operations center (SOC) now evolves to serve the rise in agent activity at all levels, Rebeschini predicts the emergence of the security data layer as a foundational component that will underpin all enterprise technology operations. The security data layer&amp;rsquo;s mission depends upon removing data blind spots, getting past the retention and scale limits of legacy infrastructure and giving autonomous security operations enough data to run on.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The security data layer must keep the full historical data trail searchable, and it should be managed with a view to the concurrency factor that must exist in the data pipe itself. This is because it needs to be accessed by multiple agents running hundreds (or thousands) of queries at any one time,&amp;rdquo; Rebeschini says.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-this-is-the-next-evolution-of-soar" class="wp-block-heading"&gt;&lt;strong&gt;This is the next evolution of SOAR&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Rebeschini has detailed his 2027 predictions for the security data layer to explain how the core mechanics of this technology proposition work. As this still-nascent notion of SecOps now cements itself and becomes an (arguably) accepted norm, he suggests that security teams will need to consider the weight of the shift happening here.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;This is the next evolution of SOAR (security orchestration, automation, and response),&amp;rdquo; Rebeschini says. This is because traditional SOAR is essentially reactive, meaning it works to automate a signal for a security analyst to act when a vulnerability is discovered.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&lt;em&gt;&amp;ldquo;We now need to automate a new approach to SOAR where we are not just reactive, but also positively introspective.&amp;rdquo;&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Things have changed; we now need to automate a new approach to SOAR where we are not just reactive, but also positively introspective so that agents who have access to enterprise data and are told &amp;lsquo;go and look for something suspicious&amp;rsquo; on a continual basis to see what kind of adversaries might be out there as we now move beyond traditional detection,&amp;rdquo; explains Rebeschini.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Rebeschini added that the foundational element here is that centralized security is still done the way it has always been done. We have always known that if we don&amp;#8217;t have visibility into security logs, then operations can&amp;rsquo;t protect the business. That hasn&amp;rsquo;t changed. What has changed is who is asking the questions; we need to figure out how to use agents alongside humans in the whole process of detection.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-it-s-time-to-operationalize-prioritize-amp-rationalize" class="wp-block-heading"&gt;&lt;strong&gt;It&amp;rsquo;s time to operationalize, prioritize &amp;amp; rationalize&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;We are right now working at the proof of concept (POC) level, with many companies looking to adopt agentic SecOps and the security data layer,&amp;rdquo; details Rebeschini. &amp;ldquo;As we look to operationalize this approach and move forward, we need to make sure that we are collecting from every relevant log source (meaning that we need to make sure there are no errors in which log sources are being ingested) and we also need to make sure that we are holding onto that log data long enough so that retention levels are appropriate. Equally, we need to make sure we are putting the right priority on each log source so that we know how important each element of the total stack is.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This is a world of technology stacks where agents are running hundreds of queries across months of telemetry. But if several agents are doing that at once, how do we measure in a pilot or POC analysis whether any given set of added queries is improving investigations enough to justify the cost?&lt;/p&gt;
+
+
+
+&lt;h2 id="h-beyond-cost-per-query-focus-on-cost-per-correct-answer" class="wp-block-heading"&gt;&lt;strong&gt;Beyond cost per query, focus on cost per correct answer&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;It&amp;rsquo;s more than just measuring cost per query; the team needs to focus on cost per correct answer and also factor in how long it took to get the result,&amp;rdquo; Rebeschini clarifies.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;He explains that what his team is focused on at Hydrolix is making big data affordable from an analytics perspective using techniques like high compression to be able to hold onto data for longer. Now that we are moving to consider agents as the primary consumers of the data, we need to also make sure that agents have optimized access to the data layer, meaning they use the right model at the right time, and also use what Hydrolix is calling its Agent Gateway technology, which will allow it to assume that agents are the primary data consumers, and so make workloads more efficient, through techniques like data aggregation.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&lt;em&gt;&amp;ldquo;We need to know the difference between nothing was found because nothing happened versus nothing was found because nothing was there.&amp;rdquo;&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;But how about scenarios when an agent reports that it found nothing? What should the SecOps team be able to see about the sources and time ranges it checked? How should the agent flag data it couldn&amp;rsquo;t access?&lt;/p&gt;
+
+
+
+&lt;h2 id="h-no-news-is-not-good-news-no-news-is-not-enough-news" class="wp-block-heading"&gt;&lt;strong&gt;No news is not good news; no news is not enough news&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Here we can say that when nothing is found, the security analyst should be able to see which sources were searched and see whether there is a data access problem, or see that data perhaps was deleted, or maybe discover that some of the fields in the logs were empty (perhaps through data corruption or some other reason), so we need to know the difference between nothing was found because nothing happened versus nothing was found because nothing was there.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Thinking ahead then, if a DevOps and SecOps team keeps its current security tool loadout, but considers making just one single additional source of telemetry searchable at full fidelity for longer, how should it choose?&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The prioritization challenge here is something that every team encounters, but we also know there is no team out there that can ingest everything they need to,&amp;rdquo; qualifies Rebeschini. &amp;ldquo;Let&amp;rsquo;s say a team has an agreement with its SIEM vendor to ingest a given amount of data in any given day, so if they need to look at what their next log source should be&amp;hellip; it&amp;rsquo;s a question of risk analysis so that the team moves to grasp the next most valuable source, which, from my own experience and what we see at Hydrolix, is very typically application logs because they are so front-line internal, user-facing, external customer-facing and therefore vulnerability-facing&amp;hellip; but all agent-facing.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This is also where the case for decoupling comes in. Right now, most security tools keep their own logs, each deciding how much data to keep, for how long and who gets to search it, and that call is usually tied to the vendor&amp;rsquo;s pricing. If that data is moved into its own shared layer, the decisions go back to the business. Then agents and analysts search the same full record and a team can switch security tools without losing its history.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-economics-of-autonomous-investigations" class="wp-block-heading"&gt;&lt;strong&gt;The economics of autonomous investigations&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Taking stock of what is being proposed here (and if we accept the bulk of Rebeschini&amp;rsquo;s propositions), we can say that security architectures built for human analysts will have to change to cope with agents running investigations at machine speed, in parallel and at a cost the business can sustain.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;We can also reasonably agree that an AI agent is only as good an investigator as the data it is allowed to see, however advanced the model behind it. If the security data layer does become foundational to the modern SOC, decoupling data infrastructure from security tools will enable greater visibility, longer retention and more effective AI-powered security operations.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;So what should security teams do with this? First, start on the data foundation, before agents make calls on top of it. Teams that wait will likely carry today&amp;rsquo;s blind spots into automated decisions. An agent that says it found nothing, when the data was never there, isn&amp;rsquo;t giving an answer. And attackers aren&amp;rsquo;t going to wait while teams sort that out. For teams starting that work, Hydrolix sets out its approach in its &lt;a href="https://hydrolix.io/solutions/security-data-layer/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;security data layer overview&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/agentic-ai-security-data/"&gt;The biggest barrier to agentic AI will be security data, not intelligence&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>For cybersecurity teams building an agentic SOC, Hydrolix Field CISO Matteo Rebeschini says success in 2027 depends on what AI agents can access, not how sophisticated their models are.</content:encoded>
+    </item>
+    <item>
       <title>Perplexity’s AI agents audit its code every morning — session switching is now 37% faster</title>
       <link>https://web.archive.org/web/https://thenewstack.io/perplexity-agents-faster-sessions/</link>
       <dc:creator>Amanda Caswell</dc:creator>
@@ -28,10 +500,10 @@
       <category>AI Engineering</category>
       <category>Frontend Development</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22847471</guid>
-      <description>&lt;img width="1024" height="559" src="https://cdn.thenewstack.io/media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-1024x559.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Artistic drawing of cheetah" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-scaled.jpg" /&gt;&lt;p&gt;While investigating the reason why Perplexity&amp;#8217;s web app was running slower in Safari, one of the company&amp;#8217;s coding agents exposed&lt;/p&gt;
+      <description>&lt;img width="1024" height="559" src="https://cdn.thenewstack.io/media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-1024x559.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Artistic drawing of cheetah" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-scaled.jpg" /&gt;&lt;p&gt;While investigating the reason why Perplexity&amp;#8217;s web app was running slower in Safari, one of the company&amp;#8217;s coding agents exposed&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/perplexity-agents-faster-sessions/"&gt;Perplexity’s AI agents audit its code every morning — session switching is now 37% faster&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
-      <content:encoded>&lt;img width="1024" height="559" src="https://cdn.thenewstack.io/media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-1024x559.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Artistic drawing of cheetah" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-scaled.jpg" /&gt;
+      <content:encoded>&lt;img width="1024" height="559" src="https://cdn.thenewstack.io/media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-1024x559.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Artistic drawing of cheetah" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f5e03689-getty-images-gqt9thjodyc-unsplash-scaled.jpg" /&gt;
 &lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;While investigating the reason why Perplexity&amp;#8217;s web app was running slower in Safari&lt;/strong&gt;, one of the company&amp;#8217;s coding agents exposed an open source scrolling component was causing the browser to recalculate styles across the entire page. &lt;/p&gt;
 
 
@@ -128,7 +600,7 @@
       <category>Developer tools</category>
       <category>Programming Languages</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22847465</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled wires with a purple background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-scaled.jpg" /&gt;&lt;p&gt;AI coding agents can run into a peculiar problem when debugging Ruby applications. If the agent&amp;#8217;s shell tool waits for&lt;/p&gt;
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled wires with a purple background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-scaled.jpg" /&gt;&lt;p&gt;AI coding agents can run into a peculiar problem when debugging Ruby applications. If the agent&amp;#8217;s shell tool waits for&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/ruby-ai-agent-debugger/"&gt;An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Tangled wires with a purple background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/5db329e1-alex-shuper-qsunqxc4age-unsplash-scaled.jpg" /&gt;
@@ -3418,638 +3890,6 @@ python -m unittest -v test_agent_kill_switch.py
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-3d-builds-cad/"&gt;Anthropic&amp;#8217;s Claude can now design 3D objects and simulate how they work&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>Anthropic&amp;#039;s new Claude 3D Builds lets you edit CAD models and run physics simulations inside Claude, then export designs for 3D printing or fabrication.</content:encoded>
-    </item>
-    <item>
-      <title>Your traces look fine. Your context propagation is broken.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/context-propagation-silent-failures/</link>
-      <dc:creator>Arjun Iyer</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 16:30:00 +0000</pubDate>
-      <category>Microservices</category>
-      <category>Observability</category>
-      <category>Open Source</category>
-      <category>sponsor-signadot</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847253</guid>
-      <description>&lt;img width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/d9083f3d-abdillah-studio-1-lm2ipkt9i-unsplash-1024x640.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark abstract halftone art representing dropped context propagation and missing trace baggage in distributed systems." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d9083f3d-abdillah-studio-1-lm2ipkt9i-unsplash.jpg" /&gt;&lt;p&gt;Every request that crosses a service boundary must carry its context: the trace ID that ties its spans together and&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/context-propagation-silent-failures/"&gt;Your traces look fine. Your context propagation is broken.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/d9083f3d-abdillah-studio-1-lm2ipkt9i-unsplash-1024x640.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark abstract halftone art representing dropped context propagation and missing trace baggage in distributed systems." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/d9083f3d-abdillah-studio-1-lm2ipkt9i-unsplash.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Every request that crosses a service boundary&lt;/strong&gt; must carry its context: the trace ID that ties its spans together and the baggage downstream services read. We built an open-source harness to measure how reliably that happens across tracers, languages and protocols.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Two kinds of tools need that context. The first is observability. OpenTelemetry-based tracing and application performance monitoring (APM) products such as Datadog, New Relic, and Elastic APM can join spans into one trace only if each service passes the trace ID. The second is any tool that makes decisions from the W3C baggage header, such as routing a tenant&amp;#8217;s traffic, choosing a feature-flag cohort or sending a test request to a particular service version. Neither does the handing on itself. That falls to the language, tracer and client libraries each service runs.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When a value is dropped, nothing errors. The request succeeds, the dashboards stay green, and a service several hops away makes its decision with a default.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;When a value is dropped, nothing errors. The request succeeds, the dashboards stay green, and a service several hops away makes its decision with a default.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;We&amp;#8217;re interested in the second group. We build a tool for testing changes on a &lt;a href="https://thenewstack.io/virtual-clusters-kubernetes-cost-isolation/" data-type="link" data-id="https://thenewstack.io/virtual-clusters-kubernetes-cost-isolation/" class="local-link"&gt;shared Kubernetes cluster&lt;/a&gt;, and it routes test requests by a key carried in baggage. At each hop, requests with the key go to the version under test, and all others go to the shared stable version. If one service on the path drops the key, every hop after it goes to the stable version, and the test passes against code that isn&amp;#8217;t the change.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Our customers kept asking a narrow question. In a given language, with a given tracer, does context survive a hop from one protocol to another? We couldn&amp;#8217;t find a neutral answer, so we built an &lt;a href="https://github.com/signadot/context-propagation-matrix" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;open-source harness&lt;/a&gt; that measures it on the wire and published the results at &lt;a href="https://contextpropagation.io/?utm_source=tns&amp;amp;utm_medium=sponsorship&amp;amp;utm_campaign=q4_26_sponsored_content" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;contextpropagation.io&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-question-kept-coming-back-with-no-stable-answer" class="wp-block-heading"&gt;The question kept coming back with no stable answer&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It started with baggage. Customers on Datadog kept finding that the W3C baggage header did not make it through their services, while the older ot-baggage-* headers did.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Whether a stack will carry the key depends on four things: the language, the tracer and how it is attached, the client library for each protocol, and the protocols on each side of the hop. Vendor compatibility pages list supported libraries, which tells you a span will be created. They rarely say which headers get written &lt;a href="https://thenewstack.io/the-new-look-and-feel-of-apache-kafka-4-0/" data-type="link" data-id="https://thenewstack.io/the-new-look-and-feel-of-apache-kafka-4-0/" class="local-link"&gt;into a Kafka record&lt;/a&gt;, or whether the context extracted on receipt becomes current for the code that handles the message.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Tracers ship releases every few weeks, so a reply correct in March could be wrong by June.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For a long time we answered case by case, by reading instrumentation source and running one-off experiments. Tracers ship releases every few weeks, so a reply correct in March could be wrong by June.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-standards-stop-at-http" class="wp-block-heading"&gt;The standards stop at HTTP&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;W3C Trace Context, which defines traceparent and tracestate, became a W3C Recommendation in 2020. W3C Baggage is still a Candidate Recommendation. Both are written as HTTP header specifications.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;gRPC metadata maps cleanly onto HTTP headers, so most propagators treat the two the same way. Kafka record headers and Advanced Message Queuing Protocol (AMQP) message properties have no W3C specification. &lt;a href="https://thenewstack.io/opentelemetry-roadmap-sampling-rates-and-collector-improvements-ahead/" data-type="link" data-id="https://thenewstack.io/opentelemetry-roadmap-sampling-rates-and-collector-improvements-ahead/" class="local-link"&gt;OpenTelemetry&amp;#8217;s messaging semantic conventions&lt;/a&gt; say to reuse the same header names, but leave the behavior to each implementation.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Messaging sets two traps, one on each side. On the produce side, some instrumentation injects headers from its own send span instead of the current context, so the trace headers come out right and the baggage never reaches the message. On the consume side, a poll loop has no obvious moment to make a message&amp;#8217;s context current. Several instrumentations attach the producer&amp;#8217;s context to a consumer span as a link and never make it current for the handler, so the handler&amp;#8217;s next outbound call carries no baggage.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="512" src="https://cdn.thenewstack.io/media/2026/12/b4019096-image-1024x512.png" alt="Workflow diagram illustrating the process inside one Kafka consumer." class="wp-image-22847254"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;With no standard to settle it, the answer can change with any release, as it did for Datadog&amp;#8217;s Java tracer. When a user reported in May that it dropped baggage at Kafka, &lt;a href="https://github.com/DataDog/dd-trace-java/issues/11286" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;a Datadog maintainer explained that W3C baggage support was scoped to HTTP to begin with&lt;/a&gt; and that other transports were under consideration. Version 1.69.1 continued the trace on all 16 protocol pairs we test but carried W3C baggage only from HTTP to HTTP.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Published results give users and maintainers something concrete to work from. On Dec. 3, Joe Horsnell, the Signadot engineer who built the harness, posted ours in that issue, showing that Datadog&amp;#8217;s tracers for several other languages carried baggage over gRPC and Kafka. Support for both, plus RabbitMQ, shipped in &lt;a href="https://github.com/DataDog/dd-trace-java/releases/tag/v1.70.0" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;version 1.70.0&lt;/a&gt; on Dec. 14, and our rerun that day showed baggage on all 16 pairs. An answer written a week earlier was already outdated.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;The failure a tracing UI won&amp;#8217;t show you&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The obvious failure is a missing traceparent. The trace breaks in two, and someone notices.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The common failure is quieter. In our &lt;a href="https://contextpropagation.io/results/runs/run-2026-12-14.2/?utm_source=tns&amp;amp;utm_medium=sponsorship&amp;amp;utm_campaign=q4_26_sponsored_content" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Dec. 14 run&lt;/a&gt;, 97 results show the trace continuing while the baggage is lost. New Relic&amp;#8217;s Python agent is the clearest case. Version 14.4.0 continues traceparent and forwards tracestate across all 16 pairs, but the W3C baggage header arrives on none of them. New Relic&amp;#8217;s tracing model does not include baggage, so the agent is working as designed. A team checking its dashboard sees complete traces.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The most misleading outcome is a traceparent carrying a trace ID the sender never issued. We see this in 61 results, 55 of them on hops that start at a Kafka or RabbitMQ consumer.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The most misleading outcome is a traceparent carrying a trace ID the sender never issued. The receiving instrumentation started a fresh trace and then propagated it faithfully, so every downstream header is well formed, and the incoming baggage is gone. We see this in 61 results, 55 of them on hops that start at a &lt;a href="https://thenewstack.io/testing-microservices-message-isolation-for-kafka-sqs-more/" data-type="link" data-id="https://thenewstack.io/testing-microservices-message-isolation-for-kafka-sqs-more/" class="local-link"&gt;Kafka or RabbitMQ consumer&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="597" src="https://cdn.thenewstack.io/media/2026/12/7671f357-image-1024x597.png" alt="Diagram comparing passed, dropped baggage, and new trace headers across services." class="wp-image-22847255"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In routing terms, a test request enters with its key, crosses a gRPC call into a Python service running the New Relic agent, and lands on the stable version of every service after that. The trace is intact, and the test verified nothing about the change.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="529" src="https://cdn.thenewstack.io/media/2026/12/7b0f7ae5-image-1024x529.png" alt="Flowchart showing dropped baggage routing test requests to stable code silently." class="wp-image-22847256"/&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Async hops and language choice decide the answer&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Across the 24 default setups that need no code changes or only an initializer, traceparent survived 90% of HTTP and gRPC boundaries and 52% of boundaries that touch a broker. For baggage, the split was 59% against 37%.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Results also vary inside a single tool. OpenTelemetry&amp;#8217;s default setups carried baggage across all 16 protocol pairs in Java and Node.js, 12 in Python, eight in .NET and Ruby, and two of the 12 that PHP can run. Python&amp;#8217;s Kafka consumer instrumentation loses everything while its RabbitMQ instrumentation passes everything, which points to library design rather than the language. New Relic&amp;#8217;s agents for six of the seven languages we test carry no baggage across any boundary. Only six of the 24 default setups carried baggage across all 16 pairs.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Why we measured instead of asking&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The answer had to come from the wire, and anyone had to be able to rerun and dispute it.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The harness runs one plain application per language. It accepts a message over HTTP, gRPC, Kafka or RabbitMQ and forwards a new one over whichever protocol the payload names, without reading or writing a header itself. The tracer is attached the way its vendor documents, so anything that arrives on the far side was carried by the instrumentation.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Every language also runs with nothing attached. Seven of the eight control rows are empty. With no tracer, .NET carries trace context and baggage over HTTP and gRPC on its own, and without the control we would have credited that to the tracer. Real brokers keep consumer code in the test, and every tracer and client library is pinned to an exact version recorded with each result.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Reruns catch regressions too. In November, RabbitMQ.Client 7.3.0 changed a private method that Datadog&amp;#8217;s .NET tracer hooks into, and messages published through it stopped carrying trace context. The harness caught it the day after the client shipped. We filed &lt;a href="https://github.com/DataDog/dd-trace-dotnet/issues/9818" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;an issue with the failing combination&lt;/a&gt;, and Datadog added support for the new client in &lt;a href="https://github.com/DataDog/dd-trace-dotnet/releases/tag/v3.60.0" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;version 3.60.0&lt;/a&gt;, which carries context across all 16 pairs. Signadot maintains the harness under the Apache 2.0 license, so instrumentation maintainers have a reproduction they can run.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;What the results changed in our guidance&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;We now tell teams to seed the routing key in both baggage and tracestate at the edge, because where a tracer drops one, it often carries the other. We tell them not to treat a complete trace as proof the key arrived. And we tell them to add a single-hop propagation check in continuous integration (CI) for every path their routing depends on, so a tracer or client upgrade that breaks it fails a build.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Check the wire, not the trace&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Context propagation fails without errors, most often at asynchronous hops. Tracing UIs only see the context that survived. The results at &lt;a href="https://contextpropagation.io/?utm_source=tns&amp;amp;utm_medium=sponsorship&amp;amp;utm_campaign=q4_26_sponsored_content" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;contextpropagation.io&lt;/a&gt; and the &lt;a href="https://github.com/signadot/context-propagation-matrix" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;harness on GitHub&lt;/a&gt; show what each stack carries on the wire. If your stack is missing or a result does not match what you see in production, open an issue or pull request. We want the community to help keep this resource up to date. &lt;a href="https://www.signadot.com/blog/measuring-context-propagation/?utm_source=tns&amp;amp;utm_medium=sponsorship&amp;amp;utm_campaign=q4_26_sponsored_content" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Our launch post&lt;/a&gt; walks through how the site and the harness fit together.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/context-propagation-silent-failures/"&gt;Your traces look fine. Your context propagation is broken.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Dashboards stay green while services silently drop W3C baggage. Explore wire-level context propagation tests across languages and protocols.</content:encoded>
-    </item>
-    <item>
-      <title>Every major cloud now has an MCP server, and each one logs agent actions differently</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/mcp-server-security-checks/</link>
-      <dc:creator>Mike Bombard</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 16:16:13 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Agents</category>
-      <category>Model Context Protocol</category>
-      <category>sponsor-cloudbolt</category>
-      <category>Sponsored</category>
-      <category>sponsored-post</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22846904</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/32c3c6dd-jonakoh-abstract-wave-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract blue dotted waves on a dark background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/32c3c6dd-jonakoh-abstract-wave-scaled.jpg" /&gt;&lt;p&gt;A six-month review of a read-only MCP server shows why security teams scrutinize an AI agent’s identity, reach, approvals and audit trail.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/mcp-server-security-checks/"&gt;Every major cloud now has an MCP server, and each one logs agent actions differently&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/32c3c6dd-jonakoh-abstract-wave-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract blue dotted waves on a dark background" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/32c3c6dd-jonakoh-abstract-wave-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;At one of our customers, getting a single read-only &lt;a href="https://www.cloudbolt.io/videos/mcp-support-for-cloudbolt-cmp/?utm_source=thenewstack&amp;amp;utm_medium=img&amp;amp;utm_campaign=agent-governance&amp;amp;utm_content=mcp-video" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Model Context Protocol (MCP) server&lt;/a&gt; through security review took about six months. The server could only read data, not change anything, and it still took that long. &amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Before an agent touches infrastructure, a security team needs to know whose identity it uses, what it can reach, who approves changes and where the record ends up. Those questions are getting harder to answer now that every major cloud provider ships an MCP server of its own.&amp;nbsp;&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-how-the-major-clouds-attribute-agent-actions-nbsp" class="wp-block-heading"&gt;&lt;strong&gt;How the major clouds attribute agent actions&lt;/strong&gt;&amp;nbsp;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In the past year, each major provider shipped an MCP server that lets agents work directly against its APIs. Google &lt;a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-official-mcp-support-for-google-services?hl=en" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;launched managed MCP servers&lt;/a&gt; in December 2025, AWS made the &lt;a href="https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AWS MCP Server generally available&lt;/a&gt; in May 2026, and Microsoft made the &lt;a href="https://learn.microsoft.com/en-us/azure/devops/release-notes/2026/sprint-278-update" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Azure DevOps remote MCP Server generally available&lt;/a&gt; in August. Each one records agent activity in its own way.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The AWS MCP Server runs on the caller&amp;#8217;s IAM credentials and records API calls in CloudTrail. AWS also adds two IAM context keys, aws:ViaAWSMCPService and aws:CalledViaAWSMCP, so &lt;a href="https://aws.amazon.com/blogs/security/understanding-iam-for-managed-aws-mcp-servers" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;policies can treat calls that came through the MCP server&lt;/a&gt; differently from direct ones. That marker covers the request that came in through MCP. If the agent invokes a Lambda function and the function deletes an object under its own execution role, the delete carries the function&amp;#8217;s identity, as &lt;a href="https://dev.to/piiiico/aws-marked-the-agent-traffic-one-lambda-hop-later-the-mark-is-gone-2hp8" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;one analysis&lt;/a&gt; walked through.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Google&amp;#8217;s servers follow the MCP authorization spec. &lt;a href="https://docs.cloud.google.com/mcp/overview" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Agents authenticate&lt;/a&gt; with a user&amp;#8217;s Google credentials or with an identity created for the AI application;  access is controlled through IAM, including an MCP Tool User role, and activity shows up in Cloud Audit Logs under whichever identity the agent used.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The Azure DevOps remote MCP Server &lt;a href="https://learn.microsoft.com/en-us/azure/devops/mcp-server/remote-mcp-server" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;signs people in through Microsoft Entra ID&lt;/a&gt;, so actions run under the person&amp;#8217;s account. Read-only mode and toolset limits are set in each client&amp;#8217;s configuration, and Microsoft lists agent-specific identity as coming soon.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Each approach fits its own platform. In a hybrid environment, though, one agent session can touch several of these clouds plus VMware or OpenShift on-premises, and each log records a different identity in a different place. Answering who asked for a change means stitching those records together after the fact.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-an-ops-agent-and-the-controls-it-needed" class="wp-block-heading"&gt;An ops agent and the controls it needed&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The customer behind that review started with a simpler goal. Their operations group was answering the same questions from people across the company, about 10 to 13 questions a week, and they wanted an internal agent to take those off their plate. To build it, they needed a way for the agent to connect to their infrastructure safely, with controls over what it could do. In CloudBolt&amp;rsquo;s &lt;a href="https://www.cloudbolt.io/cloudbolt-cmp/?utm_source=thenewstack&amp;amp;utm_medium=img&amp;amp;utm_campaign=agent-governance&amp;amp;utm_content=cmp-page" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;cloud management platform (CMP),&lt;/a&gt; that meant an &lt;a href="https://www.cloudbolt.io/videos/mcp-support-for-cloudbolt-cmp/?utm_source=thenewstack&amp;amp;utm_medium=img&amp;amp;utm_campaign=agent-governance&amp;amp;utm_content=mcp-video" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;MCP server&lt;/a&gt; the agent could reach, with OAuth so it acted as whichever person was using it. Today the agent handles hundreds of sessions a month.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The first goal was access. Most people in a big company will never learn a cloud management platform inside and out, and they shouldn&amp;#8217;t need to. They already spend their day in Claude, ChatGPT or Copilot, so the platform should be reachable from there.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;After access came control. When an agent can provision, resize or tear down infrastructure, it needs the same identity, limits, approvals and records you&amp;#8217;d expect from a person doing that work. A resize is the same change to your infrastructure whether a person asked for it or an agent did, so it should go through the same rules.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-how-cmp-answers-the-security-team-s-questions-nbsp" class="wp-block-heading"&gt;&lt;strong&gt;How CMP answers the security team&amp;rsquo;s questions&lt;/strong&gt;&amp;nbsp;&lt;/h2&gt;
-
-
-
-&lt;h3 id="h-whose-identity-the-agent-uses-nbsp" class="wp-block-heading"&gt;&lt;strong&gt;Whose identity the agent uses&lt;/strong&gt;&amp;nbsp;&lt;/h3&gt;
-
-
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-full is-resized"&gt;&lt;img loading="lazy" decoding="async" width="936" height="526" src="https://cdn.thenewstack.io/media/2026/12/4dead6e0-image.png" alt="An agent conversation and configuration form in a CloudBolt CMP demo." class="wp-image-22846905" style="aspect-ratio:1.7777777777777777;width:624px;height:auto"/&gt;&lt;/figure&gt;
-&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;In CMP, an agent connects to the MCP server through OAuth and signs in as the user running it, through the same single sign-on as any other app. It picks up that user&amp;#8217;s groups, environments, permissions and limits. The credentials for your clouds and hypervisors stay inside CMP, so the agent never holds them. When I hand a task to an agent, I&amp;#8217;m the one who decided it should happen, so the record points at me. Disable me in the identity provider and every agent session I opened stops working.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h3 id="h-what-it-can-reach-nbsp" class="wp-block-heading"&gt;&lt;strong&gt;What it can reach&lt;/strong&gt;&amp;nbsp;&lt;/h3&gt;
-
-
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-full is-resized"&gt;&lt;img loading="lazy" decoding="async" width="936" height="526" src="https://cdn.thenewstack.io/media/2026/12/4dead6e0-image-1.png" alt="An agent conversation and configuration form in a CloudBolt CMP demo." class="wp-image-22846907" style="aspect-ratio:1.7777777777777777;width:624px;height:auto"/&gt;&lt;/figure&gt;
-&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;The agent doesn&amp;#8217;t call cloud APIs directly. It directly orders from the same governed catalog as the portal, so it only sees the blueprints an administrator published for its user&amp;#8217;s group, across VMware, AWS, Azure and OpenShift. In a &lt;a href="https://www.cloudbolt.io/videos/cloudbolt-mcp-demo-self-service-provisioning-through-ai-with-cloudbolt-mcp/?utm_source=thenewstack&amp;amp;utm_medium=img&amp;amp;utm_campaign=agent-governance&amp;amp;utm_content=demo-video" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;recent demo&lt;/a&gt;, policy filled in the network, security and cost settings, and the user picked only the operating system, the instance size and a lifetime between one and 14 days. CMP checks each action against the user&amp;#8217;s permissions and policies when it runs, so the result doesn&amp;#8217;t depend on how the prompt was worded or which model sent it. A clever prompt can&amp;#8217;t talk its way into a VPC the user doesn&amp;#8217;t have access to. To test this yourself, ask an agent for something outside its user&amp;#8217;s group. The request should be denied and logged.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-where-a-person-steps-in-nbsp" class="wp-block-heading"&gt;&lt;strong&gt;Where a person steps in&lt;/strong&gt;&amp;nbsp;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Each CMP action has its own AI setting. An administrator can open routine actions like restart, snapshot and resize to agents, and keep deleting a server in the portal only, where it never shows up for an agent at all. Approvals, budgets and quotas apply to agent requests too. In the same demo, a $60-a-month order went to ServiceNow, where a workflow auto-approves anything under $25 and routes the rest to a person. The agent&amp;#8217;s request waited for approval like any other request.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-tracing-a-session-back-to-a-person-nbsp" class="wp-block-heading"&gt;&lt;strong&gt;Tracing a session back to a person&lt;/strong&gt;&amp;nbsp;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;CMP groups agent activity by session. The agent dashboard shows each session, the user it acted for, every MCP tool it called and every order it placed. Agent requests go into the same order history and job records as portal requests, and when a new resource is built, CMP writes it back to the configuration management database (CMDB) against the original request.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;I test my own work this way. My agent pushes changes to my CMP dev instance, deploys the blueprints, pulls the logs when something fails and fixes the problem before I get involved. Afterward, one session shows every step it took on my behalf. &amp;nbsp;&lt;/p&gt;
-
-
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-full is-resized"&gt;&lt;img loading="lazy" decoding="async" width="936" height="495" src="https://cdn.thenewstack.io/media/2026/12/4dead6e0-image-3.png" alt="CloudBolt CMP agent activity dashboard listing sessions in a table." class="wp-image-22846908" style="aspect-ratio:1.8909090909090909;width:624px;height:auto"/&gt;&lt;/figure&gt;
-&lt;/div&gt;
-
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-full is-resized"&gt;&lt;img loading="lazy" decoding="async" width="936" height="364" src="https://cdn.thenewstack.io/media/2026/12/4dead6e0-image-2.png" alt="CloudBolt CMP agent activity detail showing a session timeline and events." class="wp-image-22846906" style="aspect-ratio:2.567901234567901;width:624px;height:auto"/&gt;&lt;/figure&gt;
-&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;That covers work that goes through CMP. Work an agent does directly through the AWS, Google or Microsoft MCP servers still lands in each provider&amp;#8217;s own logs, and CloudBolt is building CMP to bring that work under the same identity and record.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-try-it-in-cloudbolt-cmp-nbsp" class="wp-block-heading"&gt;&lt;strong&gt;Try it in CloudBolt CMP&lt;/strong&gt;&amp;nbsp;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;You can start with &lt;a href="https://www.cloudbolt.io/cmp-free/?utm_source=thenewstack&amp;amp;utm_medium=img&amp;amp;utm_campaign=agent-governance&amp;amp;utm_content=cmp-free" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;CloudBolt CMP for free&lt;/a&gt;, MCP server included, and scale when you&amp;#8217;re ready. Connect the agent you already use, then run it through the questions above. If you&amp;#8217;d like to walk through it with your own environment in mind, &lt;a href="https://www.cloudbolt.io/demo/?utm_source=thenewstack&amp;amp;utm_medium=img&amp;amp;utm_campaign=agent-governance&amp;amp;utm_content=book-demo" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;book a demo&lt;/a&gt; with the CloudBolt team.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/mcp-server-security-checks/"&gt;Every major cloud now has an MCP server, and each one logs agent actions differently&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Security teams scrutinize AI agents’ identity, access, approvals and audit trails before an MCP server can touch infrastructure.</content:encoded>
-    </item>
-    <item>
-      <title>JetBrains says the IDE is “going away.” Here’s what it’s building instead.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/jetbrains-agentic-sdlc-announcement/</link>
-      <dc:creator>Ritoban Mukherjee</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 16:00:00 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Agents</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847185</guid>
-      <description>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/a3711a08-img_4255-edit-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="JetBrains logo on an office building in Amsterdam." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/a3711a08-img_4255-edit-scaled.jpg" /&gt;&lt;p&gt;JetBrains says that the IDE “as most people think of it, is going away.” Here's what it's building to keep up.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/jetbrains-agentic-sdlc-announcement/"&gt;JetBrains says the IDE is “going away.” Here’s what it’s building instead.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/a3711a08-img_4255-edit-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="JetBrains logo on an office building in Amsterdam." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/a3711a08-img_4255-edit-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The IDE, as most people think of it, is going away,&amp;rdquo; &lt;a href="https://blog.jetbrains.com/blog/2026/12/15/redefining-the-ide-intelligence-delivered-everywhere/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;JetBrains&amp;rsquo; product team wrote&lt;/a&gt; in a blog post published this Tuesday. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;AI is taking over every part of the software development lifecycle, leading developers to spend less and less time in IDEs, the company explained. Since agents write most of the code, familiar processes like building, designing, orchestrating tests, and troubleshooting bugs are all happening outside of the editor &amp;mdash; but the underlying concept behind IDEs still holds merit according to the JetBrains team.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Its answer is to build a new IDE for the agentic era of software development, a single interface that brings together every programming language, repository, and agent a developer uses. The company calls it JetBrains Focus. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The team is also working on &lt;a href="https://blog.jetbrains.com/blog/2026/12/15/redefining-the-ide-intelligence-delivered-everywhere/#idecli" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;IDE CLI&lt;/a&gt;, a command-line tool that gives AI agents direct access to the code engine behind its IDEs.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="603" src="https://cdn.thenewstack.io/media/2026/12/b10c7cb6-jetbrains-ide-strategy-1024x603.png" alt="A strategy illustration showing JetBrains' agentic SDLC toolset" class="wp-image-22847186"/&gt;&lt;figcaption class="wp-element-caption"&gt;Credit: JetBrains.&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;h2 id="h-jetbrains-focus-starts-free-with-code-intelligence-on-top" class="wp-block-heading"&gt;JetBrains Focus starts free, with code intelligence on top&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;JetBrains Focus launches into early access next year, though company executives clarified that existing users don&amp;rsquo;t have to worry about switching just yet.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When it does arrive, Focus will come in two flavors. There&amp;rsquo;ll be a free-to-use version, consisting of a lightweight editor integrated with JetBrains Air, the company&amp;rsquo;s multi-agent orchestration platform. Developers who want more will be able to install code intelligence plugins that add language-aware features, debuggers, and profilers on top of the IDE.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Focus will let users access multiple projects with different tech stacks from a single workspace. Moreover, Anastasia Kazakova, JetBrains&amp;rsquo; IDE Division Head of Growth, told readers in comments that Focus shares its platform and plugin API with the current IDEs, which will make switching easier when the time is right.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;JetBrains noted in its announcement that the company will also begin shifting all of its IDE development efforts to Focus starting next year.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Teams already paying for IntelliJ IDEA, PyCharm, or GoLand will continue to have access to these products for the foreseeable future, and when the switch finally happens, existing licenses will be transferred to equivalent products in Focus. For example, if you used a GoLand subscription with your existing JetBrains IDE, you&amp;rsquo;ll also have access to Go inside Focus, but the same license won&amp;rsquo;t cover Java.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-ide-cli-gives-agents-the-engine-without-the-editor" class="wp-block-heading"&gt;IDE CLI gives agents the engine without the editor&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Apart from Focus, JetBrains also unveiled the IDE CLI, a command-line tool that agents can call from a terminal to access the same code engine that powers the company&amp;rsquo;s IDEs. The difference is that IDE CLI does not require you to have an IDE window open, so AI agents can query JetBrains&amp;rsquo; code engine directly instead of searching through files as text.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Netflix connected a headless version of the code engine behind IntelliJ IDEA to Claude Code and Codex and benchmarked the setup in July and August 2026. When the streaming company tested the setup against end-to-end tasks on its own Java and Kotlin code, it found the AI agents to be &lt;a href="https://blog.jetbrains.com/ai/2026/10/how-netflix-made-ai-coding-agents-more-efficient/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;20-30% more efficient&lt;/a&gt; when running on JetBrains&amp;#8217; code intelligence.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Netflix had to construct its own headless CLI to achieve this, but with IDE CLI, other companies are already testing similar setups with full official support. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;JetBrains said it&amp;rsquo;s looking to work with more teams as design partners to help test the new tool. It also plans to expand IDE CLI beyond Java and Kotlin, but no public release window has been announced for now.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-what-changes-for-intellij-idea-pycharm-and-goland-users" class="wp-block-heading"&gt;What changes for IntelliJ IDEA, PyCharm, and GoLand users?&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;JetBrains&amp;rsquo; post received &lt;a href="https://blog.jetbrains.com/blog/2026/12/15/redefining-the-ide-intelligence-delivered-everywhere/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;mixed reactions&lt;/a&gt; from developers, with some optimistic about the company&amp;rsquo;s future while others expressed confusion or even said they planned to cancel their subscriptions outright.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Kazakova, who&amp;rsquo;s been responding to JetBrains&amp;rsquo; customers commenting on the post, clarified that for existing users of IntelliJ IDEA, PyCharm, GoLand, and other JetBrains IDEs, nothing will change for the foreseeable future. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Our tools still serve those who don&amp;#8217;t want AI to be involved in the SDLC,&amp;rdquo; she wrote to one user.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;We don&amp;rsquo;t have a plan to destroy or cancel the experience that matters to you. Our plan is to make sure that Focus serves people and agents equally.&amp;rdquo;&amp;nbsp; &amp;mdash; Anastasia Kazakova, Head of Growth &amp;amp; Revenue, JetBrains IDE&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Nevertheless, many questions remain open. JetBrains has not announced an official release date for either of these new tools, nor a formal wind-up plan for its existing IDEs.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Company executives claim that a single subscription could cover both Focus and IDE CLI, but they didn&amp;rsquo;t go into any particular details about an updated pricing structure. Moreover, while the announcement promised full compatibility with existing plugins, Kazakova noted in comments that C# and C++ may not be supported right away. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Teams should also expect certain &amp;ldquo;small adjustments&amp;rdquo; to their existing plugins as the company works out compatibility issues.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Interestingly, these changes also coincide with JetBrains&amp;rsquo; earlier announcement on &lt;a href="https://blog.jetbrains.com/blog/2026/11/30/jetbrains-subscription-prices-will-increase-on-february-1-2027/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;price hikes for its IDEs and .NET tools&lt;/a&gt;. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://thenewstack.io/jetbrains-ide-subscription-price-hikes/" class="local-link"&gt;Starting on Feb. 1&lt;/a&gt;, IntelliJ IDEA Ultimate will cost $785 per user each year instead of the usual $719. Those who subscribe to the All Products Pack will also be paying $1,069 a year rather than $979. Anyone who subscribes before then will get to lock in the current pricing for the next three years.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"&gt;&lt;div class="wp-block-embed__wrapper"&gt;
-&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" title="Why JetBrains is betting on a future beyond the IDE" width="500" height="281" src="https://www.youtube.com/embed/q_QW6eLtcew?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/figure&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/jetbrains-agentic-sdlc-announcement/"&gt;JetBrains says the IDE is “going away.” Here’s what it’s building instead.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>JetBrains has been building industry-leading IDEs for 26 years. Now, the company says it’s time to go back to the drawing board.</content:encoded>
-    </item>
-    <item>
-      <title>Scanning more won’t save security teams from the AI vulnerability surge</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/beyond-scanning-ai-vulnerabilities/</link>
-      <dc:creator>Russ Andersson</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 15:30:00 +0000</pubDate>
-      <category>AI</category>
-      <category>Open Source</category>
-      <category>Security</category>
-      <category>sponsor-rapidfort</category>
-      <category>sponsored-post-contributed</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847248</guid>
-      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/2ea228cb-susan-wilkinson-eetghkchzhi-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract jagged monochrome explosion framed by dark teal edges representing software vulnerability management and risk prioritization." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/2ea228cb-susan-wilkinson-eetghkchzhi-unsplash.jpg" /&gt;&lt;p&gt;Today the sheer number of vulnerabilities is exploding. Software is being developed and deployed much faster. An enormous share of&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/beyond-scanning-ai-vulnerabilities/"&gt;Scanning more won&amp;#8217;t save security teams from the AI vulnerability surge&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/2ea228cb-susan-wilkinson-eetghkchzhi-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Abstract jagged monochrome explosion framed by dark teal edges representing software vulnerability management and risk prioritization." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/2ea228cb-susan-wilkinson-eetghkchzhi-unsplash.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;Today the sheer number of vulnerabilities is exploding. Software is being developed and deployed much faster. An enormous share of modern applications consists of open-source components. AI is accelerating vulnerability discovery as well as the development of the software that contains them.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Finding vulnerabilities, prioritizing them, and fixing them has been the commonly accepted path for vulnerability management. In today&amp;rsquo;s age of AI and increasing threats, however, that model is becoming increasingly difficult to sustain.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;The solution requires a different way of thinking about vulnerability management, not the latest scanner.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The solution requires a different way of thinking about vulnerability management, not the latest scanner.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-vulnerability-surge-caused-by-ai-nbsp" class="wp-block-heading"&gt;Vulnerability surge caused by AI&amp;nbsp;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The time between &lt;a href="https://thenewstack.io/machine-speed-vulnerability-discovery/" data-type="link" data-id="https://thenewstack.io/machine-speed-vulnerability-discovery/" class="local-link"&gt;vulnerability disclosure and exploitation&lt;/a&gt; is shrinking. Attacks that once required significant expertise and time are now increasingly being developed with AI assistance. Agentic and autonomous systems introduce another dimension, since machines operate at speeds that humans simply cannot match.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As AI systems become increasingly capable of analyzing code and identifying weaknesses, the cybersecurity community must recognize that vulnerability discovery can no longer follow historical patterns. Compounding the challenge, AI-assisted development is enabling organizations to create and deploy more software&amp;mdash;and faster.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This creates a significant problem: AI increases the rate at which vulnerabilities are discovered while also increasing the amount of software that needs to be assessed. And attackers benefit from this significant acceleration.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Over the years, the cybersecurity industry has raised the alarm about the growing number of CVEs. But today&amp;rsquo;s challenge isn&amp;rsquo;t just that there are more vulnerabilities. With AI, the economics of vulnerability discovery have changed.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;With AI, the economics of vulnerability discovery have changed. Security teams need to distinguish between what is vulnerable and what is actually risky.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When organizations are confronted with thousands or hundreds of thousands of findings, treating every vulnerability as equally important becomes counterproductive. Security teams need to distinguish between what is vulnerable and what is actually risky.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The traditional response to a growing vulnerability count has simply been to scan more, find more, and fix more.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The goal should be to understand which vulnerabilities create meaningful business risk and address those first, not weigh everything equally and eliminate every vulnerability immediately. That sounds obvious, but in practice, securing data requires a fundamentally different approach.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For example, a vulnerability in an internet-facing application supporting a critical business function requires a different level of attention than the same vulnerability in an isolated system with no meaningful path to exploitation. This is the direction vulnerability management needs to move in &amp;mdash; from vulnerability enumeration to &lt;a href="https://thenewstack.io/turn-down-the-cvss-noise-use-ai-and-runtime-context-to-silence-vulnerability-alarms/" data-type="link" data-id="https://thenewstack.io/turn-down-the-cvss-noise-use-ai-and-runtime-context-to-silence-vulnerability-alarms/" class="local-link"&gt;risk-based prioritization&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;A more difficult problem created by the software supply chain&amp;nbsp;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Consider &lt;a href="https://thenewstack.io/ai-supply-chain-security/" data-type="link" data-id="https://thenewstack.io/ai-supply-chain-security/" class="local-link"&gt;the software supply chain&lt;/a&gt; as a hallway full of doors. Each additional component adds another door. The more doors, the greater the potential attack surface. Now consider what happens when you add AI.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As software development accelerates, the number of doors increases even faster. And when vulnerability discovery accelerates, more keys are created and tested against those doors.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Today&amp;rsquo;s modern applications are rarely built entirely from code an organization wrote itself. These applications incorporate operating-system packages, open-source libraries, frameworks, containers, dependencies, and third-party components. Each introduces another potential risk exposure.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Consider the software supply chain as a hallway full of doors. Each additional component adds another door. And when vulnerability discovery accelerates, more keys are created and tested against those doors.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Security teams need visibility not only into software vulnerabilities, but also into where those vulnerabilities exist, how they entered the environment, what assets they affect, and whether they can realistically be exploited. That context is what turns vulnerability information into security intelligence.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Scanners don&amp;rsquo;t always agree&amp;nbsp;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A scanner will often discover packages or components in an application or image and cross-reference them against vulnerability databases and security advisories. But scanners vary in how they identify packages, which databases they use, how frequently those databases are updated, how they interpret advisories, and how they report results.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Two scanners can produce different findings from examining the same environment. Even the same scanner can report different results over time as vulnerability intelligence changes. That doesn&amp;rsquo;t mean one scanner is broken.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It means the underlying ecosystem is dynamic.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For security leaders, the important question is not simply: Which scanner is best? The more important question is: What is our source of truth, and how confident are we in the findings we are acting on?&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;False positives are costly&amp;nbsp;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;False positives are not just a technical nuisance. They consume scarce engineering and security resources. Over time, they also create alert fatigue and diminish confidence in the &lt;a href="https://thenewstack.io/cve-vulnerability-risk-management/" data-type="link" data-id="https://thenewstack.io/cve-vulnerability-risk-management/" class="local-link"&gt;vulnerability management program&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This is why, when evaluating scanning technologies, it&amp;#8217;s best practice to examine capabilities beyond the size of a scanner&amp;rsquo;s vulnerability database.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Every vulnerability discovered creates a cascade of work. An engineer has to investigate it; then someone must determine whether it applies. Next, a remediation may need to be developed and tested. This may require teams to coordinate a patch or deployment. If a finding is inaccurate or irrelevant, all of that effort is wasted.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Organizations should consider accuracy, coverage, package identification, update frequency, support for their actual technology stack, automation capabilities, integration with existing workflows, and the ability to provide meaningful risk context.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Continuous scanning changes the game&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Continuous scanning should not mean continuously generating more noise. The objective should ultimately be continuous understanding. Organizations need to know what changed, which new risks matter, which assets are affected, and what requires immediate action.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;To date, scanning has been something we do at a particular point in the software lifecycle. This no longer works because software risk changes continuously.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Standards such as SPDX and CycloneDX provide mechanisms for representing that information. But an inventory by itself isn&amp;rsquo;t a risk-management strategy. It&amp;rsquo;s important to connect that inventory to meaningful security context. Software bills of materials (SBOMs) can help ensure visibility into the components that make up an application and their provenance.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;Organizations need to make better decisions&amp;nbsp;&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Organizations need to move from &amp;ldquo;How many vulnerabilities do we have?&amp;rdquo; to &amp;ldquo;Which vulnerabilities represent the greatest risk to our organization right now?&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Organizations that succeed in the future of vulnerability management won&amp;rsquo;t be the ones that find the most vulnerabilities. They will be the ones that can most effectively separate signal from noise and act on the risks that matter in a timely fashion.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Answering that critical question means understanding the technology stack, establishing trustworthy vulnerability intelligence, continuously assessing the environment, and applying business and operational context to security findings.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The vulnerability scanner is still an important tool, but it is only one component of a broader risk-management process.&amp;nbsp; As AI accelerates the world as we know it, that ability may become one of the most important competitive advantages a security organization can have.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Organizations that succeed in the future of vulnerability management won&amp;rsquo;t be the ones that find the most vulnerabilities. They will be the ones that can most effectively separate signal from noise and act on the risks that matter in a timely fashion.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/beyond-scanning-ai-vulnerabilities/"&gt;Scanning more won&amp;#8217;t save security teams from the AI vulnerability surge&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>AI accelerates both code and exploits. Learn why security teams need risk-based prioritization and continuous understanding, not more scans.</content:encoded>
     </item>
   </channel>
 </rss>
