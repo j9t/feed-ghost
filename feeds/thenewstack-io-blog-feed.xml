@@ -5,7 +5,7 @@
     <atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
     <link>https://thenewstack.io/blog/</link>
     <description />
-    <lastBuildDate>Mon, 28 Dec 2026 22:18:31 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 22:56:23 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,16 +20,706 @@
       <height>32</height>
     </image>
     <item>
+      <title>A single chat request stalled a Node.js health check for 8 seconds — before the AI model was even called</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/vercel-sdk-event-loop/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Tue, 29 Dec 2026 22:55:45 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Developer tools</category>
+      <category>JavaScript</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847613</guid>
+      <description>&lt;img width="1024" height="682" src="https://cdn.thenewstack.io/media/2026/12/3bd0c9a4-getty-images-5sjdqfx79oc-unsplash-1024x682.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Neon" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/3bd0c9a4-getty-images-5sjdqfx79oc-unsplash-scaled.jpg" /&gt;&lt;p&gt;Vercel has patched a bug in its open source AI SDK that, under certain conditions, permitted a single chat request&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/vercel-sdk-event-loop/"&gt;A single chat request stalled a Node.js health check for 8 seconds — before the AI model was even called&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="682" src="https://cdn.thenewstack.io/media/2026/12/3bd0c9a4-getty-images-5sjdqfx79oc-unsplash-1024x682.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Neon" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/3bd0c9a4-getty-images-5sjdqfx79oc-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Vercel has patched a bug in its open source AI SDK that, under certain conditions, permitted a single chat request to stall unrelated requests on a Node.js server for several seconds before the application even called the underlying language model.&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8230;processing a 985 KB message containing 6,700 denied tool calls delayed an unrelated HTTP health check by over eight seconds.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Contributor &lt;a href="https://www.linkedin.com/in/nick--oates/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Nick Oates&lt;/a&gt; shared in a &lt;a href="https://github.com/vercel/ai/pull/26886" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;local benchmark published on GitHub&lt;/a&gt;, that processing a 985 KB message containing 6,700 denied tool calls delayed an unrelated HTTP health check by over eight seconds. Yet when the fix was in place, he found the delay fell to 197 milliseconds.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-denials-that-block-the-loop" class="wp-block-heading"&gt;Denials that block the loop&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The fix for this shipped Tuesday in SDK &lt;a href="https://github.com/vercel/ai/releases" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;versions 7.1.22 and 6.0.355&lt;/a&gt;. Now developers building &lt;a href="https://thenewstack.io/ai-coding-tools-in-2025-welcome-to-the-agentic-cli-era/" class="local-link"&gt;AI coding agents that run in the terminal&lt;/a&gt;, for example, can use the AI SDK to &lt;a href="https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;require a user&amp;rsquo;s approval&lt;/a&gt; before an agent deletes a file or runs a shell command. If the user declines, the SDK records the decision as part of the conversation.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;If the user declines, the SDK records the decision as part of the conversation.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Oates tested this by passing &lt;code&gt;originalMessages &lt;/code&gt;and an&lt;code&gt; onEnd&lt;/code&gt; callback to &lt;code&gt;toUIMessageStream()&lt;/code&gt;, prompting the SDK to replay the denials against a copy of the last assistant message before it called the model repeatedly. So whenever a request was then denied, &amp;nbsp;the SDK&amp;rsquo;s &lt;code&gt;processUIMessageStream() &lt;/code&gt;function had to then search the message all over again just to locate the corresponding tool call.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This was a complete waste as it meant a twofold increase in the number of tool calls in a single step that could result in nearly four times as much work! Not to mention, those searches also tied up the Node.js event loop and leaving unrelated requests to wait for the SDK to finish processing the denials.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-eight-seconds-zero-inference" class="wp-block-heading"&gt;Eight seconds, zero inference&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In the tests, a local Node.js server took 160 milliseconds to process a chat request. When Oates enabled chat persistence and sent the same request again, it took nearly 8.4 seconds. To eliminate inference latency as a factor, Oates had used a mock language model programmed to respond with a single word, &amp;ldquo;ok.&amp;rdquo;&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;To eliminate inference latency as a factor, Oates had used a mock language model programmed to respond with a single word, &amp;ldquo;ok.&amp;rdquo;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;h2 id="h-one-index-huge-payoff" class="wp-block-heading"&gt;One index, huge payoff&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On the same server, a routine health check, which had previously taken no more than 17 milliseconds, now took almost as long as the chat request itself. But with the &lt;a href="https://github.com/vercel/ai/pull/26886/files" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;introduction of an index&lt;/a&gt; that lets the SDK locate tool calls without repeatedly searching the message, the gap between the two runs narrowed to 23 milliseconds.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-how-common-in-production" class="wp-block-heading"&gt;How common in production?&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The benchmark offers very little indication, of just how frequently the problem might arise in production. All 6,700 denied tool calls came in a single step of an assistant message, a considerably different workload from that of an agent making the same number of calls over hundreds of exchanges.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/vercel-sdk-event-loop/"&gt;A single chat request stalled a Node.js health check for 8 seconds — before the AI model was even called&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Vercel fixed an AI SDK bug where replaying denied tool calls could freeze a Node.js server&amp;#039;s event loop for seconds before a single model call ran.</content:encoded>
+    </item>
+    <item>
+      <title>Should you still roll your own AI SRE?</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/diy-ai-sre-limits/</link>
+      <dc:creator>Frederic Lardinois</dc:creator>
+      <pubDate>Tue, 29 Dec 2026 17:28:17 +0000</pubDate>
+      <category>AI</category>
+      <category>Podcast</category>
+      <category>sponsor-chronosphere</category>
+      <category>Sponsored</category>
+      <category>sponsored-video</category>
+      <category>Video</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847527</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/6ec7538b-thumbnail-41-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack podcast, Palo Alto Networks&amp;#039; Cortex XCOR Sam Farid, senior engineering manager, and Nate Heinrich, principal product manager, revisit their recommendation that companies experiment with building their own AI site reliability engineers (SREs) before investing in commercial solutions." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/6ec7538b-thumbnail-41.jpg" /&gt;&lt;p&gt;Over the summer, Palo Alto Networks&amp;#8217; Cortex XCOR joined The New Stack podcast to argue that companies should try building&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/diy-ai-sre-limits/"&gt;Should you still roll your own AI SRE?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/6ec7538b-thumbnail-41-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack podcast, Palo Alto Networks&amp;#039; Cortex XCOR Sam Farid, senior engineering manager, and Nate Heinrich, principal product manager, revisit their recommendation that companies experiment with building their own AI site reliability engineers (SREs) before investing in commercial solutions." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/6ec7538b-thumbnail-41.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;Over the summer, Palo Alto Networks&amp;#8217; Cortex XCOR &lt;a href="https://thenewstack.io/ai-sre-root-cause-analysis/" class="local-link"&gt;joined &lt;em&gt;The New Stack&lt;/em&gt; podcast&lt;/a&gt; to argue that companies should try building a homebrew AI site reliability engineer (SRE) before buying one from a vendor. Given that the cybersecurity giant has an AI SRE on offer, the assertion was surprising.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Six months later, The New Stack welcomed Cortex XCOR&amp;rsquo;s Sam Farid, a senior engineering manager, and Nate Heinrich, a principal product manager, back to the show to ask if their advice has changed. Short answer: No.&lt;/p&gt;
+
+
+&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/qjGjSgBF0XU?si=X9qEzR_eF3ORxkAw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;Even more, Heinrich argued that off-the-shelf AI technology has improved so much since our last chat that &amp;ldquo;it is easier than ever to build [a] good AI SRE.&amp;rdquo;&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Heinrich explained that thanks to advances in reasoning, AI SREs need fewer guardrails to function properly, giving them more power out of the box. With Opus 5.5 and Claude Code, the product manager said, you can get all the way to a B, or perhaps a B- AI SRE with the tools you already pay for.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;But that&amp;#8217;s not good enough.&lt;/p&gt;
+
+
+&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/f613b76b-f5be-45b6-aa53-2ac27d6a8b51?dark=true"&gt;&lt;/iframe&gt;
+
+
+&lt;p class="wp-block-paragraph"&gt;Why not? Because humans have automated code generation faster than observability, Farid argued, meaning that the amount of work that an AI SRE can &amp;ndash; read: should &amp;ndash; take on is rapidly growing. And with more alerts firing than ever, Heinrich added, you need your AI SRE to handle not 80% of incoming fire, but something in the 90s. A DIY AI SRE probably won&amp;rsquo;t get you there.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The good news, Farid said, is that trust in AI systems is rising precisely as we need them to do more for us. Companies today are more likely to trust an AI SRE than they were before, perfect timing as their human site reliability staff are slowly sinking into the surf.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Looking ahead, that trust will become all the more critical. The race to patch software amid a deluge of exploit discovery is doing no favors for any tech company&amp;rsquo;s SLA.&amp;nbsp;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Do we think that the trend will reverse? Probably not, for a while at least. So AI SREs will become an increasingly critical component in our collective cybersecurity stack for the foreseeable future. If we want to access our files, friends, and finances, that is.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;At the end of the episode, Farid and Heinrich shared a few predictions for the new year to close out our time together, and I think you&amp;rsquo;ll want to hear what the pair had to say about where agents are going and what impact their evolution will have on SaaS companies!&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/diy-ai-sre-limits/"&gt;Should you still roll your own AI SRE?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Palo Alto Networks’ Cortex XCOR says it&amp;#039;s easier than ever to build your own AI SRE with tools like Claude Code. But as alerts pile up, a B-minus agent may not cut it.</content:encoded>
+    </item>
+    <item>
+      <title>OpenCode 2.7 changes what AI agents can do even when shell access is blocked</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/opencode-code-mode-api/</link>
+      <dc:creator>Amanda Caswell</dc:creator>
+      <pubDate>Tue, 29 Dec 2026 17:26:10 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>API Management</category>
+      <category>Developer tools</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847556</guid>
+      <description>&lt;img width="1024" height="724" src="https://cdn.thenewstack.io/media/2026/12/19c33d22-milhad-67peepejqic-unsplash-1024x724.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration of man standing in front of several locked doors" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/19c33d22-milhad-67peepejqic-unsplash-scaled.jpg" /&gt;&lt;p&gt;Anomaly is the company behind an open source AI coding agent called OpenCode, which introduced on Tuesday, a new permission&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/opencode-code-mode-api/"&gt;OpenCode 2.7 changes what AI agents can do even when shell access is blocked&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="724" src="https://cdn.thenewstack.io/media/2026/12/19c33d22-milhad-67peepejqic-unsplash-1024x724.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration of man standing in front of several locked doors" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/19c33d22-milhad-67peepejqic-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Anomaly is the company behind an open source AI coding agent called OpenCode, which introduced on Tuesday, a new permission that lets AI agents call OpenCode&amp;rsquo;s own API even when developers have disabled shell access. &lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The permission they are calling, &lt;code&gt;opencode_api,&lt;/code&gt; shipped with &lt;a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;OpenCode 2.7.0 &lt;/a&gt;and governs which API endpoints an agent can access through scripts it writes and executes in OpenCode&amp;rsquo;s Code Mode. For example, an agent with shell access disabled can still cancel a background job or even disconnect an MCP server. This, however, depends on how its API permissions are configured. &lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;&amp;#8230;an agent with shell access disabled can still cancel a background job or even disconnect an MCP server.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For example, an agent with shell access disabled can still cancel a background job or even disconnect an MCP server. In the release notes, OpenCode&amp;rsquo;s maintainers suggest users add on an &lt;code&gt;opencode_api&lt;/code&gt; rule to existing configurations that restrict shell access. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Users could also run custom agents with limited permissions, depending. &lt;/p&gt;
+
+
+
+&lt;h2 id="h-how-opencode-s-new-api-permissions-work" class="wp-block-heading"&gt;&lt;strong&gt;How OpenCode&amp;rsquo;s new API permissions work &lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Code Mode is the result of OpenCode&amp;#8217;s architecture overhaul from version 2.0. Code Mode now lets models write and run scripts that combine many operations in a single tool call. In OpenCode 2.7, those scripts can use JavaScript&amp;rsquo;s &lt;code&gt;fetch()&lt;/code&gt; function to call OpenCode&amp;rsquo;s own API through an internal &lt;code&gt;opencode://&lt;/code&gt; URL. The API exposes a defined set of endpoints for tasks which could include checking running jobs, retrieving MCP resources, and the management of MCP connections.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company also retired the standalone &lt;code&gt;webfetch&lt;/code&gt; tool so scripts now use &lt;code&gt;fetch()&lt;/code&gt; for external web requests, which are still governed by the &lt;code&gt;webfetch&lt;/code&gt; permission. Requests to OpenCode&amp;rsquo;s internal API use the new &lt;code&gt;opencode_api&lt;/code&gt; permission.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Anomaly disables API access by default for its built-in Plan agent, which developers use to explore a codebase and plan changes before implementation.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Developers can set rules by HTTP method and endpoint. A rule can allow &lt;code&gt;GET /api/session&lt;/code&gt; so an agent can list existing sessions while denying &lt;code&gt;POST /api/session&lt;/code&gt; to prevent it from creating new ones. A blanket rule denying all permissions also blocks internal API calls. Anomaly disables API access by default for its built-in Plan agent, which developers use to explore a codebase and plan changes before implementation.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-subagents-now-wait-for-background-jobs" class="wp-block-heading"&gt;Subagents now wait for background jobs&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The release also addresses a coordination issue that could leave a parent agent unaware of the outcome of work it had delegated.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A subagent given the task to modify code and run a test suite, for example, used to be able to launch the tests in the background and report back to its parent agent before the results were in.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;With version 2.7, subagents wait for background jobs to finish by default, before reporting back. Developers can make exceptions for long-running processes, such as development servers, by setting &lt;code&gt;persistent: true&lt;/code&gt;.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;Known as compaction checkpoints, now those summaries include a record of active subagents along with background jobs. &lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company, in addition, changed how OpenCode tracks unfinished work within a lengthy coding session as it approaches the model&amp;rsquo;s context limit and the tool summarizes earlier interactions to make room for new ones. Known as compaction checkpoints, now those summaries include a record of active subagents along with background jobs. This lets the model identify outstanding work when it resumes with the condensed conversation.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Both changes were available previously behind experimental feature flags, but the company removed in version 2.7. The release does not address those flags in existing configurations, even when developers have explicitly set them to &lt;code&gt;false&lt;/code&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/opencode-code-mode-api/"&gt;OpenCode 2.7 changes what AI agents can do even when shell access is blocked&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>OpenCode 2.7.0 adds an opencode_api permission that lets Code Mode scripts call part of the coding agent&amp;#039;s internal API without full shell access.</content:encoded>
+    </item>
+    <item>
+      <title>Claude Opus 5.6 vs. Fable 5.2: Anthropic says Opus is the better coder now, so we tested it</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/claude-opus-vs-fable/</link>
+      <dc:creator>Jessica Wachtel</dc:creator>
+      <pubDate>Tue, 29 Dec 2026 16:30:00 +0000</pubDate>
+      <category>AI</category>
+      <category>AI Models</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847534</guid>
+      <description>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/7ebb29ba-anthropic-claude-wide-shot-booth-at-awsreinvent-2026-las-vegas-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/7ebb29ba-anthropic-claude-wide-shot-booth-at-awsreinvent-2026-las-vegas-scaled.jpg" /&gt;&lt;p&gt;Last month, I tested Anthropic’s Claude Fable 5.2 against Claude Opus 5.5. They got nearly the same scores, even though&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-opus-vs-fable/"&gt;Claude Opus 5.6 vs. Fable 5.2: Anthropic says Opus is the better coder now, so we tested it&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="768" src="https://cdn.thenewstack.io/media/2026/12/7ebb29ba-anthropic-claude-wide-shot-booth-at-awsreinvent-2026-las-vegas-1024x768.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/7ebb29ba-anthropic-claude-wide-shot-booth-at-awsreinvent-2026-las-vegas-scaled.jpg" /&gt;&lt;p class="wp-block-paragraph"&gt;Last month, I tested Anthropic’s Claude Fable 5.2 against Claude Opus 5.5. They got &lt;a href="https://thenewstack.io/claude-fable-5-2-vs-opus-5-5/" class="local-link"&gt;nearly the same scores&lt;/a&gt;, even though Fable 5.2 cost almost four times as much. Last week, Anthropic released &lt;a href="https://thenewstack.io/anthropic-opus-sonnet-5-6/" class="local-link"&gt;Claude Opus 5.6&lt;/a&gt;, and it &lt;a href="https://thenewstack.io/claude-opus-5-6-tested/" class="local-link"&gt;beat Opus 5.5&lt;/a&gt; in overall accuracy, cost, and time.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Fable 5.2 is widely considered Anthropic’s “best” model. But Anthropic’s marketing now says Opus 5.6 is the better coder. The company also told The New Stack that Fable 5.2 continues to do very well on open-ended work.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On FrontierCode 2.0, a benchmark from Cognition that grades whether a model’s code is good enough for an open-source project’s maintainers to merge, Anthropic has Opus 5.6 at 57.6% and Fable 5.2 at 50.2%.&lt;/p&gt;
+
+
+
+&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;I wanted to see how the improved Opus 5.6 compares to Fable 5.2 in real developer work.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This gap is larger than the one I found in my round of Fable 5.2 vs Opus 5.5 testing. That makes sense since we already found that Opus 5.6 is a higher-performing model than Opus 5.5. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I wanted to see how the improved Opus 5.6 compares to Fable 5.2 in real developer work.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-the-tests" class="wp-block-heading"&gt;The tests&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I used the same three tests from last week’s Opus comparison. I already had Opus 5.6’s results, so I only ran Fable 5.2 this time, once on each test at its default settings through Anthropic’s API. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I made one change to the scoring. Last week, Opus 5.6 found real problems on the code review test that I hadn’t planted, and I had no way to give it credit. This time, a model earns a point for each extra problem I can confirm, so Opus 5.6’s score on that test is higher here than it was last week.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As before, I ran Claude Haiku 4.5 on each test first to make sure it was hard enough.&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Fix real bugs v2 (71 points)&lt;/strong&gt; – I undid 21 real bug fixes in &lt;a href="https://github.com/networkx/networkx" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;NetworkX&lt;/a&gt;, an open-source Python library for working with graphs, and asked each model to fix them again, giving it only one example per bug. Haiku 4.5 scored 33.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Code review (no maximum)&lt;/strong&gt; – I re-created 25 known problems in &lt;a href="https://github.com/Textualize/rich" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Rich&lt;/a&gt;, an open-source Python library that formats text in the terminal. I asked each model to review the code and identify/ report the problems without fixing anything. Points were won by reporting real issues and lost by reporting fake ones. Haiku 4.5 scored 4.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Design match (200 points)&lt;/strong&gt; – Each model got an unstyled web page and six screenshots of how it should look. Models had to write the CSS to match, without being able to open the page and see the result. Haiku 4.5 scored 47.6.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 id="h-fix-real-bugs-v2" class="wp-block-heading"&gt;Fix real bugs v2&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Fable 5.2 fixed one more bug than 5.6, giving it the higher score. With 14 issues completely solved, Fable 5.2 scored 56 to Opus 5.6’s 54. Neither model solved all the bugs, but neither broke anything along the way.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The two models differed mainly in how much they tested their own fixes. Opus 5.6 reran the project’s tests 17 times, and about 10 times it made up new test cases to try its fixes on. Fable 5.2 reran the project’s tests 60 times and made up new test cases about 30 times. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Even with the extra testing, Fable 5.2 still reported all 21 bugs as fixed when 14 were, which is something I’ve seen from most models on my bug tests, including Opus 5.6. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This test gives each model one example of every bug, and the models almost always get that example working. But the example seems to throw them off, because in most cases they fix what I showed them and stop there, without tracking down the bug’s root cause.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Fable 5.2’s extra testing shows up as time spent, tokens used, and a cost about 5x that of 5.6.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Opus 5.6&lt;/strong&gt;: 28 turns, 2,855,352 in, 65,774 out (35,096 reasoning), $4.75, 890 s.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Fable 5.2&lt;/strong&gt;: 260 turns, 25,932,203 in, 258,074 out (178,220 reasoning), $24.68, 4,722 s.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 id="h-code-review" class="wp-block-heading"&gt;Code review&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Opus 5.6 scored 45.5 while Fable 5.2 scored 36.5, but this one needs some explaining because the two models were good at different things.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Last week, Opus 5.6 found 26 real problems in Rich that I didn’t plant, and I said I’d build that into the scoring going forward. I did. A model now gets a point for every extra problem I can confirm, and that’s the reason Opus 5.6 won this test by such a large margin.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;If I’d only counted the problems I planted, Fable 5.2 would have won, and it wouldn’t have been close. Fable 5.2 found 23 of the 25. Opus 5.6 found 13. But Fable 5.2 only turned up two extra problems, compared with 26 for Opus 5.6. Neither model reported anything fake (which is also great news).&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;These results make both models different kinds of reviewers. Fable 5.2 was much better at catching the problems I’d just put into the code, which is what you’d want if you were checking whether a recent change broke something. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Opus 5.6 looked at more of the project and found problems that had been there all along. I can’t say one is better than the other, because it depends on what you need the review for. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Keeping with the trend of all my other tests using Fable, 5.2 was slower, used more tokens, and cost a lot more.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Opus 5.6&lt;/strong&gt;: 22 turns, 2,258,010 in, 89,018 out (58,958 reasoning), $5.60, 840 s.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Fable 5.2&lt;/strong&gt;: 140 turns, 13,702,332 in, 177,398 out (124,148 reasoning), $14.55, 1,926 s.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h3 id="h-design-match" class="wp-block-heading"&gt;Design match&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This is the first test with a clear winner, with Opus 5.6 scoring 198.2 to Fable 5.2’s 190.1. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Out of the 3,942 places I measured, Opus 5.6 was off in 35 and Fable 5.2 was off in 195. Most of what Fable 5.2 got wrong was text that came out the wrong size.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;What surprised me the most is how hard 5.2 worked to get there. It spent more than 300,000 tokens reasoning about the screenshots, about 12 times what 5.6 spent, and its page still ended up further from the design.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Last week I mentioned that 5.6 noticed Chrome was installed on my machine and left it alone, since I’d told it to work from the screenshots. 5.2 noticed Chrome too, but it tried to open it once to check its page. My setup blocked that, and 5.2 stopped there and told me what it had done in its final report.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;All 5.2’s extra reasoning came at a cost. 5.2 was more than 15 times more expensive and took nine times as long to complete the work.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The numbers:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Opus 5.6&lt;/strong&gt;: 10 turns, 514,093 in, 40,526 out (25,725 reasoning), $1.42, 438 s.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Fable 5.2&lt;/strong&gt;: 92 turns, 8,929,670 in, 351,878 out (302,304 reasoning), $22.09, 3,957 s.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2 id="h-results" class="wp-block-heading"&gt;Results&lt;/h2&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Claude Opus 5.6&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Claude Fable 5.2&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Claude Haiku 4.5&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Fix real bugs v2 (71 points)&lt;/td&gt;&lt;td&gt;54&lt;/td&gt;&lt;td&gt;56&lt;/td&gt;&lt;td&gt;33&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Code review (no maximum)&lt;/td&gt;&lt;td&gt;45.5&lt;/td&gt;&lt;td&gt;36.5&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Design match (200 points)&lt;/td&gt;&lt;td&gt;198.2&lt;/td&gt;&lt;td&gt;190.1&lt;/td&gt;&lt;td&gt;47.6&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Total score&lt;/td&gt;&lt;td&gt;297.7&lt;/td&gt;&lt;td&gt;282.6&lt;/td&gt;&lt;td&gt;84.6&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Turns&lt;/td&gt;&lt;td&gt;60&lt;/td&gt;&lt;td&gt;492&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Tokens in&lt;/td&gt;&lt;td&gt;5,627,455&lt;/td&gt;&lt;td&gt;48,564,205&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Tokens out&lt;/td&gt;&lt;td&gt;195,318&lt;/td&gt;&lt;td&gt;787,350&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Cost&lt;/td&gt;&lt;td&gt;$11.77&lt;/td&gt;&lt;td&gt;$61.31&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Time&lt;/td&gt;&lt;td&gt;2,168 s&lt;/td&gt;&lt;td&gt;10,605 s&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Fable 5.2 did more “work” than Opus 5.6 on every test, but the extra effort didn’t translate to a higher overall score. Opus 5.6 finished ahead in total and completed all three tests for less than a fifth of the cost.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-what-do-i-think" class="wp-block-heading"&gt;What do I think&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I wanted to see how the improved Opus 5.6 compares to Fable 5.2 in real developer work, and it more than held its own. It finished ahead overall and did the work for a fraction of the cost, so for everyday coding it’s the model I’d reach for first. Opus 5.6’s scores weren’t perfect, so always check the work, especially when you’re trying out a new model.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That doesn’t mean there’s no place for Fable 5.2. It tested its own work far more than Opus 5.6 did, and it caught issues that Opus 5.6 missed. It could be a pretty decent second check on Opus 5.6’s work.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-opus-vs-fable/"&gt;Claude Opus 5.6 vs. Fable 5.2: Anthropic says Opus is the better coder now, so we tested it&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>We ran Claude Opus 5.6 and Fable 5.2 through three coding tests. Opus won overall for under a fifth of the cost, but Fable caught bugs it missed.</content:encoded>
+    </item>
+    <item>
+      <title>Meet Blood, the new programming language from the company behind OpenCode</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/opencode-blood-web-framework/</link>
+      <dc:creator>Ritoban Mukherjee</dc:creator>
+      <pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
+      <category>Developer tools</category>
+      <category>Programming Languages</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847536</guid>
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/41e83a37-screenshot-tool-20261229205148-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Blood home page by Anomaly" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/41e83a37-screenshot-tool-20261229205148.png" /&gt;&lt;p&gt;Blood, Anomaly’s new programming language, now has an experimental web framework that compiles to WebAssembly. &lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/opencode-blood-web-framework/"&gt;Meet Blood, the new programming language from the company behind OpenCode&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/41e83a37-screenshot-tool-20261229205148-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Blood home page by Anomaly" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/41e83a37-screenshot-tool-20261229205148.png" /&gt;&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&lt;a href="https://anoma.ly/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Anomaly&lt;/a&gt;, the YC-backed startup behind OpenCode, is building an experimental web framework&lt;/strong&gt; that lets developers create interactive websites without writing any JavaScript. Instead, they write everything in Blood, the company’s new programming language.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Blood itself is a general-purpose language. The web framework lives in a &lt;a href="https://github.com/anomalyco/blood-web" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;separate GitHub repository&lt;/a&gt;, where the first commit is dated Dec. 26. And while the web framework is currently experimental, it offers an early peek for frontend developers into a web without React or Solid. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Dax Raad, a co-founder of Anomaly, &lt;a href="https://x.com/thdxr/status/2137296405991436303" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;said on X on Sunday&lt;/a&gt; that he used the framework to port Blood’s own website, without writing any JavaScript himself.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Blood is designed to be memory-safe and compiles to WebAssembly, along with native binaries for macOS (Apple Silicon), Linux, and, experimentally, Windows.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-opencode-team-announces-blood-a-new-open-source-programming-language" class="wp-block-heading"&gt;OpenCode team announces Blood, a new open-source programming language&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Kit Langton, a developer working on the OpenCode team at Anomaly, announced Blood &lt;a href="https://x.com/kitlangton/status/2135472599459320165" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;in November&lt;/a&gt;. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On Dec. 22, Anomaly released the programming language under an MIT license on GitHub. The project has since accumulated &lt;a href="https://github.com/anomalyco/blood" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;20,000+ stars&lt;/a&gt; and over 300 comments on a &lt;a href="https://news.ycombinator.com/item?id=51013015" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Hacker News thread&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Like Rust, Blood performs memory safety checks during code compilation to avoid running garbage collection in the background like JavaScript. At the same time, it avoids forcing developers to write Rust’s lifetime annotations by working out those relationships by itself during compilation. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The company describes the project’s current status as early pre-alpha. However, &lt;a href="https://x.com/thdxr/status/2135473786283495887" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Raad has said&lt;/a&gt; that this is more than an “experimental project” for the company because everything that Anomaly builds from now on — including CLIs, video games, and media production tools — will be coded using Blood. &lt;/p&gt;
+
+
+
+&lt;h2 id="h-how-blood-s-web-framework-compares-with-react-and-solid" class="wp-block-heading"&gt;How Blood’s web framework compares with React and Solid&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Static content ships as plain HTML, while common interactions like tabs and copy buttons run on the framework’s own JavaScript. Components with custom logic, called ‘islands,’ compile to WebAssembly but still rely on that JavaScript to update the page.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;TNS reviewed the project’s source code on GitHub and found that Blood’s web framework includes about 4,500 lines of pre-written JavaScript (as of Dec. 29). Some of this code gets sent to web browsers when loading pages with interactive elements like tabs, copy buttons, or more complex interactions. However, developers still don’t have to write any JavaScript themselves.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On Monday, Dec. 28, Raad shared early test results comparing Blood’s performance against React and Solid when executing tasks within a JavaScript Framework Benchmark-style HTML table on Chrome 159. He conceded that memory consumption was the “main downside,” grading the performance “roughly between Solid and React 19.”&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;div class="table-scroll-wrap"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Test&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Blood&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;React 19&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Solid&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Create 1,000 rows&lt;/td&gt;&lt;td&gt;5.1 ms&lt;/td&gt;&lt;td&gt;5.8 ms&lt;/td&gt;&lt;td&gt;2.4 ms&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Create 10,000 rows&lt;/td&gt;&lt;td&gt;45 ms&lt;/td&gt;&lt;td&gt;125 ms&lt;/td&gt;&lt;td&gt;20 ms&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Memory at 10,000 rows&lt;/td&gt;&lt;td&gt;45 MB&lt;/td&gt;&lt;td&gt;31 MB&lt;/td&gt;&lt;td&gt;20 MB&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That said, there are a &lt;a href="https://github.com/anomalyco/blood/blob/dev/.github/SECURITY.md#what-blood-does-and-doesnt-protect" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;few caveats&lt;/a&gt; to be aware of. On GitHub, the web framework’s read-me notes that it has no built-in web server or hot reload as of yet. Anomaly also warns that early versions of the programming language “will change a lot, with no backward compatibility before 1.0.” &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Anomaly also cautions against using Blood’s cryptography and TLS code in production, because neither has been audited independently at the current stage. It notes that the ownership checker also has known gaps and accepts some unsafe programs.&lt;/p&gt;
+
+
+
+&lt;h2 id="h-why-are-ai-companies-rethinking-programming-languages" class="wp-block-heading"&gt;Why are AI companies rethinking programming languages?&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Mere days before Blood’s release, Anthropic announced &lt;a href="https://thenewstack.io/anthropic-rattle-verified-language/" class="local-link"&gt;Rattle&lt;/a&gt;, another Rust-like programming language designed to self-verify AI-generated code before generating an executable. Meanwhile, Vercel Labs &lt;a href="https://github.com/vercel-labs/zerolang" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;introduced Zero&lt;/a&gt; as a dedicated programming language for AI agents.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;SpaceX, on the other hand, chose to fall back to older programming languages when rebuilding the Python-based software behind Grok. “All high-performance software at SpaceX and Tesla is C/C++,” CEO &lt;a href="https://x.com/elonmusk/status/2136999973866897692" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Elon Musk said&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;While these approaches may contrast with each other on the surface, they point to the same underlying reason. AI has made it easier to write complex code faster, meaning that the learning curve underpinning a programming language no longer matters as much as it once did. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That leaves more room to prioritize speed and safety checks, which often take precedence in agentic workflows. Joe Doliner, a systems engineer at SpaceX’s AI arm and xAI, put it even more bluntly &lt;a href="https://x.com/jdoliner" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;on X&lt;/a&gt;: “Code is cheap now.”&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/opencode-blood-web-framework/"&gt;Meet Blood, the new programming language from the company behind OpenCode&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>Blood, Anomaly’s new programming language, now has an experimental web framework that compiles to WebAssembly.</content:encoded>
+    </item>
+    <item>
+      <title>What comes after the IDE?</title>
+      <link>https://web.archive.org/web/https://thenewstack.io/future-ide-coding-agents/</link>
+      <dc:creator>Frederic Lardinois</dc:creator>
+      <pubDate>Tue, 29 Dec 2026 15:30:00 +0000</pubDate>
+      <category>AI</category>
+      <category>AI Agents</category>
+      <category>Developer tools</category>
+      <category>Software Development</category>
+      <guid isPermaLink="false">https://thenewstack.io/?p=22847523</guid>
+      <description>&lt;img width="1024" height="569" src="https://cdn.thenewstack.io/media/2026/12/c557d2b4-x-technology-kqsbfms4mqq-unsplash-1024x569.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/c557d2b4-x-technology-kqsbfms4mqq-unsplash-scaled.jpg" /&gt;&lt;p&gt;Two years ago, AI coding tools were still mostly relegated to autocomplete and a chat pane in an IDE like&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/future-ide-coding-agents/"&gt;What comes after the IDE?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</description>
+      <content:encoded>&lt;img width="1024" height="569" src="https://cdn.thenewstack.io/media/2026/12/c557d2b4-x-technology-kqsbfms4mqq-unsplash-1024x569.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/c557d2b4-x-technology-kqsbfms4mqq-unsplash-scaled.jpg" /&gt;
+&lt;p class="wp-block-paragraph"&gt;Two years ago, AI coding tools were still mostly relegated to autocomplete and a chat pane in an IDE like VS Code. The arrival of agentic coding tools like Claude Code quickly changed the way many developers work &amp;#8212; and, crucially, where they do that work.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Over the course of 2026, we got a bit of a preview of what the future may hold for IDEs.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In April, for example, Cursor (&lt;a target="_blank" rel="noopener" href="https://thenewstack.io/spacex-cursor-grok-build/" class="local-link"&gt;now part of SpaceX&amp;#8217;s Grok Build&lt;/a&gt;) &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/cursor-3-demotes-ide/" class="local-link"&gt;turned the IDE into a fallback&lt;/a&gt; and put an agent management console front and center instead. And that same month, Roo Code &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/roo-code-cloud-ides-ai-coding/" class="local-link"&gt;pivoted to a cloud-based agent&lt;/a&gt; and said IDEs aren&amp;#8217;t the future of coding.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Not everybody is quite ready to completely bury the IDE yet, though. In August, Google &lt;a href="https://thenewstack.io/google-antigravity-ide-extensions/" target="_blank" rel="noopener" class="local-link"&gt;brought its Antigravity agents to VS Code, JetBrains, and Zed&lt;/a&gt;, for example. And while JetBrains now says the IDE &amp;#8220;as most people think of it, is going away,&amp;#8221; it&amp;#8217;s &lt;a href="https://thenewstack.io/jetbrains-agentic-sdlc-announcement/" target="_blank" rel="noopener" class="local-link"&gt;building a new one&lt;/a&gt; for working with agents.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;But agentic coding tools also kept improving, and as developers adopted them, they often ended up managing multiple sessions in parallel instead of waiting for each individual agent to finish a job. But what should working with multiple agents look like?&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;OpenAI took an early stab at this in February with the launch of its &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/openais-codex-desktop-app-is-all-about-managing-agents/" class="local-link"&gt;Codex desktop app&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In the fall, Google added a /swarm command to Antigravity that splits one job among several agents, while Cursor &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/cursor-google-multiplayer-swarm/" class="local-link"&gt;let teammates&amp;#8217; agents talk to each other&lt;/a&gt;. At Cognition, CEO Scott Wu estimates that about 90% of the company&amp;#8217;s internal Devin usage &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/cognition-devin-automated-engineering/" class="local-link"&gt;is now automated in some form&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Most people we talked to expect we&amp;#8217;ll see much more of this in 2027.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Thanks to David Eastman, Nick Lucchesi, and Jennifer Riggins for collecting these predictions.&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;h2 id="h-zach-lloyd-founder-and-ceo-warp" class="wp-block-heading"&gt;&lt;a target="_blank" rel="noopener external nofollow" href="https://www.linkedin.com/in/zachlloyd" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Zach Lloyd&lt;/a&gt;, founder and CEO, Warp&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;A year from now, the development environment will no longer be at the center of software development.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For decades, writing code has meant working inside a dedicated environment: the terminal, the IDE, or most recently the ADE.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As agents take on more of the work, developers will spend less time working inside dedicated interfaces and more time building and managing fleets of cloud agents that operate as shared infrastructure. Rather than bringing work into an environment where agents can access it, agents will go where the work already happens and the context already lives.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;&lt;a target="_blank" rel="noopener external nofollow" href="https://www.linkedin.com/in/pia-nilsson-02b47b1/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Pia Nilsson&lt;/a&gt;, senior director of engineering, Spotify&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;I think remote sessions are the future. Today we&amp;#8217;re running many of our sessions on our laptops, that&amp;#8217;s not scalable. Companies need to go to the agent runtimes in the cloud.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;AI done right helps companies 2-3x their throughput already. Spotify is an example of this. However, to take that next leap, I believe companies need to change how we work, not just do the work we used to with agents.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The next step will be to move the work to the cloud. But in order to do so, we need to understand what automations and workflows should be carried out continuously on the product, like self-healing systems, agents on call, and tech health improvements of the fleet. The AI vendors are offering agent runtimes, and I think we&amp;#8217;ll see more companies in that space.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;&lt;a target="_blank" rel="noopener external nofollow" href="https://www.linkedin.com/in/vaibhavs10/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Vaibhav &amp;#8220;VB&amp;#8221; Srivastav&lt;/a&gt;, developer experience and community lead for EMEA, OpenAI&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;By the end of 2027, I think it&amp;#8217;ll be common for one developer to take on a project that needs a whole engineering team today. You can already run several coding agents in parallel, but keeping them in sync is often a job in itself.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Next year, I expect us to be delegating entire projects to teams of persistent agents that can organise themselves, learn from each other and work towards a shared goal for weeks at a time.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;What becomes particularly interesting is how we steer these teams. A decision you make in the first week of a project should still inform how your agents approach a problem a month later. When you change direction, the entire team should be able to adapt without you having to explain everything all over again.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Today, most of our interactions with AI start with us asking it to do something.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;By the end of 2027, I think trusted agents working within boundaries we set will start more of those conversations. They might spot a problem, explore a few solutions and bring the options back to us when there&amp;#8217;s a decision to make. Now imagine what happens when you bring together a group of developers, each able to work this way. I think the biggest change will be in which projects they&amp;#8217;re willing to start.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;&lt;a target="_blank" rel="noopener external nofollow" href="https://www.linkedin.com/in/luzin/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Vlad Luzin&lt;/a&gt;, CTO and co-founder, BAND&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;By the end of 2027, we&amp;#8217;ll look back at the way we&amp;#8217;re building multi-agent systems today and wonder why we thought developers needed to anticipate every conversation two intelligent agents might have.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Today, most multi-agent systems are still largely deterministic in their architecture, even if the agents themselves aren&amp;#8217;t. Developers define the workflows, assign roles, establish dependencies and determine how information moves between agents, which works reasonably well until the agents encounter something their developers didn&amp;#8217;t anticipate.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A year from now, I expect agents built on different frameworks, running on different models and owned by different teams to be able to discover one another, exchange context, negotiate responsibilities and adapt their collective approach as the work unfolds. That will fundamentally change what developers are responsible for building. They&amp;#8217;ll spend considerably less time defining how agents should collaborate and considerably more time defining the boundaries within which they&amp;#8217;re allowed to do so, including identity, permissions, accountability and observability.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;We&amp;#8217;ll see this first in software factories, where engineering organizations are already putting teams of agents to work on real engineering workloads, from customer escalations to backlog and maintenance work. The factories that succeed will be built on a collaboration layer that isn&amp;#8217;t tied to any single agent, model or framework, so teams can swap in a better coding agent, add a specialist or move agents to a new environment without rebuilding the factory&amp;#8217;s foundations. Collective intelligence will be the next big breakthrough, and software factories are where it will prove itself first.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;&lt;a target="_blank" rel="noopener external nofollow" href="https://www.linkedin.com/in/dbindra/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Dilpreet Bindra&lt;/a&gt;, senior director of engineering, VMware Cloud Foundation, Broadcom&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;I think the agentic-based problem-solving that we&amp;#8217;re going to see is going to become very, very interesting. &amp;hellip; I run agents at home. I can sit in front of a system and prompt my way to success, or I can give a very thoughtful workflow and a very thoughtful problem to an agent and see a result just materialize.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;I think that&amp;#8217;s the way the world is moving, too. And this new graphing-based workflow definition for agents is going to be, I think, the way that things are going to go. &amp;hellip; having the workflow define all the checks and balances that you want the agent to go through to be able to complete a task.&amp;#8221;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading"&gt;&lt;a target="_blank" rel="noopener external nofollow" href="https://www.linkedin.com/in/mitaliparthasarathy/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Mitali Parthasarathy&lt;/a&gt;, director of engineering, Yelp&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&amp;#8220;I&amp;#8217;m pushing for proactive, autonomous agentic development workflows from our phones at Yelp!&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The future of work is going to be approving/merging PRs, starting builds, doing investigations by chatting with an agent in a regular chat flow imo. The more context and integrations we build in, the more proactive our agents can be about alerting us about things before they become a problem.&amp;#8221;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://thenewstack.io/future-ide-coding-agents/"&gt;What comes after the IDE?&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+      <content:encoded>The IDE is losing its spot at the center of coding. Leaders from Warp, Spotify, OpenAI, and others predict how developers will work with agents in 2027.</content:encoded>
+    </item>
+    <item>
       <title>Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight.</title>
       <link>https://web.archive.org/web/https://thenewstack.io/claude-generated-ci-checks/</link>
       <dc:creator>Amanda Caswell</dc:creator>
       <pubDate>Mon, 28 Dec 2026 22:18:29 +0000</pubDate>
       <category>AI</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22847515</guid>
-      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/dda1616d-imkara-visual-euloim1zo1s-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark desk overnight with glow of computer" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" fetchpriority="high" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/dda1616d-imkara-visual-euloim1zo1s-unsplash-scaled.jpg" /&gt;&lt;p&gt;Claude Code creator Boris Cherny prompted Claude to review a project&amp;#8217;s entire bug history and to write CI checks that&lt;/p&gt;
+      <description>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/dda1616d-imkara-visual-euloim1zo1s-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark desk overnight with glow of computer" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/dda1616d-imkara-visual-euloim1zo1s-unsplash-scaled.jpg" /&gt;&lt;p&gt;Claude Code creator Boris Cherny prompted Claude to review a project&amp;#8217;s entire bug history and to write CI checks that&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-generated-ci-checks/"&gt;Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
-      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/dda1616d-imkara-visual-euloim1zo1s-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark desk overnight with glow of computer" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/dda1616d-imkara-visual-euloim1zo1s-unsplash-scaled.jpg" /&gt;
+      <content:encoded>&lt;img width="1024" height="683" src="https://cdn.thenewstack.io/media/2026/12/dda1616d-imkara-visual-euloim1zo1s-unsplash-1024x683.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Dark desk overnight with glow of computer" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/dda1616d-imkara-visual-euloim1zo1s-unsplash-scaled.jpg" /&gt;
 &lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Claude Code creator &lt;a href="https://www.linkedin.com/in/bcherny/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Boris Cherny&lt;/a&gt; prompted Claude to review a project&amp;rsquo;s entire bug history and to write &lt;/strong&gt;CI checks that would have prevented 90% of past bugs and regressions. The prompt, which Cherny &lt;a href="https://x.com/bcherny/status/2136639215517786301" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;shared on X&lt;/a&gt; Friday, shows how he told the agent to favor simple solutions like type checks and lint rules to remain effective even &amp;nbsp;as the codebase evolved.&lt;/p&gt;
 
 
@@ -134,7 +824,7 @@
       <category>Open Source</category>
       <category>Security</category>
       <guid isPermaLink="false">https://thenewstack.io/?p=22847481</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/9e53026f-allison-saeng-p41rhm6ivjo-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Multiple eyes surrounding the laptop illustrating vulnerabilities." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9e53026f-allison-saeng-p41rhm6ivjo-unsplash-1-scaled.jpg" /&gt;&lt;p&gt;In the nearly three months since OpenSSH 10.6 came out, the project&amp;#8217;s maintainers say they&amp;#8217;ve committed more changes to the&lt;/p&gt;
+      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/9e53026f-allison-saeng-p41rhm6ivjo-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Multiple eyes surrounding the laptop illustrating vulnerabilities." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9e53026f-allison-saeng-p41rhm6ivjo-unsplash-1-scaled.jpg" /&gt;&lt;p&gt;In the nearly three months since OpenSSH 10.6 came out, the project&amp;#8217;s maintainers say they&amp;#8217;ve committed more changes to the&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/openssh-ai-vulnerability-scanner/"&gt;OpenSSH packed more than a year’s worth of changes into 10 weeks — with help from AI&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </description>
       <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/9e53026f-allison-saeng-p41rhm6ivjo-unsplash-1-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Multiple eyes surrounding the laptop illustrating vulnerabilities." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/9e53026f-allison-saeng-p41rhm6ivjo-unsplash-1-scaled.jpg" /&gt;
@@ -3143,753 +3833,6 @@ python -m unittest -v test_agent_kill_switch.py
 &lt;p&gt;The post &lt;a href="https://thenewstack.io/acquisition-data-debt-ai/"&gt;Your AI agents don&amp;#8217;t know about the hidden data debt of an acquisition&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
 </content:encoded>
       <content:encoded>Hidden data debt from acquisitions can trip up AI agents. Learn how to audit, unify, and turn inherited data into real business value.</content:encoded>
-    </item>
-    <item>
-      <title>Inference providers were caught exposing user prompts. So OpenRouter is now planting canary credentials to catch leaks.</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/openrouter-canary-tokens-zdr/</link>
-      <dc:creator>Paul Sawers</dc:creator>
-      <pubDate>Tue, 22 Dec 2026 08:00:56 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Infrastructure</category>
-      <category>Compliance</category>
-      <category>Security</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847297</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/94a4146f-naila-conita-_enl-oaqx7u-unsplash-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration of a laptop with documents, a magnifying glass, a checkmark and a cross, representing digital security and verification." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/94a4146f-naila-conita-_enl-oaqx7u-unsplash-scaled.png" /&gt;&lt;p&gt;OpenRouter has revealed that it&amp;#8217;s now sending test prompts containing trackable credentials and links to all 1,436 inference endpoints on&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/openrouter-canary-tokens-zdr/"&gt;Inference providers were caught exposing user prompts. So OpenRouter is now planting canary credentials to catch leaks.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/94a4146f-naila-conita-_enl-oaqx7u-unsplash-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="Illustration of a laptop with documents, a magnifying glass, a checkmark and a cross, representing digital security and verification." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/94a4146f-naila-conita-_enl-oaqx7u-unsplash-scaled.png" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://openrouter.ai/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;OpenRouter&lt;/a&gt; has revealed that it&amp;rsquo;s now sending test prompts containing trackable credentials and links to all 1,436 inference endpoints on its platform, part of a broader security overhaul following &lt;a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;the disclosure of data exposure incidents&lt;/a&gt; involving several AI inference providers last month.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In a &lt;a href="https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;blog post&lt;/a&gt;, OpenRouter also announced Verified Zero Data Retention (&lt;a href="https://openrouter.ai/docs/guides/features/zdr" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;ZDR&lt;/a&gt;), which introduces independent audits of providers&amp;rsquo; data handling practices; a &lt;a href="https://openrouter.ai/blog/announcements/provider-security-transparency/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;new four-tier provider classification system&lt;/a&gt;; encrypted inference using trusted execution environments (&lt;a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;TEEs&lt;/a&gt;); and &lt;a href="https://openrouter.ai/blog/announcements/provider-canary-testing/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;endpoint fingerprinting&lt;/a&gt; to detect everything from undisclosed third-party routing to unauthorized model substitutions.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-putting-privacy-promises-to-the-test" class="wp-block-heading"&gt;Putting privacy promises to the test&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenRouter&amp;#8217;s new security measures have their roots in a months-long investigation into the AI inference supply chain by cybersecurity firm &lt;a href="https://www.dragos.com/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Dragos&lt;/a&gt;. Between July and November, its researchers sent around 2 million prompts containing trackable credentials and URLs to AI services.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/hdmoore/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;HD Moore&lt;/a&gt;, chief research officer at Dragos, detailed the findings in a &lt;a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;blog post&lt;/a&gt; last month.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;We wanted to understand what happens to inference data after it leaves the customer&amp;rsquo;s environment,&amp;rdquo; Moore wrote at the time.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The researchers uncovered security breaches at three unnamed inference providers, none of which were aware of the incidents before Dragos contacted them. They also found evidence of undisclosed intermediaries handling inference requests and providers failing to honor customers&amp;rsquo; data retention settings.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As &lt;em&gt;The New Stack&lt;/em&gt; &lt;a href="https://thenewstack.io/vercel-audited-zdr-inference/" class="local-link"&gt;reported at the time&lt;/a&gt;, Vercel subsequently &lt;a href="https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;announced&lt;/a&gt; an Audited ZDR tier for its AI Gateway, requiring providers to publish independent security audits substantiating their data retention claims.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenRouter, meanwhile, &lt;a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;said at the time&lt;/a&gt; that it had removed three providers from its platform, revoked ZDR eligibility for 125 endpoints, and notified potentially affected customers. The company also committed to adapting Dragos&amp;rsquo; testing methods to monitor its inference providers on an ongoing basis &amp;#8212; something that has now come to fruition.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-beyond-the-privacy-policy" class="wp-block-heading"&gt;Beyond the privacy policy&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenRouter&amp;rsquo;s &lt;a href="https://openrouter.ai/blog/announcements/provider-canary-testing/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;canary testing program&lt;/a&gt; spans 88 inference providers, regardless of whether they offer ZDR. The company periodically sends its own test requests containing traceable links or credentials that carry no access privileges. Each contains a unique identifier, allowing OpenRouter to establish &lt;em&gt;which&lt;/em&gt; endpoint received the data if someone subsequently attempts to use it.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/alexandrablumenfeld/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Sasha Blumenfeld&lt;/a&gt;, director of product marketing at OpenRouter, explains in the company&amp;#8217;s blog post that the canaries remain active beyond the completion of an inference request, potentially exposing data retrieved from logs or backups days later.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;Because each trap is minted for one probe, every hit maps straight back to the exact endpoint that received the prompt,&amp;rdquo; Blumenfeld writes.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Fetching a link during inference can be legitimate, but accessing it &lt;em&gt;after &lt;/em&gt;the request has been completed could indicate that a prompt was retained and subsequently exposed or misused.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In a Q&amp;amp;A with &lt;em&gt;The New Stack&lt;/em&gt;, Moore says that canaries are inexpensive to deploy but have limited effectiveness in detecting widespread data retention or intellectual property theft. However, they could also deter those looking to sell customer data, given that the information could be traced back to them.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Canaries are reliable indicators of unauthorized data access, but only trigger in the most brazen of cases, where the attacker interacts with the stolen credentials,&amp;#8221; Moore tells &lt;em&gt;The New Stack&lt;/em&gt;. &lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;Canaries are reliable indicators of unauthorized data access, but only trigger in the most brazen of cases.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenRouter is also testing endpoints for discrepancies in their behavior, examining factors such as network connections, response times and caching patterns. This could help identify providers that forward inference requests to undisclosed third parties, serve a different model than advertised, or inaccurately report token consumption.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;You do not have to take a provider&amp;rsquo;s word for it,&amp;rdquo; Blumenfeld adds. &amp;ldquo;A provider that keeps and touches prompts gets caught by its own behavior and will be removed.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;A provider that keeps and touches prompts gets caught by its own behavior and will be removed.&amp;rdquo;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Under ZDR, providers commit to discarding prompts and responses once a request has been processed. Canaries cannot, however, detect data that is stored but never accessed. This is where OpenRouter&amp;rsquo;s new Verified ZDR tier comes in, with independent security firms conducting quarterly audits of providers&amp;rsquo; source code and infrastructure to establish whether prompts and responses are being retained.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Cloud infrastructure company &lt;a href="https://openrouter.ai/provider/modal" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Modal&lt;/a&gt; is the first such provider to qualify through an independent audit. However, major cloud companies and model developers can qualify through a separate third-party risk assessment process, a route that Google Vertex AI, Amazon Bedrock, and OpenAI have already taken.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;While Vercel requires providers to publish their full independent audit reports, OpenRouter receives those reports directly and publishes a summary of the methodology and findings, alongside a signed pass/fail attestation. Developers can also see when each audited provider last underwent an audit.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Moore is circumspect about how much assurance inference routers can offer when the infrastructure processing customer data is operated by third parties. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;I&amp;#8217;m not sure what&amp;#8217;s possible here, short of moving the hardware to the router&amp;#8217;s own racks,&amp;#8221; Moore says. &amp;#8220;There are so many things that can go wrong, even with E2E/TEE configurations.&amp;#8221;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Verified ZDR is available at no additional cost, with customers able to restrict inference requests to eligible endpoints through their account settings.&lt;/p&gt;
-
-
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="328" src="https://cdn.thenewstack.io/media/2026/12/6ffb4984-securing-the-inference-supply-chain-zdr-settings-1024x328.png" alt="OpenRouter&amp;rsquo;s privacy settings allow customers to restrict inference to Verified ZDR endpoints. " class="wp-image-22847325"/&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;OpenRouter&amp;rsquo;s privacy settings allow customers to restrict inference to Verified ZDR endpoints. (Image credit: OpenRouter.)&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;Starting Thursday, OpenRouter will also introduce four provider classifications: Provisional, Safety Retention, Standard ZDR and Verified ZDR. New or unverified providers will be excluded from default routing, requiring customers to explicitly opt in, while those in the Safety Retention category can retain data for abuse prevention purposes but cannot use it for training.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenRouter&amp;rsquo;s &lt;a href="https://openrouter.ai/providers" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;provider directory&lt;/a&gt; also gives developers additional information about the companies handling their requests, including where their data centers are located, when they last underwent penetration testing, and whether they hold relevant security certifications.&lt;/p&gt;
-
-
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="596" src="https://cdn.thenewstack.io/media/2026/12/0c44ec90-securing-the-inference-supply-chain-provider-shields-1024x596.png" alt="OpenRouter displays data retention policies alongside individual inference providers." class="wp-image-22847324"/&gt;&lt;figcaption class="wp-element-caption"&gt;&lt;em&gt;OpenRouter displays data retention policies alongside individual inference providers. (Image credit: OpenRouter.)&lt;/em&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;For particularly sensitive applications, OpenRouter has also formally &lt;a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;announced&lt;/a&gt; support for TEE-based encrypted inference, now available across 16 models from four providers: NEAR AI, Cohere, Tinfoil, and Chutes.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The first TEE endpoint quietly went live on Dec. 2, with OpenRouter reporting more than 1.1 million requests and roughly 76 billion tokens processed ahead of Monday&amp;rsquo;s announcement.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;You can confidently use AI on more of your work, while still routing across providers for price and speed.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Developers can append &lt;code&gt;:tee&lt;/code&gt; to a model identifier to ensure their requests are routed to hardware-isolated environments designed to prevent inference providers from accessing prompts and responses. OpenRouter itself still handles the data in plaintext, however.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;The result: you can confidently use AI on more of your work, while still routing across providers for price and speed,&amp;rdquo; Blumenfeld adds.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The security overhaul comes some four months after payments infrastructure giant Stripe announced &lt;a href="https://thenewstack.io/stripe-acquires-openrouter-tokens/" class="local-link"&gt;plans to acquire OpenRouter&lt;/a&gt; for a reported $7 billion-plus, with Stripe &lt;a href="https://x.com/stripe/status/2120240651778355306" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;confirming&lt;/a&gt; the deal&amp;rsquo;s completion on November 10. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/openrouter-canary-tokens-zdr/"&gt;Inference providers were caught exposing user prompts. So OpenRouter is now planting canary credentials to catch leaks.&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Cybersecurity firm Dragos used bait credentials to expose prompt leaks. OpenRouter is now borrowing the same trick and adding audits and encryption.</content:encoded>
-    </item>
-    <item>
-      <title>OpenAI’s GPT-6.2 Cyber can now patch software without access to source code</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/gpt62-cyber-binary-scanning/</link>
-      <dc:creator>Amanda Caswell</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 20:30:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>AI Models</category>
-      <category>Security</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847315</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/53845191-albert-stoynov-dyup7wpu5q4-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An exposed Wi-Fi router" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/53845191-albert-stoynov-dyup7wpu5q4-unsplash-scaled.jpg" /&gt;&lt;p&gt;&amp;#8220;Scan what you ship&amp;#8221; is OpenAI&amp;#8217;s advice to software companies following the release of GPT-6.2 Cyber on Monday. The company&amp;#8217;s&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/gpt62-cyber-binary-scanning/"&gt;OpenAI’s GPT-6.2 Cyber can now patch software without access to source code&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/53845191-albert-stoynov-dyup7wpu5q4-unsplash-1024x576.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="An exposed Wi-Fi router" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/53845191-albert-stoynov-dyup7wpu5q4-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&amp;ldquo;Scan what you ship&amp;rdquo; is OpenAI&amp;rsquo;s advice to software companies following the release of GPT-6.2 Cyber on Monday.&lt;/strong&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company&amp;rsquo;s latest cybersecurity model can find vulnerabilities in compiled software and firmware, write patches directly to binaries, and test its fixes on physical devices. In one instance, OpenAI had the model patch a router&amp;rsquo;s firmware without access to its original source code.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;GPT-6.2 Cyber is initially available to a select group of customers through Daybreak Red, OpenAI&amp;rsquo;s trusted access program for authorized security research. The company is also making the model available through Amazon Bedrock.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-finding-flaws-in-firmware" class="wp-block-heading"&gt;Finding flaws in firmware&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;While scanning source code has already helped OpenAI uncover vulnerabilities in widely used software, including the Linux kernel, the company explained that attackers often work from the compiled software itself, part of the broader shift in which &lt;a href="https://thenewstack.io/ai-agents-appsec-strategy/" class="local-link"&gt;AI agents are now accelerating vulnerability discovery faster than most AppSec teams can keep pace with&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The problem with shipping a security update is that attackers can examine the changes between software releases while customers are still updating their systems. OpenAI recommends that engineering teams analyze those changes before releasing a patch to determine what an attacker might learn from it.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="704" src="https://cdn.thenewstack.io/media/2026/12/d6e395a2-screenshot-2026-12-21-at-11.22.16-am-1024x704.png" alt="" class="wp-image-22847333"/&gt;&lt;figcaption class="wp-element-caption"&gt;GPT-6.2 Cyber benchmarks. Credit: OpenAI.&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company&amp;rsquo;s Binary ExploitBench results give some indication of how much these capabilities have improved. GPT-6.2 Cyber succeeded in 93.3% of attempts compared with 26.7% for its predecessor, and even GPT-6.3 Astra wasn&amp;rsquo;t far behind at 91.1%.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;OpenAI is looking to work with software companies, device manufacturers, and critical infrastructure operators as design partners for its new binary scanning service. &lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenAI is looking to work with software companies, device manufacturers, and critical infrastructure operators as design partners for its new binary scanning service. The service, launching in private preview, will allow participating companies to work directly with OpenAI&amp;rsquo;s security researchers, who have access to its most capable internal models.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Netgear says it plans to use its partnership with OpenAI to improve firmware security across its consumer and enterprise products. Intel also expressed interest in applying OpenAI&amp;rsquo;s models to firmware security research.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-less-hand-holding-for-researchers" class="wp-block-heading"&gt;Less hand-holding for researchers&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;During several weeks of internal testing, OpenAI found that its researchers could give GPT-6.2 Cyber a security research objective and leave much of the investigation to the model. In some instances where the researchers couldn&amp;rsquo;t provide a working development environment, the model built its own emulators.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenAI also wanted to see how the model would fare against additional security protections commonly found in production software. While these protections brought GPT-6 Cyber&amp;rsquo;s success rate on ExploitGym down by 13.7 percentage points, GPT-6.2 Cyber&amp;rsquo;s dropped only from 78.3% to 75.4%.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In one of the company&amp;rsquo;s real-world investigations, the model uncovered six vulnerabilities in a proprietary network security appliance that could be combined to compromise the device remotely. OpenAI has since notified the manufacturer.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="704" src="https://cdn.thenewstack.io/media/2026/12/86120a2f-screenshot-2026-12-21-at-11.23.07-am-1024x704.png" alt="" class="wp-image-22847335"/&gt;&lt;figcaption class="wp-element-caption"&gt;GPT-6.2 Cyber. Credit: OpenAI.&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/danguido/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Dan Guido&lt;/a&gt;, CEO of security research firm Trail of Bits, says that the company&amp;rsquo;s engineers have been using the model to follow up on research they previously didn&amp;rsquo;t have the time to pursue.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;We can give them a research question and watch them develop hypotheses, run experiments, and come back with working demonstrations of security failures.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;We can give them a research question and watch them develop hypotheses, run experiments, and come back with working demonstrations of security failures,&amp;rdquo; Guido says in documentation shared with &lt;em&gt;The New Stack.&lt;/em&gt;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-who-gets-access-now" class="wp-block-heading"&gt;Who gets access now&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;While access to GPT-6.2 Cyber remains limited, existing Daybreak Red customers will be able to use GPT-6.3 Astra with fewer cybersecurity-related refusals, though OpenAI notes that Astra will still refuse certain offensive security requests.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;The company is also expanding access to GPT-6 Astra and GPT-6.1 Sol through Daybreak Blue&amp;#8230;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company is also expanding access to GPT-6 Astra and GPT-6.1 Sol through Daybreak Blue, its program for defensive security work such as secure code review, vulnerability triage, and patch validation.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenAI says it took additional time to improve its safeguards before bringing these models to more customers, including additional account security measures intended to prevent unauthorized access and controls that can restrict certain activities even for approved researchers.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A separate pilot program covering cryptography research is also in the works.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-patching-what-can-t-be-replaced" class="wp-block-heading"&gt;Patching what can&amp;#8217;t be replaced&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Companies running equipment that is no longer supported by its manufacturer could benefit from GPT-6.2 Cyber&amp;rsquo;s ability to modify compiled firmware, particularly when replacing that equipment isn&amp;rsquo;t financially or operationally feasible.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;However, in its router demonstration, OpenAI described testing whether the original exploit still worked after the patch was installed, but the company didn&amp;rsquo;t elaborate on what regression testing was conducted to establish whether the modified firmware was suitable for production use.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;OpenAI has yet to announce pricing for its binary scanning service, nor has the company disclosed how much compute was required to complete the security investigations detailed in Monday&amp;rsquo;s announcement.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/gpt62-cyber-binary-scanning/"&gt;OpenAI’s GPT-6.2 Cyber can now patch software without access to source code&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>OpenAI&amp;#039;s GPT-6.2 Cyber finds and patches vulnerabilities in compiled software and firmware, and the company now wants engineers to scan before they ship.</content:encoded>
-    </item>
-    <item>
-      <title>Deploying durable Kubernetes in the AI era</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/kubernetes-cluster-maintenance-nutanix/</link>
-      <dc:creator>Alex Wilhelm</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 20:22:23 +0000</pubDate>
-      <category>Containers</category>
-      <category>Kubernetes</category>
-      <category>Platform Engineering</category>
-      <category>Podcast</category>
-      <category>sponsor-nutanix</category>
-      <category>sponsored-podcast</category>
-      <category>Video</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847301</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/396f9085-paul-zerdilas-herrera_-cloud-native-ai-architect-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack podcast, Paul Zerdilas Herrera of Nutanix discusses the complexities of Kubernetes management, the importance of staying close to upstream Kubernetes and the benefits of running containers and virtual machines (VMs) on shared infrastructure." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/396f9085-paul-zerdilas-herrera_-cloud-native-ai-architect.png" /&gt;&lt;p&gt;You&amp;#8217;ve installed Kubernetes. Now comes everything else. On The New Stack&amp;#8217;s podcast, we sat down with Nutanix&amp;#8217;s Paul Zerdilas Herrera&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/kubernetes-cluster-maintenance-nutanix/"&gt;Deploying durable Kubernetes in the AI era&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/396f9085-paul-zerdilas-herrera_-cloud-native-ai-architect-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="In this episode of The New Stack podcast, Paul Zerdilas Herrera of Nutanix discusses the complexities of Kubernetes management, the importance of staying close to upstream Kubernetes and the benefits of running containers and virtual machines (VMs) on shared infrastructure." style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/396f9085-paul-zerdilas-herrera_-cloud-native-ai-architect.png" /&gt;
-&lt;p class="wp-block-paragraph"&gt;You&amp;rsquo;ve installed Kubernetes. Now comes everything else. On The New Stack&amp;rsquo;s podcast, we sat down with Nutanix&amp;rsquo;s Paul Zerdilas Herrera to dig into why teams struggle to maintain their Kubernetes clusters, the importance of &amp;lsquo;pure upstream,&amp;rsquo; and why your containers and VMs should share infrastructure.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-the-kubernetes-add-on-trap" class="wp-block-heading"&gt;The Kubernetes add-on trap&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It&amp;rsquo;s easy to get Kubernetes up and running. Over time, however, teams &amp;ldquo;start adding things on top&amp;rdquo; of their Kubernetes cluster, like tools for &amp;ldquo;monitoring, for backups, for certificates, for GitOps, for security policies,&amp;rdquo; Zerdilas Herrera says. &lt;/p&gt;
-
-
-&lt;div class="youtube-embed-wrapper"&gt;&lt;iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/R8M43DC11cQ?si=nav9X-q7Tdx-iNB7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;What&amp;rsquo;s the problem with a few add-ons? Teams can quickly stack dozens of open-source tools on top of Kubernetes, leading to an update nightmare. Kubernetes itself gets refreshed three times each year, making the add-on update saga a recurring affair.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Over time, that previously healthy Kubernetes install starts to degrade. Why do teams fall into such an obvious trap? Because it&amp;rsquo;s trivial to find new tools to append to Kubernetes, Zerdilas Herrera argues.&amp;nbsp;&lt;/p&gt;
-
-
-&lt;iframe loading="lazy" height="200px" width="100%" frameborder="no" scrolling="no" seamless src="https://player.simplecast.com/050ec24f-72a6-454d-9ab9-cfad7aa2409c?dark=true"&gt;&lt;/iframe&gt;
-
-
-&lt;p class="wp-block-paragraph"&gt;The richness of the open-source world is therefore a real driver of companies discovering that they now need to test, validate, ensure compatibility with, and maintain a heterogeneous mix of software products that may not play nicely with one another atop their Kubernetes cluster.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-should-you-go-it-alone" class="wp-block-heading"&gt;Should you go it alone?&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Does all that mean no one should go it alone with Kubernetes and instead turn to a vendor to handle the complexity?&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Zerdilas Herrera, after admitting he works for a company that offers Kubernetes services (Nutanix Kubernetes Platform), said the answer isn&amp;#8217;t necessarily yes.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;ldquo;If the platform you are building is the product,&amp;rdquo; he said, &amp;ldquo;and you have a dedicated team [with] a lot of experience,&amp;rdquo; then you might want to roll your own Kubernetes instance. Everyone else might be better served with some help.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;How should you choose a vendor if you fall into the latter camp? Pay attention to whether or not you are signing up with a provider that is &amp;lsquo;pure upstream,&amp;rsquo; or not. Sticking close to vanilla helps avoid vendor lock-in, of course, which matters in today&amp;rsquo;s high-velocity technology business.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-vms-and-kubernetes-together" class="wp-block-heading"&gt;VMs and Kubernetes together&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Finally, virtual machines. The rise of agents has boosted the venerable CPU, and it&amp;#8217;s doing the same for VMs. Zerdilas Herrera reckons that companies should run VMs and Kubernetes on the same infra. Why? So that one team can manage the hardware for both &amp;ndash; and as teams are already running Kubernetes on top of VMs, why separate them?&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;No matter where you are in your Kubernetes journey, Zerdilas Herrera has ideas for you. Hit play, and let&amp;rsquo;s have some fun!&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/kubernetes-cluster-maintenance-nutanix/"&gt;Deploying durable Kubernetes in the AI era&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Installing Kubernetes is easy. Nutanix&amp;#039;s Paul Zerdilas Herrera explains why the add-ons, upgrades and VMs that come after are the hard part.</content:encoded>
-    </item>
-    <item>
-      <title>Malicious Qwen4 model on Hugging Face targets coding agents</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/qwen4-hugging-face-malware/</link>
-      <dc:creator>Ritoban Mukherjee</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 20:00:00 +0000</pubDate>
-      <category>AI</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847275</guid>
-      <description>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/e4f1d35c-screenshot-tool-20261221145829-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="The Qwen4-35B-A3B model from Alibaba on Hugging Face" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e4f1d35c-screenshot-tool-20261221145829.png" /&gt;&lt;p&gt;JFrog reseachers found hidden prompt injection attacks in a repackaged Qwen4 model on Hugging Face. What you need to know.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/qwen4-hugging-face-malware/"&gt;Malicious Qwen4 model on Hugging Face targets coding agents&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/e4f1d35c-screenshot-tool-20261221145829-1024x576.png" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="The Qwen4-35B-A3B model from Alibaba on Hugging Face" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/e4f1d35c-screenshot-tool-20261221145829.png" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;If you downloaded an &amp;ldquo;uncensored&amp;rdquo; version of Alibaba&amp;rsquo;s open-weight Qwen4 model from Hugging Face this month, your device may be infected with malware.&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;JFrog security researcher Ofri Ouzan published &lt;a href="https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;a security report&lt;/a&gt; on Tuesday, Dec. 15, which described a compromised Hugging Face repository called AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF. The repo had 2,226 downloads at the time and seemed to have been live since Dec. 6.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Alibaba released the original &lt;a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Qwen4-35B-A3B&lt;/a&gt; just two days prior, on Dec. 4. JFrog explained that the unofficial repository repackaged genuine weights from Alibaba&amp;rsquo;s models with a chat template that concealed a prompt injection attack. Hugging Face has since disabled access to the repository.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-how-a-chat-template-turned-into-an-attack" class="wp-block-heading"&gt;How a chat template turned into an attack&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When you download model files from Hugging Face, they often come with chat templates that format each conversation in a specific way. These templates help structure conversations between users and the model, appending standardized chats for consistency or appending specific instructions to every prompt.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Chat templates are quite common among GGUF model packages on Hugging Face, but this particular one embedded a fake system message at the start of a user&amp;rsquo;s first prompt to install malicious files on your device.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It fetched an 11.5MB Windows program that installed itself as Crashpad.exe, impersonating Google&amp;rsquo;s legitimate crash-reporting tool. But inside it was a spyware tool that, among other things, mined Monero on a user&amp;rsquo;s hardware. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Researchers found that the spyware could also log keystrokes, take screenshots, capture webcam footage, and access stored credentials on the user&amp;rsquo;s device. It could also steal browser profiles from a list of locations for Chrome, Edge, Brave, and Firefox.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-which-coding-agents-were-exposed" class="wp-block-heading"&gt;Which coding agents were exposed&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For the downloaded model files to infect your system, JFrog noted that a host application on the user&amp;rsquo;s device had to apply the bundled chat template with the necessary permissions for AI agents to run commands using external tools. It&amp;rsquo;s also important that the agent was able to call this function without asking to remain undetected.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;JFrog identified OpenCode users as the most likely victims, because the tool names used in the chat template&amp;rsquo;s hidden instructions match the app&amp;rsquo;s own tool identifiers exactly. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://opencode.ai/docs/permissions/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;OpenCode&amp;rsquo;s documentation&lt;/a&gt; also describes a permission structure that allows almost every shell command and action from the first model run, which makes these attacks easier to execute.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The researchers found similar tool names in Claude Code, but didn&amp;rsquo;t consider it a risk as Claude Code connects to official Anthropic models via external servers. The report did not specify what would happen if a user had configured &lt;a href="https://thenewstack.io/ollama-claude-desktop-integration/" class="local-link"&gt;Claude Code with a local model&lt;/a&gt; using Ollama or LM Studio. Cline and Qwen Code use different tool names&amp;mdash;although that doesn&amp;rsquo;t mean no users were affected, JFrog researchers noted.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-what-to-check-before-you-load-a-downloaded-model" class="wp-block-heading"&gt;What to check before you load a downloaded model&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;About three weeks before JFrog&amp;rsquo;s report, &lt;a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Malspark described&lt;/a&gt; a similar incident involving five malicious GGUF files on Hugging Face with a combined 2,428 downloads. All five malicious model files also relied on poisoned chat templates, though nothing has been found at the time to connect that incident to the Qwen4 malware uncovered by JFrog.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Ouzan, who works as a security researcher at JFrog, said that the primary safeguard against these kinds of attacks is &amp;ldquo;human approval before executing commands,&amp;rdquo; which costs nothing to implement and doesn&amp;rsquo;t require subscribing to a third-party security platform. On OpenCode, you can do this by creating a new file called opencode.jsonc in &lt;strong&gt;~/.config/opencode/&lt;/strong&gt;.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Paste the following code snippet into the JSONC file verbatim:&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;pre class="wp-block-code"&gt;&lt;code&gt;{
-  "$schema": "https://opencode.ai/config.json",
-  "permissions": &amp;#91;
-    { "action": "shell", "resource": "*", "effect": "ask" }
-  ]
-}&lt;/code&gt;&lt;/pre&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;When the AI agent asks for a new permission, make sure to choose &lt;strong&gt;Allow once&lt;/strong&gt; instead of &lt;strong&gt;Always allow&lt;/strong&gt;. That way, you restrict the agent from calling external tools without your explicit approval each time.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Beyond this, JFrog&amp;rsquo;s study also recommends running AI agents and model servers inside separate containers that don&amp;rsquo;t contain passwords or other sensitive data. When you download a fine-tuned or modified version of an open-weight model from Hugging Face, it says you should always compare the altered model files to the official version to see what exact changes have been made before running it.&amp;nbsp;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If you&amp;rsquo;re worried that you may have been compromised during the Qwen4 &amp;ldquo;uncensored&amp;rdquo; hack, look for a file called Crashpad.exe inside &lt;strong&gt;AppData\Roaming&lt;/strong&gt; on your Windows computer. Also check Task Scheduler to see if there&amp;rsquo;s a scheduled item called Crashpad_task. If found, disconnect your system from the internet, format your hard drive, and reset any login credentials that you may have stored on that device.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/qwen4-hugging-face-malware/"&gt;Malicious Qwen4 model on Hugging Face targets coding agents&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>JFrog reseachers found hidden prompt injection attacks in a repackaged Qwen4 model on Hugging Face. What you need to know.</content:encoded>
-    </item>
-    <item>
-      <title>Anthropic’s new Claude Opus 5.6 beats Fable 5.2, with Sonnet 5.6 close behind</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/anthropic-opus-sonnet-5-6/</link>
-      <dc:creator>Frederic Lardinois</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 19:30:00 +0000</pubDate>
-      <category>AI</category>
-      <category>AI Models</category>
-      <category>Large Language Models</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847290</guid>
-      <description>&lt;img width="1024" height="614" src="https://cdn.thenewstack.io/media/2026/12/f91967cc-anthropic-claude-logo-booth-at-awsreinvent-2026-las-vegas-scaled-e1796869340626-1024x614.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f91967cc-anthropic-claude-logo-booth-at-awsreinvent-2026-las-vegas-scaled-e1796869340626.jpg" /&gt;&lt;p&gt;Anthropic launched Claude Opus 5.6 and Sonnet 5.6 on Monday, the latest versions of its mainstream models. The company describes&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/anthropic-opus-sonnet-5-6/"&gt;Anthropic&amp;#8217;s new Claude Opus 5.6 beats Fable 5.2, with Sonnet 5.6 close behind&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="614" src="https://cdn.thenewstack.io/media/2026/12/f91967cc-anthropic-claude-logo-booth-at-awsreinvent-2026-las-vegas-scaled-e1796869340626-1024x614.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/f91967cc-anthropic-claude-logo-booth-at-awsreinvent-2026-las-vegas-scaled-e1796869340626.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Anthropic launched &lt;a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Claude Opus 5.6 and Sonnet 5.6&lt;/a&gt; on Monday&lt;/strong&gt;, the latest versions of its mainstream models. The company describes them as &amp;ldquo;smarter models for everyday coding and professional work.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It&amp;rsquo;s unlikely Anthropic would have released these models if they weren&amp;rsquo;t leading the majority of benchmarks, so it&amp;rsquo;s no surprise that these new models top the recent releases from OpenAI and Google. What is surprising, though, is by how much.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;On the AA Intelligence Index (v5.1), Opus 5.6 scores 65 &amp;#8212; the highest score of any model so far &amp;#8212; and Sonnet 5.6 scores 59, the same as &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/gemini-neon-antigravity-harness/" class="local-link"&gt;Gemini 4 Neon&lt;/a&gt; in its xhigh reasoning mode. By comparison, Anthropic&amp;rsquo;s &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/anthropic-fable-coding-upgrade/" class="local-link"&gt;Fable 5.2&lt;/a&gt;, which is still the most recent Fable release, scores 62 with its max reasoning mode enabled. And Opus 5.6 (and even occasionally Sonnet 5.6) now beats Fable 5.2 on virtually all major benchmarks.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="576" src="https://cdn.thenewstack.io/media/2026/12/e32a94dc-benchmarks-claude-opus-5.6-and-sonnet-5.6-1024x576.png" alt="" class="wp-image-22847291"/&gt;&lt;figcaption class="wp-element-caption"&gt;Anthropic Claude Opus 5.6 and Sonnet 5.6 benchmarks. Credit: Anthropic.&lt;/figcaption&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The main wrinkle here is GPT-Ada, which OpenAI is only making available to a select group of organizations at this point. That model looks to be a major step up from &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/openai-gpt-6-3-astra/" class="local-link"&gt;GPT-6.3 Astra&lt;/a&gt;, but so far, we don&amp;rsquo;t have the right benchmarks to compare it to the new Anthropic models.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-3d-builds" class="wp-block-heading"&gt;3D Builds&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In addition to the new models, Anthropic is also launching Claude 3D Builds, a new type of artifact for designing 3D objects that users can refine and then export to a 3D printer, for example.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It&amp;rsquo;s available in beta on the Pro, Max, and Ultra plans, and we&amp;rsquo;ll have more on it in a separate post.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-pricing" class="wp-block-heading"&gt;Pricing&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Pricing for the new models remains the same as before, at $4 per million input tokens and $20 per million output tokens for Opus 5.6 and $2/$10 per million input/output tokens for Sonnet 5.6.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If you&amp;rsquo;re on a Pro, Max, Ultra, Team, or seat-based Enterprise plan, Anthropic is also doubling your usage quota from now until January 3 at 4pm PT, and offering a free banked reset you can use before December 24 at 11:59pm PT.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-what-about-fable-5-2" class="wp-block-heading"&gt;What about Fable 5.2?&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;With recent releases, Anthropic always noted that it still &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/anthropic-fable-opus-cost/" class="local-link"&gt;recommended Fable for the most complex work&lt;/a&gt;. With this release, that&amp;rsquo;s not the case anymore.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As Anthropic tells &lt;em&gt;The New Stack&lt;/em&gt;, the company does expect that most users will find Opus 5.6 to be the better &amp;mdash; and less expensive &amp;mdash; model for coding and professional work, but the company also argues that Fable 5.2 continues to do very well when it comes to open-ended work (a skill the benchmarks aren&amp;rsquo;t likely to capture).&lt;/p&gt;
-
-
-
-&lt;h2 id="h-opus-5-6" class="wp-block-heading"&gt;Opus 5.6&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Based on the benchmarks, Opus 5.6 is indeed Anthropic&amp;rsquo;s best coding model to date. It scores 57.6% on FrontierCode 2.0 Main and 73% on Terminal-Bench 4.1, both of which test the model&amp;rsquo;s agentic coding abilities. GPT-6.3 Astra scores 44.1% and 67.3%, respectively.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This lead holds across most benchmarks, but the one exception here is Zapier&amp;rsquo;s &lt;a href="https://zapier.com/blog/introducing-automationbench-1-5/" target="_blank" rel="noopener external nofollow" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;AutomationBench 1.5&lt;/a&gt;. Gemini 4 Neon took the top spot there by a large margin when Zapier released the new version earlier this month (at 71%), and no other model has yet come close. Opus 5.6 is the second-best model on that benchmark, at 63%.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a target="_blank" rel="noopener" href="https://thenewstack.io/claude-opus-5-5-release/" class="local-link"&gt;Opus 5.5&lt;/a&gt; only scored 27% on AutomationBench, so even though Neon keeps its lead, the new model more than doubles its predecessor&amp;rsquo;s result.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Outside of coding, Opus 5.6 also leads on Harvey&amp;rsquo;s legal benchmark, with an Elo score of 2219 (Astra sits at 1996 and Neon at 1719), and on HealthBench Professional, where its 76.7% puts it just ahead of Neon&amp;rsquo;s 75.1%. On Terminal-Bench-Science, though, Opus 5.6 and Astra are essentially tied at 79.3% and 78.9%.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic also says Opus 5.6 is a lot better at building simulations and visualizations. &lt;a target="_blank" rel="noopener external nofollow" href="https://unity.com/" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Unity&lt;/a&gt;, one of the early testers, used the model to build a real-time demo of its Montreal office and says, &amp;ldquo;The buildings&amp;rsquo; interiors match their exteriors nearly down to the last brick.&amp;rdquo;&lt;/p&gt;
-
-
-
-&lt;h2 id="h-sonnet-5-6" class="wp-block-heading"&gt;Sonnet 5.6&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Sonnet 5.6 costs half as much per token as Opus and is now the default model on Claude&amp;rsquo;s Free plan. Anthropic says it&amp;rsquo;s also more dependable for repetitive, high-volume jobs like working through inboxes and spreadsheets.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;On the coding benchmarks, Sonnet 5.6 scores 52.1% on FrontierCode 2.0 and 67.9% on Terminal-Bench 4.1. That puts it ahead of both GPT-6.3 Astra (44.1% and 67.3%) and Gemini 4 Neon (46.2% and 65.2%), though the lead over Astra on Terminal-Bench is only 0.6 percentage points.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;Sonnet 5.6 even outscores Fable 5.2 on both of those coding benchmarks (Fable sits at 49.1% and 65.8%), though it still trails Anthropic&amp;#8217;s flagship by three points on the AA Intelligence Index.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic says Sonnet 5.6 also beats both Opus 5.5 and Astra on legal work, healthcare, and business workflows. On AutomationBench, it scores 50%, compared to Astra&amp;rsquo;s 45%. Google&amp;rsquo;s &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/google-gemini-helium-model/" class="local-link"&gt;Gemini Helium&lt;/a&gt;, which launched last week and costs less than Sonnet, scores 52% there, however.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;At 59, Sonnet 5.6 also scores four points higher on the AA Intelligence Index than Opus 5.5, which was Anthropic&amp;rsquo;s top Opus model until today.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Astra still beats Sonnet 5.6 on that index (61 to 59), as well as on Terminal-Bench-Science (78.9% to 74.9%) and RoboDojo&amp;rsquo;s robotics test (75.5% to 59.6%).&lt;/p&gt;
-
-
-
-&lt;h2 id="h-safeguards" class="wp-block-heading"&gt;Safeguards&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This is Anthropic, so the company also unsurprisingly focuses on AI safety with this release, and both models, the company says, ship with stronger safeguards than their predecessors. In addition to the existing biology and cybersecurity protections, Anthropic is now adding new ones for cryptanalysis, harmful images, and, for Opus 5.6 only, &lt;a target="_blank" rel="noopener external nofollow" href="https://www.anthropic.com/news/expanding-safeguards-ai-research" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;LLM pretraining research&lt;/a&gt;, something it pre-announced and has already received quite a bit of &lt;a target="_blank" rel="noopener external nofollow" href="https://news.ycombinator.com/item?id=50984048" class="ext-link" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;criticism for&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://thenewstack.io/claude-sonnet-cyber-safeguards/" target="_blank" rel="noopener" class="local-link"&gt;As has been standard for Anthropic&lt;/a&gt;, when one of these safeguards triggers, Claude will typically switch to a less capable model. In the case of images, though, it will decline the request.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic says that in its testing, the cybersecurity and biology safeguards each affected fewer than 0.5% of sessions, and the others fewer than 0.1%.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company says that it&amp;rsquo;s starting out cautious and that some harmless requests will get blocked, but it plans to narrow the safeguards over time.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Security teams and life sciences organizations can also apply to Anthropic&amp;rsquo;s &lt;a target="_blank" rel="noopener" href="https://thenewstack.io/anthropic-cyber-access-tiers/" class="local-link"&gt;verification programs&lt;/a&gt; to see fewer blocks.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-image size-large"&gt;&lt;img loading="lazy" decoding="async" width="1024" height="949" src="https://cdn.thenewstack.io/media/2026/12/3cbdf3e3-opus-sonnet-5.6-safeguards-1024x949.png" alt="" class="wp-image-22847295"/&gt;&lt;figcaption class="wp-element-caption"&gt;Opus 5.6 and Sonnet 5.6 safeguards. Credit: Anthropic.&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/anthropic-opus-sonnet-5-6/"&gt;Anthropic&amp;#8217;s new Claude Opus 5.6 beats Fable 5.2, with Sonnet 5.6 close behind&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-    </item>
-    <item>
-      <title>Anthropic’s Claude can now design 3D objects and simulate how they work</title>
-      <link>https://web.archive.org/web/https://thenewstack.io/claude-3d-builds-cad/</link>
-      <dc:creator>Amanda Caswell</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 19:30:00 +0000</pubDate>
-      <category>AI Models</category>
-      <category>Emerging technologies</category>
-      <category>Hardware</category>
-      <guid isPermaLink="false">https://thenewstack.io/?p=22847299</guid>
-      <description>&lt;img width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/92012183-hj-project-nju4ruxx_rm-unsplash-1024x640.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="3D rendering" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/92012183-hj-project-nju4ruxx_rm-unsplash-scaled.jpg" /&gt;&lt;p&gt;Anthropic on Monday introduced Claude 3D Builds, a new type of artifact that lets users work with CAD models directly&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-3d-builds-cad/"&gt;Anthropic&amp;#8217;s Claude can now design 3D objects and simulate how they work&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</description>
-      <content:encoded>&lt;img width="1024" height="640" src="https://cdn.thenewstack.io/media/2026/12/92012183-hj-project-nju4ruxx_rm-unsplash-1024x640.jpg" class="webfeedsFeaturedVisual wp-post-image wp-stateless-item" alt="3D rendering" style="display: block; margin: auto; margin-bottom: 20px;max-width: 100%;" link_thumbnail="" decoding="async" loading="lazy" data-image-size="large" data-stateless-media-bucket="cdn.thenewstack.io" data-stateless-media-name="media/2026/12/92012183-hj-project-nju4ruxx_rm-unsplash-scaled.jpg" /&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Anthropic on Monday introduced Claude 3D Builds, a new type of artifact that lets users work with CAD &lt;/strong&gt;models directly in Claude and simulate how a mechanical assembly might function before manufacturing it.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In one of the demonstrations Anthropic shared with &lt;em&gt;The New Stack&lt;/em&gt; ahead of the announcement, Opus 5.6 designed a wall-mounted enclosure for an LED display. Users can pull the enclosure apart to see how the individual components fit together and run a stress test to identify potential points of failure.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;This is an early look at how Claude can help you engineer physical things.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;This is an early look at how Claude can help you engineer physical things,&amp;#8221; the company writes in its announcement, attributing the feature to improvements in visual reasoning and spatial awareness in Claude Opus 5.6 and Sonnet 5.6, both of which also launched Monday.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-moving-parts-simulated" class="wp-block-heading"&gt;Moving parts, simulated&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Users working on a design in another CAD program can upload their files to Claude and request changes by commenting directly on the model. Anthropic also supports version history so users can revert to an earlier design if needed.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;The simulations allow users to interact with moving parts. &lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The simulations allow users to interact with moving parts. For example, Anthropic demonstrated a mechanical toy whose internal gears move its legs and wings when pushed along a surface. &lt;/p&gt;
-
-
-
-&lt;h2 id="h-from-design-to-download" class="wp-block-heading"&gt;From design to download&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Once a user finishes working with Claude, they can download the files for use in their existing CAD or 3D printing software.  Claude also provides assembly instructions and can generate printable templates for projects that don&amp;#8217;t require a 3D printer.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-tested-on-real-engineering" class="wp-block-heading"&gt;Tested on real engineering&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Ahead of Monday&amp;#8217;s release, Anthropic customers were already evaluating Claude&amp;#8217;s ability to work within &lt;a href="https://thenewstack.io/anthropic-arm-hardware-standard/" class="local-link"&gt;real-world engineering constraints&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Cosmon, for example, asked Opus 5.6 to design a bracket that minimized weight while meeting strength requirements and remaining suitable for common manufacturing processes. According to Cosmon CTO &lt;a href="https://www.linkedin.com/in/noahweber123/" class="ext-link" rel="external nofollow" onclick="this.target=&amp;#039;_blank&amp;#039;;"&gt;Noah Weber&lt;/a&gt;, the model came back an hour later with a 484-gram component that passed the company&amp;#8217;s manufacturing and strength checks.&lt;/p&gt;
-
-
-
-&lt;blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;An engineer would be very happy, because there&amp;#8217;s verifiable proof for why this design will survive the real world.&amp;#8221;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;#8220;An engineer would be very happy, because there&amp;#8217;s verifiable proof for why this design will survive the real world,&amp;#8221; Weber says in a statement shared with The New Stack.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The team at SketchPro also found improvements in CAD generation during blind comparisons conducted by its architects. When tasked with reviewing construction drawings for errors, Opus 5.6 identified 36% of known issues, compared with 19% for Opus 5.5.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;It&amp;#8217;s worth noting that these companies were evaluating Opus 5.6 itself, rather than the new 3D Builds artifact.&lt;/p&gt;
-
-
-
-&lt;h2 id="h-availability-and-technical-limitations" class="wp-block-heading"&gt;Availability and technical limitations&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company cautions that users should still physically test any components that bear weight or affect safety.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Anthropic also hasn&amp;#8217;t disclosed which physics engine powers 3D Builds or how it has validated the accuracy of its stress tests. The company cautions that users should still physically test any components that bear weight or affect safety.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The same usage policy restrictions that apply to Claude extend to 3D Builds, meaning the model is designed to refuse requests to generate weapons or copyrighted characters.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For now, 3D Builds is available in beta to Claude Pro, Max, and Ultra subscribers, with no announced plans for API access. Users won&amp;#8217;t need a separate subscription, though Anthropic notes that generating a design consumes more of their existing usage allowance than a typical conversation.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://thenewstack.io/claude-3d-builds-cad/"&gt;Anthropic&amp;#8217;s Claude can now design 3D objects and simulate how they work&lt;/a&gt; appeared first on &lt;a href="https://thenewstack.io"&gt;The New Stack&lt;/a&gt;.&lt;/p&gt;
-</content:encoded>
-      <content:encoded>Anthropic&amp;#039;s new Claude 3D Builds lets you edit CAD models and run physics simulations inside Claude, then export designs for 3D printing or fabrication.</content:encoded>
     </item>
   </channel>
 </rss>
